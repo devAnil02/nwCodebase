@@ -8,6 +8,10 @@ const config = {
 		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 		adapter: adapter(),
 		outDir: 'build'
+		// alias: {
+		// 	'@/*': './src/*',
+		// 	'@components/*': './src/components/*'
+		// }
 	}
 };
 

@@ -1,0 +1,31 @@
+@import url('variables.css');
+
+/* Scam Types */
+.scam-types {
+	.wrapper {
+		padding: var(--padding-15);
+	}
+
+	.title {
+		color: #063361;
+		font-weight: normal;
+	}
+
+	.scam-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: var(--padding-25);
+
+		padding: var(--padding-25) 0;
+		place-items: center;
+		text-align: center;
+
+		/* Center each grid items */
+		.scam-item {
+			img {
+				width: 52px;
+				height: 52px;
+			}
+		}
+	}
+}
