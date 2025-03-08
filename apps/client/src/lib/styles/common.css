@@ -1,5 +1,6 @@
-/* Flex classes */
+@import url('variables.css');
 
+/* Flex classes */
 .flex {
 	display: flex;
 }
@@ -56,4 +57,22 @@
 /* Font */
 .font-weight-normal {
 	font-weight: normal;
+}
+
+.font-weight-bold {
+	font-weight: bold;
+}
+
+/* Button */
+.btn {
+	padding: var(--padding-10) var(--padding-20);
+	border-radius: 2rem;
+	text-align: center;
+	cursor: pointer;
+	font-family: inherit;
+
+	font-size: var(--font-size-24);
+	font-weight: 600;
+
+	line-height: 1;
 }

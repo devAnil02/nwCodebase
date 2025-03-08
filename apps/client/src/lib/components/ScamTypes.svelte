@@ -42,8 +42,8 @@
 			</div>
 		</div>
 
-		<div class="scam-btn-container">
-			<button class="scam-btn">Get Protected Now</button>
+		<div class="scam-btn center">
+			<button class="btn">Get Protected Now</button>
 		</div>
 	</Wrapper>
 </section>
