@@ -1,2 +1,10 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script>
+	import '$lib/styles/home.css';
+	import ScamTypes from '$lib/components/ScamTypes.svelte';
+	import FreeServices from '$lib/components/FreeServices.svelte';
+</script>
+
+<!-- Free Services -->
+<FreeServices />
+<!-- Scam Types -->
+<ScamTypes />

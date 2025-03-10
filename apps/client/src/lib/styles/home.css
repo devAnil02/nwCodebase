@@ -1,0 +1,115 @@
+@import url('variables.css');
+
+.title {
+	color: var(--primary-color);
+	font-weight: normal;
+}
+
+/* Free Services */
+.free-services {
+	background-color: var(--primary-color);
+
+	.wrapper {
+		color: var(--white-color);
+
+		h4,
+		.title {
+			text-align: center;
+			font-weight: normal;
+			color: inherit;
+		}
+
+		padding: var(--padding-30) 0;
+	}
+
+	.search-form {
+		padding: var(--padding-30) 0;
+		.btn {
+			font-size: var(--font-size-20);
+			font-weight: 400;
+			padding: var(--padding-10) var(--padding-30);
+			background-color: var(--blue-color);
+			color: white;
+			border: none;
+		}
+
+		select {
+			padding: var(--padding-10) var(--padding-20);
+			border: none;
+			background-color: var(--white-color);
+			color: var(--black-color);
+			font-size: var(--font-size-16);
+			font-weight: 400;
+			border-radius: 2rem;
+			min-width: clamp(200px, 2vw, 300px);
+		}
+	}
+
+	.features {
+		display: flex;
+		justify-content: center;
+		gap: clamp(10px, 2vw, 20px);
+
+		img {
+			width: 20px;
+			height: 20px;
+			vertical-align: middle;
+			margin-right: 5px;
+		}
+	}
+}
+
+/* Scam Types */
+.scam-types {
+	.wrapper {
+		padding: var(--padding-30) 0;
+	}
+
+	.scam-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(clamp(140px, 45%, 300px), 1fr));
+		gap: var(--padding-25);
+		padding: calc(10px + 2vw) 0;
+		place-items: center;
+		text-align: center;
+
+		@media (max-width: 600px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.scam-item img {
+			width: 52px;
+			height: 52px;
+		}
+	}
+
+	.scam-btn {
+		.btn {
+			border: none;
+			background-color: var(--primary-color);
+			color: var(--white-color);
+			position: relative;
+			overflow: hidden;
+			transition: all 0.3s ease;
+		}
+
+		.btn:hover {
+			padding-right: 3rem;
+		}
+
+		.btn::after {
+			content: '→';
+			font-weight: bold;
+			position: absolute;
+			right: 1rem;
+			opacity: 0;
+			transform: translateX(-10px);
+			transition: all 0.3s ease;
+		}
+
+		.btn:hover::after {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+}
