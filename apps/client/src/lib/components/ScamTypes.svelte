@@ -5,7 +5,7 @@
 <section class="scam-types">
 	<Wrapper>
 		<h2 class="title center">The types of scams we can help you with</h2>
-		<h4 class="para center font-weight-normal">Protect Yourself. Detect the Deception</h4>
+		<h4 class="para center font-300">Protect Yourself. Detect the Deception</h4>
 
 		<div class="scam-grid">
 			<div class="scam-item">

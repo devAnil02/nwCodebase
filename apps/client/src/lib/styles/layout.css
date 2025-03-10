@@ -1,8 +1,18 @@
 @import url('variables.css');
 
 /* HEADER */
-header{
+header {
 	padding: var(--padding-25) 0;
+	background-color: var(--light-blue);
+	nav {
+		ul {
+			gap: 4rem;
+
+			li {
+				font-weight: 350;
+			}
+		}
+	}
 }
 /* FOOTER */
 footer {
