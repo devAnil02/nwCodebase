@@ -1,0 +1,48 @@
+@import url('variables.css');
+/* Buttons */
+.btn {
+	padding: var(--padding-10) var(--padding-20);
+	border-radius: 2rem;
+	text-align: center;
+	cursor: pointer;
+	font-family: inherit;
+outline: none;
+border: none;
+	font-size: var(--font-size-24);
+	/* font-weight: 600; */
+
+	line-height: 1;
+}
+
+
+.btn-primary {
+    color: var(--white-color);
+    background-color: var(--primary-color);
+}
+.btn-secondary{
+    color: var(--white-color);
+    background-color: var(--blue-color);
+}
+.btn-outline{
+    color: var(--black-color);
+    background-color: transparent;
+    border: 2px solid var(--black-color);
+}
+
+.btn-sm {
+    padding: var(--padding-5) var(--padding-10);
+    font-size: var(--font-size-14);
+}
+
+.btn-md {
+    padding: var(--padding-10) var(--padding-20);
+    font-size: var(--font-size-16);
+    height: 40px;
+}
+
+.btn-lg {
+    padding: var(--padding-20) var(--padding-30);
+    font-size: var(--font-size-32);
+}
+
+
