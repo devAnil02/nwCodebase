@@ -71,9 +71,72 @@ ul {
 	margin: 0;
 }
 
+a{
+	text-decoration: none;
+	color: inherit;
+}
+
 /* Wrapper */
 
 .wrapper {
 	margin: auto;
 	max-width: var(--wrapper-max-width);
 }
+
+  /* Text Color Classes */
+  .text-primary {
+	color: var(--primary-color);
+  }
+  
+  .text-secondary {
+	color: var(--secondary-color);
+  }
+  
+  .text-white {
+	color: var(--white-color);
+  }
+  
+  .text-black {
+	color: var(--black-color);
+  }
+  
+  .text-blue {
+	color: var(--blue-color);
+  }
+  
+  .text-dark-gray {
+	color: var(--dark-gray);
+  }
+  
+  .text-light-blue {
+	color: var(--light-blue);
+  }
+  
+  /* Background Color Classes */
+  .bg-primary {
+	background-color: var(--primary-color);
+  }
+  
+  .bg-secondary {
+	background-color: var(--secondary-color);
+  }
+  
+  .bg-white {
+	background-color: var(--white-color);
+  }
+  
+  .bg-black {
+	background-color: var(--black-color);
+  }
+  
+  .bg-blue {
+	background-color: var(--blue-color);
+  }
+  
+  .bg-dark-gray {
+	background-color: var(--dark-gray);
+  }
+  
+  .bg-light-blue {
+	background-color: var(--light-blue);
+  }

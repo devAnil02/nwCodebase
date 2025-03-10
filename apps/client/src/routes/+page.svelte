@@ -4,8 +4,11 @@
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import Faq from '$lib/components/FAQ.svelte';
 	import Plans from '$lib/components/Plans.svelte';
+	import Hero from '$lib/components/Hero.svelte';
 </script>
 
+<!-- Hero -->
+<Hero />
 <!-- Free Services -->
 <FreeServices />
 
