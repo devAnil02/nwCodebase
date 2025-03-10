@@ -63,16 +63,3 @@
 	font-weight: bold;
 }
 
-/* Button */
-.btn {
-	padding: var(--padding-10) var(--padding-20);
-	border-radius: 2rem;
-	text-align: center;
-	cursor: pointer;
-	font-family: inherit;
-
-	font-size: var(--font-size-24);
-	font-weight: 600;
-
-	line-height: 1;
-}

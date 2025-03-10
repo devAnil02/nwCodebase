@@ -25,6 +25,7 @@
 	/* Padding by multiple of 5 */
 	--padding-5: 0.3125rem; /* 5px */
 	--padding-10: 0.625rem; /* 10px */
+	
 	--padding-15: 0.9375rem; /* 15px */
 	--padding-20: 1.25rem; /* 20px */
 	--padding-25: 1.5625rem; /* 25px */
