@@ -1,4 +1,5 @@
 <script>
+	import { fade, fly } from 'svelte/transition';
 	import Wrapper from './Wrapper.svelte';
 
 	let faqs = [
@@ -31,9 +32,10 @@
 	];
 
 	function toggleFAQ(index) {
-		faqs = faqs.map((faq, i) =>
-			i === index ? { ...faq, open: !faq.open } : { ...faq, open: false }
-		);
+		faqs = faqs.map((faq, i) => ({
+			...faq,
+			open: i === index ? !faq.open : false
+		}));
 	}
 </script>
 
@@ -62,7 +64,13 @@
 						{/if}
 					</button>
 
-					<small class={`faq-answer ${faq.open ? 'show' : ''}`}>{faq.answer}</small>
+					{#if faq.open}
+						<small
+							in:fly={{ y: -20, duration: 200 }}
+							out:fly={{ y: 20, duration: 200 }}
+							class="faq-answer show">{faq.answer}</small
+						>
+					{/if}
 				</div>
 			{/each}
 		</section>

@@ -169,19 +169,27 @@
 		.faq-answer {
 			color: var(--dark-gray);
 			padding: var(--padding-10) 0;
-			display: none;
-			opacity: 0;
-			max-height: 0;
-			overflow: hidden;
-			transition:
-				opacity 0.3s ease,
-				max-height 0.3s ease;
+			display: block;
+		}
+	}
+}
 
-			&.show {
-				display: block;
-				opacity: 1;
-				max-height: 1000px;
-			}
+/* Plans */
+.plans-container {
+	background-color: var(--secondary-color);
+	.wrapper {
+		padding: var(--padding-30) 0;
+
+		.title {
+			color: var(--blue-color);
+		}
+	}
+
+	.plans {
+		padding: var(--padding-20) 0;
+		h3 {
+			font-size: clamp(1.5rem, 5vw, 30px);
+			font-weight: 500;
 		}
 	}
 }
