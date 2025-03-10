@@ -82,34 +82,106 @@
 			height: 52px;
 		}
 	}
+}
 
-	.scam-btn {
-		.btn {
+.scam-btn,
+.faq-container {
+	.btn {
+		border: none;
+		background-color: var(--primary-color);
+		color: var(--white-color);
+		position: relative;
+		overflow: hidden;
+		transition: all 0.3s ease;
+	}
+
+	.btn:hover {
+		padding-right: 3rem;
+	}
+
+	.btn::after {
+		content: '→';
+		font-weight: bold;
+		position: absolute;
+		right: 1rem;
+		opacity: 0;
+		transform: translateX(-10px);
+		transition: all 0.3s ease;
+	}
+
+	.btn:hover::after {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* FAQ */
+.faq-container {
+	.wrapper {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+		gap: clamp(var(--padding-10), 5vw, var(--padding-25));
+
+		padding: clamp(var(--padding-15), 5vw, var(--padding-30))
+			clamp(var(--padding-10), 5vw, var(--padding-20));
+	}
+
+	.faq-header {
+		font-size: clamp(2rem, 5vw, 2.25rem);
+		font-weight: 400;
+		color: var(--blue-color);
+	}
+
+	.faq-subheader {
+		font-size: clamp(1.25rem, 3vw, 1.75rem);
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	.btn {
+		background-color: var(--blue-color) !important;
+	}
+
+	section:first-of-type {
+		p {
+			color: var(--dark-gray);
+			margin: clamp(var(--padding-15), 5vw, var(--padding-20)) 0;
+		}
+	}
+
+	.faq-item {
+		border-bottom: 1px solid var(--border-color);
+
+		&:last-of-type {
+			border-bottom: none;
+		}
+		.faq-question {
+			font-family: inherit;
+			font-size: clamp(1.1rem, 5vw, var(--font-size-20));
+			padding: var(--padding-15) 0;
+			background: none;
 			border: none;
-			background-color: var(--primary-color);
-			color: var(--white-color);
-			position: relative;
-			overflow: hidden;
-			transition: all 0.3s ease;
-		}
 
-		.btn:hover {
-			padding-right: 3rem;
+			width: 100%;
+			text-align: left;
 		}
-
-		.btn::after {
-			content: '→';
-			font-weight: bold;
-			position: absolute;
-			right: 1rem;
+		.faq-answer {
+			color: var(--dark-gray);
+			padding: var(--padding-10) 0;
+			display: none;
 			opacity: 0;
-			transform: translateX(-10px);
-			transition: all 0.3s ease;
-		}
+			max-height: 0;
+			overflow: hidden;
+			transition:
+				opacity 0.3s ease,
+				max-height 0.3s ease;
 
-		.btn:hover::after {
-			opacity: 1;
-			transform: translateX(0);
+			&.show {
+				display: block;
+				opacity: 1;
+				max-height: 1000px;
+			}
 		}
 	}
 }
