@@ -178,7 +178,7 @@
 .plans-container {
 	background-color: var(--secondary-color);
 	.wrapper {
-		padding: var(--padding-30) 0;
+		padding-top: var(--padding-30);
 
 		.title {
 			color: var(--blue-color);
@@ -186,7 +186,7 @@
 	}
 
 	.plans {
-		padding: var(--padding-20) 0;
+		padding: var(--padding-20) var(--padding-20) 0 var(--padding-20);
 		h3 {
 			font-size: clamp(1.5rem, 5vw, 30px);
 			font-weight: 500;
