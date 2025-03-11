@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
-	export let message1 = '1. Transaction reversed: $25000 have been returned to your account. ';
+	export let message1 = 'Transaction reversed: $25000 have been returned to your account. ';
 	export let message2 = 'Dear customer your problem has been resolved.';
 	export let message3 = 'We record your report for the future ';
 
@@ -11,9 +11,9 @@
 
 	$: svgMarkup = `
     <svg
-      width="218"
+      width="200"
       height="${estimatedHeight1}"
-      viewBox="0 0 218 ${estimatedHeight1}"
+      viewBox="0 0 200 ${estimatedHeight1}"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -25,7 +25,7 @@
         d="M1 1L1.4 ${(estimatedHeight1 - 25) / 2}C1.5 ${(estimatedHeight1 - 25) * 0.67} 1.5 ${(estimatedHeight1 - 25) * 0.83} 1.5 ${estimatedHeight1 - 25}L1 ${estimatedHeight1 - 25 - 0.5}H14.1H14.6V${estimatedHeight1 - 25}V${estimatedHeight1 - 2}L13.6 ${estimatedHeight1 - 2 - 0.3}L36.2 ${estimatedHeight1 - 25 - 0.5}L36.3 ${estimatedHeight1 - 25 - 0.7}H36.7C89.6 ${estimatedHeight1 - 25 - 0.8} 164.3 ${estimatedHeight1 - 25 - 1} 216.5 ${estimatedHeight1 - 25 - 0.8}L215.6 ${estimatedHeight1 - 25}L215.8 1L216.5 1.4C162.8 1.4 54.6 0.9 1 1Z"
         fill="white"
       />
-      <foreignObject x="10" y="10" width="200" height="${estimatedHeight1 - 20}" >
+      <foreignObject x="10" y="10" width="181" height="${estimatedHeight1 - 20}" >
         <div
           xmlns="http://www.w3.org/1999/xhtml"
           style="font-size: 14px; font-family: Inter, sans-serif; color: black; text-align: center; word-wrap: break-word;"
@@ -88,6 +88,24 @@
 								</foreignObject>
 						</svg>
 				`;
+
+	// Component props (could be added if needed)
+	export let freeFeatures = [
+		'Scam assessment & case evaluation',
+		'Guidance on reporting to authorities\n(FBI, FTC, banks, etc.)',
+		'Email & chat support (response\nwithin 48 hours)',
+		'No credit card required',
+		'Fraud prevention tips'
+	];
+
+	export let premiumFeatures = [
+		'Same as Free Plan',
+		'Claim Insurance',
+		'Personalized scam recovery strategy',
+		'Deep investigation (tracking\nscammers, crypto forensics if\napplicable)',
+		'Active follow-up with financial\ninstitutions & law enforcement',
+		'Aggressive fund recovery efforts'
+	];
 </script>
 
 <div class="plans-container">
@@ -96,22 +114,130 @@
 		<h4 class="para center font-weight-normal">Our progress will help you to get out</h4>
 
 		<div class="plans">
-			<h3>Sponser By California</h3>
-			<h4 class="font-weight-normal">Trusted by millions</h4>
+			<div class="images-illustration">
+				<h3>Sponser By California</h3>
+				<h4>Trusted by millions</h4>
+				<img src="plans-men.svg" alt="Plans Men" class="men" />
+				<img src="plans-flower.svg" alt="Plans Flower" class="flower" />
 
-			<img src="plans-men.svg" alt="Plans Men" />
-			<img src="plans-flower.svg" alt="Plans Flower" />
+				<div class="message-right">
+					{@html svgMarkup}
+				</div>
 
-			<div class="message-right">
-				{@html svgMarkup}
+				<div class="message-left-1">
+					{@html svgMarkup2}
+				</div>
+
+				<div class="message-left-2">
+					{@html svgMarkup3}
+				</div>
 			</div>
 
-			<div class="message-left-1">
-				{@html svgMarkup2}
-			</div>
+			<div class="pricing-container">
+				<!-- Free Plan Card -->
+				<div class="free-plan-card">
+					<h2 class="free-plan-title">Free Plan</h2>
 
-			<div class="message-left-2">
-				{@html svgMarkup3}
+					<button class="select-button free-select-button">
+						Select Plan <svg
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+							class="arrow"
+						>
+							<path
+								d="M4 12H20M20 12L14 6M20 12L14 18"
+								stroke="white"
+								stroke-width="3"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+
+					<div class="features-list">
+						{#each freeFeatures as feature}
+							<div class="feature-item">
+								<svg
+									class="checkmark"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										fill-rule="evenodd"
+										clip-rule="evenodd"
+										d="M18.4933 6.93502C18.8053 7.20743 18.8374 7.68122 18.565 7.99325L10.7079 16.9933C10.5654 17.1564 10.3594 17.25 10.1429 17.25C9.9263 17.25 9.72031 17.1564 9.57788 16.9933L6.43502 13.3933C6.16261 13.0812 6.19473 12.6074 6.50677 12.335C6.8188 12.0626 7.29259 12.0947 7.565 12.4068L10.1429 15.3596L17.435 7.00677C17.7074 6.69473 18.1812 6.66261 18.4933 6.93502Z"
+										fill="currentColor"
+									/>
+								</svg>
+								<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
+							</div>
+						{/each}
+					</div>
+				</div>
+
+				<!-- Premium Plan Container -->
+				<div class="premium-container">
+					<!-- Premium Plan Card -->
+					<div class="premium-plan-card">
+						<div class="premium-price">
+							$99<span class="per-month">/month</span>
+						</div>
+
+						<button class="select-button premium-select-button">
+							Select Plan <svg
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+								class="arrow"
+							>
+								<path
+									d="M4 12H20M20 12L14 6M20 12L14 18"
+									stroke="white"
+									stroke-width="3"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+
+						<div class="features-list">
+							{#each premiumFeatures as feature}
+								<div class="feature-item">
+									<svg
+										class="checkmark"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<path
+											fill-rule="evenodd"
+											clip-rule="evenodd"
+											d="M18.4933 6.93502C18.8053 7.20743 18.8374 7.68122 18.565 7.99325L10.7079 16.9933C10.5654 17.1564 10.3594 17.25 10.1429 17.25C9.9263 17.25 9.72031 17.1564 9.57788 16.9933L6.43502 13.3933C6.16261 13.0812 6.19473 12.6074 6.50677 12.335C6.8188 12.0626 7.29259 12.0947 7.565 12.4068L10.1429 15.3596L17.435 7.00677C17.7074 6.69473 18.1812 6.66261 18.4933 6.93502Z"
+											fill="currentColor"
+										/>
+									</svg>
+
+									<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
+								</div>
+							{/each}
+						</div>
+					</div>
+
+					<!-- Best Plan Sidebar -->
+					<div class="best-plan-sidebar">
+						<div class="best-plan-text">Best Plan</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</Wrapper>
@@ -119,25 +245,210 @@
 
 <style>
 	.plans {
+		display: flex;
+		justify-content: center;
+		/* gap: clamp(10px, 5vw, 20px); */
 		h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
-		}
-		position: relative;
-		.message-right {
-			position: absolute;
-			top: 150px;
-			left: 300px;
-		}
-		.message-left-1 {
-			position: absolute;
-			top: 100px;
-			left: -50px;
+			font-weight: 400;
 		}
 
-		.message-left-2 {
-			position: absolute;
-			top: 230px;
-			left: 0;
+		.images-illustration {
+			position: relative;
+			min-width: clamp(520px, 5vw, 540px);
+			.message-right,
+			.message-left-1,
+			.message-left-2,
+			.men,
+			.flower {
+				position: absolute;
+			}
+			.message-right {
+				top: 150px;
+				left: 300px;
+			}
+			.message-left-1 {
+				top: 100px;
+				left: -50px;
+			}
+
+			.message-left-2 {
+				top: 230px;
+				left: 0;
+			}
+
+			.men,
+			.flower {
+				bottom: 0;
+			}
+
+			.flower {
+				right: 20px;
+			}
+		}
+
+		.pricing-container {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		/* Free Plan Card */
+		.free-plan-card {
+			background-color: white;
+			border-radius: 24px 0 0 24px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			padding: 36px;
+			width: 40%;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.free-plan-title {
+			font-weight: 600;
+			margin-bottom: 32px;
+			line-height: 1;
+		}
+
+		/* Premium Plan Container */
+		.premium-container {
+			display: flex;
+			flex: 1;
+		}
+
+		.premium-plan-card {
+			background-color: var(--primary-color); /* Dark blue */
+			color: white;
+			border-top-left-radius: 24px;
+			border-bottom-left-radius: 24px;
+			padding: 36px;
+			flex: 1;
+		}
+
+		.premium-price {
+			font-size: 40px;
+			font-weight: 700;
+			margin-bottom: 24px;
+			line-height: 1;
+		}
+
+		.per-month {
+			font-size: 20px;
+			font-weight: normal;
+		}
+
+		/* Best Plan Sidebar */
+		.best-plan-sidebar {
+			background-color: var(--blue-color); /* Bright blue */
+			color: white;
+			border-top-right-radius: 24px;
+			border-bottom-right-radius: 24px;
+			width: 64px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			padding: 25px 0;
+		}
+
+		.best-plan-text {
+			transform: rotate(90deg);
+			white-space: nowrap;
+			font-size: 24px;
+			font-weight: 400;
+			letter-spacing: 0.05em;
+		}
+
+		/* Buttons */
+		.select-button {
+			border: 2px solid;
+			border-radius: 9999px;
+			padding: var(--padding-15) var(--padding-15);
+			font-size: 20px;
+			font-weight: 600;
+			margin-bottom: 40px;
+			width: 100%;
+			cursor: pointer;
+			background: none;
+			text-align: center;
+			overflow: hidden;
+
+			display: flex;
+			justify-content: center;
+			position: relative;
+			transition: background-color 1s;
+			svg {
+				margin-left: 8px;
+				opacity: 0;
+				position: absolute;
+				right: -30px;
+				transition:
+					background-color 0.3s,
+					right 0.5s,
+					opacity 0.5s;
+			}
+		}
+
+		.select-button:hover {
+			background-color: #0182fe;
+
+			color: white;
+			border-color: white;
+			svg {
+				opacity: 1;
+				right: calc(25% - 15px);
+			}
+		}
+
+		.premium-select-button:hover {
+			background-color: #0182fe;
+			border-color: var(--primary-color);
+			svg {
+				opacity: 1;
+				right: calc(25% - 15px);
+			}
+		}
+
+		.free-select-button {
+			border-color: black;
+			color: black;
+		}
+
+		.premium-select-button {
+			border-color: white;
+			color: white;
+		}
+
+		/* Features List */
+		.features-list {
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.feature-item {
+			display: flex;
+			align-items: flex-start;
+		}
+
+		.checkmark {
+			width: 24px;
+			height: 24px;
+			flex-shrink: 0;
+		}
+
+		.free-plan-card .checkmark {
+			color: black;
+		}
+
+		.premium-plan-card .checkmark {
+			color: white;
+		}
+
+		.feature-text {
+			margin-left: 12px;
+			font-weight: 300;
+			line-height: 1.4;
 		}
 	}
 </style>
