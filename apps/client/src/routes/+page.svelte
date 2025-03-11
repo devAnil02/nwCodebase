@@ -5,6 +5,7 @@
 	import Faq from '$lib/components/FAQ.svelte';
 	import Plans from '$lib/components/Plans.svelte';
 	import Hero from '$lib/components/Hero.svelte';
+	import Articles from '$lib/components/Articles.svelte';
 </script>
 
 <!-- Hero -->
@@ -17,5 +18,8 @@
 
 <!-- Scam Types -->
 <ScamTypes />
+
 <!-- FAQ -->
 <Faq />
+<!-- Articles -->
+<Articles/>
