@@ -1,4 +1,5 @@
 <script>
+	import TextAnimate from "./ui/TextAnimate.svelte";
 	// You can replace these with your actual data
 	const googleReviews = {
 		count: '25,000+',
@@ -14,11 +15,15 @@
 	<div class="hero-content wrapper">
 		<div class="hero-text">
 			<h1 class="hero-heading text-black">
-				We <span class="text-blue">help you</span><br />
+				<div style="gap: .8rem;" class="flex align-center">
+					We <span style="width: 100%;" class="text-blue">
+						<TextAnimate texts={['Undo Scams', 'reports','help you']}/>
+					</span>
+				</div>
 				to get your money back
 			</h1>
 			<p class="hero-subheading">Trusted by Millions</p>
-			<button style="letter-spacing: 1px;" class="btn btn-secondary btn-lg font-500"
+			<button style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500"
 				>Report a Scam for free</button
 			>
 
@@ -139,9 +144,28 @@
 		margin-bottom: 2rem;
 		color: var(--dark-color);
 	}
+	.btn-arrow:hover {
+    padding-right: 3.5rem;
+}
+
+.btn-arrow::after {
+    content: '→';
+    font-weight: bold;
+    position: absolute;
+    right: 1rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.btn-arrow:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
 
 	/* Trust indicators */
 	.trust-indicators {
+		padding-top: 1rem;
 		display: flex;
 		gap: 1rem;
 		margin-top: 1rem;
@@ -292,7 +316,7 @@
 
 	.count-container{
 		width: 100%;
-		padding-block: 1rem;
+		padding-block: .8rem;
 		
 	}
 	.count-card{

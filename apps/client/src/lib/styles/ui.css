@@ -6,6 +6,9 @@
 	text-align: center;
 	cursor: pointer;
 	font-family: inherit;
+    position: relative;
+    overflow: hidden;
+		transition: all 0.3s ease;
 outline: none;
 border: none;
 	font-size: var(--font-size-24);
@@ -48,3 +51,21 @@ border: none;
 }
 
 
+/* .btn-arrow:hover {
+    padding-right: 3rem;
+}
+
+.btn-arrow::after {
+    content: '→';
+    font-weight: bold;
+    position: absolute;
+    right: 1rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.btn-arrow:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+} */
