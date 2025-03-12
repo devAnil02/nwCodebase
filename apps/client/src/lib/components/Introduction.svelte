@@ -1,0 +1,113 @@
+<script>
+	import Wrapper from './Wrapper.svelte';
+</script>
+
+<Wrapper>
+	<section class="introduction">
+		<img src="grl.png" alt="girl" class="girl-image" />
+		<div class="left text-center">
+			<h5>Have you been scammed or suspect fraudulent activity?</h5>
+			<h5>
+				<span>Call 1-800-UNSCAMY</span>
+				for confidential assistance—no one has to know.
+			</h5>
+			<p>We are your trusted partner, always here to help—24/7. Reach out anytime!</p>
+		</div>
+		<div class="right">
+			<div>
+				<h6>Introducing</h6>
+				<h3>Unscamy</h3>
+				<p>your friendly AI companion</p>
+				<a href="#"><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
+				<p>Free to use for all Customers</p>
+			</div>
+			<div  class="elephantimg">
+				<img src="elephant.png" alt="elephant" class="w-100"/>
+			</div>
+		</div>
+	</section>
+</Wrapper>
+
+<style>
+	.introduction {
+		padding: 62px 0 90px 173px;
+		display: grid;
+		grid-template-columns: auto auto;
+		position: relative;
+		align-items: center;
+		/* gap: 47px; */
+	}
+	.girl-image {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		z-index: 1;
+	}
+    h3{
+        font-size: var(--font-size-50);
+		color: var(--blue-color);
+		font-weight: 500;
+    }
+	h5 {
+		font-size: var(--font-size-22);
+		color: var(--black-color);
+		font-weight: 400;
+	}
+    h6{
+        font-size: var(--font-size-20);
+		color: var(--black-color);
+		font-weight: 400;
+    }
+	h5 span {
+		color: rgba(8, 100, 228, 1);
+		font-size: var(--font-size-40);
+		font-weight: 700;
+		display: block;
+		width: 100%;
+	}
+	p {
+		font-size: var(--font-size-16);
+		color: var(--light-gray);
+        margin-top: 15px;
+	}
+    .right p{
+        color: #111111;
+    }
+    .left  h5:first-of-type{
+        padding-inline: 13%;        
+        line-height: 1.5;
+    }
+    .left p{
+        padding-inline: 13%;
+    }
+	.right {
+	background-image: url('/bg-introduce.png');
+	background-position: center;    
+	background-size: cover;
+	background-repeat: no-repeat;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+    padding: 45px 0px 15px 45px;
+    border-radius: 36px;
+}
+.right p{
+    margin-top:0;
+}
+.right a{
+    background-color: var(--primary-color);
+    color: var(	--white-color);
+    font-size: var(--font-size-20);
+    padding: 15px 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 26px 0 15px;
+    border-radius: 27px;
+}
+.elephantimg{
+    margin-left: -12px;
+    width: 60%;
+}
+</style>
