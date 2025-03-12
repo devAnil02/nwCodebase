@@ -14,7 +14,7 @@
 			<p>We are your trusted partner, always here to help—24/7. Reach out anytime!</p>
 		</div>
 		<div class="right">
-			<div>
+			<div class="content">
 				<h6>Introducing</h6>
 				<h3>Unscamy</h3>
 				<p>your friendly AI companion</p>
@@ -43,6 +43,10 @@
 		left: 0;
 		z-index: 1;
 	}
+    .left,.content{
+        z-index: 2;
+        position: relative;
+    }
     h3{
         font-size: var(--font-size-50);
 		color: var(--blue-color);
