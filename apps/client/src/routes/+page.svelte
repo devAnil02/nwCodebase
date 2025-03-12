@@ -3,6 +3,7 @@
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import Introduction from '$lib/components/Introduction.svelte';
+	import DontWorry from '$lib/components/DontWorry.svelte';
 	import Faq from '$lib/components/FAQ.svelte';
 	import Plans from '$lib/components/Plans.svelte';
 	import Hero from '$lib/components/Hero.svelte';
@@ -13,6 +14,8 @@
 <Hero />
 <!-- Introduction -->
 <Introduction />
+<!-- don't worry -->
+ <DontWorry />
 <!-- Free Services -->
 <FreeServices />
 
