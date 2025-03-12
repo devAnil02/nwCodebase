@@ -1,5 +1,5 @@
 <script>
-	import TextAnimate from "./ui/TextAnimate.svelte";
+	import TextAnimate from './ui/TextAnimate.svelte';
 	// You can replace these with your actual data
 	const googleReviews = {
 		count: '25,000+',
@@ -17,7 +17,7 @@
 			<h1 class="hero-heading text-black">
 				<div style="gap: .8rem;" class="flex align-center">
 					We <span style="width: 100%;" class="text-blue">
-						<TextAnimate texts={['Undo Scams', 'reports','help you']}/>
+						<TextAnimate texts={['Undo Scams', 'reports', 'help you']} />
 					</span>
 				</div>
 				to get your money back
@@ -85,25 +85,25 @@
 		</div>
 	</div>
 </div>
-<section class="bg-blue  count-container">
+<section class="bg-blue count-container">
 	<div class="wrapper flex align-center justify-between">
-	<div class="count-card">
-		<h3>15+</h3>
-		<span>Years of <br /> Innovation</span>
+		<div class="count-card">
+			<h3>15+</h3>
+			<span>Years of <br /> Innovation</span>
+		</div>
+		<div class="count-card">
+			<h3>15+</h3>
+			<span>Years of <br /> Innovation</span>
+		</div>
+		<div class="count-card">
+			<h3>#1</h3>
+			<span>World's No.1 <br />Automated Scam Reporting</span>
+		</div>
+		<div class="count-card">
+			<h3>#1</h3>
+			<span>World's No.1 <br />Automated Scam Reporting</span>
+		</div>
 	</div>
-	<div class="count-card">
-		<h3>15+</h3>
-		<span>Years of <br /> Innovation</span>
-	</div>
-	<div class="count-card">
-		<h3>#1</h3>
-		<span>World's No.1 <br />Automated Scam Reporting</span>
-	</div>
-	<div class="count-card">
-		<h3>#1</h3>
-		<span>World's No.1 <br />Automated Scam Reporting</span>
-	</div>
-</div>
 </section>
 
 <style>
@@ -132,43 +132,42 @@
 	}
 
 	.hero-heading {
-		font-size: 3.6rem;
+		font-size: 3.63rem;
 		font-weight: 500;
 		line-height: 1.1;
 		margin-bottom: 1rem;
 	}
 
 	.hero-subheading {
-		font-size: 2.3rem;
+		font-size: 2.38rem;
 		font-weight: 300;
-		margin-bottom: 2rem;
+		margin-bottom: 1.44rem;
 		color: var(--dark-color);
 	}
 	.btn-arrow:hover {
-    padding-right: 3.5rem;
-}
+		padding-right: 3.5rem;
+	}
 
-.btn-arrow::after {
-    content: '→';
-    font-weight: bold;
-    position: absolute;
-    right: 1rem;
-    opacity: 0;
-    transform: translateX(-10px);
-    transition: all 0.3s ease;
-}
+	.btn-arrow::after {
+		content: '→';
+		font-weight: bold;
+		position: absolute;
+		right: 1rem;
+		opacity: 0;
+		transform: translateX(-10px);
+		transition: all 0.3s ease;
+	}
 
-.btn-arrow:hover::after {
-    opacity: 1;
-    transform: translateX(0);
-}
+	.btn-arrow:hover::after {
+		opacity: 1;
+		transform: translateX(0);
+	}
 
 	/* Trust indicators */
 	.trust-indicators {
-		padding-top: 1rem;
 		display: flex;
-		gap: 1rem;
-		margin-top: 1rem;
+		gap: 0.5rem;
+		margin-top: 3rem;
 	}
 
 	.trust-badge {
@@ -256,12 +255,11 @@
 		position: absolute;
 		background-color: white;
 		border-radius: 1.5rem;
-		padding: 1rem 1.3rem;
+		padding: 0.88rem;
 		display: flex;
-		gap: 0.5rem;
+		gap: 0.5rem 1.06rem;
 		align-items: center;
-		box-shadow: 0px 0px 22px 0px #0864e445;
-
+		/* box-shadow: 0px 0px 22px 0px #0864e445; */
 		/* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); */
 		z-index: 2;
 	}
@@ -272,7 +270,6 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin-right: 0.5rem;
 		font-size: 1.2rem;
 		border-radius: 50%;
 		img {
@@ -288,16 +285,17 @@
 	}
 
 	.federal {
-		top: 50%;
-		right: 65%;
+		top: 51.5%;
+		right: 61%;
 		.bubble-icon {
 			background-color: #e96f71;
 		}
 	}
 
 	.ai {
-		top: 35%;
-		right: -5%;
+		top: 33%;
+		right: -1%;
+		padding: 1.3rem 1.69rem;
 		.bubble-icon {
 			background-color: #b86fe9;
 		}
@@ -305,36 +303,34 @@
 
 	.police {
 		bottom: 20%;
-		right: -5%;
+		right: 1%;
+		gap: 0.69rem;
 		.bubble-icon {
 			background-color: #6fe9b4;
 		}
 	}
 
-
 	/* count container */
 
-	.count-container{
+	.count-container {
 		width: 100%;
-		padding-block: .8rem;
-		
+		padding-block: 0.8rem;
 	}
-	.count-card{
+	.count-card {
 		display: flex;
 		align-items: center;
-		gap: .5rem;
+		gap: 0.5rem;
 		color: #fff;
 
-		span{
+		span {
 			font-size: 1.4rem;
 			font-weight: 500;
 		}
 	}
-	.count-card h3{
-			font-size: 4rem;
-			font-weight: 600;
-		}
-
+	.count-card h3 {
+		font-size: 4rem;
+		font-weight: 600;
+	}
 
 	/* Responsive styles */
 	@media (max-width: 1024px) {
@@ -355,8 +351,6 @@
 			display: none;
 		}
 	}
-
-
 
 	@media (max-width: 768px) {
 		.hero-heading {

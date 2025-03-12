@@ -30,12 +30,11 @@
 
 <style>
 	.introduction {
-		padding: 62px 0 90px 173px;
+		padding: 3.88rem 0 5.63rem 10.81rem;
 		display: grid;
 		grid-template-columns: auto auto;
 		position: relative;
 		align-items: center;
-		/* gap: 47px; */
 	}
 	.girl-image {
 		position: absolute;
@@ -72,7 +71,7 @@
 	p {
 		font-size: var(--font-size-16);
 		color: var(--light-gray);
-        margin-top: 15px;
+        margin-top: 0.94rem;
 	}
     .right p{
         color: #111111;
@@ -92,8 +91,8 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-    padding: 45px 0px 15px 45px;
-    border-radius: 36px;
+    padding: 2.81rem 0 0.94rem 2.81rem;
+    border-radius: 2.25rem;
 }
 .right p{
     margin-top:0;
@@ -102,16 +101,16 @@
     background-color: var(--primary-color);
     color: var(	--white-color);
     font-size: var(--font-size-20);
-    padding: 15px 18px;
+    padding: 0.94rem 18px;
     font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 26px 0 15px;
-    border-radius: 27px;
+    margin: 1.63rem 0 0.94rem;
+    border-radius: 1.69rem;
 }
 .elephantimg{
-    margin-left: -12px;
+    margin-left: -0.75rem;
     width: 60%;
 }
 </style>
