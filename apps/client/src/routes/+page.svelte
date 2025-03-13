@@ -4,6 +4,7 @@
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import Introduction from '$lib/components/Introduction.svelte';
 	import DontWorry from '$lib/components/DontWorry.svelte';
+	import GrowingThreat from '$lib/components/GrowingThreat.svelte';
 	import Faq from '$lib/components/FAQ.svelte';
 	import Plans from '$lib/components/Plans.svelte';
 	import Hero from '$lib/components/Hero.svelte';
@@ -16,6 +17,8 @@
 <Introduction />
 <!-- don't worry -->
  <DontWorry />
+ <!-- growing threat -->
+<GrowingThreat/>
 <!-- Free Services -->
 <FreeServices />
 

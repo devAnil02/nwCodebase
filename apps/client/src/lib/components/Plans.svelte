@@ -363,10 +363,10 @@
 		.select-button {
 			border: 2px solid;
 			border-radius: 9999px;
-			padding: var(--padding-15) var(--padding-15);
+			padding: 12px;
 			font-size: 20px;
 			font-weight: 600;
-			margin-bottom: 40px;
+			margin-bottom: 35px;
 			width: 100%;
 			cursor: pointer;
 			background: none;
@@ -423,7 +423,7 @@
 		.features-list {
 			display: flex;
 			flex-direction: column;
-			gap: 24px;
+			gap: 18px;
 		}
 
 		.feature-item {
