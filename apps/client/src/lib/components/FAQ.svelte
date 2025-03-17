@@ -43,7 +43,7 @@
 	<Wrapper>
 		<section>
 			<h1 class="faq-header">Any Questions?</h1>
-			<h2 class="faq-subheader">We Got You</h2>
+			<p class="faq-subheader">We Got You</p>
 			<p>
 				Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
 				been the industry's standard dummy text ever since the 1500s.

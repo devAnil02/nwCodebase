@@ -9,6 +9,7 @@
 	import Plans from '$lib/components/Plans.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import Articles from '$lib/components/Articles.svelte';
+	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
 </script>
 
 <!-- Hero -->
@@ -16,12 +17,11 @@
 <!-- Introduction -->
 <Introduction />
 <!-- don't worry -->
- <DontWorry />
- <!-- growing threat -->
-<GrowingThreat/>
+<DontWorry />
+<!-- growing threat -->
+<GrowingThreat />
 <!-- Free Services -->
 <FreeServices />
-
 
 <!-- Plans -->
 <Plans />
@@ -29,7 +29,10 @@
 <!-- Scam Types -->
 <ScamTypes />
 
+<!-- Trust Own Customers -->
+<TrustOwnCustomer />
+
 <!-- FAQ -->
 <Faq />
 <!-- Articles -->
-<Articles/>
+<Articles />

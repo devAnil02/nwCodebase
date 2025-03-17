@@ -110,8 +110,8 @@
 
 <div class="plans-container">
 	<Wrapper>
-		<h1 class="title center">Oue Plans</h1>
-		<h4 class="para center font-weight-normal">Our progress will help you to get out</h4>
+		<h1 class="title center">Our Plans</h1>
+		<h4 class="para center font-400">Our progress will help you to get out</h4>
 
 		<div class="plans">
 			<div class="images-illustration">
@@ -253,7 +253,7 @@
 			margin-bottom: calc(var(--padding-20) * 2);
 			font-weight: 400;
 		}
-        h3{
+		h3 {
 			padding-top: 32px;
 		}
 		.images-illustration {
@@ -268,16 +268,16 @@
 			}
 			.message-right {
 				top: 149px;
-            left: 267px;
+				left: 267px;
 			}
 			.message-left-1 {
 				top: 173px;
-            left: -57px;
+				left: -57px;
 			}
 
 			.message-left-2 {
 				top: 288px;
-            left: -21px;
+				left: -21px;
 			}
 
 			.men,
@@ -311,7 +311,7 @@
 			font-weight: 600;
 			margin-bottom: 32px;
 			line-height: 1;
-			color: #0864E4;
+			color: #0864e4;
 		}
 
 		/* Premium Plan Container */
@@ -455,30 +455,30 @@
 			line-height: 1.4;
 		}
 	}
-	.men{
-    width: 67.5%;
-    object-fit: contain;
-    margin-top: 0;
-    display: block;
-    position: relative !important;
-    bottom: 0 !important;
-}
-foreignObject div {
-    border: 1px solid #a6a6a6;
-	position: relative;
-}
-foreignObject div:after{
-	content: '';
-	position: absolute;
-	width: 0; 
-  height: 0; 
-  border-left: 20px solid transparent;
-  border-right: 20px solid transparent;
-  
-  border-top: 20px solid #f00;
-  bottom:0;
-}
-svg path{
-	fill: transparent;
-}
+	.men {
+		width: 67.5%;
+		object-fit: contain;
+		margin-top: 0;
+		display: block;
+		position: relative !important;
+		bottom: 0 !important;
+	}
+	foreignObject div {
+		border: 1px solid #a6a6a6;
+		position: relative;
+	}
+	foreignObject div:after {
+		content: '';
+		position: absolute;
+		width: 0;
+		height: 0;
+		border-left: 20px solid transparent;
+		border-right: 20px solid transparent;
+
+		border-top: 20px solid #f00;
+		bottom: 0;
+	}
+	svg path {
+		fill: transparent;
+	}
 </style>
