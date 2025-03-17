@@ -247,12 +247,15 @@
 	.plans {
 		display: flex;
 		justify-content: center;
+		align-items: start;
 		/* gap: clamp(10px, 5vw, 20px); */
 		h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
 			font-weight: 400;
 		}
-
+        h3{
+			padding-top: 32px;
+		}
 		.images-illustration {
 			position: relative;
 			min-width: clamp(520px, 5vw, 540px);
@@ -264,17 +267,17 @@
 				position: absolute;
 			}
 			.message-right {
-				top: 150px;
-				left: 300px;
+				top: 149px;
+            left: 267px;
 			}
 			.message-left-1 {
-				top: 100px;
-				left: -50px;
+				top: 173px;
+            left: -57px;
 			}
 
 			.message-left-2 {
-				top: 230px;
-				left: 0;
+				top: 288px;
+            left: -21px;
 			}
 
 			.men,
@@ -298,7 +301,7 @@
 			background-color: white;
 			border-radius: 24px 0 0 24px;
 			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-			padding: 36px;
+			padding: 36px 36px 47px;
 			width: 40%;
 			display: flex;
 			flex-direction: column;
@@ -308,6 +311,7 @@
 			font-weight: 600;
 			margin-bottom: 32px;
 			line-height: 1;
+			color: #0864E4;
 		}
 
 		/* Premium Plan Container */
@@ -321,7 +325,7 @@
 			color: white;
 			border-top-left-radius: 24px;
 			border-bottom-left-radius: 24px;
-			padding: 36px;
+			padding: 36px 36px 47px;
 			flex: 1;
 		}
 
@@ -451,4 +455,30 @@
 			line-height: 1.4;
 		}
 	}
+	.men{
+    width: 67.5%;
+    object-fit: contain;
+    margin-top: 0;
+    display: block;
+    position: relative !important;
+    bottom: 0 !important;
+}
+foreignObject div {
+    border: 1px solid #a6a6a6;
+	position: relative;
+}
+foreignObject div:after{
+	content: '';
+	position: absolute;
+	width: 0; 
+  height: 0; 
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  
+  border-top: 20px solid #f00;
+  bottom:0;
+}
+svg path{
+	fill: transparent;
+}
 </style>

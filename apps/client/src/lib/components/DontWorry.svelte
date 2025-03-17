@@ -74,7 +74,7 @@
     border-radius: 0.31rem;
    }
    .form-control {
-	border: 0.06rem solid #E8E8E8;
+	border: 0.06rem solid #c1c1c1;
 	border-radius: 6.25rem;
 	padding: 0.94rem 1.13rem;
 	font-size: var(--font-size-16);
@@ -85,8 +85,14 @@
     background-color: #fff;
     font-weight: 300;
 }
-select{
-	color: #bbb !important;
+select, .form-control::placeholder{
+	color: #8B8989 !important;
+    appearance: none;
+}
+select {
+    background-image: url('/selectarrow.svg');
+    background-position: 95%;
+    background-repeat: no-repeat;
 }
 textarea{
 	border-radius: 0.63rem !important;
@@ -114,7 +120,7 @@ textarea{
 button{
     background-color: #0864E4;
     color: var(--white-color);
-    padding: 0.69rem 1.81rem;
+    padding: 0.69rem 1.87rem;
     font-size: var(--font-size-16);
     font-weight: 600;
     border-radius: 6.25rem;
