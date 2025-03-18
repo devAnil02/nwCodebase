@@ -347,29 +347,128 @@
 			justify-content: center;
 		}
 
-		.message-bubble {
+		/* .message-bubble {
 			display: none;
-		}
+		} */
 	}
 
 	@media (max-width: 768px) {
 		.hero-heading {
 			font-size: 2.5rem;
 		}
-
+		.badge-icon {
+			margin-right: 0;
+		}
 		.hero-subheading {
-			font-size: 1.5rem;
+			font-size: 1.13rem;
+			margin-bottom: 0.8rem;
 		}
 	}
 
-	@media (max-width: 480px) {
+	@media (max-width: 5000px) {
+		.bubble-text {
+			font-size: 0.63rem;
+		}
+		.bubble-icon {
+			width: 21px;
+			height: 21px;
+		}
+		.bubble-icon img {
+			width: 13px;
+			height: 13px;
+		}
+		.trust-badge {
+			gap: 0;
+			padding: 0.06rem 0.44rem 0.06rem 0;
+			text-align: start;
+		}
 		.hero-heading {
-			font-size: 2rem;
+			font-size: 1.56rem;
+			line-height: 0;
 		}
-
+		.hero-heading span {
+			font-size: 1.6rem;
+			line-height: 2.7;
+			width: 56% !important;
+			text-align: start;
+		}
 		.trust-indicators {
-			flex-direction: column;
-			align-items: center;
+			margin-top: 0.56rem;
+			gap: 0.38rem;
 		}
+		.btn-lg {
+			height: fit-content;
+			font-size: 0.94rem;
+			letter-spacing: 0 !important;
+			font-weight: 600;
+			padding: 0.5rem 1.6rem;
+		}
+		h1 div {
+			justify-content: center;
+			gap: 0.2rem !important;
+		}
+		.badge-title,
+		.badge-rating {
+			font-size: 0.59rem;
+		}
+		.badge-icon img {
+			width: 16px;
+			height: 16px;
+		}
+		.hero-image {
+			max-height: 270px;
+		}
+		.hero-image-container {
+			position: relative;
+			flex: 1;
+			display: flex;
+			justify-content: center;
+			min-height: fit-content;
+		}
+		.message-bubble {
+			border-radius: 0.5rem;
+			padding: 0.31rem 0.7rem 0.31rem 0.31rem;
+			gap: 0.31rem;
+			text-align: left;
+		}
+		.federal {
+			top: 43.5%;
+			right: 73%;
+			width: 43% !important;
+			.bubble-text {
+				width: 76%;
+			}
+		}
+		.police {
+			bottom: 21%;
+			right: -35%;
+			gap: 0.69rem;
+		}
+		.ai {
+			top: 28%;
+			right: -31%;
+		}
+		.count-card span{
+			font-size: 0.75rem;
+	font-weight: 500;
+	/* width: 94px; */
+  }
+  .count-card h3 {
+	font-size: 2.19rem;
+}
+.wrapper {
+	gap: 1.38rem;
+	overflow-x: scroll;
+	padding-left: 1.38rem;
+}
+.count-card{
+	width: 191px;
+	max-width: 192px;
+	min-width: 136px;
+}
+.wrapper::-webkit-scrollbar {
+    display: none;
+}
+
 	}
 </style>
