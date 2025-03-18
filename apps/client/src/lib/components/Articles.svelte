@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import Wrapper from './Wrapper.svelte';
 
 	// Sample article data
 	const articles = [
@@ -138,84 +139,91 @@
 	$: currentPage = Math.floor(currentIndex / slidesPerView);
 </script>
 
-<section class="articles-section">
-	<div class="articles-header">
-		<h2>Our Articles</h2>
-		<p>Latest News</p>
-	</div>
-
-	<div class="slider-container">
-		<button class="nav-button prev" on:click={prevSlide} disabled={currentIndex === 0}>
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-				<path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-			</svg>
-		</button>
-
-		<div
-			class="slider-track"
-			bind:this={sliderContainer}
-			on:mousedown={touchStart}
-			on:mousemove={touchMove}
-			on:mouseup={touchEnd}
-			on:mouseleave={touchEnd}
-			on:touchstart={touchStart}
-			on:touchmove={touchMove}
-			on:touchend={touchEnd}
-			style="transform: translateX(-{(currentIndex * 100) / slidesPerView}%)"
-		>
-			{#each articles as article, i}
-				<div class="article-card">
-					<div class="article-image">
-						<img
-							src={article.image.replace(
-								/\/[^/]+\.png$/,
-								'/placeholder.svg?height=200&width=400'
-							) || '/placeholder.svg'}
-							alt="Article thumbnail"
-						/>
-						<span class="article-tag">LATEST NEWS</span>
-					</div>
-					<div class="article-content">
-						<h3>{article.title}</h3>
-						<div class="article-meta">BY {article.author} | {article.date}</div>
-						<p>{article.excerpt}</p>
-					</div>
-				</div>
-			{/each}
+<section class="article-section">
+	<Wrapper class="wrapper">
+		<div class="articles-header">
+			<h2>Our Articles</h2>
+			<p>Latest News</p>
 		</div>
 
-		<button
-			class="nav-button next"
-			on:click={nextSlide}
-			disabled={currentIndex >= articles.length - slidesPerView}
-		>
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-				<path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-			</svg>
-		</button>
-	</div>
-
-	<div class="pagination-dots">
-		{#each Array(Math.ceil((articles.length - slidesPerView + 1) / 1)) as _, i}
+		<div class="slider-container">
 			<button
-				class="dot {currentIndex === i ? 'active' : ''}"
-				on:click={() => goToSlide(i)}
-				aria-label="Go to slide {i + 1}"
-			></button>
-		{/each}
-	</div>
+				aria-label="Article Button"
+				aria-labelledby="Button"
+				class="nav-button prev"
+				on:click={prevSlide}
+				disabled={currentIndex === 0}
+			>
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+					<path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+				</svg>
+			</button>
+
+			<div
+				class="slider-track"
+				bind:this={sliderContainer}
+				on:mousedown={touchStart}
+				on:mousemove={touchMove}
+				on:mouseup={touchEnd}
+				on:mouseleave={touchEnd}
+				on:touchstart={touchStart}
+				on:touchmove={touchMove}
+				on:touchend={touchEnd}
+				style="transform: translateX(-{(currentIndex * 100) / slidesPerView}%)"
+				role="row"
+				aria-labelledby="Slider container"
+				tabindex="0"
+			>
+				{#each articles as article, i}
+					<div class="article-card">
+						<div class="article-image">
+							<img
+								src={article.image.replace(
+									/\/[^/]+\.png$/,
+									'/placeholder.svg?height=200&width=400'
+								) || '/placeholder.svg'}
+								alt="Article thumbnail"
+							/>
+							<span class="article-tag">LATEST NEWS</span>
+						</div>
+						<div class="article-content">
+							<h3>{article.title}</h3>
+							<div class="article-meta">BY {article.author} | {article.date}</div>
+							<p>{article.excerpt}</p>
+						</div>
+					</div>
+				{/each}
+			</div>
+
+			<button
+				class="nav-button next"
+				on:click={nextSlide}
+				disabled={currentIndex >= articles.length - slidesPerView}
+				aria-label="Article arrow"
+				aria-labelledby="Button"
+			>
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+					<path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+				</svg>
+			</button>
+		</div>
+
+		<div class="pagination-dots">
+			{#each Array(Math.ceil((articles.length - slidesPerView + 1) / 1)) as _, i}
+				<button
+					class="dot {currentIndex === i ? 'active' : ''}"
+					on:click={() => goToSlide(i)}
+					aria-label="Go to slide {i + 1}"
+				></button>
+			{/each}
+		</div>
+	</Wrapper>
 </section>
 
 <style>
-	.articles-section {
-		max-width: 1200px;
-		margin: 0 auto;
-		padding: 2rem 1rem;
-		font-family:
-			-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans',
-			'Helvetica Neue', sans-serif;
+	.article-section {
+		padding: 3.75rem 0;
 	}
-
 	.articles-header {
 		text-align: center;
 		margin-bottom: 2rem;
@@ -246,12 +254,6 @@
 		transition: transform 0.5s ease-in-out;
 		width: calc(100% * (5 / 3)); /* Adjust based on total articles / slidesPerView */
 		cursor: grab;
-	}
-
-	.article-card {
-		flex: 0 0 calc(100% / 3); /* Adjust based on slidesPerView */
-		padding: 0 1rem;
-		box-sizing: border-box;
 	}
 
 	.article-image {
@@ -363,27 +365,5 @@
 
 	.dot.active {
 		background-color: #1a73e8;
-	}
-
-	/* Responsive styles */
-	@media (max-width: 1024px) {
-		.article-card {
-			flex: 0 0 50%; /* 2 cards per view */
-		}
-		.slider-track {
-			width: calc(100% * (5 / 2)); /* Adjust based on total articles / slidesPerView */
-		}
-	}
-
-	@media (max-width: 768px) {
-		.article-card {
-			flex: 0 0 100%; /* 1 card per view */
-		}
-		.slider-track {
-			width: 500%; /* Adjust based on total articles */
-		}
-		.articles-header h2 {
-			font-size: 2rem;
-		}
 	}
 </style>
