@@ -5,6 +5,7 @@
 <Wrapper>
 	<section class="introduction">
 		<img src="grl.png" alt="girl" class="girl-image" />
+		<img src="mobilegirl.svg" alt="girl" class="mobile-girl" />
 		<div class="left text-center">
 			<h5>Have you been scammed or suspect fraudulent activity?</h5>
 			<h5>
@@ -21,8 +22,8 @@
 				<a href="#"><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
 				<p>Free to use for all Customers</p>
 			</div>
-			<div  class="elephantimg">
-				<img src="elephant.png" alt="elephant" class="w-100"/>
+			<div class="elephantimg">
+				<img src="elephant.png" alt="elephant" class="w-100" />
 			</div>
 		</div>
 	</section>
@@ -42,25 +43,26 @@
 		left: 0;
 		z-index: 1;
 	}
-    .left,.content{
-        z-index: 2;
-        position: relative;
-    }
-    h3{
-        font-size: var(--font-size-50);
+	.left,
+	.content {
+		z-index: 2;
+		position: relative;
+	}
+	h3 {
+		font-size: var(--font-size-50);
 		color: var(--blue-color);
 		font-weight: 500;
-    }
+	}
 	h5 {
 		font-size: var(--font-size-22);
 		color: var(--black-color);
 		font-weight: 400;
 	}
-    h6{
-        font-size: var(--font-size-20);
+	h6 {
+		font-size: var(--font-size-20);
 		color: var(--black-color);
 		font-weight: 400;
-    }
+	}
 	h5 span {
 		color: rgba(8, 100, 228, 1);
 		font-size: var(--font-size-40);
@@ -71,46 +73,89 @@
 	p {
 		font-size: var(--font-size-16);
 		color: var(--light-gray);
-        margin-top: 0.94rem;
+		margin-top: 0.94rem;
 	}
-    .right p{
-        color: #111111;
-    }
-    .left  h5:first-of-type{
-        padding-inline: 13%;        
-        line-height: 1.5;
-    }
-    .left p{
-        padding-inline: 13%;
-    }
+	.right p {
+		color: #111111;
+	}
+	.left h5:first-of-type {
+		padding-inline: 13%;
+		line-height: 1.5;
+	}
+	.left p {
+		padding-inline: 13%;
+	}
 	.right {
-	background-image: url('/bg-introduce.png');
-	background-position: center;    
-	background-size: cover;
-	background-repeat: no-repeat;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-    padding: 2.81rem 0 0.94rem 2.81rem;
-    border-radius: 2.25rem;
-}
-.right p{
-    margin-top:0;
-}
-.right a{
-    background-color: var(--primary-color);
-    color: var(	--white-color);
-    font-size: var(--font-size-20);
-    padding: 0.94rem 18px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 1.63rem 0 0.94rem;
-    border-radius: 1.69rem;
-}
-.elephantimg{
-    margin-left: -0.75rem;
-    width: 60%;
-}
+		background-image: url('/bg-introduce.png');
+		background-position: center;
+		background-size: cover;
+		background-repeat: no-repeat;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		padding: 2.81rem 0 0.94rem 2.81rem;
+		border-radius: 2.25rem;
+	}
+	.mobile-girl {
+		display: none;
+	}
+	.right p {
+		margin-top: 0;
+	}
+	.right a {
+		background-color: var(--primary-color);
+		color: var(--white-color);
+		font-size: var(--font-size-20);
+		padding: 0.94rem 18px;
+		font-weight: 600;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 1.63rem 0 0.94rem;
+		border-radius: 1.69rem;
+	}
+	.elephantimg {
+		margin-left: -0.75rem;
+		width: 60%;
+	}
+
+	@media only screen and (max-width: 767px) {
+		.introduction {
+			padding: 4.38rem 1.38rem 0;
+			grid-template-columns: auto;
+		}
+		h5 {
+			font-size: var(--font-size-16);
+			padding-inline: 0;
+			line-height: 1.5;
+		}
+		h5 span {
+			font-size: var(--font-size-22);
+		}
+		p {
+			font-size: 0.63rem;
+			margin-top: .4rem;
+		}
+		.left {
+			padding: 0 0 3rem 5rem;
+		}
+		.wrapper {
+			padding: 0 1..38rem;
+		}
+		.girl-image {
+			display: none;
+		}
+		.mobile-girl {
+			display: block;
+			position: absolute;
+			top: 4%;
+			width: 65%;
+			left: 8%;
+		}
+		.left h5:first-of-type {
+			padding-inline: 0;
+			
+			margin-bottom: 0.6rem;
+		}
+	}
 </style>
