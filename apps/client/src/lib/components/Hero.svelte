@@ -365,7 +365,7 @@
 		}
 	}
 
-	@media (max-width: 5000px) {
+	@media (max-width: 500px) {
 		.bubble-text {
 			font-size: 0.63rem;
 		}
