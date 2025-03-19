@@ -110,7 +110,7 @@
 
 <div class="plans-container">
 	<Wrapper>
-		<h1 class="title center">Our Plans</h1>
+		<h1 class="title center">Oue Plans</h1>
 		<h4 class="para center font-weight-normal">Our progress will help you to get out</h4>
 
 		<div class="plans">
@@ -427,34 +427,34 @@
 			line-height: 1.4;
 		}
 	}
-	.men {
-		width: 67.5%;
-		object-fit: contain;
-		margin-top: 0;
-		display: block;
-		position: relative !important;
-		bottom: 0 !important;
-	}
-	foreignObject div {
-		border: 1px solid #a6a6a6;
-		position: relative;
-	}
-	foreignObject div:after {
-		content: '';
-		position: absolute;
-		width: 0;
-		height: 0;
-		border-left: 20px solid transparent;
-		border-right: 20px solid transparent;
+	.men{
+    width: 67.5%;
+    object-fit: contain;
+    margin-top: 0;
+    display: block;
+    position: relative !important;
+    bottom: 0 !important;
+}
+foreignObject div {
+    border: 1px solid #a6a6a6;
+	position: relative;
+}
+foreignObject div:after{
+	content: '';
+	position: absolute;
+	width: 0; 
+  height: 0; 
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  
+  border-top: 20px solid #f00;
+  bottom:0;
+}
+svg path{
+	fill: transparent;
+}
 
-		border-top: 20px solid #f00;
-		bottom: 0;
-	}
-	svg path {
-		fill: transparent;
-	}
-
-	@media only screen and (max-width: 767px) {
+@media only screen and (max-width: 767px) {
 		h1 {
 			font-size: var(--font-size-26);
 		}

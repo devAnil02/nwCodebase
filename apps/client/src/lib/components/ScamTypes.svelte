@@ -5,7 +5,7 @@
 <section class="scam-types">
 	<Wrapper>
 		<h2 class="title center">The types of scams we can help you with</h2>
-		<h4 class="para center font-300">Protect Yourself. Detect the Deception</h4>
+		<h4 class="para center font-400">Protect Yourself. Detect the Deception</h4>
 
 		<div class="scam-grid">
 			<div class="scam-item">
@@ -62,8 +62,8 @@
 	font-size: var(--font-size-14);
    }
  .scam-item img {
-	width: 22px;
-	height: 22px;
+	width: 22px !important;
+	height: 22px !important;
 }
 .scam-item p{
 	font-size: var(--font-size-14);

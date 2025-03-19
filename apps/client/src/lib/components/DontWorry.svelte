@@ -1,47 +1,56 @@
 <script>
-  import Wrapper from "./Wrapper.svelte";
+	import Wrapper from './Wrapper.svelte';
 </script>
 
 <Wrapper>
-<section class="worry">
-    <div class="left">
-        <h3>Don’t Worry</h3>
-        <p>You are not alone. We are here to help you.</p>
-        <img src="/location.png" alt="location">  
-    </div>
-    <div class="right">
-       <h4 class="text-center">Take the first step to get
-        your money back</h4>
-        <form class="d-flex">
-        <div class="form-group">
-            <input type="text" class="form-control" placeholder="First Name" name="name" required>
-        </div>
-        <div class="form-group">
-            <input type="text" class="form-control" placeholder="Last Name" name="Last" required>
-        </div>
-        <div class="form-group">
-            <input type="email" class="form-control" placeholder="Email Address" NAME="email" required>
-        </div>
-        <div class="form-group">
-            <input type="number" class="form-control" placeholder="+100000 000000" name="number" required>
-        </div>
-        <div class="form-group">
-            <select class="form-control">
-                <option value="type1" selected>Choose a Scam Type</option>
-                <option value="type2">Phishing</option>
-                <option value="type2">Tech Support Scams</option>
-                <option value="type2">Online Shopping Scams</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <textarea placeholder="Message" name="message" rows="3" class="form-control"></textarea>
-        </div>
-        <button>Submit Now</button>
-        </form>
-    </div>
-     
-
-</section>
+	<section class="worry">
+		<div class="left">
+			<h3>Don’t Worry</h3>
+			<p>You are not alone. We are here to help you.</p>
+			<img src="/location.png" alt="location" />
+		</div>
+		<div class="right">
+			<h4 class="text-center">Take the first step to get your money back</h4>
+			<form class="d-flex">
+				<div class="form-group">
+					<input type="text" class="form-control" placeholder="First Name" name="name" required />
+				</div>
+				<div class="form-group">
+					<input type="text" class="form-control" placeholder="Last Name" name="Last" required />
+				</div>
+				<div class="form-group">
+					<input
+						type="email"
+						class="form-control"
+						placeholder="Email Address"
+						NAME="email"
+						required
+					/>
+				</div>
+				<div class="form-group">
+					<input
+						type="number"
+						class="form-control"
+						placeholder="+100000 000000"
+						name="number"
+						required
+					/>
+				</div>
+				<div class="form-group">
+					<select class="form-control">
+						<option value="type1" selected>Choose a Scam Type</option>
+						<option value="type2">Phishing</option>
+						<option value="type2">Tech Support Scams</option>
+						<option value="type2">Online Shopping Scams</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<textarea placeholder="Message" name="message" rows="3" class="form-control"></textarea>
+				</div>
+				<button>Submit Now</button>
+			</form>
+		</div>
+	</section>
 </Wrapper>
 
 <style>
@@ -53,7 +62,7 @@
     }
    h3{
     font-size: var(--font-size-40);
-    color: var(--blue-color);
+    color: var(---blue-color);
     font-weight: 500;
    }
    p{

@@ -448,27 +448,26 @@
 			top: 28%;
 			right: -31%;
 		}
-		.count-card span{
+		.count-card span {
 			font-size: 0.75rem;
-	font-weight: 500;
-	/* width: 94px; */
-  }
-  .count-card h3 {
-	font-size: 2.19rem;
-}
-.wrapper {
-	gap: 1.38rem;
-	overflow-x: scroll;
-	padding-left: 1.38rem;
-}
-.count-card{
-	width: 191px;
-	max-width: 192px;
-	min-width: 136px;
-}
-.wrapper::-webkit-scrollbar {
-    display: none;
-}
-
+			font-weight: 500;
+			/* width: 94px; */
+		}
+		.count-card h3 {
+			font-size: 2.19rem;
+		}
+		.wrapper {
+			gap: 1.38rem;
+			overflow-x: scroll;
+			padding-left: 1.38rem;
+		}
+		.count-card {
+			width: 191px;
+			max-width: 192px;
+			min-width: 136px;
+		}
+		.wrapper::-webkit-scrollbar {
+			display: none;
+		}
 	}
 </style>

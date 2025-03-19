@@ -3,6 +3,7 @@
 .title {
 	color: var(--primary-color);
 	font-weight: normal;
+	font-size: clamp(28px, 3.5vw, 36px);
 }
 
 /* Free Services */
@@ -61,6 +62,9 @@
 
 /* Scam Types */
 .scam-types {
+	.title {
+		color: var(--blue-color);
+	}
 	.wrapper {
 		padding: var(--padding-30) 0;
 	}
@@ -128,26 +132,20 @@
 	}
 
 	.faq-header {
-		font-size: clamp(2rem, 5vw, 2.25rem);
+		font-size: clamp(28px, 3.5vw, 36px);
 		font-weight: 400;
 		color: var(--blue-color);
 	}
 
 	.faq-subheader {
-		font-size: clamp(1.25rem, 3vw, 1.75rem);
-		font-weight: 500;
+		font-size: clamp(1rem, 3.5vw, 18px);
 		line-height: 1.5;
+		color: var(--dark-gray);
+		margin: 0 0 clamp(var(--padding-10), 3.5vw, var(--padding-20)) 0;
 	}
 
 	.btn {
 		background-color: var(--blue-color) !important;
-	}
-
-	section:first-of-type {
-		p {
-			color: var(--dark-gray);
-			margin: clamp(var(--padding-15), 5vw, var(--padding-20)) 0;
-		}
 	}
 
 	.faq-item {
