@@ -47,3 +47,36 @@
 		</div>
 	</Wrapper>
 </section>
+
+
+<style>
+ .btn {
+	background: #0864E4 !important;
+}
+	@media only screen and (max-width:767px){
+   h2{
+	font-size: var(--font-size-26);
+	margin-bottom: 0.44rem;
+   }
+   h4{
+	font-size: var(--font-size-14);
+   }
+ .scam-item img {
+	width: 22px;
+	height: 22px;
+}
+.scam-item p{
+	font-size: var(--font-size-14);
+	font-weight: 600;
+}
+.scam-grid {
+	padding: 1.63rem 1.63rem 2.25rem;
+}
+.btn {
+	font-size: var(--font-size-18);
+	padding: .7rem 1.50rem;
+	margin: 0 auto;
+	display: flex;
+}
+	}
+</style>

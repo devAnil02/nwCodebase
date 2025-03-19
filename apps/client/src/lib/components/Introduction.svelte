@@ -121,7 +121,7 @@
 
 	@media only screen and (max-width: 767px) {
 		.introduction {
-			padding: 4.38rem 1.38rem 0;
+			padding: 4.38rem 1.00rem 0;
 			grid-template-columns: auto;
 		}
 		h5 {
@@ -134,13 +134,13 @@
 		}
 		p {
 			font-size: 0.63rem;
-			margin-top: .4rem;
+			margin-top: 0.4rem;
 		}
 		.left {
 			padding: 0 0 3rem 5rem;
 		}
 		.wrapper {
-			padding: 0 1..38rem;
+			padding: 0 1.38rem;
 		}
 		.girl-image {
 			display: none;
@@ -148,14 +148,51 @@
 		.mobile-girl {
 			display: block;
 			position: absolute;
-			top: 4%;
+			top: 5.6%;
 			width: 65%;
-			left: 8%;
+			left: 3%;
 		}
 		.left h5:first-of-type {
 			padding-inline: 0;
-			
+
 			margin-bottom: 0.6rem;
+		}
+		h6 {
+			font-size: var(--font-size-14);
+		}
+		h3 {
+			font-size: var(--font-size-30);
+		}
+		.right {
+			padding: 2.56rem 0 .2rem 1.19rem;
+		}
+		.right a {
+			font-size: var(--font-size-14);
+			padding: 0.38rem;
+			font-weight: 600;
+			margin: 0.56rem 0 0.38rem;
+			width: fit-content;
+		}
+		.right p {
+			font-size: var(--font-size-12);
+		}
+		.right .content {
+			width: 55%;
+			padding-bottom: 2.56rem;
+		}
+		.right p + a + p {
+			font-size: 0.5rem;
+		}
+		.right a img {
+			width: 13px;
+			padding-right: 0.14rem;
+		}
+		.elephantimg {
+			margin-left: -1.5rem;
+			width: 48%;
+		}
+		.elephantimg img {
+			padding-top: 61px;
 		}
 	}
 </style>

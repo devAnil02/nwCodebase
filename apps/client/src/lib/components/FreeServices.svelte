@@ -39,6 +39,10 @@ FTC, banks, etc.)"
 select {
       min-width: 36.25rem !important;
 	  padding: 1.063rem 1.625rem !important;
+	  appearance: none;
+	  background-image: url('/selectarrow.svg');
+    background-position: 95%;
+    background-repeat: no-repeat;
     }
 	.btn {
 	padding: 0.938rem 5.625rem !important;
@@ -49,5 +53,38 @@ select {
   }
   .free-services {
 	padding-block: 2.625rem ;
+}
+@media only screen and (max-width:767px){
+	.free-services{
+		padding: 0 1.31rem 1.4rem;
+}
+h2{
+	font-size: var(--font-size-26);
+}
+h4{
+	font-size: var(--font-size-14);
+}
+form{
+	width: 100%;
+}
+select {
+	padding: 1.06rem 1.63rem !important;
+  min-width: 100% !important;
+  margin-bottom: 0.56rem;
+  font-size: var(--font-size-16);
+}
+button{
+  width: 100%;
+  padding: 0.94rem 0 !important;
+  font-size: var(--font-size-20);}
+}
+.features {
+	gap: 1rem;
+	flex-wrap: wrap;
+	text-align: center;
+	font-size: var(--font-size-12);
+}
+.features  img{
+  padding-right: 0.63rem;
 }
 </style>
