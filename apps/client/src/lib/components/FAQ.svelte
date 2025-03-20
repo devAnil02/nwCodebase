@@ -76,3 +76,46 @@
 		</section>
 	</Wrapper>
 </div>
+
+<style>
+	@media only screen and (max-width: 767px) {
+		section {
+			h1 {
+				font-size: var(--font-size-26);
+				text-align: center;
+				font-weight: 500;
+			}
+			p.faq-subheader {
+				font-weight: 500;
+				margin-block: 0.4rem;
+			}
+			button {
+				font-size: var(--font-size-18);
+				margin: 17px auto 0;
+				display: flex;
+				padding: 0.63rem 1.44rem;
+				font-weight: 600;
+			}
+		}
+		p {
+			font-size: var(--font-size-14);
+			text-align: center;
+		}
+		.faq-item {
+			border-color: #f9f9f9;
+			padding: 0.8rem 0 0.5rem;
+		}
+		.faq-question {
+			font-size: var(--font-size-14) !important;
+			padding: 0 !important;
+			margin-top: 0;
+			img{
+				width:16px;
+			}
+		}
+		.faq-answer {
+			font-size: var(--font-size-12);
+			padding: .5rem 0 0 !important;
+  }
+	}
+</style>

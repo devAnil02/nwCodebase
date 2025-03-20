@@ -57,3 +57,35 @@
 	</Wrapper>
 	<small class="bottom-para">@2025 unscammed. All right reserved</small>
 </footer>
+
+<style>
+	@media only screen and (max-width: 767px) {
+		.top {
+			img {
+				max-width: 215px;
+				margin: 0 auto;
+			}
+			small {
+				font-size: 14px;
+				text-align: center;
+			}
+		}
+		h4{
+			font-size: var(--font-size-18);
+		}
+		.contact-details {
+			min-width: 100%;
+			p{
+				font-size: var(--font-size-16);
+			}
+		}
+		.footer-links{
+			min-width: 50%;
+		}
+		li {
+        font-size: var(--font-size-16);
+        font-weight: 400;
+      }
+
+	}
+</style>
