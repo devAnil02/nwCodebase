@@ -10,13 +10,13 @@
 		<label for="menu-toggle" class="menu-btn"><img src="/menu.svg" alt="menu" /></label>
 		<nav class="sidebar">
 			<ul class="flex align-center justify-between">
-				<li class="font-lg">Home</li>
+				<li class="font-lg"><a href="/">Home</a></li>
 				<li class="font-lg flex align-end" style="gap: 4px;">
 					Resource
 					<Chevron size="18" fill="#000" />
 				</li>
 
-				<li class="font-lg">About Unscammed</li>
+				<li class="font-lg"><a href="/about">About Unscammed</a></li>
 			</ul>
 		</nav>
 		<div style="gap: 1rem;" class="flex align-center">

@@ -151,3 +151,14 @@ a{
   .bg-light-blue {
 	background-color: var(--light-blue);
   }
+
+  /* inner banner */
+  .inner-banner{
+	background-color: #000205;
+    padding-block: 3rem;
+	text-align: center;
+	h1{
+		font-size: var(--font-size-45);
+		color: #fff;
+	}
+  }

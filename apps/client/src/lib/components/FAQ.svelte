@@ -78,6 +78,9 @@
 </div>
 
 <style>
+		.btn {
+    margin-top: 2rem;
+  }
 	@media only screen and (max-width: 767px) {
 		section {
 			h1 {
@@ -118,4 +121,5 @@
 			padding: .5rem 0 0 !important;
   }
 	}
+
 </style>
