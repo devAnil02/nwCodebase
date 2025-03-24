@@ -31,25 +31,25 @@
 			<div class="footer-links">
 				<h4>Company</h4>
 				<ul>
-					<li>Home</li>
-					<li>Resource</li>
-					<li>Why Unscammed</li>
+					<li><a href="/">Home</a></li>
+					<li><a href="/resources">Resource</a></li>
+					<li><a href="/why">Why Unscammed</a></li>
 				</ul>
 			</div>
 			<div class="footer-links">
 				<h4>Terms & Conditions</h4>
 				<ul>
-					<li>Terms of Use</li>
-					<li>Membership Terms</li>
-					<li>Privacy Policy</li>
+					<li><a href="/terms">Terms of Use</a></li>
+					<li><a href="/member">Membership Terms</a></li>
+					<li><a href="/privacy">Privacy Policy</a></li>
 				</ul>
 			</div>
 			<div class="footer-links">
 				<h4>Quick Links</h4>
 				<ul>
-					<li>FAQs</li>
-					<li>Pricing</li>
-					<li>Contact us</li>
+					<li><a href="/faq">FAQs</a></li>
+					<li><a href="/pricing">Pricing</a></li>
+					<li><a href="/contact">Contact us</a></li>
 				</ul>
 			</div>
 			<!-- </section> -->
@@ -57,3 +57,35 @@
 	</Wrapper>
 	<small class="bottom-para">@2025 unscammed. All right reserved</small>
 </footer>
+
+<style>
+	@media only screen and (max-width: 767px) {
+		.top {
+			img {
+				max-width: 215px;
+				margin: 0 auto;
+			}
+			small {
+				font-size: 14px;
+				text-align: center;
+			}
+		}
+		h4{
+			font-size: var(--font-size-18);
+		}
+		.contact-details {
+			min-width: 100%;
+			p{
+				font-size: var(--font-size-16);
+			}
+		}
+		.footer-links{
+			min-width: 50%;
+		}
+		li {
+        font-size: var(--font-size-16);
+        font-weight: 400;
+      }
+
+	}
+</style>

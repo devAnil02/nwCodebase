@@ -110,8 +110,8 @@
 
 <div class="plans-container">
 	<Wrapper>
-		<h1 class="title center">Our Plans</h1>
-		<h4 class="para center font-400">Our progress will help you to get out</h4>
+		<h1 class="title center">Oue Plans</h1>
+		<h4 class="para center font-weight-normal">Our progress will help you to get out</h4>
 
 		<div class="plans">
 			<div class="images-illustration">
@@ -160,21 +160,7 @@
 					<div class="features-list">
 						{#each freeFeatures as feature}
 							<div class="feature-item">
-								<svg
-									class="checkmark"
-									width="24"
-									height="24"
-									viewBox="0 0 24 24"
-									fill="none"
-									xmlns="http://www.w3.org/2000/svg"
-								>
-									<path
-										fill-rule="evenodd"
-										clip-rule="evenodd"
-										d="M18.4933 6.93502C18.8053 7.20743 18.8374 7.68122 18.565 7.99325L10.7079 16.9933C10.5654 17.1564 10.3594 17.25 10.1429 17.25C9.9263 17.25 9.72031 17.1564 9.57788 16.9933L6.43502 13.3933C6.16261 13.0812 6.19473 12.6074 6.50677 12.335C6.8188 12.0626 7.29259 12.0947 7.565 12.4068L10.1429 15.3596L17.435 7.00677C17.7074 6.69473 18.1812 6.66261 18.4933 6.93502Z"
-										fill="currentColor"
-									/>
-								</svg>
+								<img src="/pricetick.svg" alt="tick" />
 								<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
 							</div>
 						{/each}
@@ -211,21 +197,7 @@
 						<div class="features-list">
 							{#each premiumFeatures as feature}
 								<div class="feature-item">
-									<svg
-										class="checkmark"
-										width="24"
-										height="24"
-										viewBox="0 0 24 24"
-										fill="none"
-										xmlns="http://www.w3.org/2000/svg"
-									>
-										<path
-											fill-rule="evenodd"
-											clip-rule="evenodd"
-											d="M18.4933 6.93502C18.8053 7.20743 18.8374 7.68122 18.565 7.99325L10.7079 16.9933C10.5654 17.1564 10.3594 17.25 10.1429 17.25C9.9263 17.25 9.72031 17.1564 9.57788 16.9933L6.43502 13.3933C6.16261 13.0812 6.19473 12.6074 6.50677 12.335C6.8188 12.0626 7.29259 12.0947 7.565 12.4068L10.1429 15.3596L17.435 7.00677C17.7074 6.69473 18.1812 6.66261 18.4933 6.93502Z"
-											fill="currentColor"
-										/>
-									</svg>
+									<img src="/whitetick.svg" alt="tick" />
 
 									<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
 								</div>
@@ -455,30 +427,111 @@
 			line-height: 1.4;
 		}
 	}
-	.men {
-		width: 67.5%;
-		object-fit: contain;
-		margin-top: 0;
-		display: block;
-		position: relative !important;
-		bottom: 0 !important;
-	}
-	foreignObject div {
-		border: 1px solid #a6a6a6;
-		position: relative;
-	}
-	foreignObject div:after {
-		content: '';
-		position: absolute;
-		width: 0;
-		height: 0;
-		border-left: 20px solid transparent;
-		border-right: 20px solid transparent;
+	.men{
+    width: 67.5%;
+    object-fit: contain;
+    margin-top: 0;
+    display: block;
+    position: relative !important;
+    bottom: 0 !important;
+}
+foreignObject div {
+    border: 1px solid #a6a6a6;
+	position: relative;
+}
+foreignObject div:after{
+	content: '';
+	position: absolute;
+	width: 0; 
+  height: 0; 
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  
+  border-top: 20px solid #f00;
+  bottom:0;
+}
+svg path{
+	fill: transparent;
+}
 
-		border-top: 20px solid #f00;
-		bottom: 0;
-	}
-	svg path {
-		fill: transparent;
+@media only screen and (max-width: 767px) {
+		h1 {
+			font-size: var(--font-size-26);
+		}
+		h4 {
+			font-size: var(--font-size-14);
+		}
+		.images-illustration {
+			min-width: 100%;
+		}
+		.plans {
+			flex-wrap: wrap;
+		}
+		h3 {
+			padding-top: 0 !important;
+			text-align: center;
+			font-size: var(--font-size-26) !important;
+		}
+		h4 {
+			font-size: var(--font-size-18);
+			text-align: center;
+		}
+		.men {
+			width: 189px;
+			margin-left: 25%;
+		}
+		.flower {
+			width: 46px !important;
+			right: 27% !important;
+		}
+		.message-left-1 {
+			top: 23%;
+			left: 25%;
+		}
+		svg {
+			width: 8.25rem !important;
+		}
+		.pricing-container {
+			justify-content: flex-start !important;
+			align-items: flex-start !important;
+			overflow-x: scroll;
+			flex-wrap: nowrap;
+			background: #fff;
+			border-radius: 22px;
+			margin-top: 2.68rem;
+			margin-bottom: -80px;
+			z-index: 2;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			.free-plan-card {
+				padding: 2rem 0.33rem 2rem 1.44rem;
+				width: 70%;
+				box-shadow: none;
+			}
+		}
+		h2 {
+			font-size: var(--font-size-40);
+			margin-bottom: 0.54rem;
+		}
+		.features-list {
+			gap: 0.44rem !important;
+			width: 65vw;
+		}
+		.feature-text {
+			font-size: var(--font-size-14);
+		}
+		.feature-item img {
+			width: 10px;
+			padding-top: 5px;
+		}
+		.select-button {
+			margin-bottom: 0.77rem !important;
+		}
+		.plans-container {
+			background-color: #e8f1ff;
+			margin-bottom: 6rem;
+		}
+		.premium-container {
+			height: inherit;
+		}
 	}
 </style>

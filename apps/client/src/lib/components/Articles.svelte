@@ -366,4 +366,41 @@
 	.dot.active {
 		background-color: #1a73e8;
 	}
+	@media only screen and (max-width: 767px) {
+		.article-section {
+			padding: 0.75rem 1rem;
+		}
+		h2 {
+			font-size: var(--font-size-26) !important;
+			font-weight: 600 !important;
+		}
+		p {
+			font-size: var(--font-size-14) !important;
+			font-weight: 500;
+			color: #111111 !important;
+		}
+		.slider-track {
+			width: calc(100% * (5 / 2));
+		}
+		.article-tag {
+			padding: 0.2rem 0.5rem;
+			font-size: 0.55rem;
+		}
+		.article-content h3 {
+			font-size: 1rem;
+		}
+		.article-image img {
+			height: 120px;
+		}
+		.article-meta {
+			font-size: 0.5rem;
+		}
+		.nav-button{
+			display: none;
+		}
+		.dot{
+			width: 12px;
+			height: 12px;
+		}
+	}
 </style>

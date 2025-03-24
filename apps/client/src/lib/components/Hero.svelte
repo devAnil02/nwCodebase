@@ -458,7 +458,7 @@
 		}
 		.wrapper {
 			gap: 1.38rem;
-			overflow-x: scroll;
+			/* overflow-x: scroll; */
 			padding-left: 1.38rem;
 		}
 		.count-card {
