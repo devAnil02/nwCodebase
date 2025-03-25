@@ -23,7 +23,7 @@
 				<p>Free to use for all Customers</p>
 			</div>
 			<div class="elephantimg">
-				<img src="elephant.png" alt="elephant" class="w-100" />
+				<img src="elephatn.gif" alt="elephant" class="w-100" />
 			</div>
 		</div>
 	</section>

@@ -45,16 +45,17 @@
 
 <style>
      .form-control {
-	border: 0.06rem solid #c1c1c1;
-	border-radius: 6.25rem;
-	padding: 0.94rem 1.13rem;
-	font-size: var(--font-size-16);
-	color: #8B8989;
-    width: -moz-available;
-    width: -webkit-fill-available;
-    width: stretch;  
-    background-color: #fff;
-    font-weight: 300;
+        border: 0.06rem solid #c1c1c1;
+  border-radius: 6.25rem;
+  padding: 0.94rem 1.13rem;
+  font-size: var(--font-size-16);
+  color: #8B8989;
+  width: -moz-available;
+  width: -webkit-fill-available;
+  width: stretch;
+  background-color: #fff;
+  font-weight: 300;
+  font-family: var(--font-name) !important;
 }
 select, .form-control::placeholder{
 	color: #8B8989 !important;
@@ -65,11 +66,7 @@ select {
     background-position: 95%;
     background-repeat: no-repeat;
 }
-textarea{
-	border-radius: 0.63rem !important;
-	letter-spacing: -0.06rem;
-	font-size:  1.13rem !important;
-}
+
 option {
     color: #8B8989;
 }
@@ -131,10 +128,7 @@ form {
 	padding: 0.44rem 0.81rem;
 	font-size: 0.63rem;
 }
-textarea{
-	letter-spacing: 0;
-	font-size: 0.63rem !important;
-}
+
 button {
 	padding: 0.33rem 1.13rem;
 	font-size: var(--font-size-10);
