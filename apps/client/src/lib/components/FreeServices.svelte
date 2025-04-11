@@ -46,11 +46,13 @@ select {
     background-repeat: no-repeat;
     }
 	.btn {
-	padding: 0.938rem 5.625rem !important;
+		padding: 1.033rem 5.63rem !important;
+		margin-left: 5px;
 }
 .features {
     justify-content: space-evenly;
 	gap: 0;
+	font-size: var(--font-size-16) !important;
   }
   .free-services {
 	padding-block: 2.625rem ;
@@ -77,13 +79,13 @@ select {
 button{
   width: 100%;
   padding: 0.94rem 0 !important;
-  font-size: var(--font-size-20);}
+  font-size: var(--font-size-20);
+  margin-left: 0px !important;}
 }
 .features {
 	gap: 1rem;
 	flex-wrap: wrap;
 	text-align: center;
-	font-size: var(--font-size-12);
 }
 .features  img{
   padding-right: 0.63rem;
