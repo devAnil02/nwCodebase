@@ -1,5 +1,8 @@
 <script>
 	import Wrapper from '../Wrapper.svelte';
+	import Disclaimer from '../Disclaimer.svelte';
+	let showDisclaimer = false;
+	export let openDisclaimer;
 </script>
 
 <footer>
@@ -55,11 +58,53 @@
 			<!-- </section> -->
 		</div>
 	</Wrapper>
+	<button class="disclaimer_icon" on:click={openDisclaimer}>
+		<img src="disclaimer.svg" alt="Disclaimer Icon" />
+	</button>
+
 	<small class="bottom-para">@2025 unscammed. All right reserved</small>
+
+	{#if showDisclaimer}
+		<Disclaimer />
+	{/if}
+
+	<p class="small_screen_disclaimer">
+		<strong>Disclaimer :</strong> The information provided on this is for general informational purposes
+		only. All content is provided in good faith. however, we make no representations or warranties, express
+		orimplied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness
+		of any information.
+	</p>
 </footer>
 
 <style>
+	.disclaimer_icon {
+		position: sticky;
+		left: 2%;
+		padding: 0;
+		background: none;
+		border: none;
+		cursor: pointer;
+
+		img {
+			width: 60px;
+			height: 60px;
+		}
+	}
+
+	.small_screen_disclaimer {
+		display: none;
+		padding: clamp(var(--padding-10), 3vw, var(--padding-15));
+	}
+
 	@media only screen and (max-width: 767px) {
+		.disclaimer_icon {
+			display: none;
+		}
+
+		.small_screen_disclaimer {
+			display: block;
+		}
+
 		.top {
 			img {
 				max-width: 215px;
@@ -70,22 +115,21 @@
 				text-align: center;
 			}
 		}
-		h4{
+		h4 {
 			font-size: var(--font-size-18);
 		}
 		.contact-details {
 			min-width: 100%;
-			p{
+			p {
 				font-size: var(--font-size-16);
 			}
 		}
-		.footer-links{
+		.footer-links {
 			min-width: 50%;
 		}
 		li {
-        font-size: var(--font-size-16);
-        font-weight: 400;
-      }
-
+			font-size: var(--font-size-16);
+			font-weight: 400;
+		}
 	}
 </style>

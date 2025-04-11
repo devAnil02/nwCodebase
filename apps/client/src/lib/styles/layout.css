@@ -18,6 +18,8 @@ header {
 footer {
 	background-color: var(--secondary-color);
 
+	position: relative;
+
 	.wrapper {
 		padding: var(--padding-20) var(--padding-10);
 		padding-bottom: 0;
