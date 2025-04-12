@@ -33,7 +33,7 @@
 		<div class="our-mission bg-primary">
 			<div class="sections-container">
 				<section>
-					<h2 class="title">About Us</h2>
+					<h2>About Us</h2>
 					<h4>Stay Safe. Stay Aware. Stay UNSCAMMED.</h4>
 					<p>
 						At UNSCAM, our mission is to protect individuals and businesses from online financial
