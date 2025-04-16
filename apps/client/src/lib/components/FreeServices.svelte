@@ -90,4 +90,16 @@ button{
 .features  img{
   padding-right: 0.63rem;
 }
+
+
+@media only screen and (min-width:768px ) and (max-width:1024px){
+	.search-form {
+			form{
+				display: flex;
+				button{
+					padding:0 41px !important;
+				}
+			}
+		}
+}
 </style>

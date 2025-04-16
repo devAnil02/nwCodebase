@@ -498,6 +498,44 @@
 		}
 	}
 
+	@media only screen and (min-width:500px) and (max-width:767px){
+		.images-illustration {
+			text-align: center;
+			.men{
+				margin: 0;
+				width: 35%;
+				padding-top:0;
+			}
+			.message-right{    
+				left: 55.5% !important;
+                top: -23px !important;
+			}
+			.message-left-1{
+				top: -2% !important;
+				left: 17% !important;
+			}
+			.message-left-2{
+				top: 98px;
+				left: 20.5%;
+			}
+		}
+		.what-inner {
+        	padding-inline: 1rem;
+		    .blocks{
+			    grid-template-columns: auto auto;
+			}
+		}
+		.our-mission{
+			.sections-container{
+				gap:1rem !important;
+			}
+			img{
+				width: 30%;
+               padding-top: 0;
+			}
+		}
+	}
+
 	@media only screen and (min-width: 768px) and (max-width:1200px) {
 		.what-inner {
 			grid-template-columns: auto;
@@ -537,6 +575,11 @@
 				}
 			}
 		}
+
+		.awards{
+			padding-inline: 1rem;
+		}
+
 	}
 
 	@media only screen and (min-width:1200px) and (max-width:1500px){
