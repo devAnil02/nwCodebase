@@ -77,4 +77,26 @@ h4 {
 	padding-inline: 4%;
 }
 }
+
+
+@media only screen and (min-width:1024px) and (max-width:1400px){
+    .right {
+	padding: 2rem;}
+.worry{
+        padding-inline: 1rem  !important;
+    }
+}
+@media only screen and (min-width:991px) and (max-width:1024px){
+   
+    .right {
+	padding: 1rem;
+}
+}
+
+@media only screen and (min-width:991px) and (max-width:1100px){
+    .worry {
+	grid-template-columns: auto;
+    text-align: center;
+}
+}
 </style>

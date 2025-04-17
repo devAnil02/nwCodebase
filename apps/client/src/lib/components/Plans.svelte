@@ -534,4 +534,15 @@ svg path{
 			height: inherit;
 		}
 	}
+
+	@media only screen and (min-width:991px) and (max-width:1100px){
+    .plans {
+		flex-wrap: wrap;
+		justify-content: center;
+		padding-bottom: 20px;
+	.images-illustration{
+		text-align: center;
+	}
+}
+}
 </style>

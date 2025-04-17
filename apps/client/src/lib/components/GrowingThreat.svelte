@@ -217,4 +217,16 @@ h2 {
 	z-index: -1;
 }
 }
+
+
+@media only screen and (min-width:1280px) and (max-width:1600px){
+	.end{
+  right: -47% !important;
+}
+}
+@media only screen and (min-width:991px) and (max-width:1279px){
+	.end{
+  right: -24% !important;
+}
+}
 </style>

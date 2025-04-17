@@ -195,4 +195,24 @@
 			padding-top: 61px;
 		}
 	}
+
+
+	@media only screen and (min-width:1024px) and (max-width:1400px){
+		.elephantimg{
+	width: 50%;
+}
+}
+@media only screen and (min-width:768px) and (max-width:1100px){
+	.elephantimg {
+    width: 42%;
+  }
+  .girl-image {
+	bottom: 18px;
+	z-index: 1;
+	width: 88%;
+}
+h5 {
+	font-size: 30px;
+}
+}
 </style>
