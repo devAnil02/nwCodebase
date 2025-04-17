@@ -110,7 +110,7 @@
 
 <div class="plans-container">
 	<Wrapper>
-		<h1 class="title center">Oue Plans</h1>
+		<h1 class="title center">Our Plans</h1>
 		<h4 class="para center font-weight-normal">Our progress will help you to get out</h4>
 
 		<div class="plans">
@@ -427,34 +427,34 @@
 			line-height: 1.4;
 		}
 	}
-	.men{
-    width: 67.5%;
-    object-fit: contain;
-    margin-top: 0;
-    display: block;
-    position: relative !important;
-    bottom: 0 !important;
-}
-foreignObject div {
-    border: 1px solid #a6a6a6;
-	position: relative;
-}
-foreignObject div:after{
-	content: '';
-	position: absolute;
-	width: 0; 
-  height: 0; 
-  border-left: 20px solid transparent;
-  border-right: 20px solid transparent;
-  
-  border-top: 20px solid #f00;
-  bottom:0;
-}
-svg path{
-	fill: transparent;
-}
+	.men {
+		width: 67.5%;
+		object-fit: contain;
+		margin-top: 0;
+		display: block;
+		position: relative !important;
+		bottom: 0 !important;
+	}
+	foreignObject div {
+		border: 1px solid #a6a6a6;
+		position: relative;
+	}
+	foreignObject div:after {
+		content: '';
+		position: absolute;
+		width: 0;
+		height: 0;
+		border-left: 20px solid transparent;
+		border-right: 20px solid transparent;
 
-@media only screen and (max-width: 767px) {
+		border-top: 20px solid #f00;
+		bottom: 0;
+	}
+	svg path {
+		fill: transparent;
+	}
+
+	@media only screen and (max-width: 767px) {
 		h1 {
 			font-size: var(--font-size-26);
 		}
@@ -484,9 +484,17 @@ svg path{
 			width: 46px !important;
 			right: 27% !important;
 		}
+		.message-right {
+			top: 75px !important;
+			left: 285px !important;
+		}
 		.message-left-1 {
-			top: 23%;
-			left: 25%;
+			top: 24% !important;
+			left: 17% !important;
+		}
+		.message-left-2 {
+			top: 43% !important;
+			left: 21% !important;
 		}
 		svg {
 			width: 8.25rem !important;
@@ -535,14 +543,77 @@ svg path{
 		}
 	}
 
-	@media only screen and (min-width:991px) and (max-width:1100px){
-    .plans {
-		flex-wrap: wrap;
-		justify-content: center;
-		padding-bottom: 20px;
-	.images-illustration{
-		text-align: center;
+	@media only screen and (min-width: 991px) and (max-width: 1100px) {
+		.plans {
+			flex-wrap: wrap;
+			justify-content: center;
+			padding-bottom: 20px;
+			.images-illustration {
+				text-align: center;
+			}
+		}
 	}
+
+	@media only screen and (max-width: 500px) {
+		.men {
+			width: 205px;
+		}
+	}
+	@media only screen and (min-width: 700px) and (max-width: 1180px) {
+		.plans {
+			flex-wrap: wrap;
+			.free-plan-card {
+				width: 40%;
+			}
+		}
+		.images-illustration {
+			text-align: center;
+			.men {
+				width: 49.5%;
+				margin: 0 auto !important;
+			}
+			.message-right{
+				top: 24% !important;
+				left: 63% !important;
+				}
+				.message-left-1{
+				top: 136px !important;
+				left: 8%  !important;
+				}
+				.message-left-2 {
+					top: 241px !important;
+					left: 13%  !important;
+					}
+		} 
+		.pricing-container {
+					margin-block: 36px;
+				}
+	}
+
+
+	@media only screen and (min-width:1180px) and (max-width:1500px){
+	    .message-left-1 {
+			left: 0  !important;
+			}
+			.message-left-2{
+      top: 268px !important;
+      left: 20px !important;
+    }
+	.free-plan-card,.premium-plan-card {
+    padding:36px 20px 47px !important;
+  }
 }
+@media only screen and (min-width:1400px) and (max-width:1499px){
+	.message-left-1{
+    left: -12% !important;
+    top: 27% !important;
+  }
+  .message-left-2{
+    top: 279px !important;
+    left: -20px !important;
+  }
+	.free-plan-card,.premium-plan-card {
+    padding:36px 20px 47px !important;
+  }
 }
 </style>

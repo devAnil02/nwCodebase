@@ -365,7 +365,7 @@
 		}
 	}
 
-	@media (max-width: 500px) {
+	@media (max-width: 991px) {
 		.bubble-text {
 			font-size: 0.63rem;
 		}
@@ -470,4 +470,38 @@
 			display: none;
 		}
 	}
+
+	@media (min-width: 992px)  and (max-width:1024px){
+		.ai {
+	top: 26%;
+	right: -34%;
+}
+.federal {
+	top: 40.5%;
+	right: 70%;
+	width: 212px;
+	text-align: left;
+}
+.police{
+	bottom: 27%;
+	right: -24%;
+}
+}
+
+
+@media only screen and (min-width:1025px) and (max-width:1300px){
+	.hero-heading{
+	font-size: 2.63rem;
+	margin-bottom: 1rem;
+}
+.hero-subheading{
+	font-size: 1.5rem;
+}
+.hero-image{
+	max-height: 506px;
+}
+.bubble-text{
+	font-size: var(--font-size-14);
+}
+}
 </style>
