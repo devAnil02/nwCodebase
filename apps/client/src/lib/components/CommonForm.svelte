@@ -136,4 +136,21 @@ button {
 }
 
 }
+@media only screen and (min-width:900px) and (max-width:1024px){
+    .form-control{
+  padding:0.54rem 1.13rem;
+  font-size: var(--font-size-14);
+}
+.form-group:first-child, .form-group:nth-child(2) {
+	width: 47%;
+}
+}
+@media only screen and (min-width:1024px) and (max-width:1400px){
+    .form-group:first-child, .form-group:nth-child(2) {
+  width: 47%;
+}
+.form-control{
+  padding:0.64rem 1.13rem;
+}
+}
 </style>

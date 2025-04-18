@@ -47,7 +47,7 @@
     border-radius: 0.31rem;
    }
   
-@media only screen and (max-width:767px){
+@media only screen and (max-width:900px){
     h3 {
 	font-size: var(--font-size-26);
 	text-align: center;
@@ -61,6 +61,7 @@ p{
 	padding: 2.19rem  1.38rem;
 	grid-template-columns: 1fr;
 	gap: 2.13rem;
+    margin-top:2rem;
     .left{
         img{
             width:100%;
@@ -77,4 +78,44 @@ h4 {
 	padding-inline: 4%;
 }
 }
+
+
+@media only screen and (min-width:1024px) and (max-width:1400px){
+    .right {
+	padding: 2rem;}
+.worry{
+        padding-inline: 1rem  !important;
+    }
+}
+@media only screen and (min-width:901px) and (max-width:1024px){
+   .worry {
+    .left{
+        img{
+            width:100%
+        }
+    }
+   }
+    .right {
+	padding: 1rem;
+    h4{
+        font-size: var(--font-size-20);
+    }
+}
+}
+@media only screen and (min-width:1024px) and (max-width:1400px){
+    .worry {
+    .left{
+        img{
+            width:100%
+        }
+    }
+   }
+    .right {
+	padding: 1rem;
+    h4{
+        font-size: var(--font-size-26);
+    }
+}
+}
+
 </style>
