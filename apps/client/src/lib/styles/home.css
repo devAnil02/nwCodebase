@@ -1,5 +1,7 @@
 @import url('variables.css');
-
+main{
+	overflow-x: hidden;
+}
 .title {
 	color: var(--primary-color);
 	font-weight: normal;
@@ -216,7 +218,11 @@
 	  }
 }
 
-
+@media (max-width: 991px) {
+	.count-card:last-child {
+		min-width: 174px !important;
+	  }
+  }
 @media only screen and (max-width:767px){
 	.count-container {
 		overflow-x: scroll;
@@ -237,6 +243,7 @@ width: 170px !important;
 @media only screen and (min-width:700px) and (max-width:900px){
 	.count-container {
 	  width: 96% !important;
+	  overflow: hidden;
 	}
 	.count-card {
 		span{

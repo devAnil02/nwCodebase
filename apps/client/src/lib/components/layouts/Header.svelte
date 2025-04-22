@@ -95,9 +95,9 @@
 				li {
 					font-size: var(--font-size-16);
                     margin: 0 0 22px;
-					svg path{
+					/* svg path{
                        fill: #fff;
-					}
+					} */
 					a {
 						color: white;
 						text-decoration: none;

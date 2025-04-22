@@ -97,29 +97,7 @@ button{
 }
 
 @media only screen and (max-width:767px){
-    h3 {
-	font-size: var(--font-size-26);
-	text-align: center;
-}
-p{
-        font-size: var(--font-size-14);
-        text-align: center;
-        margin-bottom: 1.06rem;
-}
-.worry {
-	padding: 2.19rem  1.38rem;
-	grid-template-columns: 1fr;
-	gap: 2.13rem;
-    .left{
-        img{
-            width:100%;
-        }
-    }
-}
-.right{
-	padding: 1.44rem 1.19rem;
-	border-radius: 1.94rem;
-}
+
 form {
 	gap: 0.71rem 0.50rem;
 	margin-top:  1.26rem;

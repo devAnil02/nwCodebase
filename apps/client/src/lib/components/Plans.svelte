@@ -407,19 +407,7 @@
 			align-items: flex-start;
 		}
 
-		.checkmark {
-			width: 24px;
-			height: 24px;
-			flex-shrink: 0;
-		}
-
-		.free-plan-card .checkmark {
-			color: black;
-		}
-
-		.premium-plan-card .checkmark {
-			color: white;
-		}
+		
 
 		.feature-text {
 			margin-left: 12px;

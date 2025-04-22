@@ -19,7 +19,7 @@
 				<h6>Introducing</h6>
 				<h3>Unscamy</h3>
 				<p>your friendly AI companion</p>
-				<a href="#"><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
+				<a href=""><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
 				<p>Free to use for all Customers</p>
 			</div>
 			<div class="elephantimg">
@@ -138,9 +138,6 @@
 		}
 		.left {
 			padding: 0 0 3rem 5rem;
-		}
-		.wrapper {
-			padding: 0 1.38rem;
 		}
 		.girl-image {
 			display: none;
