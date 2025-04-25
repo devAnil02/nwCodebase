@@ -222,13 +222,16 @@ main{
 	.count-card:last-child {
 		min-width: 174px !important;
 	  }
+	  .carousel {
+		min-height: 70px !important;
+	}
   }
 @media only screen and (max-width:767px){
 	.count-container {
 		overflow-x: scroll;
 	}
-	.images-illustration  svg {
-	width: 139px;
+	.images-illustration  div svg {
+	width: 117px;
 }
 .count-container {
 	width: 96% !important;
@@ -237,13 +240,16 @@ main{
 }
 @media only screen and (min-width:1180px) and (max-width:1400px){
 	.images-illustration svg {
-width: 170px !important;
+width: 170px !important; 
 }
 }
 @media only screen and (min-width:700px) and (max-width:900px){
 	.count-container {
 	  width: 96% !important;
 	  overflow: hidden;
+	}
+	.images-illustration  div svg {
+		width: 125px;
 	}
 	.count-card {
 		span{
@@ -257,6 +263,9 @@ width: 170px !important;
   }
 }
 @media only screen and (min-width:901px) and (max-width:1300px){
+	.images-illustration  div svg {
+		width: 150px;
+	}
 	.count-card {
 		span{
 		font-size: 1rem !important;

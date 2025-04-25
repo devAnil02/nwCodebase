@@ -19,7 +19,7 @@
 				<h6>Introducing</h6>
 				<h3>Unscamy</h3>
 				<p>your friendly AI companion</p>
-				<a href=""><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
+				<a href="tel:1-800-UNSCAMY"><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
 				<p>Free to use for all Customers</p>
 			</div>
 			<div class="elephantimg">

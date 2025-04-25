@@ -409,10 +409,6 @@
 	.awards {
 		text-align: center;
 		padding-block: 3.81rem;
-		.award-grid {
-			display: grid;
-			grid-template-columns: repeat(5, 1fr);
-		}
 		img {
 			margin: 3.88rem auto 0;
 			display: block;
@@ -426,6 +422,7 @@
 			h2 {
 				font-size: 1.6rem !important;
 			}
+			
 		}
 
 		.our-mission {
@@ -454,18 +451,18 @@
 			right: 27% !important;
 		}
 		.message-left-1 {
-			top: 23% !important;
-			left: 7% !important;
-		}
+			top: 20% !important;
+    left: 17% !important;
+
+	}
 		.message-left-2 {
-			top: 186px;
-			left: 37px;
+			top: 137px !important;
+            left: 23% !important;
+
 		}
 		.message-right {
-			left: 142px !important;
-		}
-		svg {
-			width: 8.25rem !important;
+			left: 235px !important;
+             top: 51px !important;
 		}
 		.what-inner {
 			grid-template-columns: auto;
@@ -506,18 +503,6 @@
 				width: 35%;
 				padding-top:0;
 			}
-			.message-right{    
-				left: 55.5% !important;
-                top: -23px !important;
-			}
-			.message-left-1{
-				top: -2% !important;
-				left: 17% !important;
-			}
-			.message-left-2{
-				top: 98px;
-				left: 20.5%;
-			}
 		}
 		.what-inner {
         	padding-inline: 1rem;
@@ -547,14 +532,15 @@
 				}
 				.message-right {
 					left: 52%;
+        top: -17px !important;
 				}
 				.message-left-1 {
 					top: -9px;
-					left: 19%;
+					left: 25%;
 				}
 				.message-left-2 {
-					top: 95px;
-					left: 23%;
+					top: 73px;
+        left: 28.5%;
 				}
 			}
 		}
@@ -612,4 +598,41 @@
 				padding-inline: 1rem;
 			}
 	    }
+
+		@media only screen and (max-width:450px) and (min-width:400px){
+			.message-right {
+							left: 252px !important;
+						}
+		}
+		@media only screen and (max-width: 767px) and (min-width:451px) {
+  .message-right {
+	left: 56% !important;
+    top: -13px !important;
+  }
+  .message-left-1{
+      top: 2% !important;
+      left: 27% !important;
+    }
+	.message-left-2{
+    top: 80px !important;
+    left: 31.2% !important;
+  }
+}
+
+@media only screen and (min-width:900px) and (max-width:1200px){
+	.message-right{
+        left: 54%  !important;
+        top: 0px !important;
+      }
+	  .message-left-1{
+        top: 31px !important;
+        left: 29% !important;
+      }
+	  .message-left-2 {
+        top: 115px !important;
+        left: 32.5% !important;
+      }
+}
+
+
 </style>
