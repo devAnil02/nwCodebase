@@ -29,9 +29,9 @@
 
 		<div class="plans">
 			<div class="images-illustration">
-				<h3>Sponser By California</h3>
-				<h4>Trusted by millions</h4>
-				<img src="chat-person.svg" alt="chat person" class="men" />
+				<!-- <h3>Sponser By California</h3>
+				<h4>Trusted by millions</h4> -->
+				<img src="our-plans.svg" alt="our plans" class="men" />
 			</div>
 
 			<div class="pricing-container">
@@ -122,13 +122,13 @@
 		justify-content: center;
 		align-items: end;
 		padding-bottom: 15px;
-		h4 {
+		/* h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
 			font-weight: 400;
 		}
 		h3 {
 			padding-top: 32px;
-		}
+		} */
 		.images-illustration {
 			position: relative;
 			min-width: clamp(520px, 5vw, 540px);
@@ -289,7 +289,6 @@
 		}
 	}
 	.men {
-		width: 67.5%;
 		object-fit: contain;
 		margin-top: 0;
 		display: block;
@@ -312,7 +311,7 @@
 		.plans {
 			flex-wrap: wrap;
 		}
-		h3 {
+		/* h3 {
 			padding-top: 0 !important;
 			text-align: center;
 			font-size: var(--font-size-26) !important;
@@ -320,7 +319,7 @@
 		h4 {
 			font-size: var(--font-size-18);
 			text-align: center;
-		}
+		} */
 		svg {
 			width: 8.25rem !important;
 		}
@@ -360,7 +359,7 @@
 			margin-bottom: 0.77rem !important;
 		}
 		.plans-container {
-			background-color: #e8f1ff;
+			background-color: #E8F1FF !important;
 			margin-bottom: 6rem;
 		}
 		.premium-container {
@@ -417,4 +416,22 @@
     padding:36px 20px 47px !important;
   }
 }
+
+@media only screen and (min-width:1300px)
+{
+	.men {
+	width: 100%;
+	margin-left: -70px;
+	margin-bottom: -39px;
+}
+}
+@media only screen and (min-width:1170px) and (max-width:1300px)
+{
+	.men {
+	width: 95%;
+}
+}
+
+.plans-container {
+	background-color: #E8F1FF !important;}
 </style>

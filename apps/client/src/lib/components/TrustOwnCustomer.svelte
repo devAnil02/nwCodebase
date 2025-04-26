@@ -34,23 +34,28 @@
 		}
 	];
 
+	// Adjust visible count for responsiveness
 	function updateVisibleCount() {
 		visibleCount = window.innerWidth < 768 ? 1 : 4;
 	}
 
+	// Function to move to the next slide
 	function nextSlide() {
-		if (currentIndex < testimonials.length - visibleCount) {
-			currentIndex += 1;
-		} else {
-			currentIndex = 0;
-		}
+		currentIndex = (currentIndex + 1) % testimonials.length;
 	}
 
+	// Function to move to the previous slide (optional, in case you want to add this feature)
+	function prevSlide() {
+		currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+	}
+
+	// Start autoplay interval
 	function startAutoplay() {
 		stopAutoplay();
-		autoplayInterval = setInterval(nextSlide, 2500);
+		autoplayInterval = setInterval(nextSlide, 4000); // Move every 2.5 seconds
 	}
 
+	// Stop autoplay
 	function stopAutoplay() {
 		if (autoplayInterval) {
 			clearInterval(autoplayInterval);
@@ -58,20 +63,21 @@
 		}
 	}
 
+	// Run when the component mounts
 	onMount(() => {
 		updateVisibleCount();
 		window.addEventListener('resize', updateVisibleCount);
 		startAutoplay();
 
+		// Cleanup on destroy
 		return () => {
 			window.removeEventListener('resize', updateVisibleCount);
 			stopAutoplay();
 		};
 	});
 
-	onDestroy(() => {
-		stopAutoplay();
-	});
+	// Ensure autoplay stops when destroyed
+	onDestroy(() => stopAutoplay());
 </script>
 
 <div class="toc_container">
@@ -80,36 +86,35 @@
 			<h1>Trust Own Customers</h1>
 			<p>Why Trust Own Customers?</p>
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div class="slider-wrapper" on:mouseenter={stopAutoplay} on:mouseleave={startAutoplay}>
-				<div
-					class="slider"
-					style="transform: translateX(-{(100 / visibleCount) *
-						currentIndex}%); width: fit-content;"
-				>
-					{#each testimonials as t}
-						<div class="card" style="flex: 0 0 calc((100% / {visibleCount}) - 20px); margin: 10px;">
-							<div class="top">
-								<img src="Google.svg" alt="Google" />
-								<span class="stars"
-									><img src="star.svg" alt="star" /><img src="star.svg" alt="star" /><img
-										src="star.svg"
-										alt="star"
-									/><img src="star.svg" alt="star" /><img src="star.svg" alt="star" /></span
-								>
-								<span style="margin-left:auto;font-size:12px;color:gray">{t.date}</span>
-							</div>
-							<p>{t.text}</p>
-							<h5>{t.name}</h5>
+		<div class="slider-wrapper">
+			<!-- svelte-ignore a11y_click_events_have_key_events -->
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div
+				class="slider"
+				style="transform: translateX(-{(100 / visibleCount) * currentIndex}%); width: fit-content;"
+				on:click={nextSlide} 
+			>
+				{#each testimonials as t (t.name)}
+					<div
+						class="card"
+						style="flex: 0 0 calc((100% / {visibleCount}) - 20px); margin: 10px;"
+					>
+						<div class="top">
+							<img src="Google.svg" alt="Google" />
+							<span class="stars">
+								{#each Array(5) as _}
+									<img src="star.svg" alt="star" />
+								{/each}
+							</span>
+							<span style="margin-left:auto;font-size:12px;color:gray">{t.date}</span>
 						</div>
-					{/each}
-				</div>
-
-				<!-- <div class="nav">
-          <button on:click={prevSlide} disabled={currentIndex === 0}>Prev</button>
-          <button on:click={nextSlide} disabled={currentIndex >= testimonials.length - visibleCount}>Next</button>
-        </div> -->
+						<p>{t.text}</p>
+						<h5>{t.name}</h5>
+					</div>
+				{/each}
 			</div>
-		</section>
+		</div>
+	</section>
 	</Wrapper>
 </div>
 

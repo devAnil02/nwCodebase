@@ -16,6 +16,8 @@
 <Hero />
 <!-- Introduction -->
 <Introduction />
+<!-- Plans -->
+<Plans />
 <!-- don't worry -->
 <DontWorry />
 <!-- growing threat -->
@@ -23,8 +25,7 @@
 <!-- Free Services -->
 <FreeServices />
 
-<!-- Plans -->
-<Plans />
+
 
 <!-- Scam Types -->
 <ScamTypes />

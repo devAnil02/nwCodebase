@@ -604,21 +604,48 @@
 							left: 252px !important;
 						}
 		}
-		@media only screen and (max-width: 767px) and (min-width:451px) {
+		@media only screen and (max-width: 500px) and (min-width:451px) {
   .message-right {
-	left: 56% !important;
-    top: -13px !important;
+	left: 57% !important;
+    top: 52px !important;
   }
   .message-left-1{
-      top: 2% !important;
-      left: 27% !important;
+	top: 20% !important;
+    left: 19% !important;
     }
 	.message-left-2{
-    top: 80px !important;
-    left: 31.2% !important;
+		top: 136px !important;
+		left: 23% !important;
   }
 }
-
+@media only screen and (max-width: 600px) and (min-width:501px) {
+  .message-right {
+	left: 57% !important;
+    top: -28px !important;
+  }
+  .message-left-1{
+	top: -6% !important;
+    left: 19% !important;
+    }
+	.message-left-2{
+		top: 19% !important;
+		left: 23% !important;
+  }
+}
+@media only screen and (max-width: 767px) and (min-width:600px) {
+  .message-right {
+	left: 55% !important;
+    top: -28px !important;
+  }
+  .message-left-1{
+	top: -6% !important;
+    left: 24% !important;
+    }
+	.message-left-2{
+		top: 19% !important;
+		left: 28% !important;
+  }
+}
 @media only screen and (min-width:900px) and (max-width:1200px){
 	.message-right{
         left: 54%  !important;
