@@ -5,7 +5,6 @@ export default [
   {
     name: "strapi::cors",
     config: {
-      enabled: true,
       headers: "*",
       origin: "*",
       methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],

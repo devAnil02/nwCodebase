@@ -1,6 +1,6 @@
 import { Core } from "@strapi/strapi";
 import type { StrapiApp } from "@strapi/strapi/admin";
-import logo from "../../favicon.svg";
+import logo from "../../favicon.ico";
 
 export default {
   config: {
