@@ -1,209 +1,234 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount, tick } from 'svelte';
 
+	let sliderContainer;
+	let interval;
 	let currentIndex = 0;
-	let visibleCount = 4;
-	let autoplayInterval;
 
 	const testimonials = [
-		{
-			name: 'Jospah',
+		{ id: 1, name: 'Jospah',
 			date: '2 months ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'
-		},
-		{
-			name: 'Liam',
+			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'},
+		{ id: 2, name: 'Liam',
 			date: '1 month ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'
-		},
-		{
-			name: 'Emma',
+			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first' },
+		{ id: 3, name: 'Emma',
 			date: '3 weeks ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'
-		},
-		{
-			name: 'Noah',
+			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first' },
+		{ id: 4, name: 'Noah',
 			date: '2 weeks ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'
-		},
-		{
-			name: 'Olivia',
+			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'},
+		{ id: 5, name: 'Olivia',
 			date: '1 week ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'
-		}
+			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'},
+		{ id: 6, name: 'Emma',
+			date: '3 weeks ago',
+			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'}
 	];
 
-	// Adjust visible count for responsiveness
-	function updateVisibleCount() {
-		visibleCount = window.innerWidth < 768 ? 1 : 4;
-	}
+	let displayTestimonials = [...testimonials, ...testimonials.slice(0, 4)];
 
-	// Function to move to the next slide
-	function nextSlide() {
-		currentIndex = (currentIndex + 1) % testimonials.length;
-	}
+	onMount(async () => {
+		await tick();
+		startAutoplay();
+	});
 
-	// Function to move to the previous slide (optional, in case you want to add this feature)
-	function prevSlide() {
-		currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
-	}
-
-	// Start autoplay interval
 	function startAutoplay() {
-		stopAutoplay();
-		autoplayInterval = setInterval(nextSlide, 4000); // Move every 2.5 seconds
+		interval = setInterval(() => {
+			nextSlide();
+		}, 3500);
 	}
 
-	// Stop autoplay
-	function stopAutoplay() {
-		if (autoplayInterval) {
-			clearInterval(autoplayInterval);
-			autoplayInterval = null;
+	function nextSlide() {
+		currentIndex += 1;
+		if (currentIndex >= testimonials.length + 1) {
+			currentIndex = 1;
+			sliderContainer.style.transition = 'none';
+			sliderContainer.style.transform = `translateX(-${(100 / 3.5) * currentIndex}%)`;
+			void sliderContainer.offsetWidth;
+			setTimeout(() => {
+				sliderContainer.style.transition = 'transform 0.5s ease';
+				currentIndex += 1;
+				sliderContainer.style.transform = `translateX(-${(100 / 3.5) * currentIndex}%)`;
+			}, 50);
+		} else {
+			sliderContainer.style.transition = 'transform 0.5s ease';
+			sliderContainer.style.transform = `translateX(-${(100 / 3.5) * currentIndex}%)`;
 		}
 	}
 
-	// Run when the component mounts
-	onMount(() => {
-		updateVisibleCount();
-		window.addEventListener('resize', updateVisibleCount);
+	// Drag support
+	let isDragging = false;
+	let startPos = 0;
+	let currentTranslate = 0;
+	let prevTranslate = 0;
+
+	function getPositionX(event) {
+		return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+	}
+
+	function touchStart(event) {
+		isDragging = true;
+		startPos = getPositionX(event);
+		clearInterval(interval);
+		sliderContainer.style.cursor = 'grabbing';
+		sliderContainer.style.transition = 'none';
+	}
+
+	function touchMove(event) {
+		if (!isDragging) return;
+		const currentPosition = getPositionX(event);
+		const moved = currentPosition - startPos;
+		currentTranslate = prevTranslate + moved;
+		sliderContainer.style.transform = `translateX(${currentTranslate}px)`;
+	}
+
+	function touchEnd() {
+		isDragging = false;
+		const movedBy = currentTranslate - prevTranslate;
+
+		if (movedBy < -100) {
+			nextSlide();
+		} else if (movedBy > 100 && currentIndex > 0) {
+			currentIndex -= 1;
+			sliderContainer.style.transition = 'transform 0.5s ease';
+			sliderContainer.style.transform = `translateX(-${(100 / 3.5) * currentIndex}%)`;
+		} else {
+			sliderContainer.style.transition = 'transform 0.5s ease';
+			sliderContainer.style.transform = `translateX(-${(100 / 3.5) * currentIndex}%)`;
+		}
+
+		prevTranslate = -((100 / 3.5) * currentIndex);
 		startAutoplay();
-
-		// Cleanup on destroy
-		return () => {
-			window.removeEventListener('resize', updateVisibleCount);
-			stopAutoplay();
-		};
-	});
-
-	// Ensure autoplay stops when destroyed
-	onDestroy(() => stopAutoplay());
+		sliderContainer.style.cursor = 'grab';
+	}
 </script>
 
-<div class="toc_container">
+<section class="toc_container">
 	<Wrapper>
 		<section>
 			<h1>Trust Own Customers</h1>
 			<p>Why Trust Own Customers?</p>
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-		<div class="slider-wrapper">
-			<!-- svelte-ignore a11y_click_events_have_key_events -->
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div
-				class="slider"
-				style="transform: translateX(-{(100 / visibleCount) * currentIndex}%); width: fit-content;"
-				on:click={nextSlide} 
-			>
-				{#each testimonials as t (t.name)}
-					<div
-						class="card"
-						style="flex: 0 0 calc((100% / {visibleCount}) - 20px); margin: 10px;"
-					>
-						<div class="top">
-							<img src="Google.svg" alt="Google" />
-							<span class="stars">
-								{#each Array(5) as _}
-									<img src="star.svg" alt="star" />
-								{/each}
-							</span>
-							<span style="margin-left:auto;font-size:12px;color:gray">{t.date}</span>
+			<div class="carousel-wrapper">
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<div
+					class="carousel-track"
+					bind:this={sliderContainer}
+					style="transform: translateX(0);"
+					on:mousedown={touchStart}
+					on:mousemove={touchMove}
+					on:mouseup={touchEnd}
+					on:mouseleave={touchEnd}
+					on:touchstart={touchStart}
+					on:touchmove={touchMove}
+					on:touchend={touchEnd}
+				>
+					{#each displayTestimonials as t (t.id + Math.random())}
+						<div class="slide">
+							<div class="card">
+								<div class="top">
+									<img src="Google.svg" alt="Google" />
+									<span class="stars">
+										<img src="star.svg" alt="star" />
+										<img src="star.svg" alt="star" />
+										<img src="star.svg" alt="star" />
+										<img src="star.svg" alt="star" />
+										<img src="star.svg" alt="star" />
+									</span>
+									<span style="margin-left:auto;font-size:12px;color:gray">{t.date}</span>
+								</div>
+								<p>{t.text}</p>
+								<h5>{t.name}</h5>
+							</div>
 						</div>
-						<p>{t.text}</p>
-						<h5>{t.name}</h5>
-					</div>
-				{/each}
+					{/each}
+				</div>
 			</div>
-		</div>
-	</section>
+		</section>
 	</Wrapper>
-</div>
+</section>
 
 <style>
-	.toc_container {
-		background-color: #f1f7ff;
-		text-align: center;
+.toc_container {
+	background-color: #f1f7ff;
+	text-align: center;
+}
+.toc_container section:first-of-type {
+	padding: clamp(2rem, 3.5vw, 3rem);
+}
+.toc_container h1 {
+	font-size: clamp(28px, 3.5vw, 36px);
+	color: var(--blue-color);
+	font-weight: 500;
+}
+.toc_container p {
+	font-size: clamp(16px, 2vw, 18px);
+}
 
-		section:first-of-type {
-			padding: clamp(2rem, 3.5vw, 3rem);
-
-			h1 {
-				font-size: clamp(28px, 3.5vw, 36px);
-				color: var(--blue-color);
-				font-weight: 500;
-			}
-
-			p {
-				font-size: clamp(16px, 2vw, 18px);
-			}
-		}
+@media only screen and (max-width: 767px) {
+	h1 {
+		font-size: var(--font-size-26) !important;
 	}
+	p {
+		font-size: var(--font-size-14);
+	}
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    .slide {
+        flex: 0 0 50% !important;
+    }
+}
+.carousel-wrapper {
+	width: 100%;
+	overflow: hidden;
+}
+.carousel-track {
+	display: flex;
+	transition: transform 0.5s ease;
+	cursor: grab;
+}
+.slide {
+	flex: 0 0 calc(100% / 3.5);
+	box-sizing: border-box;
+	padding: 0 10px;
+	margin-top: 2rem;
+}
+.card {
+	padding: 20px;
+	margin: 10px;
+	background: white;
+	border-radius: 16px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+	text-align: left;
+}
+.top {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+.top img {
+	width: 17px;
+	height: 17px;
+	margin-right: 2px;
+}
+.stars {
+	color: #fbc02d;
+}
+.card p {
+	font-size: var(--font-size-14) !important;
+	color: #111111;
+}
+.card h5 {
+	font-size: var(--font-size-16);
+	color: #111111;
+	margin-top: 1.2rem;
+}
+@media (max-width: 768px) {
+	.slide {
+		flex: 0 0 100%;
+	}
+}
 
-	@media only screen and (max-width: 767px) {
-		h1 {
-			font-size: var(--font-size-26) !important;
-		}
-		p {
-			font-size: var(--font-size-14);
-		}
-		.card {
-			flex: 0 0 calc(42% - 20px) !important;
-		}
-		.slider {
-			transform: none !important;
-		}
-	}
-	.slider-wrapper {
-		max-width: 1400px;
-		margin: auto;
-		overflow: hidden;
-		p {
-			font-size: var(--font-size-14) !important;
-			color: #111111;
-		}
-		h5 {
-			font-size: var(--font-size-16);
-			color: #111111;
-			margin-top: 1.2rem;
-		}
-	}
-
-	.slider {
-		display: flex;
-		transition: transform 0.5s ease;
-		margin-top: 10px;
-	}
-
-	.card {
-		padding: 20px;
-		margin: 10px;
-		background: white;
-		border-radius: 16px;
-		box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-		text-align: left;
-	}
-
-	.top {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		margin-bottom: 8px;
-		img {
-			width: 17px;
-			height: 17px;
-			margin-right: 2px;
-		}
-	}
-
-	.stars {
-		color: #fbc02d;
-	}
-
-	@media only screen and (min-width: 768px) and (max-width: 991px) {
-		.card {
-			flex: 0 0 calc(45% - 20px) !important;
-		}
-		.slider {
-			transform: none !important;
-		}
-	}
 </style>
