@@ -22,16 +22,18 @@ export default ({ env }) => {
     }
   }
 
+  const PORT = env.int("PORT", 1337);
+
   return {
     host: env("HOST", "0.0.0.0"),
     app: {
       keys: env.array("APP_KEYS"),
     },
-    port: env.int("PORT", 1337),
+    port: PORT,
 
     url: sslEnabled
       ? env("URL", "https://allcarservice.co.uk")
-      : env("URL", "http://localhost:1337"),
+      : env("http://localhost:" + PORT, "http://localhost:1337"),
 
     webhooks: {
       populateRelations: env.bool("WEBHOOKS_POPULATE_RELATIONS", false),
