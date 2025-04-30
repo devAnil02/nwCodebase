@@ -45,6 +45,8 @@
 					<Chevron size="18" fill="#000" />
 				</li>
 				<li class="font-lg"><a href="/about">About Unscammed</a></li>
+				<li class="font-lg"><a href="/blogs">Blogs</a></li>
+				<li class="font-lg"><a href="/gallery">Gallery</a></li>
 			</ul>
 		</nav>
 
