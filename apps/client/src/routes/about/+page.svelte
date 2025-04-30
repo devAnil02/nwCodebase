@@ -94,7 +94,7 @@
 
 <section class="about-us">
 	<!-- What tag should we use for breadcrumb navigation -->
-	<nav aria-label="breadcrumb" class="breadcrumb">
+	<!-- <nav aria-label="breadcrumb" class="breadcrumb">
 		<ol>
 			<li><a href="/">Home</a></li>
 			<li><img src="/arrow-down.svg" alt="Arrow" /></li>
@@ -103,10 +103,11 @@
 	</nav>
 	<div class="banner">
 		<h2>Verified, Trusted, Unscammed – Always.</h2>
-	</div>
+	</div> -->
 
 	<Wrapper>
-		<div class="about-content">
+		<div class="about-inner">
+			<div>
 			<h2>About Us</h2>
 			<p>
 				At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals
@@ -114,10 +115,10 @@
 				tactics to deceive people, leading to significant financial losses. Our mission is to
 				educate, prevent, and assist victims of online fraud.
 			</p>
-			<p>
-				At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals
-				and businesses from scams.
-			</p>
+			<h3>Verified, Trusted,<br> Unscammed – Always.</h3>
+			<img src="awards.svg" alt="awards">
+			</div>
+			<img src="aboutvector.png" alt="aboutvector">
 		</div>
 
 		<div class="our-mission bg-primary">
@@ -228,15 +229,44 @@
 		<section class="awards">
 			<h2 class="title">Awards & Recognitions</h2>
 			<h4>Our process will help you to get out</h4>
-			<img src="/awards.png" alt="awards" />
+			<!-- <img src="/awards.png" alt="awards" /> -->
 		</section>
 	</Wrapper>
 	<Faq />
 </section>
 
 <style>
+	.about-inner{
+		display: grid;
+		grid-template-columns: repeat(2,1fr);
+		align-items: center;
+		gap:20px;
+		padding:1.5rem 0 7rem;
+		div{
+			width: 84%;
+			padding-top: 11%;
+			h2{
+				color:var(--blue-color);
+				font-size: var(--font-size-40);
+				font-weight: 500;
+				margin-bottom:1.5rem;
+			}
+			h3{
+				font-size: var(--font-size-30);
+				margin-block: 1.5rem;
+		}
+		img{
+			margin:0;
+		}
+		}
+		
+		img{
+			margin-left: -13%;
+			/* width: 100%; */
+		}
+	}
 	.about-us {
-		.breadcrumb {
+		/* .breadcrumb {
 			background-color: var(--blue-color);
 			text-align: center;
 			padding: clamp(0.6rem, 3vw, 0.8rem);
@@ -279,7 +309,7 @@
 				padding: var(--padding-20);
 				max-width: 90%;
 			}
-		}
+		} */
 
 		.about-content {
 			padding-block: var(--padding-30);
@@ -409,21 +439,40 @@
 	.awards {
 		text-align: center;
 		padding-block: 3.81rem;
-		img {
+		h2{
+			color: var(--blue-color);
+		}
+		/* img {
 			margin: 3.88rem auto 0;
 			display: block;
 			width: 100%;
-		}
+		} */
 	}
 
 	@media only screen and (max-width: 767px) {
-		.banner {
+		/* .banner {
 			height: auto;
 			h2 {
 				font-size: 1.6rem !important;
 			}
 			
+		} */
+		.about-inner{
+		grid-template-columns: auto;
+		gap:20px;
+		padding-inline:20px;
+		div{
+			
+		img{
+			margin:0;
 		}
+		}
+		
+		img{
+			margin-left: 0;
+			width: 100%;
+		}
+	}
 
 		.our-mission {
 			.sections-container {
@@ -474,11 +523,11 @@
 		.images-illustration {
 			min-width: fit-content !important;
 		}
-		.awards {
+		/* .awards {
 			img {
 				width: 100%;
 			}
-		}
+		} */
 		.our-vision {
 			img {
 				width: 49%;
@@ -522,6 +571,23 @@
 	}
 
 	@media only screen and (min-width: 768px) and (max-width:1200px) {
+		.about-inner{
+		grid-template-columns: auto;
+		gap:20px;
+		padding-inline:20px;
+		div{
+			
+		img{
+			margin:0;
+		}
+		}
+		
+		img{
+			margin-left: 0;
+			width: 100%;
+		}
+	}
+
 		.what-inner {
 			grid-template-columns: auto;
 			padding: 0 20px;
@@ -569,6 +635,22 @@
 	}
 
 	@media only screen and (min-width:1200px) and (max-width:1500px){
+		.about-inner{
+		gap:10px;
+		padding-inline:20px;
+		div{
+			
+		img{
+			margin:0;
+		}
+		}
+		
+		img{
+			margin-left: 0;
+			width: 100%;
+		}
+	}
+
 		.what-inner {
 	        padding: 0 1rem;
 			.images-illustration {
