@@ -38,7 +38,7 @@
 					<li><a href="/resources">Resource</a></li>
 					<li><a href="/why">Why Unscammed</a></li>
 					<li><a href="/blogs">Blogs</a></li>
-				    <li><a href="/gallery">Gallery</a></li>
+				    <!-- <li><a href="/gallery">Gallery</a></li> -->
 				</ul>
 			</div>
 			<div class="footer-links">
