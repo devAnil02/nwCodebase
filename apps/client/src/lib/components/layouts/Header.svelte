@@ -40,13 +40,12 @@
 		<nav class="sidebar {isOpen ? 'open' : ''}">
 			<ul class="flex align-center justify-between">
 				<li class="font-lg"><a href="/">Home</a></li>
-				<li class="font-lg flex align-end" style="gap: 4px;">
+				<!-- <li class="font-lg flex align-end" style="gap: 4px;">
 					Resource
 					<Chevron size="18" fill="#000" />
-				</li>
+				</li> -->
 				<li class="font-lg"><a href="/about">About Unscammed</a></li>
 				<li class="font-lg"><a href="/blogs">Blogs</a></li>
-				<li class="font-lg"><a href="/gallery">Gallery</a></li>
 			</ul>
 		</nav>
 
