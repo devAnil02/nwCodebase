@@ -48,6 +48,49 @@
 			duration: '9 min read'
 		}
 	];
+
+	let categories = [
+		{
+			id: 1,
+			name: 'Finance',
+			slug: 'finance'
+		},
+		{
+			id: 2,
+			name: 'Technology',
+			slug: 'technology'
+		},
+		{
+			id: 3,
+			name: 'Health',
+			slug: 'health'
+		},
+		{
+			id: 4,
+			name: 'Education',
+			slug: 'education'
+		},
+		{
+			id: 5,
+			name: 'Entertainment',
+			slug: 'entertainment'
+		},
+		{
+			id: 6,
+			name: 'Travel',
+			slug: 'travel'
+		},
+		{
+			id: 7,
+			name: 'Lifestyle',
+			slug: 'lifestyle'
+		},
+		{
+			id: 8,
+			name: 'Politics',
+			slug: 'politics'
+		}
+	];
 </script>
 
 <Wrapper>
@@ -67,29 +110,15 @@
 	</section>
 	<!-- featured articles -->
 
-	<section class="posts">
-		<div class="post-listing">
+	<section class="featured_articles">
+		<div>
 			<h2>Featured Articles</h2>
-			<div class="grid-container">
+			<div class="articles">
 				{#each articles.slice(0, 2) as article}
-					<div class="article-card" key={article.id}>
+					<div class="article" key={article.id}>
 						<img src={article.image} alt={article.title} width="100%" />
 						<div class="article-content">
-							<h3><a href="">{article.title}</a></h3>
-							<p>{article.excerpt}</p>
-							<span>Published: {article.date} {article.duration} </span>
-						</div>
-					</div>
-				{/each}
-			</div>
-
-			<h2>Latest Articles</h2>
-			<div class="listing">
-				{#each articles as article (article.id)}
-					<div class="article-card" key={article.id}>
-						<img src={article.image} alt={article.title} width="100%" />
-						<div class="article-content">
-							<h3><a href="">{article.title}</a></h3>
+							<h3><a href={article.url}>{article.title}</a></h3>
 							<p>{article.excerpt}</p>
 							<span>Published: {article.date} {article.duration} </span>
 						</div>
@@ -97,10 +126,66 @@
 				{/each}
 			</div>
 		</div>
+		<div class="sidebar">
+			<section class="search-bar">
+				<input type="text" placeholder="Search articles" />
+				<img src="/images/search.svg" alt="Search Icon" />
+			</section>
 
-		<!-- sidebar -->
-		<div class="sidebar"></div>
+			<section class="filters">
+				<h4>Categories</h4>
+				<div class="chips">
+					{#each categories as category}
+						<a href="/blogs/category/{category.slug}" class="chip">{category.name}</a>
+					{/each}
+				</div>
+				<br />
+				<h4>Tags</h4>
+				<div class="chips">
+					{#each categories as category}
+						<a href="/blogs/category/{category.slug}" class="chip">{category.name}</a>
+					{/each}
+				</div>
+			</section>
+		</div>
 	</section>
+
+	<div class="latest_articles">
+		<section class="left_section">
+			<h2>Latest Articles</h2>
+			<div class="articles">
+				{#each articles as article (article.id)}
+					<div class="article" key={article.id}>
+						<div>
+							<img src={article.image} alt={article.title} />
+						</div>
+						<div class="article-content">
+							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
+							<p>{article.excerpt}</p>
+							<span>Published: {article.date} {article.duration} </span>
+						</div>
+					</div>
+				{/each}
+			</div>
+		</section>
+
+		<section class="right_section">
+			<h4>Popular Blogs</h4>
+			<div class="articles">
+				{#each articles as article (article.id)}
+					<div class="article" key={article.id}>
+						<div>
+							<img src={article.image} alt={article.title} />
+						</div>
+						<div class="article-content">
+							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
+							<small>{article.excerpt}</small>
+						</div>
+					</div>
+				{/each}
+			</div>
+		</section>
+	</div>
 </Wrapper>
 
 <style>
@@ -123,30 +208,18 @@
 			}
 		}
 	}
-	.post-listing {
-		width: 72%;
-	}
-	.posts {
-		padding-top: 3rem;
-		h2 {
-			color: var(--blue-color);
-			font-weight: normal;
-			margin-bottom: 1.5rem;
-		}
-		.grid-container {
-			display: grid;
-			grid-template-columns: repeat(2, 1fr);
-			gap: 1.6rem;
-			padding-bottom: 2rem;
-		}
-		.article-card {
+	.articles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 1rem;
+		.article {
+			overflow: hidden;
 			border: 1px solid #dadada;
 			border-radius: 4rem;
 			.article-content {
 				padding: 1rem 2rem;
 				h3 {
 					font-size: var(--font-size-22);
-					
 				}
 				p {
 					margin-block: 1rem;
@@ -157,23 +230,148 @@
 				}
 			}
 			&:hover a {
-    color: var(--blue-color);
-  }
+				color: var(--blue-color);
+			}
 		}
-		.listing {
-			.article-card {
-				display: grid;
-				grid-template-columns: repeat(2, 1fr);
-				margin-bottom: 1.5rem;
-				overflow: hidden;
-				img {
-					width: clamp(300px, 50vw, 448px);
-					height: clamp(150px, 25vw, 223px);
-					object-fit: cover;
+	}
+
+	.featured_articles {
+		display: grid;
+		grid-template-columns: 70% 30%;
+		gap: 1rem;
+
+		padding-top: 3rem;
+		h2 {
+			color: var(--blue-color);
+			font-weight: normal;
+			margin-bottom: 1.5rem;
+		}
+	}
+
+	.sidebar {
+		.search-bar {
+			margin-bottom: 1rem;
+			input {
+				background-color: #f9f9f9;
+				width: 100%;
+				font-size: var(--font-size-16);
+				padding: 0.8rem 1rem;
+				border: none;
+				outline: none;
+				border-radius: 4rem;
+				box-shadow: 0 0 0 1px #dadada;
+				transition: all 0.3s ease-in-out;
+				box-sizing: border-box;
+			}
+
+			/* Search svg icon */
+			img {
+				width: 24px;
+				height: 24px;
+				position: absolute;
+				right: 1rem;
+				top: 50%;
+				transform: translateY(-50%);
+			}
+			position: relative;
+		}
+
+		.filters {
+			border: 1px solid var(--border-color);
+			background-color: #dff3ff;
+			padding: clamp(0.8rem, 3vw, 1.5rem);
+
+			border-radius: 1.5rem;
+			h4 {
+				color: var(--blue-color);
+				font-weight: normal;
+				font-size: clamp(18px, 2vw, 26px);
+			}
+
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin-top: 1rem;
+
+				.chip {
+					background-color: var(--white-color);
+					padding: 0.8rem 1rem;
 					border-radius: 4rem;
+					border: 1px solid var(--blue-color);
+					color: var(--blue-color);
+					font-size: var(--font-size-14);
+					font-weight: 500;
+
+					box-shadow: 0 0 0 1px #dadada;
+					transition: all 0.3s ease-in-out;
+					box-sizing: border-box;
 				}
-				.article-content{
-					padding-inline: 0;
+			}
+		}
+	}
+
+	.latest_articles {
+		display: grid;
+		grid-template-columns: 70% 30%;
+		gap: 1rem;
+
+		margin-top: 2rem;
+
+		.left_section {
+			h2 {
+				color: var(--blue-color);
+				font-weight: normal;
+				font-size: clamp(1.5rem, 2vw, 2rem);
+
+				margin-bottom: 1rem;
+			}
+			.articles {
+				grid-template-columns: 1fr;
+				overflow: hidden;
+
+				.article {
+					display: flex;
+					border-radius: 2rem;
+					max-height: 200px;
+					img {
+						width: 100%;
+						object-fit: cover;
+					}
+				}
+			}
+		}
+
+		.right_section {
+			h4 {
+				color: var(--blue-color);
+				font-weight: normal;
+				font-size: clamp(18px, 2vw, 26px);
+
+				margin-bottom: 1rem;
+			}
+			.articles {
+				.article {
+					display: flex;
+					border-radius: 1rem;
+					width: 100%;
+					div {
+						width: 40%;
+						img {
+							height: 100%;
+							width: 100%;
+							object-fit: cover;
+						}
+					}
+
+					.article-content {
+						width: 60%;
+						padding: 1rem;
+
+						h3 {
+							font-size: 1.1rem;
+						}
+					}
 				}
 			}
 		}

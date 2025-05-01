@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
 
-
 	// Component props (could be added if needed)
 	export let freeFeatures = [
 		'Scam assessment & case evaluation',
@@ -35,39 +34,6 @@
 			</div>
 
 			<div class="pricing-container">
-				<!-- Free Plan Card -->
-				<div class="free-plan-card">
-					<h2 class="free-plan-title">Free Plan</h2>
-
-					<button class="select-button free-select-button">
-						Select Plan <svg
-							width="24"
-							height="24"
-							viewBox="0 0 24 24"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-							class="arrow"
-						>
-							<path
-								d="M4 12H20M20 12L14 6M20 12L14 18"
-								stroke="white"
-								stroke-width="3"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							/>
-						</svg>
-					</button>
-
-					<div class="features-list">
-						{#each freeFeatures as feature}
-							<div class="feature-item">
-								<img src="/pricetick.svg" alt="tick" />
-								<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
-							</div>
-						{/each}
-					</div>
-				</div>
-
 				<!-- Premium Plan Container -->
 				<div class="premium-container">
 					<!-- Premium Plan Card -->
@@ -111,6 +77,38 @@
 						<div class="best-plan-text">Best Plan</div>
 					</div>
 				</div>
+				<!-- Free Plan Card -->
+				<div class="free-plan-card">
+					<h2 class="free-plan-title">Free Plan</h2>
+
+					<button class="select-button free-select-button">
+						Select Plan <svg
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+							class="arrow"
+						>
+							<path
+								d="M4 12H20M20 12L14 6M20 12L14 18"
+								stroke="white"
+								stroke-width="3"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+
+					<div class="features-list">
+						{#each freeFeatures as feature}
+							<div class="feature-item">
+								<img src="/pricetick.svg" alt="tick" />
+								<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
+							</div>
+						{/each}
+					</div>
+				</div>
 			</div>
 		</div>
 	</Wrapper>
@@ -144,7 +142,7 @@
 		/* Free Plan Card */
 		.free-plan-card {
 			background-color: white;
-			border-radius: 24px 0 0 24px;
+			border-radius: 0 24px 24px 0;
 			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 			padding: 36px 36px 47px;
 			width: 40%;
@@ -280,8 +278,6 @@
 			align-items: flex-start;
 		}
 
-		
-
 		.feature-text {
 			margin-left: 12px;
 			font-weight: 300;
@@ -359,7 +355,7 @@
 			margin-bottom: 0.77rem !important;
 		}
 		.plans-container {
-			background-color: #E8F1FF !important;
+			background-color: #e8f1ff !important;
 			margin-bottom: 6rem;
 		}
 		.premium-container {
@@ -396,42 +392,39 @@
 				width: 49.5%;
 				margin: 0 auto !important;
 			}
-
-		} 
+		}
 		.pricing-container {
-					margin-block: 36px;
-				}
+			margin-block: 36px;
+		}
 	}
 
+	@media only screen and (min-width: 1180px) and (max-width: 1500px) {
+		.free-plan-card,
+		.premium-plan-card {
+			padding: 36px 20px 47px !important;
+		}
+	}
+	@media only screen and (min-width: 1400px) and (max-width: 1499px) {
+		.free-plan-card,
+		.premium-plan-card {
+			padding: 36px 20px 47px !important;
+		}
+	}
 
-	@media only screen and (min-width:1180px) and (max-width:1500px){
-	  
-	.free-plan-card,.premium-plan-card {
-    padding:36px 20px 47px !important;
-  }
-}
-@media only screen and (min-width:1400px) and (max-width:1499px){
-	
-	.free-plan-card,.premium-plan-card {
-    padding:36px 20px 47px !important;
-  }
-}
+	@media only screen and (min-width: 1300px) {
+		.men {
+			width: 100%;
+			margin-left: -70px;
+			margin-bottom: -39px;
+		}
+	}
+	@media only screen and (min-width: 1170px) and (max-width: 1300px) {
+		.men {
+			width: 95%;
+		}
+	}
 
-@media only screen and (min-width:1300px)
-{
-	.men {
-	width: 100%;
-	margin-left: -70px;
-	margin-bottom: -39px;
-}
-}
-@media only screen and (min-width:1170px) and (max-width:1300px)
-{
-	.men {
-	width: 95%;
-}
-}
-
-.plans-container {
-	background-color: #E8F1FF !important;}
+	.plans-container {
+		background-color: #e8f1ff !important;
+	}
 </style>
