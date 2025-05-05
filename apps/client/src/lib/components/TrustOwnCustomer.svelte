@@ -42,6 +42,12 @@
 			name: 'Emma',
 			date: '3 weeks ago',
 			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'
+		},
+		{
+			id: 7,
+			name: 'Emma',
+			date: '3 weeks ago',
+			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort.'
 		}
 	];
 </script>
