@@ -1,5 +1,7 @@
 <script>
 	import Wrapper from '$lib/components/Wrapper.svelte';
+	import FreeServices from '$lib/components/FreeServices.svelte';
+	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	// Sample article data
 	const articles = [
 		{
@@ -48,6 +50,15 @@
 			duration: '9 min read'
 		}
 	];
+	let currentPage = 1;
+	const perPage = 4;
+
+	$: totalPages = Math.ceil(articles.length / perPage);
+	$: paginatedArticles = articles.slice((currentPage - 1) * perPage, currentPage * perPage);
+
+	function goToPage(page) {
+		if (page >= 1 && page <= totalPages) currentPage = page;
+	}
 
 	let categories = [
 		{
@@ -118,7 +129,7 @@
 					<div class="article" key={article.id}>
 						<img src={article.image} alt={article.title} width="100%" />
 						<div class="article-content">
-							<h3><a href={article.url}>{article.title}</a></h3>
+							<h3><a href={`/blog/${article.slug}`}>{article.title}</a></h3>
 							<p>{article.excerpt}</p>
 							<span>Published: {article.date} {article.duration} </span>
 						</div>
@@ -128,7 +139,7 @@
 		</div>
 		<div class="sidebar">
 			<section class="search-bar">
-				<input type="text" placeholder="Search articles" />
+				<input type="text" placeholder="Search Blog" />
 				<img src="/images/search.svg" alt="Search Icon" />
 			</section>
 
@@ -139,7 +150,7 @@
 						<a href="/blogs/category/{category.slug}" class="chip">{category.name}</a>
 					{/each}
 				</div>
-				<br />
+				<br /><br />
 				<h4>Tags</h4>
 				<div class="chips">
 					{#each categories as category}
@@ -154,18 +165,38 @@
 		<section class="left_section">
 			<h2>Latest Articles</h2>
 			<div class="articles">
-				{#each articles as article (article.id)}
+				{#each paginatedArticles as article (article.id)}
 					<div class="article" key={article.id}>
-						<div>
+						<div class="latestimg">
 							<img src={article.image} alt={article.title} />
 						</div>
 						<div class="article-content">
 							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
 							<p>{article.excerpt}</p>
-							<span>Published: {article.date} {article.duration} </span>
+							<span>Published: {article.date} {article.duration}</span>
 						</div>
 					</div>
 				{/each}
+			</div>
+
+			<div class="pagination">
+				<!-- svelte-ignore a11y_consider_explicit_label -->
+				<button on:click={() => goToPage(currentPage - 1)} disabled={currentPage === 1}
+					><img src="paginationleft.svg" alt="left" /></button
+				>
+				<div>
+					{#each Array(totalPages) as _, i}
+						<button class:active={currentPage === i + 1} on:click={() => goToPage(i + 1)}>
+							{i + 1}
+						</button>
+					{/each}
+				</div>
+				<!-- svelte-ignore a11y_consider_explicit_label -->
+				<button
+					class="next"
+					on:click={() => goToPage(currentPage + 1)}
+					disabled={currentPage === totalPages}><img src="paginationleft.svg" alt="right" /></button
+				>
 			</div>
 		</section>
 
@@ -187,11 +218,12 @@
 		</section>
 	</div>
 </Wrapper>
+<FreeServices />
+<ScamTypes />
 
 <style>
 	.banner {
-		background-color: #f9f9f9;
-		padding: clamp(3rem, 3vw, 0rem);
+		padding: clamp(1rem, 5vw, 3rem) 0 0 0;
 		div {
 			display: grid;
 			grid-template-columns: repeat(2, 1fr);
@@ -215,7 +247,7 @@
 		.article {
 			overflow: hidden;
 			border: 1px solid #dadada;
-			border-radius: 4rem;
+			border-radius: 2.5rem;
 			.article-content {
 				padding: 1rem 2rem;
 				h3 {
@@ -237,8 +269,8 @@
 
 	.featured_articles {
 		display: grid;
-		grid-template-columns: 70% 30%;
-		gap: 1rem;
+		grid-template-columns: 1fr 33%;
+		gap: 1.7rem;
 
 		padding-top: 3rem;
 		h2 {
@@ -255,13 +287,16 @@
 				background-color: #f9f9f9;
 				width: 100%;
 				font-size: var(--font-size-16);
-				padding: 0.8rem 1rem;
-				border: none;
+				padding: 1rem 1.5rem;
+				border: 1px solid #e6e6e6;
 				outline: none;
 				border-radius: 4rem;
-				box-shadow: 0 0 0 1px #dadada;
+				/* box-shadow: 0 0 0 1px #dadada; */
 				transition: all 0.3s ease-in-out;
 				box-sizing: border-box;
+				&::placeholder {
+					color: #919191e0;
+				}
 			}
 
 			/* Search svg icon */
@@ -277,11 +312,11 @@
 		}
 
 		.filters {
-			border: 1px solid var(--border-color);
-			background-color: #dff3ff;
-			padding: clamp(0.8rem, 3vw, 1.5rem);
-
-			border-radius: 1.5rem;
+			border: 1px solid #e6e6e6;
+			background-color: #f3fbff;
+			height: 82%;
+			padding: clamp(0.8rem, 3vw, 1.8rem);
+			border-radius: 2.5rem;
 			h4 {
 				color: var(--blue-color);
 				font-weight: normal;
@@ -313,10 +348,10 @@
 
 	.latest_articles {
 		display: grid;
-		grid-template-columns: 70% 30%;
+		grid-template-columns: 1fr 33%;
 		gap: 1rem;
 
-		margin-top: 2rem;
+		margin-block: 2rem;
 
 		.left_section {
 			h2 {
@@ -331,23 +366,34 @@
 				overflow: hidden;
 
 				.article {
-					display: flex;
+					display: grid;
 					border-radius: 2rem;
-					max-height: 200px;
-					img {
-						width: 100%;
-						object-fit: cover;
+					/* max-height: 200px; */
+					grid-template-columns: 1fr 1fr;
+					.latestimg {
+						height: 280px;
+						overflow: hidden;
+						border-radius: 2rem;
+						img {
+							width: 100%;
+							object-fit: cover;
+							height: 100%;
+						}
 					}
 				}
 			}
 		}
 
 		.right_section {
+			border: 1px solid #e6e6e6;
+			border-radius: 2rem;
+			padding: 1.2rem 1rem;
+			height: fit-content;
 			h4 {
 				color: var(--blue-color);
 				font-weight: normal;
 				font-size: clamp(18px, 2vw, 26px);
-
+				padding-left: 1rem;
 				margin-bottom: 1rem;
 			}
 			.articles {
@@ -356,7 +402,9 @@
 					border-radius: 1rem;
 					width: 100%;
 					div {
-						width: 40%;
+						width: 50%;
+						border-radius: 1rem;
+						overflow: hidden;
 						img {
 							height: 100%;
 							width: 100%;
@@ -367,11 +415,130 @@
 					.article-content {
 						width: 60%;
 						padding: 1rem;
-
+						overflow: hidden;
 						h3 {
 							font-size: 1.1rem;
 						}
+						small {
+							display: -webkit-box;
+							-webkit-line-clamp: 3;
+							-webkit-box-orient: vertical;
+							overflow: hidden;
+							line-height: 2;
+						}
 					}
+				}
+			}
+		}
+	}
+
+	.pagination {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 3rem;
+		div {
+			display: flex;
+			gap: 1rem;
+			button {
+				transition: all 0.5s linear;
+				&:hover {
+					background-color: #0864e4;
+					color: #fff;
+				}
+			}
+		}
+		button {
+			width: 40px;
+			height: 40px;
+			border: 1px solid #1111111a;
+			background: transparent;
+			border-radius: 8px;
+			font-size: 1rem;
+			&.next {
+				transform: scaleX(-1);
+			}
+		}
+	}
+
+	@media only screen and (max-width: 1500px) {
+		.banner,
+		.featured_articles,
+		.latest_articles {
+			padding-inline: 1.7rem;
+		}
+	}
+
+	@media only screen and (max-width: 1100px) {
+		.articles {
+			grid-template-columns: 1fr !important;
+		}
+		.banner {
+			h4 {
+				font-size: var(--font-size-18) !important;
+			}
+		}
+		.chip {
+			font-size: var(--font-size-12) !important;
+		}
+		.articles {
+			h3 {
+				font-size: var(--font-size-18) !important;
+			}
+		}
+		.filters {
+			height: fit-content !important;
+			padding: 1rem !important;
+		}
+	}
+	@media only screen and (max-width: 1015px) {
+		.featured_articles {
+			.articles {
+				grid-template-columns: 1fr 1fr !important;
+			}
+		}
+		.latest_articles {
+			.left_section {
+				.article {
+					grid-template-columns: auto auto;
+					gap: 1rem;
+					.article-content {
+						padding-inline: 0 !important;
+					}
+				}
+			}
+		}
+	}
+	@media only screen and (max-width: 800px) {
+		.featured_articles,
+		.latest_articles {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media only screen and (max-width: 700px) {
+		.banner {
+			div {
+				grid-template-columns: auto;
+				img {
+					width: 70%;
+					margin: 0 auto;
+					display: block;
+				}
+			}
+		}
+	}
+	@media only screen and (max-width: 600px) {
+		.articles {
+			grid-template-columns: 1fr;
+			img {
+				height: 200px;
+				object-fit: cover;
+			}
+		}
+		.articles {
+			.article {
+				.article-content {
+					padding: 0.5rem 0.5rem 1rem;
 				}
 			}
 		}

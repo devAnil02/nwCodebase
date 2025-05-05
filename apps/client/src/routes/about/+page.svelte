@@ -108,17 +108,19 @@
 	<Wrapper>
 		<div class="about-inner">
 			<div>
-			<h2>About Us</h2>
-			<p>
-				At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals
-				and businesses from scams. In today’s digital world, cybercriminals use sophisticated
-				tactics to deceive people, leading to significant financial losses. Our mission is to
-				educate, prevent, and assist victims of online fraud.
-			</p>
-			<h3>Verified, Trusted,<br> Unscammed – Always.</h3>
-			<img src="awards.svg" alt="awards">
+				<h2>About Us</h2>
+				<p>
+					At UNSCAMMED, we are committed to fighting online financial fraud and protecting
+					individuals and businesses from scams. In today’s digital world, cybercriminals use
+					sophisticated tactics to deceive people, leading to significant financial losses. Our
+					mission is to educate, prevent, and assist victims of online fraud.
+				</p>
+				<h3>Verified, Trusted,<br /> Unscammed – Always.</h3>
 			</div>
-			<img src="aboutvector.png" alt="aboutvector">
+			<img src="aboutvector.png" alt="aboutvector" />
+		</div>
+		<div class="awardimg">
+			<img src="awards.svg" alt="awards" />
 		</div>
 
 		<div class="our-mission bg-primary">
@@ -236,33 +238,30 @@
 </section>
 
 <style>
-	.about-inner{
+	.about-inner {
 		display: grid;
-		grid-template-columns: repeat(2,1fr);
+		grid-template-columns: repeat(2, 1fr);
 		align-items: center;
-		gap:20px;
-		padding:1.5rem 0 7rem;
-		div{
+		gap: 20px;
+		padding: 1.5rem 0 4rem;
+		div {
 			width: 84%;
 			padding-top: 11%;
-			h2{
-				color:var(--blue-color);
+			h2 {
+				color: var(--blue-color);
 				font-size: var(--font-size-40);
 				font-weight: 500;
-				margin-bottom:1.5rem;
+				margin-bottom: 1.5rem;
 			}
-			h3{
+			h3 {
 				font-size: var(--font-size-30);
 				margin-block: 1.5rem;
+			}
 		}
-		img{
-			margin:0;
-		}
-		}
-		
-		img{
-			margin-left: -13%;
-			/* width: 100%; */
+
+		img {
+			/* margin-left: -13%; */
+			width: 100%;
 		}
 	}
 	.about-us {
@@ -439,7 +438,7 @@
 	.awards {
 		text-align: center;
 		padding-block: 3.81rem;
-		h2{
+		h2 {
 			color: var(--blue-color);
 		}
 		/* img {
@@ -448,7 +447,12 @@
 			width: 100%;
 		} */
 	}
-
+	.awardimg {
+		padding-block: 2rem;
+		img {
+			width: 100%;
+		}
+	}
 	@media only screen and (max-width: 767px) {
 		/* .banner {
 			height: auto;
@@ -457,22 +461,21 @@
 			}
 			
 		} */
-		.about-inner{
-		grid-template-columns: auto;
-		gap:20px;
-		padding-inline:20px;
-		div{
-			
-		img{
-			margin:0;
+		.about-inner {
+			grid-template-columns: auto;
+			gap: 20px;
+			padding-inline: 20px;
+			div {
+				img {
+					margin: 0;
+				}
+			}
+
+			img {
+				margin-left: 0;
+				width: 100%;
+			}
 		}
-		}
-		
-		img{
-			margin-left: 0;
-			width: 100%;
-		}
-	}
 
 		.our-mission {
 			.sections-container {
@@ -501,17 +504,15 @@
 		}
 		.message-left-1 {
 			top: 20% !important;
-    left: 17% !important;
-
-	}
+			left: 17% !important;
+		}
 		.message-left-2 {
 			top: 137px !important;
-            left: 23% !important;
-
+			left: 23% !important;
 		}
 		.message-right {
 			left: 235px !important;
-             top: 51px !important;
+			top: 51px !important;
 		}
 		.what-inner {
 			grid-template-columns: auto;
@@ -544,49 +545,48 @@
 		}
 	}
 
-	@media only screen and (min-width:500px) and (max-width:767px){
+	@media only screen and (min-width: 500px) and (max-width: 767px) {
 		.images-illustration {
 			text-align: center;
-			.men{
+			.men {
 				margin: 0;
 				width: 35%;
-				padding-top:0;
+				padding-top: 0;
 			}
 		}
 		.what-inner {
-        	padding-inline: 1rem;
-		    .blocks{
-			    grid-template-columns: auto auto;
+			padding-inline: 1rem;
+			.blocks {
+				grid-template-columns: auto auto;
 			}
 		}
-		.our-mission{
-			.sections-container{
-				gap:1rem !important;
+		.our-mission {
+			.sections-container {
+				gap: 1rem !important;
 			}
-			img{
+			img {
 				width: 30%;
-               padding-top: 0;
+				padding-top: 0;
 			}
 		}
 	}
 
-	@media only screen and (min-width: 768px) and (max-width:1200px) {
-		.about-inner{
-		grid-template-columns: auto;
-		gap:20px;
-		padding-inline:20px;
-		div{
-			
-		img{
-			margin:0;
+	@media only screen and (min-width: 768px) and (max-width: 1200px) {
+		.about-inner {
+			grid-template-columns: auto;
+			gap: 20px;
+			padding-inline: 20px;
+			div {
+				img {
+					margin: 0;
+				}
+			}
+
+			img {
+				margin-left: 0;
+				width: 100%;
+			}
 		}
-		}
-		
-		img{
-			margin-left: 0;
-			width: 100%;
-		}
-	}
 
 		.what-inner {
 			grid-template-columns: auto;
@@ -598,7 +598,7 @@
 				}
 				.message-right {
 					left: 52%;
-        top: -17px !important;
+					top: -17px !important;
 				}
 				.message-left-1 {
 					top: -9px;
@@ -606,7 +606,7 @@
 				}
 				.message-left-2 {
 					top: 73px;
-        left: 28.5%;
+					left: 28.5%;
 				}
 			}
 		}
@@ -617,131 +617,127 @@
 				}
 			}
 		}
-		.about-us{
-			.our-mission{
-				.sections-container{
-				    width: 95%;
-					section{
+		.about-us {
+			.our-mission {
+				.sections-container {
+					width: 95%;
+					section {
 						max-width: 100%;
 					}
 				}
 			}
 		}
 
-		.awards{
+		.awards {
 			padding-inline: 1rem;
 		}
-
 	}
 
-	@media only screen and (min-width:1200px) and (max-width:1500px){
-		.about-inner{
-		gap:10px;
-		padding-inline:20px;
-		div{
-			
-		img{
-			margin:0;
+	@media only screen and (min-width: 1200px) and (max-width: 1500px) {
+		.about-inner {
+			gap: 10px;
+			padding-inline: 20px;
+			div {
+				img {
+					margin: 0;
+				}
+			}
+
+			img {
+				margin-left: 0;
+				width: 100%;
+			}
 		}
-		}
-		
-		img{
-			margin-left: 0;
-			width: 100%;
-		}
-	}
 
 		.what-inner {
-	        padding: 0 1rem;
+			padding: 0 1rem;
 			.images-illustration {
-					text-align: center;
-					.men {
-						width: 55%;
-					}
-					.message-right {
-						top: -18px;
-					}
-					.message-left-1 {
-						top: -6px;
-						left: 1%;
-					}
-					.message-left-2 {
-						top: 105px;
-						left: 4%;
-					}
+				text-align: center;
+				.men {
+					width: 55%;
 				}
-				.blocks{
-					.inner{
-						padding:1rem;
-					}
+				.message-right {
+					top: -18px;
+				}
+				.message-left-1 {
+					top: -6px;
+					left: 1%;
+				}
+				.message-left-2 {
+					top: 105px;
+					left: 4%;
 				}
 			}
-			.awards{
-				padding-inline: 1rem;
+			.blocks {
+				.inner {
+					padding: 1rem;
+				}
 			}
-	    }
-
-		@media only screen and (max-width:450px) and (min-width:400px){
-			.message-right {
-							left: 252px !important;
-						}
 		}
-		@media only screen and (max-width: 500px) and (min-width:451px) {
-  .message-right {
-	left: 57% !important;
-    top: 52px !important;
-  }
-  .message-left-1{
-	top: 20% !important;
-    left: 19% !important;
-    }
-	.message-left-2{
-		top: 136px !important;
-		left: 23% !important;
-  }
-}
-@media only screen and (max-width: 600px) and (min-width:501px) {
-  .message-right {
-	left: 57% !important;
-    top: -28px !important;
-  }
-  .message-left-1{
-	top: -6% !important;
-    left: 19% !important;
-    }
-	.message-left-2{
-		top: 19% !important;
-		left: 23% !important;
-  }
-}
-@media only screen and (max-width: 767px) and (min-width:600px) {
-  .message-right {
-	left: 55% !important;
-    top: -28px !important;
-  }
-  .message-left-1{
-	top: -6% !important;
-    left: 24% !important;
-    }
-	.message-left-2{
-		top: 19% !important;
-		left: 28% !important;
-  }
-}
-@media only screen and (min-width:900px) and (max-width:1200px){
-	.message-right{
-        left: 54%  !important;
-        top: 0px !important;
-      }
-	  .message-left-1{
-        top: 31px !important;
-        left: 29% !important;
-      }
-	  .message-left-2 {
-        top: 115px !important;
-        left: 32.5% !important;
-      }
-}
+		.awards {
+			padding-inline: 1rem;
+		}
+	}
 
-
+	@media only screen and (max-width: 450px) and (min-width: 400px) {
+		.message-right {
+			left: 252px !important;
+		}
+	}
+	@media only screen and (max-width: 500px) and (min-width: 451px) {
+		.message-right {
+			left: 57% !important;
+			top: 52px !important;
+		}
+		.message-left-1 {
+			top: 20% !important;
+			left: 19% !important;
+		}
+		.message-left-2 {
+			top: 136px !important;
+			left: 23% !important;
+		}
+	}
+	@media only screen and (max-width: 600px) and (min-width: 501px) {
+		.message-right {
+			left: 57% !important;
+			top: -28px !important;
+		}
+		.message-left-1 {
+			top: -6% !important;
+			left: 19% !important;
+		}
+		.message-left-2 {
+			top: 19% !important;
+			left: 23% !important;
+		}
+	}
+	@media only screen and (max-width: 767px) and (min-width: 600px) {
+		.message-right {
+			left: 55% !important;
+			top: -28px !important;
+		}
+		.message-left-1 {
+			top: -6% !important;
+			left: 24% !important;
+		}
+		.message-left-2 {
+			top: 19% !important;
+			left: 28% !important;
+		}
+	}
+	@media only screen and (min-width: 900px) and (max-width: 1200px) {
+		.message-right {
+			left: 54% !important;
+			top: 0px !important;
+		}
+		.message-left-1 {
+			top: 31px !important;
+			left: 29% !important;
+		}
+		.message-left-2 {
+			top: 115px !important;
+			left: 32.5% !important;
+		}
+	}
 </style>
