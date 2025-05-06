@@ -1,5 +1,8 @@
 <script>
 	import Wrapper from '$lib/components/Wrapper.svelte';
+    import '$lib/styles/home.css';
+    import FreeServices from '$lib/components/FreeServices.svelte';
+	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	export let data;
 	export let articles = [];
 	console.log(articles);
@@ -249,7 +252,8 @@
 		</section>
 	</article>
 </Wrapper>
-
+<FreeServices />
+<ScamTypes />
 <style>
 	.top-content {
 		border-bottom: 1px solid #b3b3b3;
