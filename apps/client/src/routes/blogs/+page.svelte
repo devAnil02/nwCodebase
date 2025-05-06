@@ -11,7 +11,8 @@
 			excerpt:
 				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
 			image: 'blog1.png',
-			duration: '9 min read'
+			duration: '9 min read',
+			slug: 'romance-scam-warning'
 		},
 		{
 			id: 2,
@@ -20,7 +21,8 @@
 			excerpt:
 				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
 			image: 'blog2.png',
-			duration: '9 min read'
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-sammer'
 		},
 		{
 			id: 3,
@@ -29,7 +31,8 @@
 			excerpt:
 				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
 			image: 'blog2.png',
-			duration: '9 min read'
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-scammer'
 		},
 		{
 			id: 4,
@@ -38,7 +41,8 @@
 			excerpt:
 				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
 			image: 'blog2.png',
-			duration: '9 min read'
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-scammer'
 		},
 		{
 			id: 5,
@@ -47,9 +51,11 @@
 			excerpt:
 				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
 			image: 'blog2.png',
-			duration: '9 min read'
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-scammer'
 		}
 	];
+
 	let currentPage = 1;
 	const perPage = 4;
 
@@ -125,11 +131,11 @@
 		<div>
 			<h2>Featured Articles</h2>
 			<div class="articles">
-				{#each articles.slice(0, 2) as article}
+				{#each articles.slice(0, 2)  as article (article.id)}
 					<div class="article" key={article.id}>
 						<img src={article.image} alt={article.title} width="100%" />
 						<div class="article-content">
-							<h3><a href={`/blog/${article.slug}`}>{article.title}</a></h3>
+							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
 							<p>{article.excerpt}</p>
 							<span>Published: {article.date} {article.duration} </span>
 						</div>
