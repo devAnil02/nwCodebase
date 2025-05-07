@@ -1,11 +1,62 @@
 <script>
 	import Wrapper from '$lib/components/Wrapper.svelte';
-    import '$lib/styles/home.css';
-    import FreeServices from '$lib/components/FreeServices.svelte';
+	import '$lib/styles/home.css';
+	import FreeServices from '$lib/components/FreeServices.svelte';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
+	import BlogCard from '$lib/components/BlogCard.svelte';
 	export let data;
-	export let articles = [];
-	console.log(articles);
+	const articles = [
+		{
+			id: 1,
+			title: 'Romance Scam Warning',
+			date: '19 OCT 2022',
+			excerpt:
+				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
+			image: '/blog1.png',
+			duration: '9 min read',
+			slug: 'romance-scam-warning'
+		},
+		{
+			id: 2,
+			title: 'How We Scammed a Money Scammer',
+			date: '19 OCT 2022',
+			excerpt:
+				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
+			image: '/blog2.png',
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-sammer'
+		},
+		{
+			id: 3,
+			title: 'How We Scammed a Money Scammer',
+			date: '19 OCT 2022',
+			excerpt:
+				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
+			image: '/blog2.png',
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-scammer'
+		},
+		{
+			id: 4,
+			title: 'How We Scammed a Money Scammer',
+			date: '19 OCT 2022',
+			excerpt:
+				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
+			image: '/blog2.png',
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-scammer'
+		},
+		{
+			id: 5,
+			title: 'How We Scammed a Money Scammer',
+			date: '19 OCT 2022',
+			excerpt:
+				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
+			image: '/blog2.png',
+			duration: '9 min read',
+			slug: 'how-we-scammed-a-money-scammer'
+		}
+	];
 
 	let tags = [
 		{
@@ -64,7 +115,7 @@
 					</span>
 				</div>
 				<div class="article-img">
-					<img src={data.article.image} alt={data.article.title} width="100%" />
+					<img src={'/' + data.article.image} alt={data.article.title} width="100%" />
 				</div>
 				<div class="inner">
 					<h3>Caught in a Romance Scam: A Real Story and How to Stay Safe</h3>
@@ -76,12 +127,9 @@
 						recently got engaged.
 					</p>
 					<h6>
-						<b
-							>What happened to James could happen to anyone. His story is a wake-up call for all of
-							us.</b
-						>
+						What happened to James could happen to anyone. His story is a wake-up call for all of
+						us.
 					</h6>
-
 					<h4>The Story: A Scam That Started With Love and Ended in Fear</h4>
 					<p>
 						James lives in California and recently got engaged to his long-time girlfriend, Emily.
@@ -133,7 +181,7 @@
 				slightly different twist. The scammer used a fake friendship and manipulated a video call
 				situation to create damaging content for blackmail.
 			</p>
-			<img src="/scam.svg" alt="scam" />
+			<img src="/scam.svg" alt="scam" style="max-height: 450px;" />
 			<h4>How Do You Know If Someone Is Romance Scamming You?</h4>
 			<p>
 				It’s not always easy to spot a romance scam at first. That’s what makes them so effective.
@@ -238,15 +286,7 @@
 			<h2>Featured Articles</h2>
 			<div class="articles">
 				{#each articles as article (article.id)}
-					<div class="article">
-						<!-- Ensure correct use of properties -->
-						<img src={article.image} alt={article.title} />
-						<div class="article-content">
-							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
-							<p>{article.excerpt}</p>
-							<span>Published: {article.date} | {article.duration}</span>
-						</div>
-					</div>
+					<BlogCard {article} />
 				{/each}
 			</div>
 		</section>
@@ -254,6 +294,7 @@
 </Wrapper>
 <FreeServices />
 <ScamTypes />
+
 <style>
 	.top-content {
 		border-bottom: 1px solid #b3b3b3;
@@ -262,14 +303,24 @@
 		gap: 0 4rem;
 		padding: clamp(3rem, 5vw, 2rem) 0;
 		h1 {
-			font-size: var(--font-size-36);
+			font-size: clamp(1.8rem, 4vw, 2.25rem); /* Adjusted from var(--font-size-36) */
 			color: var(--blue-color);
 		}
 		h4 {
-			font-size: var(--font-size-36);
+			font-size: clamp(1.3rem, 3vw, 1.625rem); /* Adjusted from var(--font-size-26) */
+			font-weight: 500;
+		}
+		.left-content {
+			h4 {
+				padding-block: 0.5rem;
+			}
+			p {
+				font-weight: 350;
+				padding-block: 0.5rem;
+			}
 		}
 		p {
-			font-size: var(--font-size-16);
+			font-size: clamp(0.9rem, 2vw, 1rem); /* Adjusted from var(--font-size-16) */
 			width: clamp(88%, 2vw, 100%);
 		}
 		.chips {
@@ -280,18 +331,18 @@
 
 			.chip {
 				background-color: var(--white-color);
-				padding: 0.8rem 1rem;
+				padding: 0.6rem 0.8rem; /* Slightly reduced */
 				border-radius: 4rem;
 				border: 1px solid var(--blue-color);
 				color: var(--blue-color);
-				font-size: var(--font-size-14);
+				font-size: clamp(0.75rem, 2vw, 0.875rem); /* Adjusted from var(--font-size-14) */
 				font-weight: 500;
 				transition: all 0.3s ease-in-out;
 				box-sizing: border-box;
 			}
 		}
 		.share {
-			font-size: var(--font-size-16);
+			font-size: clamp(0.9rem, 2vw, 1rem); /* Adjusted from var(--font-size-16) */
 			display: flex;
 			align-items: center;
 			padding-top: 1rem;
@@ -302,25 +353,29 @@
 		}
 		.article-img {
 			margin-block: 1rem;
-			border-radius: 2rem;
+			border-radius: 1rem;
 			overflow: hidden;
+			object-fit: cover;
+			aspect-ratio: 16/9;
 		}
 		.inner {
 			h3 {
-				font-size: var(--font-size-36);
+				font-size: clamp(1.8rem, 4vw, 2.25rem); /* Adjusted from var(--font-size-36) */
 			}
 			h6 {
 				color: #333333;
-				font-size: var(--font-size-16);
+				font-size: clamp(0.9rem, 2vw, 1rem); /* Adjusted from var(--font-size-16) */
 				margin-top: 1rem;
 			}
 			h4 {
-				font-size: var(--font-size-26);
+				font-size: clamp(1.3rem, 3vw, 1.625rem); /* Adjusted from var(--font-size-26) */
 				margin: 1.3rem 0 0.6rem;
+				font-weight: 600;
 			}
 			p {
 				width: 100%;
 				color: #6d6e76;
+				font-size: clamp(0.9rem, 2vw, 1rem); /* Adjusted from var(--font-size-16) */
 			}
 		}
 	}
@@ -328,47 +383,49 @@
 		border-bottom: 1px solid #b3b3b3;
 		padding: 0 0 clamp(3rem, 5vw, 2rem);
 		h4 {
-			font-size: var(--font-size-26);
+			font-size: clamp(1.3rem, 3vw, 1.625rem); /* Adjusted from var(--font-size-26) */
 			margin: 1.3rem 0 0.6rem;
 		}
 		p {
 			width: 100%;
 			color: #6d6e76;
+			font-size: clamp(0.9rem, 2vw, 1rem); /* Added responsive sizing */
 		}
 		img {
 			margin: 0 auto;
 			display: block;
+			max-width: 100%;
+			height: auto;
 		}
-		ul {
+		ul, ol {
 			padding-left: 1rem;
 			li {
-				list-style: disc;
-				padding-left: 0;
 				color: #161722;
-				font-size: var(--font-size-16);
+				font-size: clamp(0.9rem, 2vw, 1rem); /* Adjusted from var(--font-size-16) */
 				margin-block: 0.8rem;
 			}
 		}
-		ol {
-			padding-left: 1rem;
-			li {
-				list-style: number;
-				padding-left: 0;
-				color: #161722;
-				font-size: var(--font-size-16);
-				margin-top: 0.8rem;
-			}
+		ul li {
+			list-style: disc;
+		}
+		ol li {
+			list-style: number;
 		}
 	}
 	.featured_articles {
 		padding: 1rem 0 2rem;
 		h2 {
 			color: var(--blue-color);
+			font-size: clamp(1.5rem, 3vw, 2rem); /* Added responsive sizing */
 		}
 	}
 	.sidebar {
+		border: 1px solid var(--border-color);
+		padding: 1rem;
+		border-radius: 0.5rem;
+		height: fit-content;
 		h5 {
-			font-size: var(--font-size-24);
+			font-size: clamp(1.1rem, 2.5vw, 1.5rem); /* Adjusted from var(--font-size-24) */
 			font-weight: 400;
 		}
 		ul {
@@ -376,6 +433,7 @@
 			li {
 				font-weight: 600;
 				margin-bottom: 0.5rem;
+				font-size: clamp(0.9rem, 2vw, 1rem); /* Added responsive sizing */
 				&:hover {
 					color: var(--blue-color);
 					list-style: disc;
@@ -383,21 +441,39 @@
 			}
 		}
 	}
+	.articles {
+		margin-block: 1rem;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+		gap: 1rem;
+	}
 
+	/* Responsive adjustments */
 	@media only screen and (max-width: 1500px) {
 		article {
 			padding-inline: 1rem;
-		}
-		.full-content {
-			img {
-				width: 100%;
-			}
 		}
 	}
 	@media only screen and (max-width: 991px) {
 		.top-content {
 			grid-template-columns: 1fr;
-			gap: 1rem;
+			gap: 2rem;
+		}
+		.sidebar {
+			order: -1; /* Move sidebar above content on mobile */
+			margin-bottom: 2rem;
+		}
+	}
+	@media only screen and (max-width: 600px) {
+		.chips {
+			gap: 0.3rem;
+			.chip {
+				padding: 0.4rem 0.6rem;
+			}
+		}
+		.share {
+			flex-wrap: wrap;
+			gap: 0.5rem;
 		}
 	}
 </style>

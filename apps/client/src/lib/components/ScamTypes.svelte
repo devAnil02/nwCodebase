@@ -1,5 +1,6 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
+	import '$lib/styles/home.css';
 </script>
 
 <section class="scam-types">
@@ -9,35 +10,35 @@
 
 		<div class="scam-grid">
 			<div class="scam-item">
-				<img src="scams/candlestick-chart.svg" alt="Binary Options" />
+				<img src="/scams/candlestick-chart.svg" alt="Binary Options" />
 				<p>Binary Options</p>
 			</div>
 			<div class="scam-item">
-				<img src="scams/virtual-currency.svg" alt="Digital Currency" />
+				<img src="/scams/virtual-currency.svg" alt="Digital Currency" />
 				<p>Digital Currency</p>
 			</div>
 			<div class="scam-item">
-				<img src="scams/change.svg" alt="Forex" />
+				<img src="/scams/change.svg" alt="Forex" />
 				<p>Forex</p>
 			</div>
 			<div class="scam-item">
-				<img src="scams/pass.svg" alt="Identity Theft" />
+				<img src="/scams/pass.svg" alt="Identity Theft" />
 				<p>Identity Theft</p>
 			</div>
 			<div class="scam-item">
-				<img src="scams/apartment.svg" alt="Property Scams" />
+				<img src="/scams/apartment.svg" alt="Property Scams" />
 				<p>Property Scams</p>
 			</div>
 			<div class="scam-item">
-				<img src="scams/phishing.svg" alt="Credit Card Phishing" />
+				<img src="/scams/phishing.svg" alt="Credit Card Phishing" />
 				<p>Credit card phishing</p>
 			</div>
 			<div class="scam-item">
-				<img src="scams/bear-market.svg" alt="Stock Trading" />
+				<img src="/scams/bear-market.svg" alt="Stock Trading" />
 				<p>Stock trading</p>
 			</div>
 			<div class="scam-item">
-				<img src="scams/ellipsis.svg" alt="Other Scams" />
+				<img src="/scams/ellipsis.svg" alt="Other Scams" />
 				<p>Other Scams</p>
 			</div>
 		</div>

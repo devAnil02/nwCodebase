@@ -23,7 +23,7 @@
 
 <header>
 	<div class="flex justify-between align-center wrapper">
-		<a href="/"><img src="logo.svg" alt="Unscammed" class="logo" /></a>
+		<a href="/"><img src="/logo.svg" alt="Unscammed" class="logo" /></a>
 
 		<!-- Toggle button -->
 		<!-- svelte-ignore a11y_click_events_have_key_events -->

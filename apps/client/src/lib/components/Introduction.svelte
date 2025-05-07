@@ -40,7 +40,7 @@
 	.girl-image {
 		position: absolute;
 		bottom: 0;
-		left: 0;
+		left: 5px;
 		z-index: 1;
 	}
 	.left,
@@ -121,7 +121,7 @@
 
 	@media only screen and (max-width: 767px) {
 		.introduction {
-			padding: 4.38rem 1.00rem 0;
+			padding: 4.38rem 1rem;
 			grid-template-columns: auto;
 		}
 		h5 {
@@ -161,7 +161,7 @@
 			font-size: var(--font-size-30);
 		}
 		.right {
-			padding: 2.56rem 0 .2rem 1.19rem;
+			padding: 2.56rem 0 0.2rem 1.19rem;
 		}
 		.right a {
 			font-size: var(--font-size-14);
@@ -193,122 +193,117 @@
 		}
 	}
 
+	@media only screen and (min-width: 1024px) and (max-width: 1400px) {
+		.elephantimg {
+			width: 50%;
+		}
+	}
+	@media only screen and (min-width: 768px) and (max-width: 1100px) {
+		.elephantimg {
+			width: 42%;
+		}
+		.girl-image {
+			bottom: 18px;
+			z-index: 1;
+			width: 88%;
+		}
+		h5 {
+			font-size: 30px;
+		}
+	}
 
-	@media only screen and (min-width:1024px) and (max-width:1400px){
-		.elephantimg{
-	width: 50%;
-}
-}
-@media only screen and (min-width:768px) and (max-width:1100px){
-	.elephantimg {
-    width: 42%;
-  }
-  .girl-image {
-	bottom: 18px;
-	z-index: 1;
-	width: 88%;
-}
-h5 {
-	font-size: 30px;
-}
-}
+	@media only screen and (max-width: 520px) {
+		.mobile-girl {
+			width: 50%;
+		}
+	}
 
+	@media only screen and (min-width: 700px) and (max-width: 900px) {
+		.mobile-girl {
+			display: none;
+		}
+		.girl-image {
+			display: block;
+			width: 90%;
+			top: 18px;
+		}
+		.introduction {
+			grid-template-columns: auto auto;
+			padding: 1.38rem 1rem 0;
+		}
+		.elephantimg img {
+			padding-top: 0;
+			margin-left: 18px;
+		}
+	}
 
-@media only screen and (max-width:520px){
-	.mobile-girl {
-    width: 50%;
-  }
-}
-
-@media only screen and (min-width:700px) and (max-width:900px){
-	.mobile-girl {
-    display: none;
+	@media only screen and (min-width: 1024px) and (max-width: 1300px) {
+		.left {
+			h5 {
+				font-size: var(--font-size-16) !important;
+				span {
+					font-size: var(--font-size-34);
+				}
+			}
+		}
+		.right {
+			h3 {
+				font-size: var(--font-size-34);
+			}
+		}
 	}
-	.girl-image {
-	display: block;
-	width: 90%;
-    top: 18px;
-}
-.introduction{
-	grid-template-columns: auto auto;
-	padding: 1.38rem 1.00rem 0;
-}
-	.elephantimg img{
-		padding-top: 0;
-		margin-left: 18px;
-	} 
-}
-
-
-@media only screen and (min-width:1024px) and (max-width:1300px){
-	.left{
-		h5{
-	font-size:var(--font-size-16) !important;
-	span{
-		font-size: var(--font-size-34);
+	@media only screen and (min-width: 768px) and (max-width: 900px) {
+		.left {
+			h5 {
+				font-size: 14px !important;
+				span {
+					font-size: var(--font-size-26) !important;
+				}
+			}
+			p {
+				font-size: var(--font-size-12);
+			}
+		}
+		.right {
+			padding: 0.81rem 0 0.94rem 0.81rem;
+			h3 {
+				font-size: var(--font-size-26);
+			}
+			a {
+				font-size: var(--font-size-14);
+				margin: 1.63rem 0 0.94rem;
+				width: 77%;
+			}
+			.elephantimg {
+				width: 39%;
+				margin-left: -28px;
+			}
+		}
+		.introduction {
+			padding: 1.38rem 1rem 0 4rem;
+		}
 	}
-}
-}
-.right{
-	h3{
-		font-size: var(--font-size-34);
+	@media only screen and (min-width: 901px) and (max-width: 1023px) {
+		.left {
+			h5 {
+				font-size: var(--font-size-16) !important;
+				span {
+					font-size: var(--font-size-30);
+				}
+			}
+		}
+		.right {
+			padding: 1rem 0 1rem 1rem;
+			h3 {
+				font-size: var(--font-size-34);
+			}
+		}
+		.girl-image {
+			bottom: 25px;
+			width: 92%;
+		}
+		.elephantimg {
+			width: 36%;
+		}
 	}
-}
-}
-@media only screen and (min-width:768px) and (max-width:900px){
-.left {
-		h5{
-	font-size: 14px !important;
-	span{
-		font-size: var(--font-size-26) !important;
-	}
-}
-	p{
-		font-size: var(--font-size-12);
-	}
-	
-}
-.right {
-	padding: 0.81rem 0 0.94rem 0.81rem;
-	h3{
-		font-size: var(--font-size-26);
-	}
-	a{
-	font-size: var(--font-size-14);
-	margin: 1.63rem 0 0.94rem;
-	width: 77%;
-}
-.elephantimg {
-	width: 39%;
-	margin-left: -28px;
-}
-}
-.introduction{
-	padding: 1.38rem 1.00rem 0 4rem;
-}
-}
-@media only screen and (min-width:901px) and (max-width:1023px){
-	.left{
-		h5{
-	font-size:var(--font-size-16) !important;
-	span{
-		font-size: var(--font-size-30);
-	}
-}
-}
-.right{
-	padding: 1rem 0 1rem 1rem ;
-	h3{
-		font-size: var(--font-size-34);
-	}
-}
-.girl-image{
-	bottom: 25px;
-	width: 92%;
-}
-.elephantimg{
-	width: 36%;
-}
-}
-
 </style>

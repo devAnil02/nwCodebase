@@ -337,7 +337,7 @@
 			padding-block: 4rem;
 			margin-bottom: 2rem;
 			margin-inline: 1rem;
-			border-radius: 60px;
+			border-radius: 4rem;
 
 			.sections-container {
 				width: 80%;
@@ -448,7 +448,7 @@
 		} */
 	}
 	.awardimg {
-		padding-block: 2rem;
+		padding: 2rem;
 		img {
 			width: 100%;
 		}
@@ -466,8 +466,15 @@
 			gap: 20px;
 			padding-inline: 20px;
 			div {
-				img {
-					margin: 0;
+				width: 100%;
+				h2 {
+					font-size: var(--font-size-30);
+				}
+				h3 {
+					font-size: var(--font-size-20);
+				}
+				p {
+					font-size: var(--font-size-14);
 				}
 			}
 
@@ -478,6 +485,7 @@
 		}
 
 		.our-mission {
+			border-radius: 2rem !important;
 			.sections-container {
 				grid-template-columns: 1fr !important;
 
@@ -519,6 +527,15 @@
 			gap: 1rem;
 			.blocks {
 				grid-template-columns: auto;
+				gap: 1rem;
+				h4{
+					font-size: var(--font-size-20) !important;
+					line-height: 1.5rem !important;
+					
+				}
+				p{
+					font-size: var(--font-size-14) !important;
+				}
 			}
 		}
 		.images-illustration {
@@ -545,7 +562,7 @@
 		}
 	}
 
-	@media only screen and (min-width: 500px) and (max-width: 767px) {
+	@media only screen and (min-width: 300px) and (max-width: 767px) {
 		.images-illustration {
 			text-align: center;
 			.men {
@@ -557,12 +574,20 @@
 		.what-inner {
 			padding-inline: 1rem;
 			.blocks {
-				grid-template-columns: auto auto;
+				grid-template-columns: auto;
 			}
 		}
 		.our-mission {
+			padding: 2rem 0 !important;
 			.sections-container {
 				gap: 1rem !important;
+				h4 {
+					font-size: var(--font-size-20) !important;
+				}
+
+				p {
+					font-size: 0.8rem !important;
+				}
 			}
 			img {
 				width: 30%;
@@ -577,14 +602,13 @@
 			gap: 20px;
 			padding-inline: 20px;
 			div {
-				img {
-					margin: 0;
-				}
+				width: 100%;
 			}
 
 			img {
 				margin-left: 0;
 				width: 100%;
+				max-height: 450px;
 			}
 		}
 
@@ -619,6 +643,7 @@
 		}
 		.about-us {
 			.our-mission {
+				border-radius: 3rem;
 				.sections-container {
 					width: 95%;
 					section {
@@ -669,6 +694,8 @@
 				}
 			}
 			.blocks {
+				gap: 2rem;
+				padding-inline: 1rem;
 				.inner {
 					padding: 1rem;
 				}

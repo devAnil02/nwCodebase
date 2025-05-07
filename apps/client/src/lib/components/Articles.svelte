@@ -395,10 +395,10 @@
 		.article-meta {
 			font-size: 0.5rem;
 		}
-		.nav-button{
+		.nav-button {
 			display: none;
 		}
-		.dot{
+		.dot {
 			width: 12px;
 			height: 12px;
 		}

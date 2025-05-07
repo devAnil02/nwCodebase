@@ -8,7 +8,7 @@
 <footer>
 	<Wrapper>
 		<section class="top">
-			<img src="logo.svg" alt="Unscammed" />
+			<img src="/logo.svg" alt="Unscammed" />
 
 			<small>
 				Unscammed is a platform that helps you to avoid scams and frauds. We provide you with the
@@ -24,9 +24,9 @@
 				<h4>Phone No.</h4>
 				<p>+1-800-UNSCAMMED</p>
 				<div class="social-icons">
-					<img src="fb.svg" alt="Facebook" />
-					<img src="insta.svg" alt="Instagram" />
-					<img src="tiktok.svg" alt="TikTok" />
+					<img src="/fb.svg" alt="Facebook" />
+					<img src="/insta.svg" alt="Instagram" />
+					<img src="/tiktok.svg" alt="TikTok" />
 				</div>
 			</section>
 
@@ -61,7 +61,7 @@
 		</div>
 	</Wrapper>
 	<button class="disclaimer_icon" on:click={openDisclaimer}>
-		<img src="disclaimer.svg" alt="Disclaimer Icon" />
+		<img src="/disclaimer.svg" alt="Disclaimer Icon" />
 	</button>
 
 	<small class="bottom-para">@2025 unscammed. All right reserved</small>

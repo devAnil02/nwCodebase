@@ -3,7 +3,7 @@
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	// Sample article data
-	const articles = [
+	 const articles = [
 		{
 			id: 1,
 			title: 'Romance Scam Warning',

@@ -400,6 +400,7 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
 export interface ApiSettingSetting extends Struct.SingleTypeSchema {
   collectionName: 'settings';
   info: {
+    description: '';
     displayName: 'Setting';
     pluralName: 'settings';
     singularName: 'setting';
@@ -412,6 +413,7 @@ export interface ApiSettingSetting extends Struct.SingleTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     google_analytics_id: Schema.Attribute.String;
+    header_js_snippet: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
