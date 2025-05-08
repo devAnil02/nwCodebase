@@ -162,6 +162,7 @@
 		}
 		.right {
 			padding: 2.56rem 0 0.2rem 1.19rem;
+			border-radius: 1.25rem;
 		}
 		.right a {
 			font-size: var(--font-size-14);
@@ -224,6 +225,7 @@
 		}
 		.girl-image {
 			display: block;
+
 			width: 90%;
 			top: 18px;
 		}

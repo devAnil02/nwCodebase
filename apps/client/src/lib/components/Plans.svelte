@@ -66,7 +66,8 @@
 								<div class="feature-item">
 									<img src="/whitetick.svg" alt="tick" />
 
-									<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
+									<span class="feature-text">{feature}</span>
+									<!-- <span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span> -->
 								</div>
 							{/each}
 						</div>
@@ -104,7 +105,8 @@
 						{#each freeFeatures as feature}
 							<div class="feature-item">
 								<img src="/pricetick.svg" alt="tick" />
-								<span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span>
+								<!-- <span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span> -->
+								<span class="feature-text">{feature}</span>
 							</div>
 						{/each}
 					</div>
@@ -136,7 +138,6 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			padding-bottom: 21px;
 		}
 
 		/* Free Plan Card */
@@ -302,7 +303,7 @@
 			font-size: var(--font-size-14);
 		}
 		.images-illustration {
-			min-width: 100%;
+			max-width: 80vw;
 		}
 		.plans {
 			flex-wrap: wrap;
@@ -325,7 +326,7 @@
 			overflow-x: scroll;
 			flex-wrap: nowrap;
 			background: #fff;
-			border-radius: 22px;
+			border-radius: 1rem;
 			margin-top: 2.68rem;
 			margin-bottom: -80px;
 			z-index: 2;
@@ -335,6 +336,40 @@
 				width: 70%;
 				box-shadow: none;
 			}
+			.premium-price,
+			.free-plan-title {
+				font-size: 1.5rem;
+				margin-bottom: 20px;
+			}
+			.premium-plan-card {
+				padding: 2rem 0.33rem 2rem 1.44rem;
+				width: 70%;
+				box-shadow: none;
+			}
+			.premium-container {
+				flex: 1;
+			}
+			.premium-plan-card {
+				padding: 2rem 0.33rem 2rem 1.44rem;
+				width: 70%;
+				border-radius: 1rem;
+				box-shadow: none;
+			}
+			.select-button,
+			.free-select-button {
+				padding: 0.5rem 0;
+				font-size: 0.9rem;
+			}
+			.feature-text {
+				font-size: 0.9rem;
+			}
+			.best-plan-sidebar {
+				display: none;
+			}
+		}
+		.men {
+			max-width: 80vw;
+			margin: auto;
 		}
 		h2 {
 			font-size: var(--font-size-40);
@@ -358,6 +393,13 @@
 			background-color: #e8f1ff !important;
 			margin-bottom: 6rem;
 		}
+		.pricing-container {
+			display: flex;
+			flex-direction: column;
+			.feature-text {
+				width: 100%;
+			}
+		}
 		.premium-container {
 			height: inherit;
 		}
@@ -374,16 +416,36 @@
 		}
 	}
 
-	@media only screen and (max-width: 500px) {
-		.men {
-			width: 205px;
-		}
-	}
+	
 	@media only screen and (min-width: 700px) and (max-width: 1180px) {
 		.plans {
 			flex-wrap: wrap;
 			.free-plan-card {
 				width: 40%;
+			}
+			.premium-price,
+			.free-plan-title {
+				font-size: 30px;
+			}
+			.premium-plan-card {
+				width: 60%;
+			}
+			.premium-container {
+				flex: 1;
+			}
+			.premium-plan-card {
+				padding: 36px 20px 47px;
+			}
+			.free-plan-card {
+				padding: 36px 20px 47px;
+			}
+			.select-button,
+			.free-select-button {
+				padding: 0.5rem 0;
+				font-size: 1rem;
+			}
+			.feature-text {
+				font-size: 0.9rem;
 			}
 		}
 		.images-illustration {
