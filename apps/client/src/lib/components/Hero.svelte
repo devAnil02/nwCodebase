@@ -363,10 +363,47 @@
 			font-size: 1.13rem;
 			margin-bottom: 0.8rem;
 		}
+		.count-container {
+			padding: 0.5rem 0;
+			div {
+				h3 {
+					font-size: 1.8rem;
+				}
+				span {
+					font-size: 0.95rem !important;
+				}
+				.count-card {
+					width: fit-content;
+				}
+			}
+		}
+	}
+	@media (max-width: 568px) {
+		.count-container {
+			padding: 0.5rem 0;
+			div {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 0.5rem;
+				h3 {
+					font-size: 1.5rem;
+				}
+				span {
+					font-size: 0.9rem !important;
+				}
+				.count-card {
+					display: flex;
+					flex-direction: column;
+					align-items: start;
+					width: 100%;
+					max-width: 100%;
+					min-width: 100%;
+				}
+			}
+		}
 	}
 
 	@media (max-width: 991px) {
-
 		.bubble-text {
 			font-size: 0.63rem;
 		}
@@ -472,37 +509,36 @@
 		}
 	}
 
-	@media (min-width: 992px)  and (max-width:1024px){
+	@media (min-width: 992px) and (max-width: 1024px) {
 		.ai {
-	top: 26%;
-	right: -34%;
-}
-.federal {
-	top: 40.5%;
-	right: 70%;
-	width: 212px;
-	text-align: left;
-}
-.police{
-	bottom: 27%;
-	right: -24%;
-}
-}
+			top: 26%;
+			right: -34%;
+		}
+		.federal {
+			top: 40.5%;
+			right: 70%;
+			width: 212px;
+			text-align: left;
+		}
+		.police {
+			bottom: 27%;
+			right: -24%;
+		}
+	}
 
-
-@media only screen and (min-width:1025px) and (max-width:1300px){
-	.hero-heading{
-	font-size: 2.63rem;
-	margin-bottom: 1rem;
-}
-.hero-subheading{
-	font-size: 1.5rem;
-}
-.hero-image{
-	max-height: 506px;
-}
-.bubble-text{
-	font-size: var(--font-size-14);
-}
-}
+	@media only screen and (min-width: 1025px) and (max-width: 1300px) {
+		.hero-heading {
+			font-size: 2.63rem;
+			margin-bottom: 1rem;
+		}
+		.hero-subheading {
+			font-size: 1.5rem;
+		}
+		.hero-image {
+			max-height: 506px;
+		}
+		.bubble-text {
+			font-size: var(--font-size-14);
+		}
+	}
 </style>

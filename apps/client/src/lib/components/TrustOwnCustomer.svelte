@@ -160,6 +160,7 @@
 
 		.carousel-track {
 			column-count: 1;
+			padding: 0;
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1024px) {
