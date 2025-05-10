@@ -6,5 +6,8 @@ export default defineConfig({
 	plugins: [sveltekit()],
 	server: {
 		port: parseInt(process.env.VITE_PORT || '3000')
+	},
+	preview: {
+		allowedHosts: ['staging.unscammed.com']
 	}
 });
