@@ -33,7 +33,7 @@ export default ({ env }) => {
 
     url: sslEnabled
       ? env("URL", "https://allcarservice.co.uk")
-      : env("http://localhost:" + PORT, "http://localhost:1337"),
+      : "http://localhost:" + PORT,
 
     webhooks: {
       populateRelations: env.bool("WEBHOOKS_POPULATE_RELATIONS", false),
