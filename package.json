@@ -4,7 +4,11 @@
   "license": "MIT",
   "scripts": {
     "client": "npx nx dev client",
-    "backend": "npx nx develop backend"
+    "client:build": "npx nx build client",
+    "client:start": "npx nx preview client",
+    "backend": "npx nx develop backend",
+    "backend:build": "npx nx start backend",
+    "backend:start": "npx nx start backend"
   },
   "private": true,
   "dependencies": {},
