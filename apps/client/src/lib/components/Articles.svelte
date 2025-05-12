@@ -604,6 +604,7 @@
 		</svg>
 	  </button>
   
+	  <!-- svelte-ignore a11y_no_static_element_interactions -->
 	  <div 
 		class="slider-track"
 		style={`transform: translateX(-${currentIndex * (100 / slidesPerView)}%)`}
@@ -811,6 +812,7 @@
 	  .article-card {
 		padding: 0 0.5rem;
 	  }
+	 
 	}
   
 	@media only screen and (max-width: 767px) {
@@ -833,19 +835,24 @@
 	  }
 	  .article-content {
 		padding: 0 0.5rem;
+		p{
+			color: #858585 !important;
+			font-size: var(--font-size-12);
+			font-weight: 400;
+		}
 	  }
 	  .article-tag {
-		padding: 0.2rem 0.5rem;
-		font-size: 0.55rem;
-	  }
-	  .article-content h3 {
+		padding: 0.625rem 2.125rem 0.625rem 1.188rem;
 		font-size: 1rem;
 	  }
-	  .article-image img {
-		height: 120px;
+	  .article-content h3 {
+		font-size: var(--font-size-18);
+		color: #121212;
 	  }
 	  .article-meta {
-		font-size: 0.5rem;
+		font-size: var(--font-size-12);
+		padding-bottom: 0.375rem;
+		border-bottom: 1px solid #85858580;
 	  }
 	  .nav-button {
 		display: none;
@@ -854,6 +861,15 @@
 		width: 12px;
 		height: 12px;
 	  }
+	  .article-image{
+			height: 200px;
+			border-radius: 0;
+			img{
+				width:100%;
+				height:100%;
+				object-fit: cover;
+			}
+		}
 	}
   </style>
   
