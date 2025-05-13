@@ -64,7 +64,7 @@
 						<div class="features-list">
 							{#each premiumFeatures as feature}
 								<div class="feature-item">
-									<img src="/whitetick.svg" alt="tick" />
+									<img src="/tickwhite.svg" alt="tick" />
 
 									<span class="feature-text">{feature}</span>
 									<!-- <span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span> -->
@@ -104,7 +104,7 @@
 					<div class="features-list">
 						{#each freeFeatures as feature}
 							<div class="feature-item">
-								<img src="/pricetick.svg" alt="tick" />
+								<img src="/bluetick.svg" alt="tick" />
 								<!-- <span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span> -->
 								<span class="feature-text">{feature}</span>
 							</div>
@@ -276,7 +276,7 @@
 
 		.feature-item {
 			display: flex;
-			align-items: flex-start;
+			align-items:baseline;
 		}
 
 		.feature-text {
@@ -403,6 +403,8 @@
 		.premium-container {
 			height: inherit;
 		}
+
+		
 	}
 
 	@media only screen and (min-width: 991px) and (max-width: 1100px) {
