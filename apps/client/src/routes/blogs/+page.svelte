@@ -132,14 +132,14 @@
 			<h2>Featured Articles</h2>
 			<div class="articles">
 				{#each articles.slice(0, 2)  as article (article.id)}
-					<div class="article" key={article.id}>
+					<a href={`/blogs/${article.slug}`} class="article" key={article.id}>
 						<img src={article.image} alt={article.title} width="100%" />
 						<div class="article-content">
-							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
+							<h3>{article.title}</h3>
 							<p>{article.excerpt}</p>
 							<span>Published: {article.date} {article.duration} </span>
 						</div>
-					</div>
+					</a>
 				{/each}
 			</div>
 		</div>
