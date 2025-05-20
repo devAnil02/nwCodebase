@@ -63,14 +63,15 @@
 							<img src="down-arrow.svg" alt="Close" />
 						{/if}
 					</button>
-
+                   <div>
 					{#if faq.open}
-						<small
-							in:fly={{ y: -20, duration: 200 }}
-							out:fly={{ y: 20, duration: 200 }}
-							class="faq-answer show">{faq.answer}</small
-						>
-					{/if}
+					<small
+						
+						class="faq-answer show">{faq.answer}</small
+					>
+				{/if}
+				   </div>
+					
 				</div>
 			{/each}
 		</section>

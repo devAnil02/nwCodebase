@@ -35,8 +35,8 @@
 				<h4>Company</h4>
 				<ul>
 					<li><a href="/">Home</a></li>
-					<li><a href="/resources">Resource</a></li>
-					<li><a href="/why">Why Unscammed</a></li>
+					<!-- <li><a href="/resources">Resource</a></li>
+					<li><a href="/why">Why Unscammed</a></li> -->
 					<li><a href="/blogs">Blogs</a></li>
 				    <!-- <li><a href="/gallery">Gallery</a></li> -->
 				</ul>
@@ -45,7 +45,7 @@
 				<h4>Terms & Conditions</h4>
 				<ul>
 					<li><a href="/terms">Terms of Use</a></li>
-					<li><a href="/member">Membership Terms</a></li>
+					<!-- <li><a href="/member">Membership Terms</a></li> -->
 					<li><a href="/privacy">Privacy Policy</a></li>
 				</ul>
 			</div>
