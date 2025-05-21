@@ -395,6 +395,23 @@
 		} */
 	}
 	@media (max-width: 568px) {
+		.btn-lg {
+    font-size: 1rem !important;
+    padding: 0.8rem 1.6rem !important;
+  }
+  .badge-title, .badge-rating {
+    font-size: .9rem !important;
+  }
+  .trust-badge {
+    padding: .5rem .6rem !important;
+  }
+  .bubble-text{
+    font-size: .7rem;
+  }
+  .badge-icon{
+  width: 34px !important;
+  height: 31px !important;
+  }
 		/* .count-container {
 			padding: 0.5rem 0;
 			div {
@@ -569,4 +586,5 @@
 			font-size: var(--font-size-14);
 		}
 	}
+	
 </style>
