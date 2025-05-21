@@ -10,10 +10,13 @@
 	import Hero from '$lib/components/Hero.svelte';
 	import Articles from '$lib/components/Articles.svelte';
 	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
+	import Counter from '$lib/components/Counter.svelte';
 </script>
 
 <!-- Hero -->
 <Hero />
+<!-- counter -->
+ <Counter/>
 <!-- Introduction -->
 <Introduction />
 <!-- Plans -->

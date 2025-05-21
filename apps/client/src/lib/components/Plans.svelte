@@ -22,6 +22,7 @@
 </script>
 
 <div class="plans-container">
+	<img src="plans-bg.svg" class="plans-bg" alt="plans">
 	<Wrapper>
 		<h1 class="title center">Our Plans</h1>
 		<h4 class="para center font-weight-normal">Our progress will help you to get out</h4>
@@ -120,7 +121,7 @@
 	.plans {
 		display: flex;
 		justify-content: center;
-		align-items: end;
+		align-items: center;
 		padding-bottom: 15px;
 		/* h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
@@ -131,13 +132,14 @@
 		} */
 		.images-illustration {
 			position: relative;
-			min-width: clamp(520px, 5vw, 540px);
+			min-width: clamp(477px, 5vw, 480px);
 		}
 
 		.pricing-container {
 			display: flex;
 			justify-content: center;
 			align-items: center;
+			
 		}
 
 		/* Free Plan Card */
@@ -146,7 +148,7 @@
 			border-radius: 0 24px 24px 0;
 			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 			padding: 36px 36px 47px;
-			width: 40%;
+			width: 35%;
 			display: flex;
 			flex-direction: column;
 		}
@@ -169,7 +171,7 @@
 			color: white;
 			border-top-left-radius: 24px;
 			border-bottom-left-radius: 24px;
-			padding: 36px 36px 47px;
+			padding: 65px 36px 58px;
 			flex: 1;
 		}
 
@@ -392,6 +394,7 @@
 		.plans-container {
 			background-color: #e8f1ff !important;
 			margin-bottom: 6rem;
+			position: relative;
 		}
 		.pricing-container {
 			display: flex;
@@ -478,8 +481,8 @@
 	@media only screen and (min-width: 1300px) {
 		.men {
 			width: 100%;
-			margin-left: -70px;
-			margin-bottom: -39px;
+			margin-left: 0px;
+			margin-bottom: 0px;
 		}
 	}
 	@media only screen and (min-width: 1170px) and (max-width: 1300px) {
@@ -490,5 +493,10 @@
 
 	.plans-container {
 		background-color: #e8f1ff !important;
+		position:relative;
 	}
+	.plans-bg {
+				position: absolute;
+				z-index: -1;
+			}
 </style>
