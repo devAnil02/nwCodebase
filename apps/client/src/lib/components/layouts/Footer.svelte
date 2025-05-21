@@ -74,6 +74,7 @@
 </footer>
 
 <style>
+
 	.disclaimer_icon {
 		position: sticky;
 		left: 2%;
@@ -97,7 +98,10 @@
 		display: none;
 		padding: clamp(var(--padding-10), 3vw, var(--padding-15));
 	}
-
+	.social-icons {
+		display: flex;
+		gap: 1rem;
+	}
 	@media only screen and (max-width: 767px) {
 		.disclaimer_icon {
 			display: none;

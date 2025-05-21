@@ -65,9 +65,9 @@
 		<!-- Sidebar with proper ID for aria-controls -->
 		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}" aria-hidden={!isOpen}>
 			<ul class="flex align-center justify-between">
-				<li class="font-lg"><a href="/" on:click={toggleMenu}>Home</a></li>
+				<li class="font-lg"><a href="/" on:click={toggleMenu}>Home</a></li>				
+				<li class="font-lg"><a href="/safety" on:click={toggleMenu}>Online Safety<img src="arrownav.svg" alt="arrow"> </a></li>
 				<li class="font-lg"><a href="/about" on:click={toggleMenu}>About Unscammed</a></li>
-				<li class="font-lg"><a href="/blogs" on:click={toggleMenu}>Blogs</a></li>
 			</ul>
 		</nav>
 
@@ -112,16 +112,21 @@
 		list-style: none;
 		padding: 0;
 		display: flex;
-		gap: 20px;
+		gap: 40px;
 	}
 
 	.sidebar ul li {
-		font-size: 18px;
+		font-size: 16px;
+		
 	}
 
 	.sidebar ul li a {
-		color: black;
-		text-decoration: none;
+		color: #060606;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
 	}
 
 	.overlay {
@@ -141,6 +146,9 @@
 
 	.contact-link {
 		gap: 5px;
+		span{
+			font-weight: 600 !important;
+		}
 	}
 
 	@media (max-width: 1024px) {

@@ -673,7 +673,7 @@
 	}
   
 	.articles-header p {
-	  color: #333;
+	  color: #858585;
 	  font-size: 1.2rem;
 	}
   
@@ -700,7 +700,7 @@
 	.article-image {
 	  position: relative;
 	  overflow: hidden;
-	  border-radius: 8px;
+	  /* border-radius: 8px; */
 	  margin-bottom: 1rem;
 	}
   
@@ -722,27 +722,27 @@
 	  left: 0;
 	  background-color: #1a73e8;
 	  color: white;
-	  padding: 0.5rem 1rem;
-	  font-size: 0.75rem;
-	  font-weight: bold;
+	  padding: 0.5rem 1.2rem;
+	  font-size: var(--font-size-14);
+	  font-weight: 500;
 	}
   
 	.article-content h3 {
 	  font-size: 1.25rem;
 	  margin: 0 0 0.5rem;
-	  color: #333;
+	  color: #000;
 	  line-height: 1.4;
 	}
   
 	.article-meta {
 	  font-size: 0.8rem;
-	  color: #666;
+	  color: #858585;
 	  margin-bottom: 0.75rem;
 	}
   
 	.article-content p {
-	  font-size: 0.9rem;
-	  color: #666;
+	  font-size: 1rem;
+	  color: #858585;
 	  line-height: 1.6;
 	  margin: 0;
 	}
