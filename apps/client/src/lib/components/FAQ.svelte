@@ -82,6 +82,14 @@
 		.btn {
     margin-top: 2rem;
   }
+
+  @media only screen and (min-width:1200px){
+	.faq-subheader {
+		font-size: var(--font-size-30);
+	}	
+	.btn {
+		padding: var(--padding-15) var(--padding-40);}
+  }
 	@media only screen and (max-width: 767px) {
 		section {
 			h1 {
@@ -92,6 +100,7 @@
 			p.faq-subheader {
 				font-weight: 500;
 				margin-block: 0.4rem;
+
 			}
 			button {
 				font-size: var(--font-size-18);

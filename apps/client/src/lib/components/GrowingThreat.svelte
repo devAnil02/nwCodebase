@@ -10,9 +10,10 @@
 				<div class="left">
 					<h3>The Growing Threat of Online Scams</h3>
 					<h5>Don’t wait Until You get Scammed. Get Protected now.</h5>
-					<div class="scam-btn">
-						<button class="btn">Get Protected Now</button>
-					</div>
+					<span class="phishing">
+                       <h5>Phishing emails sent today:</h5>
+					   <h4 class="counter-digit">1,402,466,784</h4>
+					</span>
 				</div>
 
 				<div class="right">
@@ -29,12 +30,15 @@
 							</p>
 						</div>
 					</div>
-					<div class="inner">
+					<!-- <div class="inner">
 						<h2>20 millions</h2>
 						<p>People scammed last 3 years</p>
-					</div>
+					</div> -->
 				</div>
 			</div>
+		</div>
+		<div class="scam-btn">
+			<button class="btn">Get Protected Now</button>
 		</div>
 	</Wrapper>
 </section>
@@ -112,7 +116,6 @@
 		font-size: 24px;
 		font-weight: 600;
 		padding: 13px 40px;
-		margin-top: 87px;
 	}
 	.end {
 		width: 23.063rem;
@@ -135,8 +138,36 @@
 			}
 		}
 	}
-
+.scam-btn {
+	text-align: center;
+}
+.phishing {
+  box-shadow: 0px 0px 23.8px 0px #0864E41C;
+  background: #fff;
+  display: inline-block;
+  border-radius: 10px;
+  padding: 13px 36px;
+  margin-top: .8rem;
+  h5{
+	font-size: var(--font-size-20);
+	font-weight: 700;
+	color: #111111;
+	margin-bottom: .5rem;
+  }
+  .counter-digit {
+	background: linear-gradient(90deg, #0864E4 0%, #C230CF 100%);
+	padding: 3px 34px;
+	border-radius: 24px;
+	color: #fff;
+	font-size: 30px;
+	margin:0 auto;
+	width: fit-content;
+}
+}
 	@media only screen and (max-width: 767px) {
+		.counter-digit {
+			font-size: 18px !important;
+		}
 		.growing {
 			background-color: transparent;
 			padding: 0 1rem 0;
@@ -220,6 +251,9 @@
 	}
 
 	@media only screen and (min-width:768px) and (max-width:1200px){
+		.counter-digit {
+	font-size: 22px !important;
+}
 		.content {
 			gap: 3%;
 			.left{
