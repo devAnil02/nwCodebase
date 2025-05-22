@@ -395,6 +395,16 @@
 		} */
 	}
 	@media (max-width: 568px) {
+		.ai{
+	left: -53% !important;
+}
+.message-bubble img {
+  width: 19px;
+}
+.message-bubble.federal {
+    right: auto !important;
+    width: 57% !important;
+  }
 		.btn-lg {
     font-size: 1rem !important;
     padding: 0.8rem 1.6rem !important;
@@ -438,7 +448,7 @@
 
 	@media (max-width: 991px) {
 		.bubble-text {
-			font-size: 0.63rem;
+			font-size: 0.89rem;
 		}
 		.bubble-icon {
 			width: 21px;
@@ -505,7 +515,7 @@
 		.federal {
 			top: 43.5%;
 			right: 73%;
-			width: 43% !important;
+			width: 59% !important;
 			.bubble-text {
 				width: 76%;
 			}
@@ -516,7 +526,7 @@
 			gap: 0.69rem;
 		}
 		.ai {
-			top: 28%;
+			top: 28% !important;
 			right: -31%;
 		}
 		/* .count-card span {
