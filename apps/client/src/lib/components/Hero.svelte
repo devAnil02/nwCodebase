@@ -447,6 +447,8 @@
 	}
 
 	@media (max-width: 991px) {
+		.hero-container {
+  min-height: fit-content;}
 		.bubble-text {
 			font-size: 0.89rem;
 		}
