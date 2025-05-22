@@ -604,10 +604,11 @@
 		</svg>
 	  </button>
   
-	  <div 
+	<div 
 		class="slider-track"
 		style={`transform: translateX(-${currentIndex * (100 / slidesPerView)}%)`}
 		on:mouseenter={stopAutoPlay}
+		aria-hidden="true"
 	  >
 		{#each articles as article}
 		  <div
