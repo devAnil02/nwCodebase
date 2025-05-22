@@ -3,5 +3,11 @@ import { defineConfig } from 'vite';
 import path from 'node:path';
 
 export default defineConfig({
-	plugins: [sveltekit()]
+	plugins: [sveltekit()],
+	server: {
+		port: parseInt(process.env.VITE_PORT || '3000')
+	},
+	preview: {
+		allowedHosts: ['staging.unscammed.com']
+	}
 });

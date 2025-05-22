@@ -56,21 +56,24 @@
 
 		<div class="hero-image-container">
 			<img src="/images/hero.png" alt="Person using phone" class="hero-image" />
+			<div class="message-bubble ai">
+					<img src="document.svg" alt="Federal agency" />
+				<div class="bubble-text">
+					Free Report to <br /> Federal agency
+				</div>
+			</div>
+
+			<div class="message-bubble powered">
+					<img src="ai.svg" alt="Federal agency" />
+				<div class="bubble-text">Powered by AI</div>
+			</div>
+
 
 			<div class="message-bubble federal">
 				<div class="bubble-icon">
 					<img src="processor.svg" alt="Federal agency" />
 				</div>
 				<div class="bubble-text">AI Powered Report</div>
-			</div>
-
-			<div class="message-bubble ai">
-				<div class="bubble-icon">
-					<img src="document.svg" alt="Federal agency" />
-				</div>
-				<div class="bubble-text">
-					Free Report to <br /> Federal agency
-				</div>
 			</div>
 
 			<div class="message-bubble police">
@@ -85,24 +88,9 @@
 		</div>
 	</div>
 </div>
-<section class="bg-blue count-container">
-	<div class="wrapper flex align-center justify-between">
-		<div class="count-card">
-			<h3>15+</h3>
-			<span>Years of <br /> Innovation</span>
-		</div>
-		<div class="count-card">
-			<h3>15+</h3>
-			<span>Years of <br /> Innovation</span>
-		</div>
-		<div class="count-card">
-			<h3>#1</h3>
-			<span>World's No.1 <br />Automated Scam Reporting</span>
-		</div>
-		<div class="count-card">
-			<h3>#1</h3>
-			<span>World's No.1 <br />Automated Scam Reporting</span>
-		</div>
+<section class="bar-banner">
+	<div class="wrapper">
+		<p>FTC Returned $350 Million to Consumers who were scammed in 2024</p>
 	</div>
 </section>
 
@@ -285,21 +273,28 @@
 	}
 
 	.federal {
-		top: 51.5%;
-		right: 61%;
+		top: 63%;
+        left: 0%;
 		.bubble-icon {
 			background-color: #e96f71;
 		}
 	}
 
 	.ai {
-		top: 33%;
-		right: -1%;
-		padding: 1.3rem 1.69rem;
-		.bubble-icon {
-			background-color: #b86fe9;
-		}
+		top: 20%;
+        left: 5%;
+         padding: .85rem 1.69rem;
+		/* .bubble-icon {
+			background-color: transparent;
+			width:auto;
+			height: auto;
+		} */
 	}
+	.powered {
+		top: 33%;
+		right: -5%;
+		padding-inline: 1.5rem;
+		}
 
 	.police {
 		bottom: 20%;
@@ -311,7 +306,7 @@
 	}
 
 	/* count container */
-
+/* 
 	.count-container {
 		width: 100%;
 		padding-block: 0.8rem;
@@ -330,6 +325,19 @@
 	.count-card h3 {
 		font-size: 4rem;
 		font-weight: 600;
+	} */
+
+
+	.bar-banner{
+		background-color: var(--primary-color);
+		text-align: center;
+		padding-block: 1.50rem;
+		p{
+			font-size: var(--font-size-32);
+			color: #fff;
+			margin: 0;
+		}
+
 	}
 
 	/* Responsive styles */
@@ -350,6 +358,14 @@
 		/* .message-bubble {
 			display: none;
 		} */
+		.bar-banner{
+		p{
+			font-size: var(--font-size-18);
+			color: #fff;
+			margin: 0;
+		}
+
+	}
 	}
 
 	@media (max-width: 768px) {
@@ -363,7 +379,7 @@
 			font-size: 1.13rem;
 			margin-bottom: 0.8rem;
 		}
-		.count-container {
+		/* .count-container {
 			padding: 0.5rem 0;
 			div {
 				h3 {
@@ -376,10 +392,37 @@
 					width: fit-content;
 				}
 			}
-		}
+		} */
 	}
 	@media (max-width: 568px) {
-		.count-container {
+		.ai{
+	left: -53% !important;
+}
+.message-bubble img {
+  width: 19px;
+}
+.message-bubble.federal {
+    right: auto !important;
+    width: 57% !important;
+  }
+		.btn-lg {
+    font-size: 1rem !important;
+    padding: 0.8rem 1.6rem !important;
+  }
+  .badge-title, .badge-rating {
+    font-size: .9rem !important;
+  }
+  .trust-badge {
+    padding: .5rem .6rem !important;
+  }
+  .bubble-text{
+    font-size: .7rem;
+  }
+  .badge-icon{
+  width: 34px !important;
+  height: 31px !important;
+  }
+		/* .count-container {
 			padding: 0.5rem 0;
 			div {
 				display: grid;
@@ -400,12 +443,14 @@
 					min-width: 100%;
 				}
 			}
-		}
+		} */
 	}
 
 	@media (max-width: 991px) {
+		.hero-container {
+  min-height: fit-content;}
 		.bubble-text {
-			font-size: 0.63rem;
+			font-size: 0.89rem;
 		}
 		.bubble-icon {
 			width: 21px;
@@ -472,7 +517,7 @@
 		.federal {
 			top: 43.5%;
 			right: 73%;
-			width: 43% !important;
+			width: 59% !important;
 			.bubble-text {
 				width: 76%;
 			}
@@ -483,46 +528,48 @@
 			gap: 0.69rem;
 		}
 		.ai {
-			top: 28%;
+			top: 28% !important;
 			right: -31%;
 		}
-		.count-card span {
+		/* .count-card span {
 			font-size: 0.75rem;
 			font-weight: 500;
-			/* width: 94px; */
 		}
 		.count-card h3 {
 			font-size: 2.19rem;
-		}
+		} */
 		.wrapper {
 			gap: 1.38rem;
 			/* overflow-x: scroll; */
 			padding-left: 1.38rem;
 		}
-		.count-card {
+		/* .count-card {
 			width: 191px;
 			max-width: 192px;
 			min-width: 136px;
-		}
+		} */
 		.wrapper::-webkit-scrollbar {
 			display: none;
 		}
 	}
 
-	@media (min-width: 992px) and (max-width: 1024px) {
+	@media only screen and (max-width: 1024px) {
 		.ai {
-			top: 26%;
-			right: -34%;
+			top: 17%;
+    left: -29%;
+	right: auto;
 		}
+		.powered {
+			right: -50%;
+			}
 		.federal {
-			top: 40.5%;
-			right: 70%;
-			width: 212px;
-			text-align: left;
+			top: 62.5%;
+    left: -41%;
+    text-align: left;
 		}
 		.police {
-			bottom: 27%;
-			right: -24%;
+			bottom: 21%;
+			right: -40%;
 		}
 	}
 
@@ -541,4 +588,15 @@
 			font-size: var(--font-size-14);
 		}
 	}
+	@media only screen and (min-width: 1500px) and (max-width: 1600px) {
+		.bubble-text{
+			font-size: var(--font-size-16);
+		}
+	}
+	@media only screen and (min-width: 1300px) and (max-width: 1499px) {
+		.bubble-text{
+			font-size: var(--font-size-14);
+		}
+	}
+	
 </style>

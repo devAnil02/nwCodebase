@@ -2,7 +2,10 @@
 	import Wrapper from '../Wrapper.svelte';
 	import Disclaimer from '../Disclaimer.svelte';
 	let showDisclaimer = false;
-	export let openDisclaimer;
+	
+	const toggleDisclaimer = () => {
+		showDisclaimer = !showDisclaimer;
+	}
 </script>
 
 <footer>
@@ -19,33 +22,17 @@
 
 		<div class="middle">
 			<section class="contact-details">
-				<h4>Email ID</h4>
+				<h5>Email ID</h5>
 				<p>support@unscammed.com</p>
-				<h4>Phone No.</h4>
+				<h5>Phone No.</h5>
 				<p>+1-800-UNSCAMMED</p>
-				<div class="social-icons">
-					<img src="/fb.svg" alt="Facebook" />
-					<img src="/insta.svg" alt="Instagram" />
-					<img src="/tiktok.svg" alt="TikTok" />
-				</div>
 			</section>
 
-			<!-- <section class="links flex justify-between"> -->
 			<div class="footer-links">
 				<h4>Company</h4>
 				<ul>
-					<li><a href="/">Home</a></li>
-					<li><a href="/resources">Resource</a></li>
-					<li><a href="/why">Why Unscammed</a></li>
-					<li><a href="/blogs">Blogs</a></li>
-				    <!-- <li><a href="/gallery">Gallery</a></li> -->
-				</ul>
-			</div>
-			<div class="footer-links">
-				<h4>Terms & Conditions</h4>
-				<ul>
-					<li><a href="/terms">Terms of Use</a></li>
-					<li><a href="/member">Membership Terms</a></li>
+					<li><a href="/about">About Unscammed</a></li>
+					<li><a href="/safety">Online safety</a></li>
 					<li><a href="/privacy">Privacy Policy</a></li>
 				</ul>
 			</div>
@@ -57,10 +44,18 @@
 					<li><a href="/contact">Contact us</a></li>
 				</ul>
 			</div>
-			<!-- </section> -->
+			<div class="footer-links">
+				<h4>Follow Us</h4>
+				<div class="social-icons">
+					<img src="/fb.svg" alt="Facebook" />
+					<img src="/insta.svg" alt="Instagram" />
+					<img src="/tiktok.svg" alt="TikTok" />
+				</div>
+			</div>
 		</div>
 	</Wrapper>
-	<button class="disclaimer_icon" on:click={openDisclaimer}>
+
+	<button class="disclaimer_icon" on:click={toggleDisclaimer}>
 		<img src="/disclaimer.svg" alt="Disclaimer Icon" />
 	</button>
 
@@ -73,12 +68,13 @@
 	<p class="small_screen_disclaimer">
 		<strong>Disclaimer :</strong> The information provided on this is for general informational purposes
 		only. All content is provided in good faith. however, we make no representations or warranties, express
-		orimplied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness
+		or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness
 		of any information.
 	</p>
 </footer>
 
 <style>
+
 	.disclaimer_icon {
 		position: sticky;
 		left: 2%;
@@ -86,6 +82,7 @@
 		background: none;
 		border: none;
 		cursor: pointer;
+		z-index: 100;
 
 		img {
 			width: 60px;
@@ -93,11 +90,18 @@
 		}
 	}
 
+	h4 {
+		margin-bottom: 1.25rem;
+	}
+
 	.small_screen_disclaimer {
 		display: none;
 		padding: clamp(var(--padding-10), 3vw, var(--padding-15));
 	}
-
+	.social-icons {
+		display: flex;
+		gap: 1rem;
+	}
 	@media only screen and (max-width: 767px) {
 		.disclaimer_icon {
 			display: none;
@@ -117,7 +121,7 @@
 				text-align: center;
 			}
 		}
-		h4 {
+		h4, h5 {
 			font-size: var(--font-size-18);
 		}
 		.contact-details {
@@ -133,5 +137,11 @@
 			font-size: var(--font-size-16);
 			font-weight: 400;
 		}
+	}
+
+	h5 {
+		font-size: clamp(1rem, 3vw, 1.125rem);
+		font-weight: 500;
+		line-height: 1.5;
 	}
 </style>

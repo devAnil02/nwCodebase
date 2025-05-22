@@ -3,17 +3,19 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "client": "npx nx dev client",
-    "backend": "npx nx develop backend"
+    "client": "pnpm --filter client dev",
+    "client:build": "pnpm --filter client build",
+    "client:start": "pnpm --filter client preview",
+    "backend": "pnpm --filter backend dev",
+    "backend:build": "pnpm --filter backend build",
+    "backend:start": "pnpm --filter backend start"
   },
   "private": true,
   "dependencies": {},
   "devDependencies": {
-    "@nx/js": "20.4.6",
     "@swc-node/register": "~1.9.1",
     "@swc/core": "~1.5.7",
     "@swc/helpers": "~0.5.11",
-    "nx": "20.4.6",
     "tslib": "^2.3.0",
     "typescript": "~5.7.2"
   },
