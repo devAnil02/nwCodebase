@@ -1,3 +1,5 @@
+
+
 <script>
 	import '$lib/styles/home.css';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
@@ -11,12 +13,14 @@
 	import Articles from '$lib/components/Articles.svelte';
 	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
 	import Counter from '$lib/components/Counter.svelte';
+
+	
 </script>
 
 <!-- Hero -->
 <Hero />
 <!-- counter -->
- <Counter/>
+<Counter />
 <!-- Introduction -->
 <Introduction />
 <!-- Plans -->
@@ -27,8 +31,6 @@
 <GrowingThreat />
 <!-- Free Services -->
 <FreeServices />
-
-
 
 <!-- Scam Types -->
 <ScamTypes />

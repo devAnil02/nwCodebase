@@ -57,17 +57,16 @@
 		<div class="hero-image-container">
 			<img src="/images/hero.png" alt="Person using phone" class="hero-image" />
 			<div class="message-bubble ai">
-					<img src="document.svg" alt="Federal agency" />
+				<img src="document.svg" alt="Federal agency" />
 				<div class="bubble-text">
 					Free Report to <br /> Federal agency
 				</div>
 			</div>
 
 			<div class="message-bubble powered">
-					<img src="ai.svg" alt="Federal agency" />
+				<img src="ai.svg" alt="Federal agency" />
 				<div class="bubble-text">Powered by AI</div>
 			</div>
-
 
 			<div class="message-bubble federal">
 				<div class="bubble-icon">
@@ -274,7 +273,7 @@
 
 	.federal {
 		top: 63%;
-        left: 0%;
+		left: 0%;
 		.bubble-icon {
 			background-color: #e96f71;
 		}
@@ -282,8 +281,8 @@
 
 	.ai {
 		top: 20%;
-        left: 5%;
-         padding: .85rem 1.69rem;
+		left: 5%;
+		padding: 0.85rem 1.69rem;
 		/* .bubble-icon {
 			background-color: transparent;
 			width:auto;
@@ -294,7 +293,7 @@
 		top: 33%;
 		right: -5%;
 		padding-inline: 1.5rem;
-		}
+	}
 
 	.police {
 		bottom: 20%;
@@ -306,7 +305,7 @@
 	}
 
 	/* count container */
-/* 
+	/* 
 	.count-container {
 		width: 100%;
 		padding-block: 0.8rem;
@@ -327,17 +326,15 @@
 		font-weight: 600;
 	} */
 
-
-	.bar-banner{
+	.bar-banner {
 		background-color: var(--primary-color);
 		text-align: center;
-		padding-block: 1.50rem;
-		p{
+		padding-block: 1.5rem;
+		p {
 			font-size: var(--font-size-32);
 			color: #fff;
 			margin: 0;
 		}
-
 	}
 
 	/* Responsive styles */
@@ -358,14 +355,13 @@
 		/* .message-bubble {
 			display: none;
 		} */
-		.bar-banner{
-		p{
-			font-size: var(--font-size-18);
-			color: #fff;
-			margin: 0;
+		.bar-banner {
+			p {
+				font-size: var(--font-size-18);
+				color: #fff;
+				margin: 0;
+			}
 		}
-
-	}
 	}
 
 	@media (max-width: 768px) {
@@ -395,33 +391,34 @@
 		} */
 	}
 	@media (max-width: 568px) {
-		.ai{
-	left: -53% !important;
-}
-.message-bubble img {
-  width: 19px;
-}
-.message-bubble.federal {
-    right: auto !important;
-    width: 57% !important;
-  }
+		.ai {
+			left: -53% !important;
+		}
+		.message-bubble img {
+			width: 19px;
+		}
+		.message-bubble.federal {
+			right: auto !important;
+			width: 57% !important;
+		}
 		.btn-lg {
-    font-size: 1rem !important;
-    padding: 0.8rem 1.6rem !important;
-  }
-  .badge-title, .badge-rating {
-    font-size: .9rem !important;
-  }
-  .trust-badge {
-    padding: .5rem .6rem !important;
-  }
-  .bubble-text{
-    font-size: .7rem;
-  }
-  .badge-icon{
-  width: 34px !important;
-  height: 31px !important;
-  }
+			font-size: 1rem !important;
+			padding: 0.8rem 1.6rem !important;
+		}
+		.badge-title,
+		.badge-rating {
+			font-size: 0.9rem !important;
+		}
+		.trust-badge {
+			padding: 0.5rem 0.6rem !important;
+		}
+		.bubble-text {
+			font-size: 0.7rem;
+		}
+		.badge-icon {
+			width: 34px !important;
+			height: 31px !important;
+		}
 		/* .count-container {
 			padding: 0.5rem 0;
 			div {
@@ -448,7 +445,8 @@
 
 	@media (max-width: 991px) {
 		.hero-container {
-  min-height: fit-content;}
+			min-height: fit-content;
+		}
 		.bubble-text {
 			font-size: 0.89rem;
 		}
@@ -556,16 +554,16 @@
 	@media only screen and (max-width: 1024px) {
 		.ai {
 			top: 17%;
-    left: -29%;
-	right: auto;
+			left: -29%;
+			right: auto;
 		}
 		.powered {
 			right: -50%;
-			}
+		}
 		.federal {
 			top: 62.5%;
-    left: -41%;
-    text-align: left;
+			left: -41%;
+			text-align: left;
 		}
 		.police {
 			bottom: 21%;
@@ -589,14 +587,13 @@
 		}
 	}
 	@media only screen and (min-width: 1500px) and (max-width: 1600px) {
-		.bubble-text{
+		.bubble-text {
 			font-size: var(--font-size-16);
 		}
 	}
 	@media only screen and (min-width: 1300px) and (max-width: 1499px) {
-		.bubble-text{
+		.bubble-text {
 			font-size: var(--font-size-14);
 		}
 	}
-	
 </style>

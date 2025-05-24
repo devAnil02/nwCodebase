@@ -612,7 +612,8 @@
 		aria-hidden="true"
 	  >
 		{#each articles as article}
-		  <div
+		  <a 
+	  				href={`/blogs/${article.slug}`}
 			class="article-card"
 			style="width: {mobileView ? '100%' : `${100 / slidesPerView}%`};"
 		  >
@@ -628,7 +629,7 @@
 			  <div class="article-meta">BY {article.author} | {article.date}</div>
 			  <p>{article.excerpt}</p>
 			</div>
-		  </div>
+		  </a>
 		{/each}
 	  </div>
   

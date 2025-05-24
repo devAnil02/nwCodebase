@@ -2,9 +2,10 @@
 <script>
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
-
 	let isOpen = false;
 	export let close;
+	
+
 
 	function handleClose() {
 		isOpen = false;

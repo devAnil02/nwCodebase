@@ -43,7 +43,6 @@ const SitemapPage = () => {
   };
 
   const generateSiteMap = async () => {
-    console.log(backendURL);
     const response = await fetch(backendURL + '/api/seo-plugin/sitemap');
     const xmlString = await response.json();
     if (response && robotsContentRef.current) {
