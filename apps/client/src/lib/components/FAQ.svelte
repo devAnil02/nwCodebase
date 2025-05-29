@@ -63,14 +63,15 @@
 							<img src="down-arrow.svg" alt="Close" />
 						{/if}
 					</button>
-
+                   <div>
 					{#if faq.open}
-						<small
-							in:fly={{ y: -20, duration: 200 }}
-							out:fly={{ y: 20, duration: 200 }}
-							class="faq-answer show">{faq.answer}</small
-						>
-					{/if}
+					<small
+						
+						class="faq-answer show">{faq.answer}</small
+					>
+				{/if}
+				   </div>
+					
 				</div>
 			{/each}
 		</section>
@@ -80,6 +81,14 @@
 <style>
 		.btn {
     margin-top: 2rem;
+  }
+
+  @media only screen and (min-width:1200px){
+	.faq-subheader {
+		font-size: var(--font-size-30);
+	}	
+	.btn {
+		padding: var(--padding-15) var(--padding-40);}
   }
 	@media only screen and (max-width: 767px) {
 		section {
@@ -91,6 +100,7 @@
 			p.faq-subheader {
 				font-weight: 500;
 				margin-block: 0.4rem;
+
 			}
 			button {
 				font-size: var(--font-size-18);

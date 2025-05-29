@@ -1,15 +1,22 @@
+<!-- Disclaimer.svelte -->
 <script>
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
-
-	export let isOpen = false;
+	let isOpen = false;
 	export let close;
+	
+
 
 	function handleClose() {
+		isOpen = false;
 		if (typeof close === 'function') {
 			close();
 		}
 	}
+
+	onMount(() => {
+		isOpen = true;
+	});
 </script>
 
 {#if isOpen}
@@ -19,14 +26,14 @@
 		out:fly={{ x: 0, y: -200, duration: 500 }}
 	>
 		<div class="header">
-			<img src="/danger_triangle.svg" alt="contact" class="conatct img" />
+			<img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
 			<h4>Disclaimer</h4>
 			<button class="close-btn" on:click={handleClose}>&times;</button>
 		</div>
 		<p>
-			The information provided on this unscammed is for general informational purposes only. All
-			content is provided in good faith; however, we make no representations or warranties, express
-			or completeness of any information.
+			The information provided on this unscammed is for general informational purposes only.
+			All content is provided in good faith; however, we make no representations or warranties,
+			express or completeness of any information.
 		</p>
 	</div>
 {/if}
@@ -34,15 +41,16 @@
 <style>
 	.disclaimer {
 		background-color: var(--white-color);
-		position: sticky;
-		bottom: 10%;
+		position: fixed;
+		bottom: 15%;
 		left: 3%;
-		z-index: 2;
+		z-index: 1000;
 		max-width: 300px;
 		border-radius: 10px;
 		box-shadow: 5px 0px 10px 5px #06336133;
 		padding: var(--padding-15);
 		border: 1px solid var(--border-color);
+		
 		img {
 			width: 24px;
 			height: 24px;
@@ -52,7 +60,6 @@
 			display: flex;
 			gap: 0.8rem;
 			align-items: center;
-
 			position: relative;
 
 			h4 {
@@ -69,7 +76,6 @@
 				cursor: pointer;
 				margin-left: auto;
 				color: var(--light-gray);
-
 				position: absolute;
 				top: -10px;
 				right: -10px;
@@ -80,6 +86,12 @@
 			font-size: clamp(var(--font-size-12), 1.2vw, var(--font-size-14));
 			line-height: 1.5;
 			text-align: justify;
+		}
+	}
+
+	@media only screen and (max-width: 767px) {
+		.disclaimer {
+			display: none;
 		}
 	}
 </style>

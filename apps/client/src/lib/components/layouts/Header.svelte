@@ -3,7 +3,9 @@
 	import Phone from '$lib/components/ui/icons/Phone.svelte';
 	import { onMount } from 'svelte';
 
-	let isOpen = false;
+	let isOpen = $state(false);
+
+	let { logo, menus, phone_no } = $props();
 
 	function toggleMenu() {
 		isOpen = !isOpen;
@@ -31,14 +33,14 @@
 
 <header>
 	<div class="flex justify-between align-center wrapper">
-		<a href="/"><img src="/logo.svg" alt="Unscammed" class="logo" /></a>
+		<a href="/"><img src={logo} alt="Unscammed" class="logo" /></a>
 
 		<!-- Toggle button - now fully accessible -->
 		<button
 			class="menu-btn"
 			style={isOpen && 'position:fixed;'}
-			on:click={toggleMenu}
-			on:keydown={handleKeyDown}
+			onclick={toggleMenu}
+			onkeydown={handleKeyDown}
 			aria-label="Toggle menu"
 			aria-expanded={isOpen}
 			aria-controls="mobile-navigation"
@@ -54,8 +56,8 @@
 		{#if isOpen}
 			<div
 				class="overlay"
-				on:click={toggleMenu}
-				on:keydown={handleKeyDown}
+				onclick={toggleMenu}
+				onkeydown={handleKeyDown}
 				role="button"
 				tabindex="0"
 				aria-label="Close menu"
@@ -65,9 +67,24 @@
 		<!-- Sidebar with proper ID for aria-controls -->
 		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}" aria-hidden={!isOpen}>
 			<ul class="flex align-center justify-between">
-				<li class="font-lg"><a href="/" on:click={toggleMenu}>Home</a></li>
-				<li class="font-lg"><a href="/about" on:click={toggleMenu}>About Unscammed</a></li>
-				<li class="font-lg"><a href="/blogs" on:click={toggleMenu}>Blogs</a></li>
+				{#each menus as item}
+					<li class="font-lg">
+						<a href={item.slug.slug} onclick={toggleMenu} onkeydown={handleKeyDown}>
+							{item.label}
+							{#if item.chidrens?.length}
+								<Chevron size="16" />
+							{/if}
+						</a>
+					</li>
+				{/each}
+
+				<!-- <li class="font-lg"><a href="/" onclick={toggleMenu}>Home</a></li>
+				<li class="font-lg">
+					<a href="/safety" onclick={toggleMenu}
+						>Online Safety<img src="arrownav.svg" alt="arrow" />
+					</a>
+				</li>
+				<li class="font-lg"><a href="/about" onclick={toggleMenu}>About Unscammed</a></li> -->
 			</ul>
 		</nav>
 
@@ -75,7 +92,7 @@
 		<div class="flex align-center contact-container">
 			<a href="tel:+18008672269" class="flex align-center font-500 font-lg contact-link">
 				<Phone size="20" aria-hidden="true" />
-				<span>+1 -800-UNSCAMY</span>
+				<span>{phone_no}</span>
 			</a>
 			<button class="btn btn-secondary btn-md font-300">Report a Scam Now</button>
 		</div>
@@ -112,16 +129,19 @@
 		list-style: none;
 		padding: 0;
 		display: flex;
-		gap: 20px;
+		gap: 40px;
 	}
 
 	.sidebar ul li {
-		font-size: 18px;
+		font-size: 16px;
 	}
 
 	.sidebar ul li a {
-		color: black;
+		color: #060606;
 		text-decoration: none;
+		display: flex;
+		align-items: center;
+		gap: 3px;
 	}
 
 	.overlay {
@@ -141,6 +161,9 @@
 
 	.contact-link {
 		gap: 5px;
+		span {
+			font-weight: 600 !important;
+		}
 	}
 
 	@media (max-width: 1024px) {

@@ -604,13 +604,16 @@
 		</svg>
 	  </button>
   
+	  <!-- svelte-ignore a11y_no_static_element_interactions -->
 	  <div 
 		class="slider-track"
 		style={`transform: translateX(-${currentIndex * (100 / slidesPerView)}%)`}
 		on:mouseenter={stopAutoPlay}
+		aria-hidden="true"
 	  >
 		{#each articles as article}
-		  <div
+		  <a 
+	  				href={`/blogs/${article.slug}`}
 			class="article-card"
 			style="width: {mobileView ? '100%' : `${100 / slidesPerView}%`};"
 		  >
@@ -626,7 +629,7 @@
 			  <div class="article-meta">BY {article.author} | {article.date}</div>
 			  <p>{article.excerpt}</p>
 			</div>
-		  </div>
+		  </a>
 		{/each}
 	  </div>
   
@@ -672,7 +675,7 @@
 	}
   
 	.articles-header p {
-	  color: #333;
+	  color: #858585;
 	  font-size: 1.2rem;
 	}
   
@@ -699,7 +702,7 @@
 	.article-image {
 	  position: relative;
 	  overflow: hidden;
-	  border-radius: 8px;
+	  /* border-radius: 8px; */
 	  margin-bottom: 1rem;
 	}
   
@@ -721,27 +724,27 @@
 	  left: 0;
 	  background-color: #1a73e8;
 	  color: white;
-	  padding: 0.5rem 1rem;
-	  font-size: 0.75rem;
-	  font-weight: bold;
+	  padding: 0.5rem 1.2rem;
+	  font-size: var(--font-size-14);
+	  font-weight: 500;
 	}
   
 	.article-content h3 {
 	  font-size: 1.25rem;
 	  margin: 0 0 0.5rem;
-	  color: #333;
+	  color: #000;
 	  line-height: 1.4;
 	}
   
 	.article-meta {
 	  font-size: 0.8rem;
-	  color: #666;
+	  color: #858585;
 	  margin-bottom: 0.75rem;
 	}
   
 	.article-content p {
-	  font-size: 0.9rem;
-	  color: #666;
+	  font-size: 1rem;
+	  color: #858585;
 	  line-height: 1.6;
 	  margin: 0;
 	}
@@ -811,6 +814,7 @@
 	  .article-card {
 		padding: 0 0.5rem;
 	  }
+	 
 	}
   
 	@media only screen and (max-width: 767px) {
@@ -833,19 +837,24 @@
 	  }
 	  .article-content {
 		padding: 0 0.5rem;
+		p{
+			color: #858585 !important;
+			font-size: var(--font-size-12);
+			font-weight: 400;
+		}
 	  }
 	  .article-tag {
-		padding: 0.2rem 0.5rem;
-		font-size: 0.55rem;
-	  }
-	  .article-content h3 {
+		padding: 0.625rem 2.125rem 0.625rem 1.188rem;
 		font-size: 1rem;
 	  }
-	  .article-image img {
-		height: 120px;
+	  .article-content h3 {
+		font-size: var(--font-size-18);
+		color: #121212;
 	  }
 	  .article-meta {
-		font-size: 0.5rem;
+		font-size: var(--font-size-12);
+		padding-bottom: 0.375rem;
+		border-bottom: 1px solid #85858580;
 	  }
 	  .nav-button {
 		display: none;
@@ -854,6 +863,15 @@
 		width: 12px;
 		height: 12px;
 	  }
+	  .article-image{
+			height: 200px;
+			border-radius: 0;
+			img{
+				width:100%;
+				height:100%;
+				object-fit: cover;
+			}
+		}
 	}
   </style>
   

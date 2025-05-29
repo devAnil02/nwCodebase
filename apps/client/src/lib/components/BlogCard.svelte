@@ -16,6 +16,7 @@
 		overflow: hidden;
 		border: 1px solid #dadada;
 		border-radius: 2rem;
+			max-width: 400px;
 		.article-content {
 			padding: 1rem 2rem;
 			h3 {

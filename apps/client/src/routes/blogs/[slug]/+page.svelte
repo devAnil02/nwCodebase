@@ -5,6 +5,9 @@
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	import BlogCard from '$lib/components/BlogCard.svelte';
 	export let data;
+	const { page, blog } = data;
+	console.log('page', blog);
+
 	const articles = [
 		{
 			id: 1,
@@ -91,17 +94,15 @@
 	<article>
 		<div class="top-content">
 			<div class="left-content">
-				<h1>{data.article.title}:</h1>
-				<h4>Real Story and How to Protect Yourself</h4>
+				<h1>{blog.title}:</h1>
+				<h4>{blog.sub_title}</h4>
 				<p>
-					Learn how a real romance scam unfolded and what red flags to watch for. Discover how
-					scammers operate, what they can do with your phone number, and how to protect yourself
-					from love fraud.
+					{blog.description}
 				</p>
 				<!-- tags -->
 				<div class="chips">
-					{#each tags as tag}
-						<a href="/" class="chip">{tag.name}</a>
+					{#each blog.tags as tag}
+						<a href={'/tags/' + tag.slug} class="chip">{tag.name}</a>
 					{/each}
 				</div>
 				<div class="share">
@@ -115,10 +116,10 @@
 					</span>
 				</div>
 				<div class="article-img">
-					<img src={'/' + data.article.image} alt={data.article.title} width="100%" />
+					<img src={blog.thumbnail} alt={page.title} width="100%" />
 				</div>
-				<div class="inner">
-					<h3>Caught in a Romance Scam: A Real Story and How to Stay Safe</h3>
+				<div dangerouslySetInnerHTML={blog.content} class="inner">
+					<!-- <h3>Caught in a Romance Scam: A Real Story and How to Stay Safe</h3>
 					<p>
 						Romance scams are more common than most of us think. Often, they don’t start with
 						flowers and sweet nothings. Sometimes, they begin with a random phone call and end in
@@ -155,7 +156,7 @@
 						He hadn’t done anything wrong, but now he was caught in a trap. His mind spiraled into
 						fear and panic. What if they followed through? What if his relationship or career got
 						ruined over something he didn’t even choose to be part of?
-					</p>
+					</p> -->
 				</div>
 			</div>
 			<div class="sidebar">
@@ -169,7 +170,7 @@
 			</div>
 		</div>
 
-		<div class="full-content">
+		<!-- <div class="full-content">
 			<h4 id="1">What Is a Romance Scam?</h4>
 			<p>
 				A romance scam, also known as catfishing or love fraud, is when a scammer pretends to be
@@ -280,20 +281,21 @@
 				<li>They become angry or manipulative when questioned..</li>
 			</ul>
 			<p>If you notice any of these signs, trust your gut. It’s better to be safe than sorry.</p>
-		</div>
+		</div> -->
 
 		<section class="featured_articles">
 			<h2>Featured Articles</h2>
 			<div class="articles">
-				{#each articles as article (article.id)}
+				<!-- {#each articles as article (id)}
 					<BlogCard {article} />
-				{/each}
+				{/each} -->
 			</div>
 		</section>
 	</article>
 </Wrapper>
-<FreeServices />
-<ScamTypes />
+
+<FreeServices data={page.service_form} />
+<ScamTypes data={page.services} />
 
 <style>
 	.top-content {
@@ -397,7 +399,8 @@
 			max-width: 100%;
 			height: auto;
 		}
-		ul, ol {
+		ul,
+		ol {
 			padding-left: 1rem;
 			li {
 				color: #161722;

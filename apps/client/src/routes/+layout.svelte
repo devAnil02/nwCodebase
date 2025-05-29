@@ -24,16 +24,18 @@
 		isDisclaimerOpen = false;
 		localStorage.setItem(storageKey, 'true');
 	}
+
+	export let data;
 </script>
 
 <div class="app__container">
-	<Header />
+	<Header {...data} />
 
 	<main>
 		<slot />
 	</main>
 
-	<Footer {openDisclaimer} />
+	<Footer {openDisclaimer} {...data} />
 
 	<Disclaimer isOpen={isDisclaimerOpen} close={closeDisclaimer} />
 </div>
