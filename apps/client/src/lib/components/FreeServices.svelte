@@ -1,23 +1,36 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
+	export let data;
 </script>
 
 <section class="free-services">
 	<Wrapper>
-		<h2 class="title">Get benefits of our Free services</h2>
-		<h4 class="para">Helping Scam Victims Get Justice & Their Money Back</h4>
+		<h2 class="title">{data.heading}</h2>
+		<h4 class="para">{data.sub_heading}</h4>
 
 		<div class="search-form flex justify-center">
 			<form>
 				<select class="">
-					<option>Choose a scam type</option>
+					<option value="" disabled selected>Select a service</option>
+					<!-- {#each data.scam_types as scam}
+						<option value={scam.value}>{scam.label}</option>
+					{/each} -->
+					<!-- <option value="scam-assessment">Scam assessment</option>
+					<option value="case-evaluation">Case evaluation</option>
+					<option value="reporting-guidance">Reporting guidance</option> -->
 				</select>
 				<button class="btn"> Submit </button>
 			</form>
 		</div>
 
 		<div class="features">
-			<div>
+			{#each data.features as feature}
+				<div>
+					<img src={feature?.icon ? feature.icon : '/check.svg'} alt={feature.title} />
+					{feature.label}
+				</div>
+			{/each}
+			<!-- <div>
 				<img src="check.svg" alt="No Credit Card Required" />No Credit Card Required
 			</div>
 
@@ -31,7 +44,7 @@
 					alt="Guidance on reporting to authorities (FBI,
 FTC, banks, etc.)"
 				/>Guidance on reporting to authorities (FBI, FTC, banks, etc.)
-			</div>
+			</div> -->
 		</div>
 	</Wrapper>
 </section>
@@ -60,21 +73,20 @@ FTC, banks, etc.)"
 	@media only screen and (max-width: 767px) {
 		.free-services {
 			padding: 0 1.31rem 1.4rem;
-			.search-form{
-				.btn{
-			width: 100%;
-			padding: 0.9rem 0 !important;
-			font-size: var(--font-size-18) !important;
-			margin-left: 0px !important;
+			.search-form {
+				.btn {
+					width: 100%;
+					padding: 0.9rem 0 !important;
+					font-size: var(--font-size-18) !important;
+					margin-left: 0px !important;
 				}
 				select {
-			padding: .9rem 1.63rem !important;
-			min-width: 100% !important;
-			margin-bottom: 0.56rem;
-			font-size: var(--font-size-16);
-		}
+					padding: 0.9rem 1.63rem !important;
+					min-width: 100% !important;
+					margin-bottom: 0.56rem;
+					font-size: var(--font-size-16);
+				}
 			}
-			
 		}
 		h2 {
 			font-size: var(--font-size-26);
@@ -85,8 +97,6 @@ FTC, banks, etc.)"
 		form {
 			width: 100%;
 		}
-		
-		
 	}
 	.features {
 		gap: 1rem;

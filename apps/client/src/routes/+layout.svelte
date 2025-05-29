@@ -1,4 +1,3 @@
-
 <script>
 	import '$lib/styles/global.css';
 	import Footer from '$lib/components/layouts/Footer.svelte';
@@ -27,7 +26,6 @@
 	}
 
 	export let data;
-	
 </script>
 
 <div class="app__container">
@@ -37,7 +35,7 @@
 		<slot />
 	</main>
 
-	<Footer {openDisclaimer} {...data}/>
+	<Footer {openDisclaimer} {...data} />
 
 	<Disclaimer isOpen={isDisclaimerOpen} close={closeDisclaimer} />
 </div>

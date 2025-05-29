@@ -3,7 +3,7 @@
 	import Phone from '$lib/components/ui/icons/Phone.svelte';
 	import { onMount } from 'svelte';
 
-	let isOpen = false;
+	let isOpen = $state(false);
 
 	let { logo, menus, phone_no } = $props();
 

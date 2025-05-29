@@ -1,6 +1,12 @@
 <script>
 	import Wrapper from '../Wrapper.svelte';
 	import Disclaimer from '../Disclaimer.svelte';
+	const IconMap = {
+		Facebook: '/fb.svg',
+		Instagram: '/insta.svg',
+		Tiktok: '/tiktok.svg'
+	};
+
 	let {
 		logo,
 		email,
@@ -12,13 +18,25 @@
 		copy_right_text,
 		disclaimer_description
 	} = $props();
-	console.log(logo, 'footer');
 	let showDisclaimer = $state(false);
 
 	const toggleDisclaimer = () => {
 		showDisclaimer = !showDisclaimer;
 	};
 </script>
+
+<!-- social_links
+: 
+Array(3)
+0
+: 
+{id: 4, platform: 'Facebook', url: '#'}
+1
+: 
+{id: 5, platform: 'Instagram', url: '#'}
+2
+: 
+{id: 6, platform: 'Tiktok', url: '#'} -->
 
 <footer>
 	<Wrapper>
@@ -61,9 +79,17 @@
 			<div class="footer-links">
 				<h4>Follow Us</h4>
 				<div class="social-icons">
+					<!-- <a href="#">
+
+					</a>
 					<img src="/fb.svg" alt="Facebook" />
 					<img src="/insta.svg" alt="Instagram" />
-					<img src="/tiktok.svg" alt="TikTok" />
+					<img src="/tiktok.svg" alt="TikTok" /> -->
+					{#each social_links || [] as item}
+						<a href={item.url}>
+							<img src={IconMap[item.platform]} alt={item.platform} />
+						</a>
+					{/each}
 				</div>
 			</div>
 		</div>
@@ -76,11 +102,12 @@
 	<small class="bottom-para">{copy_right_text}</small>
 
 	{#if showDisclaimer}
-		<Disclaimer  disclaimer_description/>
+		<Disclaimer disclaimer_description />
 	{/if}
 
 	<p class="small_screen_disclaimer">
-		<strong>Disclaimer :</strong> {disclaimer_description}
+		<strong>Disclaimer :</strong>
+		{disclaimer_description}
 	</p>
 </footer>
 

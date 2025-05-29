@@ -2,8 +2,10 @@
 	import Wrapper from '$lib/components/Wrapper.svelte';
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
+	import { formatDate } from '../../utils/index.js';
 	// Sample article data
-	 const articles = [
+
+	const articles = [
 		{
 			id: 1,
 			title: 'Romance Scam Warning',
@@ -66,63 +68,23 @@
 		if (page >= 1 && page <= totalPages) currentPage = page;
 	}
 
-	let categories = [
-		{
-			id: 1,
-			name: 'Finance',
-			slug: 'finance'
-		},
-		{
-			id: 2,
-			name: 'Technology',
-			slug: 'technology'
-		},
-		{
-			id: 3,
-			name: 'Health',
-			slug: 'health'
-		},
-		{
-			id: 4,
-			name: 'Education',
-			slug: 'education'
-		},
-		{
-			id: 5,
-			name: 'Entertainment',
-			slug: 'entertainment'
-		},
-		{
-			id: 6,
-			name: 'Travel',
-			slug: 'travel'
-		},
-		{
-			id: 7,
-			name: 'Lifestyle',
-			slug: 'lifestyle'
-		},
-		{
-			id: 8,
-			name: 'Politics',
-			slug: 'politics'
-		}
-	];
+	
+	export let data;
+
+	const { page, blogs, tags,categories, featuredBlogs } = data;
 </script>
 
 <Wrapper>
 	<section class="banner" role="banner">
 		<div>
 			<span>
-				<h1>Our Blog</h1>
-				<h4>Spot the Scam Before It Spots You: Protecting Yourself in a Digital World</h4>
+				<h1>{page.heading}</h1>
+				<h4>{page.sub_heading}</h4>
 				<p>
-					Online scams are becoming more convincing and widespread than ever — from fake job offers
-					and phishing emails to investment frauds and impersonation tricks. Scammers prey on trust,
-					urgency, and fear to exploit innocent victims.
+					{page.description}
 				</p>
 			</span>
-			<img src="blog-banner.svg" alt="blog banner" width="100%" />
+			<img src={page.banner_image} alt="blog banner" width="100%" />
 		</div>
 	</section>
 	<!-- featured articles -->
@@ -131,13 +93,13 @@
 		<div>
 			<h2>Featured Articles</h2>
 			<div class="articles">
-				{#each articles.slice(0, 2)  as article (article.id)}
+				{#each featuredBlogs as article (article.id)}
 					<a href={`/blogs/${article.slug}`} class="article" key={article.id}>
-						<img src={article.image} alt={article.title} width="100%" />
+						<img src={article.thumbnail} alt={article.title} width="100%" />
 						<div class="article-content">
 							<h3>{article.title}</h3>
-							<p>{article.excerpt}</p>
-							<span>Published: {article.date} {article.duration} </span>
+							<p>{article.description}</p>
+							<span>Published: {formatDate(article.publishedAt)} </span>
 						</div>
 					</a>
 				{/each}
@@ -159,8 +121,8 @@
 				<br /><br />
 				<h4>Tags</h4>
 				<div class="chips">
-					{#each categories as category}
-						<a href="/blogs/category/{category.slug}" class="chip">{category.name}</a>
+					{#each tags as tag}
+						<a href="/blogs/category/{tag.slug}" class="chip">{tag.name}</a>
 					{/each}
 				</div>
 			</section>
@@ -224,8 +186,8 @@
 		</section>
 	</div>
 </Wrapper>
-<FreeServices />
-<ScamTypes />
+<FreeServices data={page.service_form} />
+<ScamTypes data={page.services} />
 
 <style>
 	.banner {

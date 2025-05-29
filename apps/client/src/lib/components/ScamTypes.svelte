@@ -1,15 +1,22 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
 	import '$lib/styles/home.css';
+	export let data;
 </script>
 
 <section class="scam-types">
 	<Wrapper>
-		<h2 class="title center">The types of scams we can help you with</h2>
-		<h4 class="para center font-400">Protect Yourself. Detect the Deception</h4>
+		<h2 class="title center">{data.heading}</h2>
+		<h4 class="para center font-400">{data.sub_heading}</h4>
 
 		<div class="scam-grid">
-			<div class="scam-item">
+			{#each data.features as service}
+				<div class="scam-item">
+					<img src={service.icon} alt={service.label} />
+					<p>{service.label}</p>
+				</div>
+			{/each}
+			<!-- <div class="scam-item">
 				<img src="/scams/candlestick-chart.svg" alt="Binary Options" />
 				<p>Binary Options</p>
 			</div>
@@ -40,7 +47,7 @@
 			<div class="scam-item">
 				<img src="/scams/ellipsis.svg" alt="Other Scams" />
 				<p>Other Scams</p>
-			</div>
+			</div> -->
 		</div>
 
 		<div class="scam-btn center">
