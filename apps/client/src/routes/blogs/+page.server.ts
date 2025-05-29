@@ -45,8 +45,6 @@ export async function load() {
 		thumbnail: blog.thumbnail?.url ? `${SERVER_URL}${blog.thumbnail?.url}` : null,
 	}));
 
-	
-
 	return {
 		page: newPage,
 		blogs: newBlogs,

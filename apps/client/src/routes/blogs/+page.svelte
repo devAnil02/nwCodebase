@@ -68,10 +68,9 @@
 		if (page >= 1 && page <= totalPages) currentPage = page;
 	}
 
-	
 	export let data;
 
-	const { page, blogs, tags,categories, featuredBlogs } = data;
+	const { page, blogs, tags, categories, featuredBlogs } = data;
 </script>
 
 <Wrapper>
@@ -239,8 +238,10 @@
 		display: grid;
 		grid-template-columns: 1fr 33%;
 		gap: 1.7rem;
-
 		padding-top: 3rem;
+		.article {
+			max-width: 450px;
+		}
 		h2 {
 			color: var(--blue-color);
 			font-weight: normal;
