@@ -3,11 +3,11 @@
 </script>
 
 <div class="article" key={article.id}>
-	<img src={article.image} alt={article.title} width="100%" />
+	<img src={article.thumbnail} alt={article.title} width="100%" />
 	<div class="article-content">
 		<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
-		<p>{article.excerpt}</p>
-		<span>Published: {article.date} {article.duration}</span>
+		<p>{article.description}</p>
+		<span>Published: {article.publishedAt} </span>
 	</div>
 </div>
 
@@ -16,7 +16,7 @@
 		overflow: hidden;
 		border: 1px solid #dadada;
 		border-radius: 2rem;
-			max-width: 400px;
+		max-width: 400px;
 		.article-content {
 			padding: 1rem 2rem;
 			h3 {
@@ -90,9 +90,9 @@
 				h3 {
 					font-size: calc(var(--font-size-22) * 0.75);
 				}
-                p{
-                    font-size: calc(var(--font-size-12));
-                }
+				p {
+					font-size: calc(var(--font-size-12));
+				}
 			}
 		}
 	}

@@ -1,10 +1,33 @@
 <script>
+	import { onMount } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
-	export let data;
+	import { fetchData } from '../../utils/fetch';
+	import { PUBLIC_SERVER_URL } from '$env/static/public';
+
+	let data = $state(null);
+	let error = $state(null);
+
+	onMount(async () => {
+		try {
+			const result = await fetchData('common-section?populate[service_form][populate][features][populate]=*');
+			data = {
+				...result.data.service_form,
+				features: result.data.service_form?.features?.map((feature) => ({
+					...feature,
+					icon: feature.icon?.url ? `${PUBLIC_SERVER_URL}${feature.icon?.url}` : null
+				}))
+			};
+		} catch (err) {
+			error = err;
+			console.error('Failed to fetch data:', err);
+		} finally {
+		}
+	});
 </script>
 
 <section class="free-services">
 	<Wrapper>
+		{#if data}
 		<h2 class="title">{data.heading}</h2>
 		<h4 class="para">{data.sub_heading}</h4>
 
@@ -12,12 +35,7 @@
 			<form>
 				<select class="">
 					<option value="" disabled selected>Select a service</option>
-					<!-- {#each data.scam_types as scam}
-						<option value={scam.value}>{scam.label}</option>
-					{/each} -->
-					<!-- <option value="scam-assessment">Scam assessment</option>
-					<option value="case-evaluation">Case evaluation</option>
-					<option value="reporting-guidance">Reporting guidance</option> -->
+					
 				</select>
 				<button class="btn"> Submit </button>
 			</form>
@@ -30,25 +48,17 @@
 					{feature.label}
 				</div>
 			{/each}
-			<!-- <div>
-				<img src="check.svg" alt="No Credit Card Required" />No Credit Card Required
-			</div>
-
-			<div>
-				<img src="check.svg" alt="Scam assessment & case evaluation" />Scam assessment & case
-				evaluation
-			</div>
-			<div>
-				<img
-					src="check.svg"
-					alt="Guidance on reporting to authorities (FBI,
-FTC, banks, etc.)"
-				/>Guidance on reporting to authorities (FBI, FTC, banks, etc.)
-			</div> -->
+			
 		</div>
+		{/if}
 	</Wrapper>
 </section>
-
+<!-- {#each data.scam_types as scam}
+						<option value={scam.value}>{scam.label}</option>
+					{/each} -->
+					<!-- <option value="scam-assessment">Scam assessment</option>
+					<option value="case-evaluation">Case evaluation</option>
+					<option value="reporting-guidance">Reporting guidance</option> -->
 <style>
 	select {
 		min-width: 36.25rem !important;

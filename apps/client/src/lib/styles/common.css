@@ -56,7 +56,7 @@
 
 /* Font */
 .font-300 {
-	font-weight:300;
+	font-weight: 300;
 }
 .font-400 {
 	font-weight: 400;
@@ -68,24 +68,27 @@
 	font-weight: 600;
 }
 
-
-
-.font-sm{
+.font-sm {
 	font-size: var(--font-size-14);
 }
-.font-md{
+.font-md {
 	font-size: var(--font-size-16);
 }
-.font-lg{
+.font-lg {
 	font-size: var(--font-size-18);
 }
-.font-xl{
+.font-xl {
 	font-size: var(--font-size-20);
 }
-.font-2xl{
+.font-2xl {
 	font-size: var(--font-size-24);
 }
-.font-3xl{
+.font-3xl {
 	font-size: var(--font-size-30);
 }
 
+.dfc {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}

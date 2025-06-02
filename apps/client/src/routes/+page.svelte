@@ -1,5 +1,3 @@
-
-
 <script>
 	import '$lib/styles/home.css';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
@@ -14,31 +12,32 @@
 	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
 	import Counter from '$lib/components/Counter.svelte';
 
-	
+	export let data;
+	const { home } = data;
 </script>
 
 <!-- Hero -->
-<Hero />
+<Hero hero={home?.hero} />
 <!-- counter -->
-<Counter />
+<Counter stats={home.stats} />
 <!-- Introduction -->
-<Introduction />
+<Introduction data={home.introduction} />
 <!-- Plans -->
-<Plans />
+<Plans data={home.plans} />
 <!-- don't worry -->
-<DontWorry />
+<DontWorry data={home.plans.contact_form} />
 <!-- growing threat -->
-<GrowingThreat />
+<GrowingThreat data={home.growth} />
 <!-- Free Services -->
 <FreeServices />
 
 <!-- Scam Types -->
-<ScamTypes />
+<ScamTypes data={home.service_offer}/>
 
 <!-- Trust Own Customers -->
-<TrustOwnCustomer />
+<TrustOwnCustomer data={home.testimonial} />
 
 <!-- FAQ -->
-<Faq />
+<Faq  />
 <!-- Articles -->
-<Articles />
+<Articles data={home.articles} />

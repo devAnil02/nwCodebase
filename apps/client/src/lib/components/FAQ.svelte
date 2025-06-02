@@ -1,95 +1,82 @@
 <script>
 	import { fade, fly } from 'svelte/transition';
 	import Wrapper from './Wrapper.svelte';
+	import { onMount } from 'svelte';
+	import { fetchData } from '../../utils/fetch';
+	// export let data;
 
-	let faqs = [
-		{
-			question: 'What is unscammed?',
-			answer:
-				"Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
-			open: true
-		},
-		{
-			question: 'How we work?',
-			answer: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-			open: false
-		},
-		{
-			question: 'How do I know if I’ve been scammed?',
-			answer: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-			open: false
-		},
-		{
-			question: 'Can I get my money back after a scam?',
-			answer: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-			open: false
-		},
-		{
-			question: 'How can I report a scam?',
-			answer: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-			open: false
-		}
-	];
-
+	let data = $state(null);
+	let error = $state(null);
+	let faqs = $state(null);
 	function toggleFAQ(index) {
-		faqs = faqs.map((faq, i) => ({
+		faqs = data.faqs.map((faq, i) => ({
 			...faq,
 			open: i === index ? !faq.open : false
 		}));
 	}
+
+	onMount(async () => {
+		try {
+			const result = await fetchData('common-section?populate[faq][populate]=*');
+			data = result.data.faq;
+			faqs = data?.faqs?.map((faq) => ({ ...faq, open: false }));
+		} catch (err) {
+			error = err;
+			console.error('Failed to fetch data:', err);
+		} finally {
+		}
+	});
 </script>
 
 <div class="faq-container">
 	<Wrapper>
-		<section>
-			<h1 class="faq-header">Any Questions?</h1>
-			<p class="faq-subheader">We Got You</p>
-			<p>
-				Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-				been the industry's standard dummy text ever since the 1500s.
-			</p>
+		{#if data}
+			<section>
+				<h1 class="faq-header">{data.heading}</h1>
+				<p class="faq-subheader">{data.sub_heading}</p>
+				<p>
+					{data.description}
+				</p>
 
-			<button class="btn">Get Protected Now</button>
-		</section>
+				<button class="btn">Get Protected Now</button>
+			</section>
 
-		<section>
-			{#each faqs as faq, index}
-				<div class="faq-item">
-					<button class="faq-question flex justify-between" on:click={() => toggleFAQ(index)}>
-						{faq.question}
-						{#if faq.open}
-							<img src="up-arrow.svg" alt="Open" />
-						{:else}
-							<img src="down-arrow.svg" alt="Close" />
-						{/if}
-					</button>
-                   <div>
-					{#if faq.open}
-					<small
-						
-						class="faq-answer show">{faq.answer}</small
-					>
-				{/if}
-				   </div>
-					
-				</div>
-			{/each}
-		</section>
+			<section>
+				{#each faqs as faq, index}
+					<div class="faq-item">
+						<button class="faq-question flex justify-between" onclick={() => toggleFAQ(index)}>
+							{faq.question}
+							{#if faq.open}
+								<img src="up-arrow.svg" alt="Open" />
+							{:else}
+								<img src="down-arrow.svg" alt="Close" />
+							{/if}
+						</button>
+						<div>
+							{#if faq.open}
+								<small class="faq-answer show">{faq.answer}</small>
+							{/if}
+						</div>
+					</div>
+				{/each}
+			</section>
+		{/if}
 	</Wrapper>
 </div>
 
 <style>
-		.btn {
-    margin-top: 2rem;
-  }
-
-  @media only screen and (min-width:1200px){
-	.faq-subheader {
-		font-size: var(--font-size-30);
-	}	
 	.btn {
-		padding: var(--padding-15) var(--padding-40);}
-  }
+		margin-top: 2rem;
+	}
+
+	@media only screen and (min-width: 1200px) {
+		.faq-subheader {
+			font-size: var(--font-size-30);
+		}
+		.btn {
+			padding: var(--padding-15) var(--padding-40);
+		}
+	}
 	@media only screen and (max-width: 767px) {
 		section {
 			h1 {
@@ -100,7 +87,6 @@
 			p.faq-subheader {
 				font-weight: 500;
 				margin-block: 0.4rem;
-
 			}
 			button {
 				font-size: var(--font-size-18);
@@ -117,19 +103,21 @@
 		.faq-item {
 			border-color: #f9f9f9;
 			padding: 0.8rem 0 0.5rem;
+			transition: all 0.3s ease-in-out;
+			cursor: pointer;
 		}
 		.faq-question {
 			font-size: var(--font-size-14) !important;
 			padding: 0 !important;
 			margin-top: 0;
-			img{
-				width:16px;
+
+			img {
+				width: 16px;
 			}
 		}
 		.faq-answer {
 			font-size: var(--font-size-12);
-			padding: .5rem 0 0 !important;
-  }
+			padding: 0.5rem 0 0 !important;
+		}
 	}
-
 </style>

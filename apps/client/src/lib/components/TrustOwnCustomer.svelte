@@ -1,4 +1,5 @@
 <script>
+	import { formatDate } from '../../utils';
 	import Wrapper from './Wrapper.svelte';
 	import { onMount, tick } from 'svelte';
 
@@ -6,61 +7,18 @@
 	let interval;
 	let currentIndex = 0;
 
-	const testimonials = [
-		{
-			id: 1,
-			name: 'Jospah',
-			date: '2 months ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first'
-		},
-		{
-			id: 2,
-			name: 'Liam',
-			date: '1 month ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat.'
-		},
-		{
-			id: 3,
-			name: 'Emma',
-			date: '3 weeks ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat. They asked me to deposit a small amount first, and I saw ‘profits’ in my account within days. Excited, I invested more. They asked me to deposit a small amount first. I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat.'
-		},
-		{
-			id: 4,
-			name: 'Noah',
-			date: '2 weeks ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort.'
-		},
-		{
-			id: 5,
-			name: 'Olivia',
-			date: '1 week ago',
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort. It looked professional, had great reviews  and even had a customer support chat.'
-		},
-		{
-			id: 6,
-			name: 'Emma',
-			date: '3 weeks ago',			
-			text: 'I came across an online investment platform that promised guaranteed high returns with minimal effort.'
-		},
-		{
-			id: 7,
-			name: 'Emma',
-			date: '3 weeks ago',
-			text: 'I came across an online investment platform that.'
-		}
-	];
+	export let data;
 </script>
 
 <section class="toc_container">
 	<Wrapper>
 		<section>
-			<h1>Trust Own Customers</h1>
-			<p>Why Trust Own Customers?</p>
+			<h1>{data.heading}</h1>
+			<p>{data.sub_heading}</p>
 			<div class="carousel-wrapper">
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div class="carousel-track" style="transform: translateX(0);">
-					{#each testimonials as t (t.id + Math.random())}
+					{#each data.testimonials as t (t.id + Math.random())}
 						<div class="slide">
 							<div class="card">
 								<div class="top">
@@ -72,10 +30,12 @@
 										<img src="star.svg" alt="star" />
 										<img src="star.svg" alt="star" />
 									</span>
-									<span style="margin-left:auto;font-size:12px;color:gray">{t.date}</span>
+									<span style="margin-left:auto;font-size:12px;color:gray"
+										>{formatDate(t.publishedAt)}</span
+									>
 								</div>
-								<p>{t.text}</p>
-								<h5>{t.name}</h5>
+								<p>{t.description}</p>
+								<h5>{t.writer}</h5>
 							</div>
 						</div>
 					{/each}

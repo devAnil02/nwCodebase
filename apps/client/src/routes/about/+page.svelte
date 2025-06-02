@@ -528,12 +528,11 @@
 			.blocks {
 				grid-template-columns: auto;
 				gap: 1rem;
-				h4{
+				h4 {
 					font-size: var(--font-size-20) !important;
 					line-height: 1.5rem !important;
-					
 				}
-				p{
+				p {
 					font-size: var(--font-size-14) !important;
 				}
 			}
