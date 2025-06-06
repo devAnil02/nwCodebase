@@ -1,11 +1,33 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
 	import '$lib/styles/home.css';
-	export let data;
+	import { onMount } from 'svelte';
+	import { fetchData } from '../../utils/fetch';
+	import { PUBLIC_SERVER_URL } from '$env/static/public';
+	let data = $state(null);
+	let error = $state(null);
+
+	onMount(async () => {
+		try {
+			const result = await fetchData('common-section?populate[service_offer][populate][features][populate]=*');
+			data = {
+				...result.data.service_offer,
+				features: result.data.service_offer?.features?.map((feature) => ({
+					...feature,
+					icon: feature.icon?.url ? `${PUBLIC_SERVER_URL}${feature.icon?.url}` : null
+				}))
+			};
+		} catch (err) {
+			error = err;
+			console.error('Failed to fetch data:', err);
+		} finally {
+		}
+	});
 </script>
 
 <section class="scam-types">
 	<Wrapper>
+		{#if data}
 		<h2 class="title center">{data.heading}</h2>
 		<h4 class="para center font-400">{data.sub_heading}</h4>
 
@@ -53,6 +75,7 @@
 		<div class="scam-btn center">
 			<button class="btn">Get Protected Now</button>
 		</div>
+		{/if}
 	</Wrapper>
 </section>
 

@@ -1,29 +1,34 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
+	export let data;
 </script>
 
 <Wrapper>
 	<section class="introduction">
-		<img src="grl.png" alt="girl" class="girl-image" />
-		<img src="mobilegirl.svg" alt="girl" class="mobile-girl" />
+		<img src={data.banner_image || data.mobile_banner} alt="girl" class="girl-image" />
+		<img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" />
 		<div class="left text-center">
-			<h5>Have you been scammed or suspect fraudulent activity?</h5>
+			<h5>{data.heading}</h5>
 			<h5>
-				<span>Call 1-800-UNSCAMY</span>
-				for confidential assistance—no one has to know.
+				<span>{data.sub_heading}</span>
+				{data.description}
 			</h5>
-			<p>We are your trusted partner, always here to help—24/7. Reach out anytime!</p>
+			<p>{data.bottom_description}</p>
 		</div>
 		<div class="right">
 			<div class="content">
-				<h6>Introducing</h6>
-				<h3>Unscamy</h3>
-				<p>your friendly AI companion</p>
+				<h6>{data.intro_card.heading}</h6>
+				<h3>{data.intro_card.sub_heading}</h3>
+				<p>{data.intro_card.description}</p>
 				<a href="tel:1-800-UNSCAMY"><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
-				<p>Free to use for all Customers</p>
+				<p>{data.intro_card.bottom_description}</p>
 			</div>
 			<div class="elephantimg">
-				<img src="elephatn.gif" alt="elephant" class="w-100" />
+				<img
+					src={data.intro_card.banner_image}
+					alt={data.intro_card.heading || data.intro_card.sub_heading}
+					class="w-100"
+				/>
 			</div>
 		</div>
 	</section>

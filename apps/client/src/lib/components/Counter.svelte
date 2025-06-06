@@ -1,38 +1,17 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
-  // const badge = [
-  //   {
-  //     id : '1',
-  //     digit : 15,
-  //     text : YEARS
-  //   },
-  //   {
-  //     id : '2',
-  //     digit : 15,
-  //     text : YEARS
-  //   },
-  //   {
-  //     id : '3',
-  //     digit : 1,
-  //     text : world
-  //   },
-  //   {
-  //     id : '4',
-  //     digit : 1,
-  //     text : world
-  //   }
-  // ]
+  export let stats;
 </script>
 
 <Wrapper>
     <section class="counter">
-      <!-- {#each badge as badges}
+      {#each stats as stat}
       <div>
-        <img src="badge1.svg" alt="badge">
-        <h4>{badges.digit} <span>{badges.text}</span></h4>
+        <img src={stat.icon} alt="badge">
+        <h4>{stat.count} <span>{stat.text}</span></h4>
       </div>
-      {/each} -->
-        <div>
+      {/each}
+        <!-- <div>
            <img src="badge1.svg" alt="badge">
             <h4>15 <span>years</span></h4>
         </div>
@@ -47,7 +26,7 @@
          <div>
             <img src="badge2.svg" alt="badge">
             <h4><span>world's</span>#1 </h4>
-         </div>
+         </div> -->
     </section>
 </Wrapper>
 

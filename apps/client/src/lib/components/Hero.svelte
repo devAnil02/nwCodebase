@@ -1,14 +1,10 @@
 <script>
+	import { generateStars } from '../../utils';
+	import Star from './icon/Star.svelte';
 	import TextAnimate from './ui/TextAnimate.svelte';
 	// You can replace these with your actual data
-	const googleReviews = {
-		count: '25,000+',
-		rating: '4.9'
-	};
 
-	const trustPilot = {
-		rating: '4.6'
-	};
+	const { hero } = $props();
 </script>
 
 <div class="hero-container">
@@ -17,71 +13,115 @@
 			<h1 class="hero-heading text-black">
 				<div style="gap: .8rem;" class="flex align-center">
 					We <span style="width: 100%;" class="text-blue">
-						<TextAnimate texts={['Undo Scams', 'reports', 'help you']} />
+						<TextAnimate
+							texts={hero.animation_words?.split(',') || ['Undo Scams', 'reports', 'help you']}
+						/>
 					</span>
 				</div>
 				to get your money back
 			</h1>
-			<p class="hero-subheading">Trusted by Millions</p>
+			<p class="hero-subheading">{hero.sub_heading}</p>
 			<button style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500"
 				>Report a Scam for free</button
 			>
 
 			<div class="trust-indicators">
-				<div class="trust-badge google">
-					<div class="badge-icon">
-						<img src="/images/Google.png" alt="Google" />
-					</div>
-					<div class="badge-content">
-						<div class="badge-title">{googleReviews.count} reviews</div>
-						<div class="badge-rating">
-							{googleReviews.rating} ★★★★★
-						</div>
-					</div>
-				</div>
+				<!-- 
+				ratings
+: 
+Array(2)
+0
+: 
+{id: 29, platform: 'Google', reviews_count: '25000', rating_count: 4.9}
+1
+: 
+{id: 30, platform: 'Trustpilot', reviews_count: null, rating_count: 4.6} -->
 
-				<div class="trust-badge trustpilot">
-					<div class="badge-icon">
-						<img src="/images/Star.png" alt="Google" />
-					</div>
-					<div class="badge-content">
-						<div class="badge-title">TrustPilot</div>
-						<div class="badge-rating">
-							{trustPilot.rating} ★★★★☆
+				{#each hero.ratings as rating}
+					{#if rating.platform === 'Google'}
+						<div class="trust-badge google">
+							<div class="badge-icon">
+								<img src="/images/Google.png" alt="Google" />
+							</div>
+							<div class="badge-content">
+								<div class="badge-title">{rating.reviews_count} reviews</div>
+								<div class="badge-rating">
+									{rating.rating_count}
+									<div class="stars">
+										{#each Array(5) as _, i}
+											<Star
+												id={i}
+												fill={rating.rating_count > i
+													? 1
+													: rating.rating_count === i + 0.5
+														? 0.5
+														: 0}
+												filledColor="#f1a10c"
+												emptyColor="#ddd"
+												size="1.2em"
+											/>
+										{/each}
+									</div>
+								</div>
+							</div>
 						</div>
-					</div>
-				</div>
+					{:else}
+						<div class="trust-badge trustpilot">
+							<div class="badge-icon">
+								<img src="/images/Star.png" alt="Google" />
+							</div>
+							<div class="badge-content">
+								<div class="badge-title">
+									{rating.reviews_count ? `${rating.reviews_count} reviews` : rating.platform}
+								</div>
+								<div class="badge-rating">
+									{rating.rating_count}
+									<div class="stars">
+										{#each Array(5) as _, i}
+											
+											<Star
+												fill={Math.max(0, Math.min(1, +rating.rating_count - i)).toFixed(1)}
+												filledColor="#00b67a"
+												emptyColor="#ddd"
+												size="1.2em"
+											></Star>
+										{/each}
+									</div>
+								</div>
+							</div>
+						</div>
+					{/if}
+				{/each}
 			</div>
 		</div>
 
 		<div class="hero-image-container">
 			<img src="/images/hero.png" alt="Person using phone" class="hero-image" />
 			<div class="message-bubble ai">
-				<img src="document.svg" alt="Federal agency" />
+				<img src={hero.features[0].icon} alt="Federal agency" />
 				<div class="bubble-text">
-					Free Report to <br /> Federal agency
+					{hero.features[0].label}
 				</div>
 			</div>
 
 			<div class="message-bubble powered">
-				<img src="ai.svg" alt="Federal agency" />
-				<div class="bubble-text">Powered by AI</div>
+				<img src={hero.features[1].icon} alt="Federal agency" />
+				<div class="bubble-text">{hero.features[1].label}</div>
 			</div>
 
 			<div class="message-bubble federal">
 				<div class="bubble-icon">
-					<img src="processor.svg" alt="Federal agency" />
+					<img src={hero.features[2].icon} alt="Federal agency" />
 				</div>
-				<div class="bubble-text">AI Powered Report</div>
+				<div class="bubble-text">{hero.features[2].label}</div>
 			</div>
 
 			<div class="message-bubble police">
 				<div class="bubble-icon">
-					<img src="siren.svg" alt="Federal agency" />
+					<img src={hero.features[3].icon} alt="Federal agency" />
 				</div>
 				<div class="bubble-text">
-					<span>Free Report</span><br />
-					to Police
+					{hero.features[3].label}
 				</div>
 			</div>
 		</div>
@@ -197,12 +237,16 @@
 		font-size: 1rem;
 		font-weight: 600;
 		color: #333;
+		display: flex;
+		gap: 0.2rem;
 	}
+
 	.google {
 		.badge-rating {
 			color: #f1a10c;
 		}
 	}
+
 	.trustpilot {
 		.badge-rating {
 			color: #00b67a;
@@ -239,6 +283,7 @@
 
 	/* Message bubbles */
 	.message-bubble {
+		max-width: 210px;
 		position: absolute;
 		background-color: white;
 		border-radius: 1.5rem;
@@ -335,6 +380,12 @@
 			color: #fff;
 			margin: 0;
 		}
+	}
+
+	.stars {
+		display: inline-flex;
+		gap: 2px;
+		align-items: center;
 	}
 
 	/* Responsive styles */

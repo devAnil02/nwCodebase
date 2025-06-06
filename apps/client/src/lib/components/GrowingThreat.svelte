@@ -1,32 +1,34 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
+	export let data;
 </script>
 
 <section class="growing">
 	<Wrapper>
 		<div class="position-relative">
-			<img src="growingimg.png" alt="growing bar" />
+			<img src={data.banner_image} alt={data.heading || data.sub_heading} />
 			<div class="content">
 				<div class="left">
-					<h3>The Growing Threat of Online Scams</h3>
-					<h5>Don’t wait Until You get Scammed. Get Protected now.</h5>
+					<h3>{data.heading}</h3>
+					<h5>{data.sub_heading}</h5>
 					<span class="phishing">
-                       <h5>Phishing emails sent today:</h5>
-					   <h4 class="counter-digit">1,402,466,784</h4>
+						<h5>{data.cards[0]?.heading}</h5>
+						<h4 class="counter-digit">{data.cards[0]?.description}</h4>
 					</span>
 				</div>
 
 				<div class="right">
 					<div class="inner">
-						<h6>$12.5 billion was lost in 3 years</h6>
-						<span>Since 2022, the amount lost to online crime has nearly tripled. (FBI)</span>
+						<h6>{data.cards[1]?.heading}</h6>
+						<span>{data.cards[1]?.description}</span>
 					</div>
 					<div class="end">
 						<div class="inner">
-							<h6>Still the reporting is very low</h6>
+							<h6>{data.cards[2]?.heading}</h6>
 							<p>
-								We are extending our helping hand to you, come and join us in reporting against
-								<span>scams</span>, reporting is <span>free</span>
+								<!-- We are extending our helping hand to you, come and join us in reporting against
+								<span>scams</span>, reporting is <span>free</span> -->
+								{data.cards[2]?.description}
 							</p>
 						</div>
 					</div>
@@ -92,7 +94,7 @@
 		color: var(--blue-color);
 		font-weight: 600;
 	}
-	h2 {
+	/* h2 {
 		font-size: var(--font-size-45);
 		color: var(--blue-color);
 		font-weight: 700;
@@ -100,7 +102,7 @@
 	}
 	.right .end + .inner {
 		margin-bottom: 9%;
-	}
+	} */
 	.inner span {
 		font-size: var(--font-size-14);
 		color: var(--black-color);
@@ -130,40 +132,40 @@
 	.end .inner p {
 		font-size: var(--font-size-14);
 	}
-	.end {
+	/* .end {
 		p {
 			span {
 				color: var(--blue-color) !important;
 				display: inline !important;
 			}
 		}
+	} */
+	.scam-btn {
+		text-align: center;
 	}
-.scam-btn {
-	text-align: center;
-}
-.phishing {
-  box-shadow: 0px 0px 23.8px 0px #0864E41C;
-  background: #fff;
-  display: inline-block;
-  border-radius: 10px;
-  padding: 13px 36px;
-  margin-top: .8rem;
-  h5{
-	font-size: var(--font-size-20);
-	font-weight: 700;
-	color: #111111;
-	margin-bottom: .5rem;
-  }
-  .counter-digit {
-	background: linear-gradient(90deg, #0864E4 0%, #C230CF 100%);
-	padding: 3px 34px;
-	border-radius: 24px;
-	color: #fff;
-	font-size: 30px;
-	margin:0 auto;
-	width: fit-content;
-}
-}
+	.phishing {
+		box-shadow: 0px 0px 23.8px 0px #0864e41c;
+		background: #fff;
+		display: inline-block;
+		border-radius: 10px;
+		padding: 13px 36px;
+		margin-top: 0.8rem;
+		h5 {
+			font-size: var(--font-size-20);
+			font-weight: 700;
+			color: #111111;
+			margin-bottom: 0.5rem;
+		}
+		.counter-digit {
+			background: linear-gradient(90deg, #0864e4 0%, #c230cf 100%);
+			padding: 3px 34px;
+			border-radius: 24px;
+			color: #fff;
+			font-size: 30px;
+			margin: 0 auto;
+			width: fit-content;
+		}
+	}
 	@media only screen and (max-width: 767px) {
 		.counter-digit {
 			font-size: 18px !important;
@@ -223,20 +225,20 @@
 			display: block;
 			margin-top: 0.2rem;
 		}
-		h2 {
+		/* h2 {
 			font-size: var(--font-size-12);
-		}
+		} */
 		.inner {
 			padding: 0.38rem 0.69rem;
 			width: 71%;
 		}
-		.right .end + .inner {
+		/* .right .end + .inner {
 			margin-top: 7.81rem;
 			width: 6rem;
 			position: relative;
 			right: -18px;
 			padding: 0.94rem 0.38rem 0.38rem;
-		}
+		} */
 		.end .inner {
 			padding: 0.5rem 0.44rem;
 			width: 46%;
@@ -250,41 +252,41 @@
 		}
 	}
 
-	@media only screen and (min-width:768px) and (max-width:1200px){
+	@media only screen and (min-width: 768px) and (max-width: 1200px) {
 		.counter-digit {
-	font-size: 22px !important;
-}
+			font-size: 22px !important;
+		}
 		.content {
 			gap: 3%;
-			.left{
-			width:100%;
-			text-align: center;
-			h3{
-				font-size: var(--font-size-26);
+			.left {
+				width: 100%;
+				text-align: center;
+				h3 {
+					font-size: var(--font-size-26);
+				}
+				h5 {
+					font-size: var(--font-size-18);
+				}
+				/* button {
+					font-size: 19px;
+					margin-top: 40px;
+				} */
 			}
-			h5{
-				font-size: var(--font-size-18);
+			.right {
+				width: 43%;
+				.inner {
+					h6 {
+						font-size: var(--font-size-16) !important;
+					}
+					/* h2 {
+						font-size: var(--font-size-22);
+					} */
+				}
 			}
-			button {
-				font-size: 19px;
-				margin-top: 40px;
+			.end {
+				right: -128% !important;
 			}
 		}
-		.right{
-			width: 43%;
-			.inner{
-				h6{
-				font-size: var(--font-size-16) !important;
-				}
-				h2{
-	                font-size: var(--font-size-22);
-				}
-			}
-		}
-		.end{
-	right: -128% !important;
-}
-	}
 	}
 
 	@media only screen and (min-width: 1280px) and (max-width: 1600px) {

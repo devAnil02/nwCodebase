@@ -3,87 +3,48 @@
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	import { formatDate } from '../../utils/index.js';
-	// Sample article data
-
-	const articles = [
-		{
-			id: 1,
-			title: 'Romance Scam Warning',
-			date: '19 OCT 2022',
-			excerpt:
-				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
-			image: 'blog1.png',
-			duration: '9 min read',
-			slug: 'romance-scam-warning'
-		},
-		{
-			id: 2,
-			title: 'How We Scammed a Money Scammer',
-			date: '19 OCT 2022',
-			excerpt:
-				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
-			image: 'blog2.png',
-			duration: '9 min read',
-			slug: 'how-we-scammed-a-money-sammer'
-		},
-		{
-			id: 3,
-			title: 'How We Scammed a Money Scammer',
-			date: '19 OCT 2022',
-			excerpt:
-				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
-			image: 'blog2.png',
-			duration: '9 min read',
-			slug: 'how-we-scammed-a-money-scammer'
-		},
-		{
-			id: 4,
-			title: 'How We Scammed a Money Scammer',
-			date: '19 OCT 2022',
-			excerpt:
-				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
-			image: 'blog2.png',
-			duration: '9 min read',
-			slug: 'how-we-scammed-a-money-scammer'
-		},
-		{
-			id: 5,
-			title: 'How We Scammed a Money Scammer',
-			date: '19 OCT 2022',
-			excerpt:
-				'At UNSCAMMED, we are committed to fighting online financial fraud and protecting individuals and businesses from scams. In today’s digital world...',
-			image: 'blog2.png',
-			duration: '9 min read',
-			slug: 'how-we-scammed-a-money-scammer'
-		}
-	];
+	import { goto } from '$app/navigation';
+	import { page } from '$app/stores';
 
 	let currentPage = 1;
 	const perPage = 4;
 
-	$: totalPages = Math.ceil(articles.length / perPage);
-	$: paginatedArticles = articles.slice((currentPage - 1) * perPage, currentPage * perPage);
-
-	function goToPage(page) {
-		if (page >= 1 && page <= totalPages) currentPage = page;
-	}
-
 	export let data;
+	const { page: pageData, featuredBlogs, blogs, categories, tags } = data;
+	let searchQuery = $page.url.searchParams.get('q') || '';
 
-	const { page, blogs, tags, categories, featuredBlogs } = data;
+	// Use data.blogs which now comes pre-filtered from the server
+	$: filteredBlogs = data.blogs;
+	$: totalPages = Math.ceil(filteredBlogs.length / perPage);
+	$: paginatedArticles = filteredBlogs.slice((currentPage - 1) * perPage, currentPage * perPage);
+
+	async function handleSearch() {
+		currentPage = 1;
+		// Navigate to the same page but with search query
+		// await navigate(`/blogs?q=${encodeURIComponent(searchQuery)}`, {
+		// 	replaceState: true,
+		// 	keepFocus: true,
+		// 	noScroll: true
+		// });
+		goto(`/blogs?q=${encodeURIComponent(searchQuery)}`, {
+			replaceState: true,
+			keepFocus: true,
+			noScroll: true
+		});
+	}
 </script>
 
 <Wrapper>
 	<section class="banner" role="banner">
 		<div>
 			<span>
-				<h1>{page.heading}</h1>
-				<h4>{page.sub_heading}</h4>
+				<h1>{pageData.heading}</h1>
+				<h4>{pageData.sub_heading}</h4>
 				<p>
-					{page.description}
+					{pageData.description}
 				</p>
 			</span>
-			<img src={page.banner_image} alt="blog banner" width="100%" />
+			<img src={pageData.banner_image} alt="blog banner" width="100%" />
 		</div>
 	</section>
 	<!-- featured articles -->
@@ -106,8 +67,15 @@
 		</div>
 		<div class="sidebar">
 			<section class="search-bar">
-				<input type="text" placeholder="Search Blog" />
-				<img src="/images/search.svg" alt="Search Icon" />
+				<input
+					type="text"
+					placeholder="Search Blog"
+					bind:value={searchQuery}
+					on:keydown={(e) => e.key === 'Enter' && handleSearch()}
+				/>
+				<button class="dfc search-btn" on:click={handleSearch}>
+					<img src="/images/search.svg" alt="Search Icon" />
+				</button>
 			</section>
 
 			<section class="filters">
@@ -132,15 +100,15 @@
 		<section class="left_section">
 			<h2>Latest Articles</h2>
 			<div class="articles">
-				{#each paginatedArticles as article (article.id)}
+				{#each blogs as article (article.id)}
 					<div class="article" key={article.id}>
 						<div class="latestimg">
-							<img src={article.image} alt={article.title} />
+							<img src={article.thumbnail} alt={article.title} />
 						</div>
 						<div class="article-content">
 							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
-							<p>{article.excerpt}</p>
-							<span>Published: {article.date} {article.duration}</span>
+							<p>{article.description}</p>
+							<span>Published: {formatDate(article.publishedAt)} </span>
 						</div>
 					</div>
 				{/each}
@@ -170,14 +138,14 @@
 		<section class="right_section">
 			<h4>Popular Blogs</h4>
 			<div class="articles">
-				{#each articles as article (article.id)}
+				{#each blogs as article (article.id)}
 					<div class="article" key={article.id}>
 						<div>
-							<img src={article.image} alt={article.title} />
+							<img src={article.thumbnail} alt={article.title} />
 						</div>
 						<div class="article-content">
 							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
-							<small>{article.excerpt}</small>
+							<small>{article.description}</small>
 						</div>
 					</div>
 				{/each}
@@ -185,8 +153,8 @@
 		</section>
 	</div>
 </Wrapper>
-<FreeServices data={page.service_form} />
-<ScamTypes data={page.services} />
+<FreeServices  />
+<ScamTypes  />
 
 <style>
 	.banner {
@@ -252,6 +220,8 @@
 	.sidebar {
 		.search-bar {
 			margin-bottom: 1rem;
+			position: relative;
+
 			input {
 				background-color: #f9f9f9;
 				width: 100%;
@@ -269,15 +239,20 @@
 			}
 
 			/* Search svg icon */
-			img {
-				width: 24px;
-				height: 24px;
+			button {
+				cursor: pointer;
+				outline: none;
+				background-color: transparent;
+				border: none;
 				position: absolute;
 				right: 1rem;
 				top: 50%;
 				transform: translateY(-50%);
+				img {
+					width: 24px;
+					height: 24px;
+				}
 			}
-			position: relative;
 		}
 
 		.filters {

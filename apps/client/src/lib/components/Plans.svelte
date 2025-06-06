@@ -1,37 +1,20 @@
 <script>
 	import { onMount } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
-
-	// Component props (could be added if needed)
-	export let freeFeatures = [
-		'Scam assessment & case evaluation',
-		'Guidance on reporting to authorities\n(FBI, FTC, banks, etc.)',
-		'Email & chat support (response\nwithin 48 hours)',
-		'No credit card required',
-		'Fraud prevention tips'
-	];
-
-	export let premiumFeatures = [
-		'Same as Free Plan',
-		'Claim Insurance',
-		'Personalized scam recovery strategy',
-		'Deep investigation (tracking\nscammers, crypto forensics if\napplicable)',
-		'Active follow-up with financial\ninstitutions & law enforcement',
-		'Aggressive fund recovery efforts'
-	];
+	export let data;
 </script>
 
 <div class="plans-container">
-	<img src="plans-bg.svg" class="plans-bg" alt="plans">
+	<img src={data.showcase_image} class="plans-bg" alt="plans" />
 	<Wrapper>
-		<h1 class="title center">Our Plans</h1>
-		<h4 class="para center font-weight-normal">Our progress will help you to get out</h4>
+		<h1 class="title center">{data.heading}</h1>
+		<h4 class="para center font-weight-normal">{data.sub_heading}</h4>
 
 		<div class="plans">
 			<div class="images-illustration">
 				<!-- <h3>Sponser By California</h3>
 				<h4>Trusted by millions</h4> -->
-				<img src="our-plans.svg" alt="our plans" class="men" />
+				<img src={data.showcase_image} alt="our plans" class="men" />
 			</div>
 
 			<div class="pricing-container">
@@ -40,7 +23,7 @@
 					<!-- Premium Plan Card -->
 					<div class="premium-plan-card">
 						<div class="premium-price">
-							$99<span class="per-month">/month</span>
+							{data.cards[0].price}<span class="per-month">{data.cards[0].heading}</span>
 						</div>
 
 						<button class="select-button premium-select-button">
@@ -63,11 +46,11 @@
 						</button>
 
 						<div class="features-list">
-							{#each premiumFeatures as feature}
+							{#each data.cards[0].features as feature}
 								<div class="feature-item">
-									<img src="/tickwhite.svg" alt="tick" />
+									<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
 
-									<span class="feature-text">{feature}</span>
+									<span class="feature-text">{feature.label}</span>
 									<!-- <span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span> -->
 								</div>
 							{/each}
@@ -75,13 +58,17 @@
 					</div>
 
 					<!-- Best Plan Sidebar -->
-					<div class="best-plan-sidebar">
-						<div class="best-plan-text">Best Plan</div>
-					</div>
+					{#if data.cards[0].best_plan}
+						<div class="best-plan-sidebar">
+							<div class="best-plan-text">Best Plan</div>
+						</div>
+					{/if}
 				</div>
 				<!-- Free Plan Card -->
 				<div class="free-plan-card">
-					<h2 class="free-plan-title">Free Plan</h2>
+					<h2 class="free-plan-title">
+						{data.cards[1].heading}
+					</h2>
 
 					<button class="select-button free-select-button">
 						Select Plan <svg
@@ -103,11 +90,10 @@
 					</button>
 
 					<div class="features-list">
-						{#each freeFeatures as feature}
+						{#each data.cards[1].features as feature}
 							<div class="feature-item">
-								<img src="/bluetick.svg" alt="tick" />
-								<!-- <span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span> -->
-								<span class="feature-text">{feature}</span>
+								<img src={feature.icon ? feature.icon : '/bluetick.svg'} alt="tick" />
+								<span class="feature-text">{feature.label}</span>
 							</div>
 						{/each}
 					</div>
@@ -139,7 +125,6 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			
 		}
 
 		/* Free Plan Card */
@@ -278,7 +263,7 @@
 
 		.feature-item {
 			display: flex;
-			align-items:baseline;
+			align-items: baseline;
 		}
 
 		.feature-text {
@@ -406,8 +391,6 @@
 		.premium-container {
 			height: inherit;
 		}
-
-		
 	}
 
 	@media only screen and (min-width: 991px) and (max-width: 1100px) {
@@ -421,7 +404,6 @@
 		}
 	}
 
-	
 	@media only screen and (min-width: 700px) and (max-width: 1180px) {
 		.plans {
 			flex-wrap: wrap;
@@ -493,10 +475,10 @@
 
 	.plans-container {
 		background-color: #e8f1ff !important;
-		position:relative;
+		position: relative;
 	}
 	.plans-bg {
-				position: absolute;
-				z-index: -1;
-			}
+		position: absolute;
+		z-index: -1;
+	}
 </style>
