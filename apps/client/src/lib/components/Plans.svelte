@@ -5,6 +5,7 @@
 </script>
 
 <div class="plans-container">
+	<img src="./leaves-bg.svg" alt="bg" class="leaves-bg">
 	<img src={data.showcase_image} class="plans-bg" alt="plans" />
 	<Wrapper>
 		<h1 class="title center">{data.heading}</h1>
@@ -104,11 +105,26 @@
 </div>
 
 <style>
+
+	.plans-container{
+		/* position: relative; */
+		.leaves-bg{
+			position: absolute;
+			bottom: 0;
+			left: 4%;
+			width: 550px;
+			z-index: 1;
+		}
+	}
 	.plans {
+		position: relative;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		padding-bottom: 15px;
+		z-index: 2;
+		
+	
 		/* h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
 			font-weight: 400;
@@ -118,7 +134,9 @@
 		} */
 		.images-illustration {
 			position: relative;
-			min-width: clamp(477px, 5vw, 480px);
+			min-width: clamp(460px, 5vw, 480px);
+			align-items: center;
+			margin-right: 2rem;
 		}
 
 		.pricing-container {
@@ -258,7 +276,7 @@
 		.features-list {
 			display: flex;
 			flex-direction: column;
-			gap: 18px;
+			gap: 1.7rem;
 		}
 
 		.feature-item {

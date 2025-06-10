@@ -11,6 +11,7 @@
 	import Articles from '$lib/components/Articles.svelte';
 	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
 	import Counter from '$lib/components/Counter.svelte';
+	import Timeline from '$lib/components/Timeline.svelte';
 
 	export let data;
 	const { home } = data;
@@ -20,6 +21,8 @@
 <Hero hero={home?.hero} />
 <!-- counter -->
 <Counter stats={home.stats} />
+<!-- Timeline -->
+<Timeline data={home.timeline} />
 <!-- Introduction -->
 <Introduction data={home.introduction} />
 <!-- Plans -->
@@ -32,12 +35,12 @@
 <FreeServices />
 
 <!-- Scam Types -->
-<ScamTypes data={home.service_offer}/>
+<ScamTypes data={home.service_offer} />
 
 <!-- Trust Own Customers -->
 <TrustOwnCustomer data={home.testimonial} />
 
 <!-- FAQ -->
-<Faq  />
+<Faq />
 <!-- Articles -->
 <Articles data={home.articles} />
