@@ -3,7 +3,7 @@
 	export let data;
 </script>
 
-<Wrapper>
+<Wrapper style="padding:0;">
 	<section class="introduction">
 		<img src={data.banner_image || data.mobile_banner} alt="girl" class="girl-image" />
 		<img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" />

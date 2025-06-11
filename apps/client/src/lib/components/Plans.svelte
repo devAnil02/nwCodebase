@@ -5,11 +5,11 @@
 </script>
 
 <div class="plans-container">
-	<img src="./leaves-bg.svg" alt="bg" class="leaves-bg">
+	<img src="./leaves-bg.svg" alt="bg" class="leaves-bg" />
 	<img src={data.showcase_image} class="plans-bg" alt="plans" />
-	<Wrapper>
-		<h1 class="title center">{data.heading}</h1>
-		<h4 class="para center font-weight-normal">{data.sub_heading}</h4>
+	<Wrapper >
+		<h1 class="plan-title center">{data.heading}</h1>
+		<h4 class="plan-para center font-weight-normal">{data.sub_heading}</h4>
 
 		<div class="plans">
 			<div class="images-illustration">
@@ -105,14 +105,29 @@
 </div>
 
 <style>
+		.plan-title {
+	color: var(--blue-color);
+	font-weight: 500;
+	font-size: clamp(28px, 3.5vw, 40px);
+}
+.plan-para{
+	color: black;
+	font-size: 20px;
+	font-weight: 500;
+	margin-bottom: 2rem;
 
-	.plans-container{
+}
+
+
+.plans-container {
+	padding: 3em 0;
+	padding-bottom:0rem;
 		/* position: relative; */
-		.leaves-bg{
+		.leaves-bg {
 			position: absolute;
 			bottom: 0;
 			left: 4%;
-			width: 550px;
+			max-width: 800px;
 			z-index: 1;
 		}
 	}
@@ -123,7 +138,7 @@
 		align-items: center;
 		padding-bottom: 15px;
 		z-index: 2;
-		
+
 	
 		/* h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
@@ -136,7 +151,7 @@
 			position: relative;
 			min-width: clamp(460px, 5vw, 480px);
 			align-items: center;
-			margin-right: 2rem;
+			margin-right: 1rem;
 		}
 
 		.pricing-container {

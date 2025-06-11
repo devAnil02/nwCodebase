@@ -98,30 +98,34 @@ Array(2)
 		<div class="hero-image-container">
 			<img src="/images/hero.png" alt="Person using phone" class="hero-image" />
 			<div class="message-bubble ai">
-				<img src={hero.features[0].icon} alt="Federal agency" />
+				<img src={hero.banner_labels[0].icon} alt="Federal agency" />
 				<div class="bubble-text">
-					{hero.features[0].label}
+					{hero.banner_labels[0].top_label}
+					<br>
+					{hero.banner_labels[0].bottom_label}
 				</div>
 			</div>
 
 			<div class="message-bubble powered">
-				<img src={hero.features[1].icon} alt="Federal agency" />
-				<div class="bubble-text">{hero.features[1].label}</div>
+				<img src={hero.banner_labels[1].icon} alt="Federal agency" />
+				<div class="bubble-text">{hero.banner_labels[1].top_label} <br> {hero.banner_labels[1].bottom_label}</div>
 			</div>
 
 			<div class="message-bubble federal">
 				<div class="bubble-icon">
-					<img src={hero.features[2].icon} alt="Federal agency" />
+					<img src={hero.banner_labels[2].icon} alt="Federal agency" />
 				</div>
-				<div class="bubble-text">{hero.features[2].label}</div>
+				<div class="bubble-text">{hero.banner_labels[2].top_label}  <br> {hero.banner_labels[2].bottom_label} </div>
 			</div>
 
 			<div class="message-bubble police">
 				<div class="bubble-icon">
-					<img src={hero.features[3].icon} alt="Federal agency" />
+					<img src={hero.banner_labels[3].icon} alt="Federal agency" />
 				</div>
 				<div class="bubble-text">
-					{hero.features[3].label}
+					{hero.banner_labels[3].top_label}
+					<br>
+					{hero.banner_labels[3].bottom_label}
 				</div>
 			</div>
 		</div>
@@ -194,7 +198,7 @@ Array(2)
 	.trust-indicators {
 		display: flex;
 		gap: 0.5rem;
-		margin-top: 3rem;
+		margin-top: 1rem;
 	}
 
 	.trust-badge {
@@ -283,17 +287,20 @@ Array(2)
 
 	/* Message bubbles */
 	.message-bubble {
-		max-width: 210px;
+		/* max-width: 237px; */
 		position: absolute;
 		background-color: white;
-		border-radius: 1.5rem;
-		padding: 0.88rem;
+		border-radius: 1.2rem;
+		padding: 0.88rem 2rem 0.88rem 1rem;
+		line-height: 1.5rem;
 		display: flex;
 		gap: 0.5rem 1.06rem;
 		align-items: center;
 		/* box-shadow: 0px 0px 22px 0px #0864e445; */
 		/* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); */
 		z-index: 2;
+		box-shadow: 0px 0px 22px 0px rgba(8, 100, 228, 0.27);
+
 	}
 
 	.bubble-icon {
@@ -304,6 +311,7 @@ Array(2)
 		justify-content: center;
 		font-size: 1.2rem;
 		border-radius: 50%;
+		aspect-ratio: 1;
 		img {
 			width: 27px;
 			height: 27px;
@@ -313,20 +321,20 @@ Array(2)
 	.bubble-text {
 		font-size: var(--font-size-20);
 		line-height: 1.3;
-		font-weight: 600;
+		font-weight: 550;
 	}
 
 	.federal {
 		top: 63%;
-		left: 0%;
+		left: -5%;
 		.bubble-icon {
 			background-color: #e96f71;
 		}
 	}
 
 	.ai {
-		top: 20%;
-		left: 5%;
+		top: 15%;
+		left: 2%;
 		padding: 0.85rem 1.69rem;
 		/* .bubble-icon {
 			background-color: transparent;
@@ -336,13 +344,13 @@ Array(2)
 	}
 	.powered {
 		top: 33%;
-		right: -5%;
+		right: -7%;
 		padding-inline: 1.5rem;
 	}
 
 	.police {
 		bottom: 20%;
-		right: 1%;
+		right: 0%;
 		gap: 0.69rem;
 		.bubble-icon {
 			background-color: #6fe9b4;
@@ -374,7 +382,7 @@ Array(2)
 	.bar-banner {
 		background-color: var(--primary-color);
 		text-align: center;
-		padding-block: 1.5rem;
+		/* padding-block: 1.5rem; */
 		p {
 			font-size: var(--font-size-32);
 			color: #fff;
@@ -425,6 +433,7 @@ Array(2)
 		.hero-subheading {
 			font-size: 1.13rem;
 			margin-bottom: 0.8rem;
+			margin-top: .2rem;
 		}
 		/* .count-container {
 			padding: 0.5rem 0;
