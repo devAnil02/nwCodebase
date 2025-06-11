@@ -1,5 +1,5 @@
 @import url('variables.css');
-main{
+main {
 	overflow-x: hidden;
 }
 .title {
@@ -62,9 +62,8 @@ main{
 	}
 }
 
-
 .wrapper {
-	padding: var(--padding-15) 0;
+	padding: var(--padding-20) 0;
 }
 .scam-btn,
 .faq-container {
@@ -171,12 +170,14 @@ main{
 	}
 }
 
-
-@media only screen and (max-width:1600px){
-	.article-section,.growing ,.worry ,.count-container  {
+@media only screen and (max-width: 1600px) {
+	.article-section,
+	.growing,
+	.worry,
+	.count-container {
 		padding-inline: 1rem !important;
 	}
-	.introduction  {
+	.introduction {
 		padding-right: 1rem !important;
 	}
 	.count-container {
@@ -186,90 +187,89 @@ main{
 	}
 }
 
-@media only screen and (min-width:991px) and (max-width:1100px){
+@media only screen and (min-width: 991px) and (max-width: 1100px) {
 	.count-card {
 		span {
-		  font-size: 1rem;
-		  font-weight: 500;
+			font-size: 1rem;
+			font-weight: 500;
 		}
-	  }
+	}
 }
 
 @media (max-width: 991px) {
 	.count-card:last-child {
 		min-width: 174px !important;
-	  }
-	  .carousel {
+	}
+	.carousel {
 		min-height: 70px !important;
 	}
-  }
-@media only screen and (max-width:767px){
+}
+@media only screen and (max-width: 767px) {
 	.count-container {
 		overflow-x: scroll;
 	}
-	.images-illustration  div svg {
-	width: 117px;
-}
-.count-container {
-	width: 96% !important;
-  }
-
-}
-@media only screen and (min-width:1180px) and (max-width:1400px){
-	.images-illustration svg {
-width: 170px !important; 
-}
-}
-@media only screen and (min-width:700px) and (max-width:900px){
-	.count-container {
-	  width: 96% !important;
-	  overflow: hidden;
+	.images-illustration div svg {
+		width: 117px;
 	}
-	.images-illustration  div svg {
+	.count-container {
+		width: 96% !important;
+	}
+}
+@media only screen and (min-width: 1180px) and (max-width: 1400px) {
+	.images-illustration svg {
+		width: 170px !important;
+	}
+}
+@media only screen and (min-width: 700px) and (max-width: 900px) {
+	.count-container {
+		width: 96% !important;
+		overflow: hidden;
+	}
+	.images-illustration div svg {
 		width: 125px;
 	}
 	.count-card {
-		span{
-		font-size: 0.75rem !important;
-		font-weight: 500;
-		width: 94px !important;
-	  }
-	  h3{
-		font-size: 2.19rem !important;
-	  }
-  }
+		span {
+			font-size: 0.75rem !important;
+			font-weight: 500;
+			width: 94px !important;
+		}
+		h3 {
+			font-size: 2.19rem !important;
+		}
+	}
 }
-@media only screen and (min-width:901px) and (max-width:1300px){
-	.images-illustration  div svg {
+@media only screen and (min-width: 901px) and (max-width: 1300px) {
+	.images-illustration div svg {
 		width: 150px;
 	}
 	.count-card {
-		span{
-		font-size: 1rem !important;
-		font-weight: 500;
-		/* width: 94px !important; */
-		padding-block:0.4rem
-	  }
-	  h3{
-		font-size: 2.19rem !important;
-	  }
-	  
-  }
+		span {
+			font-size: 1rem !important;
+			font-weight: 500;
+			/* width: 94px !important; */
+			padding-block: 0.4rem;
+		}
+		h3 {
+			font-size: 2.19rem !important;
+		}
+	}
 }
-@media only screen and (min-width:1024px) and (max-width:1500px){
+@media only screen and (min-width: 1024px) and (max-width: 1500px) {
 	header {
 		padding-inline: 2rem;
 	}
 }
 
-@media only screen and (min-width:1024px) and (max-width:1200px){
+@media only screen and (min-width: 1024px) and (max-width: 1200px) {
 	header {
 		padding-inline: 2rem;
-		img{
-				width: 211px;
+		img {
+			width: 211px;
 		}
-		a,li{
-		  font-size: 15px !important;
+		a,
+		li {
+			font-size: 15px !important;
 		}
 	}
 }

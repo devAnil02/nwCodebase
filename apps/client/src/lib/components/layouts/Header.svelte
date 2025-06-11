@@ -143,6 +143,9 @@
 		align-items: center;
 		gap: 3px;
 	}
+	ul li:first-child a{
+		color: var(--blue-color);
+	}
 
 	.overlay {
 		position: fixed;
