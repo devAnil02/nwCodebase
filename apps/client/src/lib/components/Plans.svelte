@@ -152,8 +152,9 @@
 
 		.pricing-container {
 			display: flex;
-			justify-content: center;
+			justify-content: start;
 			align-items: center;
+			margin-right: auto;
 		}
 
 		/* Free Plan Card */
@@ -177,10 +178,11 @@
 		/* Premium Plan Container */
 		.premium-container {
 			display: flex;
-			flex: 1;
+			/* flex: 1; */
 		}
 
 		.premium-plan-card {
+			max-width: 400px;
 			background-color: var(--primary-color); /* Dark blue */
 			color: white;
 			border-top-left-radius: 1rem;
@@ -303,6 +305,9 @@
 	}
 	.men {
 		object-fit: contain;
+		max-height: 73vh;
+		min-height: 500px;
+		margin-left: 5%;
 		margin-top: 0;
 		display: block;
 		position: relative !important;

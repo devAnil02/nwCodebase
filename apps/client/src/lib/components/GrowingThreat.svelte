@@ -1,6 +1,7 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
 	export let data;
+	console.log(data,'dataground')
 </script>
 
 <section class="growing">
@@ -13,23 +14,22 @@
 					<h5>{data.sub_heading}</h5>
 					<span class="phishing">
 						<h5>{data.cards[0]?.heading}</h5>
-						<h4 class="counter-digit">{data.cards[0]?.description}</h4>
+						<!-- <h4 class="counter-digit">{@html data.cards[0]?.description}</h4> -->
+						{@html data.cards[0]?.desc}
 					</span>
 				</div>
 
 				<div class="right">
 					<div class="inner">
 						<h6>{data.cards[1]?.heading}</h6>
-						<span>{data.cards[1]?.description}</span>
+						<span>{@html data.cards[1]?.desc}</span>
 					</div>
 					<div class="end">
 						<div class="inner">
 							<h6>{data.cards[2]?.heading}</h6>
-							<p>
 								<!-- We are extending our helping hand to you, come and join us in reporting against
 								<span>scams</span>, reporting is <span>free</span> -->
-								{data.cards[2]?.description}
-							</p>
+								{@html data.cards[2]?.desc}
 						</div>
 					</div>
 					<!-- <div class="inner">
@@ -69,14 +69,13 @@
 		color: var(--blue-color);
 		font-weight: 500;
 		text-wrap: nowrap;
-		padding: .5rem;
+		padding: 0.5rem;
 	}
 	h5 {
 		font-size: var(--font-size-26);
 		color: var(--dark-color);
 		font-weight: 500;
-		padding: .5rem;
-
+		padding: 0.5rem;
 	}
 	.right {
 		display: flex;
@@ -107,16 +106,16 @@
 	.right .end + .inner {
 		margin-bottom: 9%;
 	} */
-	.inner span {
+	.inner :global(p) {
 		font-size: var(--font-size-14);
-		color: var(--black-color);
-		font-weight: 500;
-	}
-	p {
-		font-size: var(--font-size-18);
 		color: var(--black-color);
 		font-weight: 400;
 	}
+	/* p {
+		font-size: var(--font-size-18);
+		color: var(--black-color);
+		font-weight: 400;
+	} */
 	button {
 		background: #0864e4 !important;
 		font-size: 24px;
@@ -133,11 +132,10 @@
 		background-color: #fff;
 		padding: 0.875rem 2.625rem;
 		box-shadow: 0px 0px 22px 0px rgba(8, 100, 228, 0.27);
-
 	}
-	.end .inner p {
+	/* .end .inner p {
 		font-size: var(--font-size-14);
-	}
+	} */
 	/* .end {
 		p {
 			span {
@@ -162,7 +160,7 @@
 			color: #111111;
 			margin-bottom: 0.5rem;
 		}
-		.counter-digit {
+		 :global(p) {
 			background: linear-gradient(90deg, #0864e4 0%, #c230cf 100%);
 			padding: 3px 34px;
 			border-radius: 24px;
@@ -173,7 +171,7 @@
 		}
 	}
 	@media only screen and (max-width: 767px) {
-		.counter-digit {
+		.phishing :global(p) {
 			font-size: 18px !important;
 		}
 		.growing {
@@ -225,12 +223,12 @@
 			font-size: var(--font-size-12);
 		}
 		.inner span,
-		p {
+		/* p {
 			font-size: 0.4rem !important;
 			line-height: 1.6 !important;
 			display: block;
 			margin-top: 0.2rem;
-		}
+		} */
 		/* h2 {
 			font-size: var(--font-size-12);
 		} */
@@ -259,7 +257,7 @@
 	}
 
 	@media only screen and (min-width: 768px) and (max-width: 1200px) {
-		.counter-digit {
+		.phishing :global(p) {
 			font-size: 22px !important;
 		}
 		.content {

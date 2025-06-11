@@ -185,7 +185,7 @@ Array(2)
 	.hero-container {
 		width: 100%;
 		min-height: 60vh;
-		max-height: 80vh;
+		max-height: 70vh;
 		background: var(--light-blue);
 		padding-top: 2rem;
 		display: flex;
@@ -323,7 +323,7 @@ Array(2)
 	}
 
 	.hero-image {
-		max-height: 650px;
+		max-height: 70vh;
 		object-fit: contain;
 		position: relative;
 		z-index: 1;
@@ -334,7 +334,7 @@ Array(2)
 		/* max-width: 237px; */
 		position: absolute;
 		background-color: white;
-		border-radius: 1.2rem;
+		border-radius: 1rem;
 		padding: 0.88rem 2rem 0.88rem 1rem;
 		line-height: 1.5rem;
 		display: flex;
