@@ -129,11 +129,11 @@
 		list-style: none;
 		padding: 0;
 		display: flex;
-		gap: 40px;
+		gap: 3.5rem;
 	}
 
 	.sidebar ul li {
-		font-size: 16px;
+		font-size: 1.1rem;
 	}
 
 	.sidebar ul li a {

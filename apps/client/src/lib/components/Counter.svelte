@@ -37,7 +37,7 @@
     gap:4.38rem;
     width:85%;
     margin: 0 auto;
-    padding-block: 3rem;
+    padding-block: 2rem;
     div{
         /* border: 10px solid #112152;        
         background-color: #0864e4; */

@@ -62,34 +62,10 @@ main{
 	}
 }
 
-/* Scam Types */
-.scam-types {
-	.title {
-		color: var(--blue-color);
-	}
-	.wrapper {
-		padding: var(--padding-30) 0;
-	}
 
-	.scam-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(clamp(140px, 45%, 300px), 1fr));
-		gap: var(--padding-25);
-		padding: calc(10px + 2vw) 0;
-		place-items: center;
-		text-align: center;
-
-		@media (max-width: 600px) {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.scam-item img {
-			width: 52px;
-			height: 52px;
-		}
-	}
+.wrapper {
+	padding: var(--padding-20) 0;
 }
-
 .scam-btn,
 .faq-container {
 	.btn {

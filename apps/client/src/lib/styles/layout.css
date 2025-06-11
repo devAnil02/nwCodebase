@@ -2,7 +2,7 @@
 
 /* HEADER */
 header {
-	padding: var(--padding-25) 0;
+	/* padding: var(--padding-25) 0; */
 	background-color: var(--light-blue);
 	nav {
 		ul {
