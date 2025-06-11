@@ -7,6 +7,44 @@
 	const { hero } = $props();
 </script>
 
+<!-- slide
+: 
+banner_image
+: 
+"http://admin.unscammed.com/uploads/42488ec9d40c15373ce8a15984261dd603ecd084_3017208c41.jpg"
+banner_labels
+: 
+(4) [{…}, {…}, {…}, {…}]
+description
+: 
+"Let Ai handle the paperwork while you take back control.\nWe send your report where it actually matters"
+heading
+: 
+"Not Just Smart AI."
+id
+: 
+2
+sub_heading
+: 
+" Smart Justice " -->
+
+<!-- <div class="hero-slide">
+	<img src={hero.slide.banner_image} alt="hero"  class="slide-bg"/>
+	<div class="bar-banner">
+		<p>{hero.slide.banner_labels[0].top_label}</p>
+	</div>
+	<div class="bar-banner">
+		<p>{hero.slide.banner_labels[1].top_label}</p>
+	</div>
+
+	<div class="bar-banner">
+		<p>{hero.slide.banner_labels[2].top_label}</p>
+	</div>
+	<div class="bar-banner">
+		<p>{hero.slide.banner_labels[3].top_label}</p>
+	</div>
+</div> -->
+
 <div class="hero-container">
 	<div class="hero-content wrapper">
 		<div class="hero-text">
@@ -78,7 +116,6 @@ Array(2)
 									{rating.rating_count}
 									<div class="stars">
 										{#each Array(5) as _, i}
-											
 											<Star
 												fill={Math.max(0, Math.min(1, +rating.rating_count - i)).toFixed(1)}
 												filledColor="#00b67a"
@@ -101,21 +138,27 @@ Array(2)
 				<img src={hero.banner_labels[0].icon} alt="Federal agency" />
 				<div class="bubble-text">
 					{hero.banner_labels[0].top_label}
-					<br>
+					<br />
 					{hero.banner_labels[0].bottom_label}
 				</div>
 			</div>
 
 			<div class="message-bubble powered">
 				<img src={hero.banner_labels[1].icon} alt="Federal agency" />
-				<div class="bubble-text">{hero.banner_labels[1].top_label} <br> {hero.banner_labels[1].bottom_label}</div>
+				<div class="bubble-text">
+					{hero.banner_labels[1].top_label} <br />
+					{hero.banner_labels[1].bottom_label}
+				</div>
 			</div>
 
 			<div class="message-bubble federal">
 				<div class="bubble-icon">
 					<img src={hero.banner_labels[2].icon} alt="Federal agency" />
 				</div>
-				<div class="bubble-text">{hero.banner_labels[2].top_label}  <br> {hero.banner_labels[2].bottom_label} </div>
+				<div class="bubble-text">
+					{hero.banner_labels[2].top_label} <br />
+					{hero.banner_labels[2].bottom_label}
+				</div>
 			</div>
 
 			<div class="message-bubble police">
@@ -124,7 +167,7 @@ Array(2)
 				</div>
 				<div class="bubble-text">
 					{hero.banner_labels[3].top_label}
-					<br>
+					<br />
 					{hero.banner_labels[3].bottom_label}
 				</div>
 			</div>
@@ -142,6 +185,7 @@ Array(2)
 	.hero-container {
 		width: 100%;
 		min-height: 60vh;
+		max-height: 80vh;
 		background: var(--light-blue);
 		padding-top: 2rem;
 		display: flex;
@@ -300,7 +344,6 @@ Array(2)
 		/* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); */
 		z-index: 2;
 		box-shadow: 0px 0px 22px 0px rgba(8, 100, 228, 0.27);
-
 	}
 
 	.bubble-icon {
@@ -433,7 +476,7 @@ Array(2)
 		.hero-subheading {
 			font-size: 1.13rem;
 			margin-bottom: 0.8rem;
-			margin-top: .2rem;
+			margin-top: 0.2rem;
 		}
 		/* .count-container {
 			padding: 0.5rem 0;

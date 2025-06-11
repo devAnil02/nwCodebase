@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { formatDate } from '../../utils';
 	export let data;
+	console.log(data,'blogs')
 	const articles = data.blogs;
 
 	let currentIndex = 0;
@@ -217,6 +218,8 @@
 		font-size: 0.8rem;
 		color: #858585;
 		margin-bottom: 0.75rem;
+		border-bottom: 1px solid rgba(133, 133, 133, 0.5);
+		padding-bottom: 1rem;
 	}
 
 	.article-content p {
