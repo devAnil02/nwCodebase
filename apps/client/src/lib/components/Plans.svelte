@@ -7,7 +7,7 @@
 <div class="plans-container">
 	<img src="./leaves-bg.svg" alt="bg" class="leaves-bg" />
 	<img src={data.showcase_image} class="plans-bg" alt="plans" />
-	<Wrapper >
+	<Wrapper>
 		<h1 class="plan-title center">{data.heading}</h1>
 		<h4 class="plan-para center font-weight-normal">{data.sub_heading}</h4>
 
@@ -105,23 +105,21 @@
 </div>
 
 <style>
-		.plan-title {
-	color: var(--blue-color);
-	font-weight: 500;
-	font-size: clamp(28px, 3.5vw, 40px);
-}
-.plan-para{
-	color: black;
-	font-size: 20px;
-	font-weight: 500;
-	margin-bottom: 2rem;
+	.plan-title {
+		color: var(--blue-color);
+		font-weight: 500;
+		font-size: clamp(28px, 3.5vw, 40px);
+	}
+	.plan-para {
+		color: black;
+		font-size: 20px;
+		font-weight: 500;
+		margin-bottom: 2rem;
+	}
 
-}
-
-
-.plans-container {
-	padding: 3em 0;
-	padding-bottom:0rem;
+	.plans-container {
+		padding: 3em 0;
+		padding-bottom: 0rem;
 		/* position: relative; */
 		.leaves-bg {
 			position: absolute;
@@ -139,7 +137,6 @@
 		padding-bottom: 15px;
 		z-index: 2;
 
-	
 		/* h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
 			font-weight: 400;
@@ -151,7 +148,6 @@
 			position: relative;
 			min-width: clamp(460px, 5vw, 480px);
 			align-items: center;
-			margin-right: 1rem;
 		}
 
 		.pricing-container {
@@ -163,9 +159,9 @@
 		/* Free Plan Card */
 		.free-plan-card {
 			background-color: white;
-			border-radius: 0 24px 24px 0;
+			border-radius: 1rem;
 			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-			padding: 36px 36px 47px;
+			padding: 1.5rem 36px 1.5rem;
 			width: 35%;
 			display: flex;
 			flex-direction: column;
@@ -187,16 +183,16 @@
 		.premium-plan-card {
 			background-color: var(--primary-color); /* Dark blue */
 			color: white;
-			border-top-left-radius: 24px;
-			border-bottom-left-radius: 24px;
-			padding: 65px 36px 58px;
+			border-top-left-radius: 1rem;
+			border-bottom-left-radius: 1rem;
+			padding: 70px 36px 58px;
 			flex: 1;
 		}
 
 		.premium-price {
 			font-size: 40px;
 			font-weight: 700;
-			margin-bottom: 24px;
+			margin-bottom: 2.5rem;
 			line-height: 1;
 		}
 
@@ -209,8 +205,8 @@
 		.best-plan-sidebar {
 			background-color: var(--blue-color); /* Bright blue */
 			color: white;
-			border-top-right-radius: 24px;
-			border-bottom-right-radius: 24px;
+			border-top-right-radius: 1rem;
+			border-bottom-right-radius: 1rem;
 			width: 64px;
 			display: flex;
 			flex-direction: column;

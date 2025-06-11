@@ -21,21 +21,21 @@
 
 <style>
 	.worry {
-		padding: 3.75rem 0 2.94rem;
+		padding: 5rem 0 2.94rem;
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 5.44rem;
 	}
 	h3 {
 		font-size: var(--font-size-40);
-		color: var(---blue-color);
+		color: var(--blue-color);
 		font-weight: 500;
 	}
 	p {
 		font-size: var(--font-size-20);
 		color: #111111;
 		font-weight: 500;
-		margin-bottom: 4.5rem;
+		margin-bottom: 8rem;
 	}
 	h4 {
 		font-size: var(--font-size-34);
@@ -46,7 +46,8 @@
 	.right {
 		box-shadow: 0px 0px 22px 0px #0864e426;
 		padding: 2.69rem 3.56rem;
-		border-radius: 0.31rem;
+		border-radius: 2rem;
+		margin-top: 8rem;
 	}
 
 	@media only screen and (max-width: 900px) {

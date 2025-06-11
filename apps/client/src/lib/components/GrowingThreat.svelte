@@ -68,11 +68,15 @@
 		font-size: var(--font-size-40);
 		color: var(--blue-color);
 		font-weight: 500;
+		text-wrap: nowrap;
+		padding: .5rem;
 	}
 	h5 {
 		font-size: var(--font-size-26);
 		color: var(--dark-color);
 		font-weight: 500;
+		padding: .5rem;
+
 	}
 	.right {
 		display: flex;
@@ -87,7 +91,7 @@
 		box-shadow: 0.25rem 0.25rem 0.994rem 0 #0864e41a;
 		background-color: #dff3ff;
 		border-radius: 0.625rem;
-		padding: 1rem 2.625rem;
+		padding: 1.3rem 2.625rem;
 	}
 	.inner h6 {
 		font-size: var(--font-size-20);
@@ -128,6 +132,8 @@
 	.end .inner {
 		background-color: #fff;
 		padding: 0.875rem 2.625rem;
+		box-shadow: 0px 0px 22px 0px rgba(8, 100, 228, 0.27);
+
 	}
 	.end .inner p {
 		font-size: var(--font-size-14);
