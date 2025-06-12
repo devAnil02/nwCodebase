@@ -2,6 +2,9 @@
 	import Chevron from '$lib/components/ui/icons/Chevron.svelte';
 	import Phone from '$lib/components/ui/icons/Phone.svelte';
 	import { onMount } from 'svelte';
+	import { page } from '$app/stores';
+	import { afterNavigate } from '$app/navigation';
+	import ReportModal from '../ReportModal.svelte';
 
 	let isOpen = $state(false);
 
@@ -28,6 +31,13 @@
 	onMount(() => {
 		document.addEventListener('click', handleClickOutside);
 		return () => document.removeEventListener('click', handleClickOutside);
+	});
+
+	onMount(() => {
+		const unsubscribe = afterNavigate(() => {
+			isOpen = false;
+		});
+		return () => unsubscribe();
 	});
 </script>
 
@@ -69,7 +79,12 @@
 			<ul class="flex align-center justify-between">
 				{#each menus as item}
 					<li class="font-lg">
-						<a href={item.slug.slug} onclick={toggleMenu} onkeydown={handleKeyDown}>
+						<a
+							href={item.slug.slug}
+							onclick={toggleMenu}
+							onkeydown={handleKeyDown}
+							class={$page.url.pathname === item.slug.slug ? 'active' : ''}
+						>
 							{item.label}
 							{#if item.chidrens?.length}
 								<Chevron size="16" />
@@ -94,7 +109,8 @@
 				<Phone size="20" aria-hidden="true" />
 				<span>{phone_no}</span>
 			</a>
-			<button class="btn btn-secondary btn-md font-300">Report a Scam Now</button>
+			<!-- <button class="btn btn-secondary btn-md font-300">Report a Scam Now</button> -->
+			 <ReportModal/>
 		</div>
 	</div>
 </header>
@@ -143,7 +159,8 @@
 		align-items: center;
 		gap: 3px;
 	}
-	ul li:first-child a{
+
+	.sidebar ul li a.active {
 		color: var(--blue-color);
 	}
 
@@ -236,6 +253,12 @@
 		.sidebar ul li a {
 			color: white;
 			text-decoration: none;
+		}
+
+		.sidebar ul li a.active {
+			color: white;
+			font-weight: bold;
+			text-decoration: underline;
 		}
 
 		.btn-secondary {

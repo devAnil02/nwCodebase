@@ -62,9 +62,7 @@ main {
 	}
 }
 
-.wrapper {
-	padding: var(--padding-20) 0;
-}
+
 .scam-btn,
 .faq-container {
 	.btn {
