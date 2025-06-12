@@ -14,6 +14,9 @@ header {
 		}
 	}
 }
+.wrapper {
+	padding: var(--padding-20) 0;
+}
 /* FOOTER */
 footer {
 	background-color: var(--secondary-color);
@@ -23,6 +26,7 @@ footer {
 	.wrapper {
 		padding: var(--padding-20) var(--padding-10);
 		padding-bottom: 0;
+		
 	}
 
 	.top {

@@ -162,7 +162,7 @@
 			background-color: white;
 			border-radius: 1rem;
 			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-			padding: 1.5rem 36px 1.5rem;
+			padding: 1.2rem 36px 1.5rem;
 			width: 35%;
 			display: flex;
 			flex-direction: column;
@@ -482,15 +482,23 @@
 	}
 
 	@media only screen and (min-width: 1180px) and (max-width: 1500px) {
-		.free-plan-card,
+		
 		.premium-plan-card {
-			padding: 36px 20px 47px !important;
+			padding: 45px 20px 47px !important;
+		}
+		.free-plan-card{
+			padding: 24px 20px 40px !important;
+
 		}
 	}
 	@media only screen and (min-width: 1400px) and (max-width: 1499px) {
-		.free-plan-card,
+		
 		.premium-plan-card {
-			padding: 36px 20px 47px !important;
+			padding: 45px 20px 47px !important;
+		}
+		.free-plan-card{
+			padding: 24px 20px 40px !important;
+
 		}
 	}
 
