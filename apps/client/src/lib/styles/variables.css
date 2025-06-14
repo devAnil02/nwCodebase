@@ -7,11 +7,11 @@
 	--secondary-color: #f3f5f9;
 	--white-color: #ffffff;
 	--black-color: #000000;
-	--dark-color:#111111;
+	--dark-color: #111111;
 	--border-color: #cccccc;
 	--blue-color: #0864e4;
 	--dark-gray: #141414;
-	--light-blue:#41A3FF33;
+	--light-blue: #41a3ff33;
 	--light-gray: #737373;
 
 	/* Font sizes in rem */
@@ -36,7 +36,7 @@
 	/* Padding by multiple of 5 */
 	--padding-5: 0.3125rem; /* 5px */
 	--padding-10: 0.625rem; /* 10px */
-	
+
 	--padding-15: 0.9375rem; /* 15px */
 	--padding-20: 1.25rem; /* 20px */
 	--padding-25: 1.5625rem; /* 25px */
@@ -44,6 +44,4 @@
 
 	--padding-40: 2.5rem; /* 40px */
 	--padding-50: 3.125rem; /* 50px */
-
-
 }

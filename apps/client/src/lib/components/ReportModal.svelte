@@ -1,18 +1,15 @@
 <script>
 	import Wrapper from '$lib/components/Wrapper.svelte';
 	import { onMount } from 'svelte';
-  
+	import { page } from '$app/stores';
 
-  import { page } from '$app/stores';
-  
-  const handleReportButtonClick = () => {
-    if ($page.url.pathname === '/safety') {
-      // Let the browser handle the anchor navigation naturally
-      window.location.hash = 'report-form';
-    } else {
-      toggleModal();
-    }
-  };
+	const handleReportButtonClick = () => {
+		if ($page.url.pathname === '/safety') {
+			window.location.hash = 'report-form';
+		} else {
+			toggleModal();
+		}
+	};
 
 	// Modal state
 	let showModal = false;
@@ -41,13 +38,17 @@
 	const toggleModal = (e) => {
 		showModal = !showModal;
 		modalKey += 1; // Force re-render
+		if (showModal) {
+			document.body.style.overflow = 'hidden';
+		} else {
+			document.body.style.overflow = '';
+		}
 	};
 
 	// Handle form submission
 	const handleSubmit = (e) => {
 		e.preventDefault();
 		// Process form data here
-		console.log('Form submitted:', formData);
 		// Close modal after submission
 		toggleModal();
 		// Reset form
@@ -76,12 +77,9 @@
 	};
 </script>
 
-<!-- Modal Trigger Button (can be placed anywhere) -->
-<!-- <button  class="modal-trigger">
-  Report Scam
-</button> -->
-
-<button onclick={handleReportButtonClick} class="btn btn-secondary btn-md font-300">Report a Scam Now</button>
+<button on:click={handleReportButtonClick} class="btn report-btn btn-secondary btn-md font-300">
+	Report a Scam Now
+</button>
 
 <!-- Modal Overlay -->
 {#if showModal}
@@ -89,131 +87,136 @@
 		class="modal-overlay"
 		role="button"
 		tabindex="0"
-		onclick={toggleModal}
-		onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleModal()}
+		on:click={toggleModal}
+		on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleModal()}
 	>
 		<div
 			role="button"
 			tabindex="0"
-			onclick={(e) => {
-				e.stopPropagation();
-			}}
+			on:click|stopPropagation={() => {}}
 			class="modal-content"
 			key={modalKey}
-			onkeydown={(e) => e.key === 'Enter' || e.key === ' '}
+			on:keydown={(e) => e.key === 'Enter' || e.key === ' '}
 		>
-			<button class="modal-close" onclick={toggleModal}>×</button>
+			<button class="modal-close" on:click={toggleModal}>×</button>
 			<div class="header">
-				<div class="heading">Report Scam/Fraud</div>
-				<div class="description">
+				<h2 class="heading">Report Scam/Fraud</h2>
+				<p class="description">
 					Help us protect others by reporting scams you've encountered. Your report will be added to
 					our database and shared with law enforcement agencies worldwide.
-				</div>
+				</p>
 			</div>
-			<form onsubmit={handleSubmit} class="form">
-				<input
-					type="text"
-					class="input"
-					bind:value={formData.firstName}
-					placeholder="First Name"
-					required
-				/>
-				<input
-					type="text"
-					class="input"
-					bind:value={formData.lastName}
-					placeholder="Last Name"
-					required
-				/>
-				<input
-					type="email"
-					class="input"
-					bind:value={formData.email}
-					placeholder="Email Address"
-					required
-				/>
-				<input
-					type="tel"
-					class="input"
-					bind:value={formData.phone}
-					placeholder="Phone Number (optional)"
-				/>
+			<form on:submit|preventDefault={handleSubmit} class="form">
+				<div class="form-group">
+					<label for="firstName">First Name</label>
+					<input
+						type="text"
+						id="firstName"
+						class="input"
+						bind:value={formData.firstName}
+						required
+					/>
+				</div>
 
-				<select class="input" bind:value={formData.scamType} required>
-					<option value="">Select Scam Type</option>
-					<option value="crypto">Cryptocurrency Scam</option>
-					<option value="investment">Investment Fraud</option>
-					<option value="romance">Romance Scam</option>
-					<option value="tech-support">Tech Support Scam</option>
-					<option value="phishing">Phishing</option>
-					<option value="other">Other</option>
-				</select>
+				<div class="form-group">
+					<label for="lastName">Last Name</label>
+					<input type="text" id="lastName" class="input" bind:value={formData.lastName} required />
+				</div>
 
-				<input
-					type="text"
-					class="input"
-					bind:value={formData.scammerName}
-					placeholder="Scammer/Business Name"
-				/>
-				<input
-					type="url"
-					class="input"
-					bind:value={formData.website}
-					placeholder="Website URL (if applicable)"
-				/>
-				<input
-					type="text"
-					class="input"
-					bind:value={formData.contactMethod}
-					placeholder="How they contacted you"
-				/>
+				<div class="form-group">
+					<label for="email">Email Address</label>
+					<input type="email" id="email" class="input" bind:value={formData.email} required />
+				</div>
 
-				<select class="input" bind:value={formData.currencyType} required>
-					<option value="">Currency Type</option>
-					<option value="usd">US Dollars</option>
-					<option value="crypto">Cryptocurrency</option>
-					<option value="other">Other</option>
-				</select>
+				<div class="form-group">
+					<label for="phone">Phone Number (optional)</label>
+					<input type="tel" id="phone" class="input" bind:value={formData.phone} />
+				</div>
 
-				<input
-					type="number"
-					class="input"
-					bind:value={formData.amountLost}
-					placeholder="Amount Lost"
-					min="0"
-					step="0.01"
-				/>
-				<input
-					type="text"
-					class="input"
-					bind:value={formData.transactionId}
-					placeholder="Transaction ID (if crypto)"
-				/>
-				<input
-					type="text"
-					class="input"
-					bind:value={formData.walletAddress}
-					placeholder="Recipient Wallet Address"
-				/>
+				<div class="form-group">
+					<label for="scamType">Scam Type</label>
+					<select id="scamType" class="input" bind:value={formData.scamType} required>
+						<option value="">Select Scam Type</option>
+						<option value="crypto">Cryptocurrency Scam</option>
+						<option value="investment">Investment Fraud</option>
+						<option value="romance">Romance Scam</option>
+						<option value="tech-support">Tech Support Scam</option>
+						<option value="phishing">Phishing</option>
+						<option value="other">Other</option>
+					</select>
+				</div>
 
-				<div class="form-section full-width">
+				<div class="form-group">
+					<label for="scammerName">Scammer/Business Name</label>
+					<input type="text" id="scammerName" class="input" bind:value={formData.scammerName} />
+				</div>
+
+				<div class="form-group">
+					<label for="website">Website URL (if applicable)</label>
+					<input type="url" id="website" class="input" bind:value={formData.website} />
+				</div>
+
+				<div class="form-group">
+					<label for="contactMethod">How they contacted you</label>
+					<input type="text" id="contactMethod" class="input" bind:value={formData.contactMethod} />
+				</div>
+
+				<div class="form-group">
+					<label for="currencyType">Currency Type</label>
+					<select id="currencyType" class="input" bind:value={formData.currencyType} required>
+						<option value="">Currency Type</option>
+						<option value="usd">US Dollars</option>
+						<option value="crypto">Cryptocurrency</option>
+						<option value="other">Other</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="amountLost">Amount Lost</label>
+					<input
+						type="number"
+						id="amountLost"
+						class="input"
+						bind:value={formData.amountLost}
+						min="0"
+						step="0.01"
+					/>
+				</div>
+
+				<div class="form-group">
+					<label for="transactionId">Transaction ID (if crypto)</label>
+					<input type="text" id="transactionId" class="input" bind:value={formData.transactionId} />
+				</div>
+
+				<div class="form-group">
+					<label for="walletAddress">Recipient Wallet Address</label>
+					<input type="text" id="walletAddress" class="input" bind:value={formData.walletAddress} />
+				</div>
+
+				<div class="form-group full-width">
 					<h3>Additional Information</h3>
+					<label for="details">Details</label>
 					<textarea
+						id="details"
 						class="input textarea"
 						bind:value={formData.details}
 						placeholder="Please provide details about what happened..."
 					></textarea>
-					<div class="file-upload">
-						<label for="evidence">Upload Evidence (screenshots, documents)</label>
-						<input type="file" id="evidence" onchange={handleFileUpload} multiple />
-					</div>
 				</div>
 
-				<div class="form-footer">
-					<label class="checkbox">
-						<input type="checkbox" bind:checked={formData.agreeTerms} required />
-						I confirm this report is truthful to the best of my knowledge
-					</label>
+				<div class="form-group full-width">
+					<label for="evidence">Upload Evidence (screenshots, documents)</label>
+					<input type="file" id="evidence" on:change={handleFileUpload} multiple />
+					<small class="file-hint">Max file size: 10MB. Supported formats: JPG, PNG, PDF</small>
+				</div>
+
+				<div class="form-footer full-width">
+					<div class="checkbox-group">
+						<input type="checkbox" id="agreeTerms" bind:checked={formData.agreeTerms} required />
+						<label for="agreeTerms"
+							>I confirm this report is truthful to the best of my knowledge</label
+						>
+					</div>
 					<button type="submit" class="submit-btn">Submit Report</button>
 				</div>
 			</form>
@@ -222,6 +225,11 @@
 {/if}
 
 <style>
+	/* Base Styles */
+	:global(body.modal-open) {
+		overflow: hidden;
+	}
+
 	/* Modal Styles */
 	.modal-overlay {
 		position: fixed;
@@ -233,16 +241,17 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		z-index: 1000;
+		z-index: 1002;
 		padding: 1rem;
 		overflow-y: auto;
+		backdrop-filter: blur(5px);
 	}
 
 	.modal-content {
 		background: white;
 		border-radius: 12px;
 		width: 100%;
-		max-width: 900px;
+		max-width: min(900px, 95vw);
 		max-height: 90vh;
 		overflow-y: auto;
 		padding: 2rem;
@@ -261,11 +270,23 @@
 		color: var(--gray-700);
 		padding: 0.5rem;
 		line-height: 1;
+		width: 2.5rem;
+		height: 2.5rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		transition: background-color 0.2s;
 	}
 
-	/* Keep all your existing form styles from before */
+	.modal-close:hover {
+		background-color: rgba(0, 0, 0, 0.05);
+	}
+
+	/* Form Styles */
 	.header {
 		margin-bottom: 2rem;
+		padding-right: 2rem;
 	}
 
 	.heading {
@@ -279,7 +300,7 @@
 	.description {
 		font-size: 1rem;
 		line-height: 1.6;
-		color: gray;
+		color: var(--gray-600);
 	}
 
 	.form {
@@ -288,32 +309,16 @@
 		gap: 1.25rem;
 	}
 
-	@media (min-width: 768px) {
-		.form {
-			grid-template-columns: 1fr 1fr;
-		}
-		.full-width {
-			grid-column: 1 / -1;
-		}
-	}
-
-	.form {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1.5rem;
-	}
-
-	.form-section {
+	.form-group {
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
+		gap: 0.5rem;
 	}
 
-	.form-section h3 {
-		font-size: 1.25rem;
-		font-weight: 600;
-		color: var(--dark-gray);
-		margin-bottom: 0.5rem;
+	.form-group label {
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--gray-700);
 	}
 
 	.full-width {
@@ -327,6 +332,7 @@
 		font-size: 1rem;
 		transition: all 0.3s;
 		width: 100%;
+		background-color: white;
 	}
 
 	.input:focus {
@@ -348,40 +354,43 @@
 		resize: vertical;
 	}
 
-	.file-upload {
+	input[type='file'] {
+		margin-top: 0.5rem;
+		padding: 0.5rem;
+		border: 1px dashed var(--border-color);
+		border-radius: 0.5rem;
+		width: 100%;
+	}
+
+	.file-hint {
+		display: block;
+		margin-top: 0.25rem;
+		color: var(--gray-500);
+		font-size: 0.75rem;
+	}
+
+	.checkbox-group {
 		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+		align-items: flex-start;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
 	}
 
-	.file-upload label {
-		font-size: 0.875rem;
-		font-weight: 500;
-		color: var(--gray-700);
+	.checkbox-group input[type='checkbox'] {
+		margin-top: 0.25rem;
+		flex-shrink: 0;
 	}
 
-	.file-upload input[type='file'] {
-		font-size: 0.875rem;
-	}
-
-	.checkbox {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
+	.checkbox-group label {
 		font-size: 0.875rem;
 		color: var(--gray-700);
-	}
-
-	.checkbox input {
-		width: 1rem;
-		height: 1rem;
+		line-height: 1.4;
 	}
 
 	.form-footer {
-		grid-column: 1 / -1;
 		display: flex;
-		justify-content: space-between;
-		align-items: center;
+		flex-direction: column;
+		gap: 1rem;
 		margin-top: 1rem;
 	}
 
@@ -394,43 +403,89 @@
 		font-weight: 600;
 		border-radius: 0.5rem;
 		cursor: pointer;
-		transition: background-color 0.3s;
+		transition: all 0.3s;
+		width: 100%;
 	}
 
 	.submit-btn:hover {
 		background-color: var(--blue-color-dark);
+		transform: translateY(-1px);
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 	}
 
-	@media (max-width: 768px) {
+	/* Responsive Styles */
+	@media (min-width: 640px) {
 		.form {
-			grid-template-columns: 1fr;
+			grid-template-columns: repeat(2, 1fr);
 		}
 
 		.form-footer {
-			flex-direction: column;
-			gap: 1rem;
-			align-items: flex-start;
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.submit-btn {
+			width: auto;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.modal-content {
+			padding: 2.5rem;
+		}
+
+		.form {
+			gap: 1.5rem;
 		}
 	}
 
 	@media (max-width: 480px) {
+		.modal-content {
+			padding: 1.5rem;
+		}
+		.form {
+			gap: 1rem;
+			h3 {
+				font-size: 1rem;
+			}
+		}
+
 		.header {
-			margin-bottom: 2rem;
+			margin-bottom: 1.5rem;
 		}
-
 		.heading {
-			font-size: 1.75rem;
+			font-size: 1.3rem;
 		}
-
 		.description {
-			font-size: 1rem;
+			font-size: 0.8rem;
+		}
+		.input {
+			font-size: 0.9rem;
+			padding: 0.5rem 1rem;
+			border-radius: 0.4rem;
+		}
+		.form-group {
+			gap: 0.3rem;
+		}
+		.form-group label {
+			font-size: 0.75rem;
+		}
+		.submit-btn {
+			font-size: 0.9rem;
+			padding: 0.6rem 1.2rem;
+		}
+		.checkbox-group label {
+			font-size: 0.8rem;
 		}
 
-		.submit-btn {
-			width: 100%;
-			text-align: center;
+		input[type='file'] {
+			padding: 0.75rem;
 		}
 	}
-
-	/* All other existing styles remain the same */
+	@media (max-width: 767px) {
+		.report-btn {
+			display: none;
+		}
+	}
 </style>

@@ -4,7 +4,7 @@
 	export let data;
 </script>
 
-<div class="plans-container">
+<section id="plans" class="plans-container">
 	<img src="./leaves-bg.svg" alt="bg" class="leaves-bg" />
 	<img src={data.showcase_image} class="plans-bg" alt="plans" />
 	<Wrapper>
@@ -102,7 +102,7 @@
 			</div>
 		</div>
 	</Wrapper>
-</div>
+</section>
 
 <style>
 	.plan-title {

@@ -28,7 +28,7 @@
 	});
 </script>
 
-<div class="faq-container">
+<section id="faqs" class="faq-container">
 	<Wrapper>
 		{#if data}
 			<section>
@@ -62,7 +62,7 @@
 			</section>
 		{/if}
 	</Wrapper>
-</div>
+</section>
 
 <style>
 	.btn {

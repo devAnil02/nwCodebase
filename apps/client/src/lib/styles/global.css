@@ -19,7 +19,7 @@ body {
 }
 *{
 box-sizing: border-box;
-
+font-family:var(--font-name);
 }
 h1,
 h2,

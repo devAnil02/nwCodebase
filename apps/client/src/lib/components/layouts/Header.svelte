@@ -110,7 +110,7 @@
 				<span>{phone_no}</span>
 			</a>
 			<!-- <button class="btn btn-secondary btn-md font-300">Report a Scam Now</button> -->
-			 <ReportModal/>
+			<ReportModal />
 		</div>
 	</div>
 </header>
@@ -209,6 +209,9 @@
 
 		header {
 			padding: 1.13rem;
+			.wrapper {
+				padding: 0 !important;
+			}
 		}
 
 		.sidebar {
@@ -261,13 +264,11 @@
 			text-decoration: underline;
 		}
 
-		.btn-secondary {
-			display: none;
-		}
+		
 
 		.logo {
-			width: 153px;
-			margin: 0 auto;
+			height: 1.7rem;
+			margin-left: auto;
 			padding-left: 3rem;
 		}
 	}

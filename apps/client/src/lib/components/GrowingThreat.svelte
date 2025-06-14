@@ -1,7 +1,6 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
 	export let data;
-	console.log(data,'dataground')
 </script>
 
 <section class="growing">
@@ -27,9 +26,9 @@
 					<div class="end">
 						<div class="inner">
 							<h6>{data.cards[2]?.heading}</h6>
-								<!-- We are extending our helping hand to you, come and join us in reporting against
+							<!-- We are extending our helping hand to you, come and join us in reporting against
 								<span>scams</span>, reporting is <span>free</span> -->
-								{@html data.cards[2]?.desc}
+							{@html data.cards[2]?.desc}
 						</div>
 					</div>
 					<!-- <div class="inner">
@@ -160,7 +159,7 @@
 			color: #111111;
 			margin-bottom: 0.5rem;
 		}
-		 :global(p) {
+		:global(p) {
 			background: linear-gradient(90deg, #0864e4 0%, #c230cf 100%);
 			padding: 3px 34px;
 			border-radius: 24px;
