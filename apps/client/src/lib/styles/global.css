@@ -19,7 +19,7 @@ body {
 }
 *{
 box-sizing: border-box;
-
+font-family:var(--font-name);
 }
 h1,
 h2,
@@ -162,5 +162,12 @@ a{
 	h1{
 		font-size: var(--font-size-45);
 		color: #fff;
+	}
+  }
+
+
+  @media only screen and  (max-width:767px){
+	.dm-none{
+		display: none;
 	}
   }

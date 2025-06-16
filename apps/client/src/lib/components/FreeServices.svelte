@@ -6,7 +6,7 @@
 
 	let data = $state(null);
 	let error = $state(null);
-
+	let {scamTypes}= $props()
 	onMount(async () => {
 		try {
 			const result = await fetchData('common-section?populate[service_form][populate][features][populate]=*');
@@ -35,6 +35,11 @@
 			<form>
 				<select class="">
 					<option value="" disabled selected>Select a service</option>
+					{#each scamTypes as scam}
+					<option value={scam.label} >{scam.label}</option>
+					{/each}
+
+
 					
 				</select>
 				<button class="btn"> Submit </button>

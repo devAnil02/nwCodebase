@@ -8,7 +8,7 @@
 
 	let isOpen = $state(false);
 
-	let { logo, menus, phone_no } = $props();
+	let { logo, menus, phone_no, scam_types, currency_types } = $props();
 
 	function toggleMenu() {
 		isOpen = !isOpen;
@@ -92,14 +92,6 @@
 						</a>
 					</li>
 				{/each}
-
-				<!-- <li class="font-lg"><a href="/" onclick={toggleMenu}>Home</a></li>
-				<li class="font-lg">
-					<a href="/safety" onclick={toggleMenu}
-						>Online Safety<img src="arrownav.svg" alt="arrow" />
-					</a>
-				</li>
-				<li class="font-lg"><a href="/about" onclick={toggleMenu}>About Unscammed</a></li> -->
 			</ul>
 		</nav>
 
@@ -109,8 +101,7 @@
 				<Phone size="20" aria-hidden="true" />
 				<span>{phone_no}</span>
 			</a>
-			<!-- <button class="btn btn-secondary btn-md font-300">Report a Scam Now</button> -->
-			 <ReportModal/>
+			<ReportModal data={{scam_types,currency_types}} />
 		</div>
 	</div>
 </header>
@@ -209,6 +200,9 @@
 
 		header {
 			padding: 1.13rem;
+			.wrapper {
+				padding: 0 !important;
+			}
 		}
 
 		.sidebar {
@@ -261,13 +255,9 @@
 			text-decoration: underline;
 		}
 
-		.btn-secondary {
-			display: none;
-		}
-
 		.logo {
-			width: 153px;
-			margin: 0 auto;
+			height: 1.7rem;
+			margin-left: auto;
 			padding-left: 3rem;
 		}
 	}

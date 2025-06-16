@@ -14,7 +14,8 @@
 	import Timeline from '$lib/components/Timeline.svelte';
 
 	export let data;
-	const { home } = data;
+	const { home ,scam_types} = data;
+
 </script>
 
 <!-- Hero -->
@@ -28,14 +29,14 @@
 <!-- Plans -->
 <Plans data={home.plans} />
 <!-- don't worry -->
-<DontWorry data={home.plans.contact_form} />
+<DontWorry  data={{home:home.plans.contact_form,scamTypes:scam_types}} />
 <!-- growing threat -->
 <GrowingThreat data={home.growth} />
 <!-- Free Services -->
-<FreeServices />
+<FreeServices  scamTypes={scam_types} />
 
 <!-- Scam Types -->
-<ScamTypes data={home.service_offer} />
+<ScamTypes  data={home.service_offer} />
 
 <!-- Trust Own Customers -->
 <TrustOwnCustomer data={home.testimonial} />

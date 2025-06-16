@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { formatDate } from '../../utils';
 	export let data;
-	console.log(data,'blogs')
 	const articles = data.blogs;
 
 	let currentIndex = 0;
@@ -104,7 +103,7 @@
 					</div>
 					<div class="article-content">
 						<h3>{article.title}</h3>
-						<div class="article-meta">BY {article.author} | {formatDate(article.publishedAt)}</div>
+						<div class="article-meta">BY {article.writer} | {formatDate(article.publishedAt)}</div>
 						<p>{article.description}</p>
 					</div>
 				</a>
@@ -252,7 +251,8 @@
 	}
 
 	.nav-button:disabled {
-		opacity: 0.5;
+		opacity: 0.9;
+		background-color: var(--secondary-color) !important;
 		cursor: not-allowed;
 	}
 

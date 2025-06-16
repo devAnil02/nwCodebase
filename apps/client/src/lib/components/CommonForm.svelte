@@ -1,38 +1,203 @@
 <script>
+	import { fetchData } from '../../utils/fetch';
+
+	let formData = {
+		first_name: '',
+		last_name: '',
+		email: '',
+		phone: '',
+		scam_type: 'type1',
+		message: ''
+	};
+
+	let errors = {};
+	let isSubmitting = false;
+	let submitSuccess = false;
+
+	// Phone number validation regex
+	const phoneRegex = /^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
+
+	const validateForm = () => {
+		errors = {};
+		let isValid = true;
+
+		// First Name validation
+		if (!formData.first_name.trim()) {
+			errors.first_name = 'First name is required';
+			isValid = false;
+		}
+
+		// Last Name validation
+		if (!formData.last_name.trim()) {
+			errors.last_name = 'Last name is required';
+			isValid = false;
+		}
+
+		// Email validation
+		if (!formData.email.trim()) {
+			errors.email = 'Email is required';
+			isValid = false;
+		} else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+			errors.email = 'Please enter a valid email';
+			isValid = false;
+		}
+
+		// Phone validation
+		if (!formData.phone || formData.phone.length < 9) {
+			errors.phone = 'Phone number is required';
+			isValid = false;
+		} else if (!phoneRegex.test(formData.phone)) {
+			errors.phone = 'Please enter a valid phone number';
+			isValid = false;
+		}
+
+		// Scam Type validation
+		if (formData.scam_type === 'type1') {
+			errors.scam_type = 'Please select a scam type';
+			isValid = false;
+		}
+
+		// Message validation
+		if (!formData.message.trim()) {
+			errors.message = 'Message is required';
+			isValid = false;
+		}
+
+		return isValid;
+	};
+
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+
+		if (!validateForm()) {
+			return;
+		}
+
+		isSubmitting = true;
+
+		try {
+			const result = await fetchData('contact-forms', {
+				method: 'POST',
+				body: JSON.stringify({ data: formData })
+			});
+
+			if (result.error) {
+				throw new Error(result.error);
+			}
+
+			errors = {};
+			isSubmitting = false;
+
+			formData = {
+				first_name: '',
+				last_name: '',
+				email: '',
+				phone: '',
+				scam_type: 'type1',
+				message: ''
+			};
+
+			submitSuccess = true;
+		} catch (error) {
+			console.error('Submission error:', error);
+			errors.submit = 'Failed to submit form. Please try again.';
+		} finally {
+			isSubmitting = false;
+		}
+	};
+
+	export let scamTypes = [
+		{ label: 'Phishing' },
+		{ label: 'Tech Support Scams' },
+		{ label: 'Online Shopping Scams' }
+	];
 </script>
 
 <div class="contact-form">
-	<form class="d-flex">
+	{#if submitSuccess}
+		<div class="success-message">Thank you for your message! We'll get back to you soon.</div>
+	{/if}
+
+	<form class="d-flex" on:submit={handleSubmit}>
 		<div class="form-group">
-			<input type="text" class="form-control" placeholder="First Name" name="name" required />
+			<input
+				type="text"
+				class="form-control {errors.first_name ? 'error' : ''}"
+				placeholder="First Name"
+				bind:value={formData.first_name}
+			/>
+			{#if errors.first_name}
+				<span class="error-message">{errors.first_name}</span>
+			{/if}
 		</div>
 		<div class="form-group">
-			<input type="text" class="form-control" placeholder="Last Name" name="Last" required />
+			<input
+				type="text"
+				class="form-control {errors.last_name ? 'error' : ''}"
+				placeholder="Last Name"
+				bind:value={formData.last_name}
+			/>
+			{#if errors.last_name}
+				<span class="error-message">{errors.last_name}</span>
+			{/if}
 		</div>
 		<div class="form-group">
-			<input type="email" class="form-control" placeholder="Email Address" NAME="email" required />
+			<input
+				type="email"
+				class="form-control {errors.email ? 'error' : ''}"
+				placeholder="Email Address"
+				bind:value={formData.email}
+			/>
+			{#if errors.email}
+				<span class="error-message">{errors.email}</span>
+			{/if}
 		</div>
 		<div class="form-group">
 			<input
 				type="number"
-				class="form-control"
-				placeholder="+100000 000000"
-				name="number"
-				required
+				class="form-control {errors.phone ? 'error' : ''}"
+				placeholder="+1 (000) 000-0000"
+				bind:value={formData.phone}
 			/>
+			{#if errors.phone}
+				<span class="error-message">{errors.phone}</span>
+			{/if}
 		</div>
 		<div class="form-group">
-			<select class="form-control">
-				<option value="type1" selected>Choose a Scam Type</option>
-				<option value="type2">Phishing</option>
-				<option value="type2">Tech Support Scams</option>
-				<option value="type2">Online Shopping Scams</option>
+			<select
+				class="form-control {errors.scam_type ? 'error' : ''}"
+				bind:value={formData.scam_type}
+			>
+				<option value="type1" selected disabled>Choose a Scam Type</option>
+				{#each scamTypes as scam}
+					<option value={scam.label}>{scam.label}</option>
+				{/each}
 			</select>
+			{#if errors.scam_type}
+				<span class="error-message">{errors.scam_type}</span>
+			{/if}
 		</div>
 		<div class="form-group">
-			<textarea placeholder="Message" name="message" rows="3" class="form-control"></textarea>
+			<textarea
+				placeholder="Message"
+				rows="3"
+				class="form-control {errors.message ? 'error' : ''}"
+				bind:value={formData.message}
+			></textarea>
+			{#if errors.message}
+				<span class="error-message">{errors.message}</span>
+			{/if}
 		</div>
-		<button>Submit Now</button>
+		{#if errors.submit}
+			<div class="error-message submit-error">{errors.submit}</div>
+		{/if}
+		<button type="submit" disabled={isSubmitting}>
+			{#if isSubmitting}
+				<span>Submitting...</span>
+			{:else}
+				<span>Submit Now</span>
+			{/if}
+		</button>
 	</form>
 </div>
 
@@ -49,6 +214,23 @@
 		background-color: #fff;
 		font-weight: 300;
 		font-family: var(--font-name) !important;
+	}
+	.error {
+		border-color: red;
+	}
+	.error-message {
+		color: red;
+		font-size: 0.8rem;
+		margin-top: 0.2rem;
+		display: block;
+	}
+	.success-message {
+		color: green;
+		margin-bottom: 1rem;
+		font-weight: bold;
+	}
+	textarea{
+		resize: vertical;
 	}
 	select,
 	.form-control::placeholder {
@@ -68,8 +250,6 @@
 		width: 100%;
 	}
 
-	textarea {
-	}
 	.form-group:first-child,
 	.form-group:nth-child(2) {
 		width: 48%;
@@ -92,6 +272,7 @@
 		border-radius: 6.25rem;
 		border: none;
 		margin-top: 0.75rem;
+		cursor: pointer;
 	}
 
 	@media only screen and (max-width: 767px) {

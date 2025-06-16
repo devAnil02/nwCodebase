@@ -190,8 +190,14 @@
     }
   
     .nav-button:disabled {
-      opacity: 0.5;
+      opacity: 0.8;
+      background-color: gray !important;
       cursor: not-allowed;
+      svg
+      {
+        color:white;
+        fill: white;
+      }
     }
   
     .nav-button.prev {
