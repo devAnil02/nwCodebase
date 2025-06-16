@@ -9,7 +9,6 @@ export async function load() {
         'home-page?populate[hero][populate][features][populate]=*&populate[hero][populate][slide][populate][banner_image][populate]=*&populate[hero][populate][slide][populate][banner_labels][populate]=*&populate[hero][populate][ratings][populate]=*&populate[hero][populate][banner_image][populate]=*&populate[hero][populate][banner_labels][populate]=*&populate[stats][populate]=*&populate[timeline][populate]=*&populate[introduction][populate][intro_card][populate]=*&populate[introduction][populate][banner_image][populate]=*&populate[introduction][populate][mobile_banner][populate]=*&populate[plans][populate][cards][populate][features][populate]=*&populate[plans][populate][showcase_image][populate]=*&populate[plans][populate][contact_form][populate][banner_image][populate]=*&populate[growth][populate]=*&populate[testimonial][populate][testimonials][populate]=*&populate[faq][populate]=*&populate[articles][populate][blogs][populate]=*'
     );
     // 'populate[service_form][populate]=*&populate[service_offer][populate][features][populate]=*&'
-    console.log(data, 'data slide')
     const newHome = {
         ...data,
         hero: {

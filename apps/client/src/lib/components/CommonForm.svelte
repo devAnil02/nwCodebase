@@ -6,7 +6,7 @@
 		last_name: '',
 		email: '',
 		phone: '',
-		scam_type: '',
+		scam_type: 'type1',
 		message: ''
 	};
 
@@ -43,7 +43,7 @@
 		}
 
 		// Phone validation
-		if (!formData.phone.trim()) {
+		if (!formData.phone || formData.phone.length < 9) {
 			errors.phone = 'Phone number is required';
 			isValid = false;
 		} else if (!phoneRegex.test(formData.phone)) {
@@ -52,8 +52,8 @@
 		}
 
 		// Scam Type validation
-		if (!formData.scam_type.trim()) {
-			errors.scam_type = 'Please enter a scam type';
+		if (formData.scam_type === 'type1') {
+			errors.scam_type = 'Please select a scam type';
 			isValid = false;
 		}
 
@@ -74,33 +74,26 @@
 		}
 
 		isSubmitting = true;
-		console.log(formData, 'formdata');
 
 		try {
-			// Here you would typically send the data to your backend
-			// For demonstration, we'll simulate an API call
 			const result = await fetchData('contact-forms', {
 				method: 'POST',
 				body: JSON.stringify({ data: formData })
 			});
 
-			console.log(result, 'result');
-
 			if (result.error) {
 				throw new Error(result.error);
 			}
 
-			console.log('Form submitted successfully!');
 			errors = {};
 			isSubmitting = false;
 
-			// // Reset form on successful submission
 			formData = {
 				first_name: '',
 				last_name: '',
 				email: '',
 				phone: '',
-				scam_type: '',
+				scam_type: 'type1',
 				message: ''
 			};
 
@@ -112,41 +105,42 @@
 			isSubmitting = false;
 		}
 	};
+
+	export let scamTypes = [
+		{ label: 'Phishing' },
+		{ label: 'Tech Support Scams' },
+		{ label: 'Online Shopping Scams' }
+	];
 </script>
 
-<div class="contact-form-container">
-	<h3>Contact Us</h3>
-
+<div class="contact-form">
 	{#if submitSuccess}
 		<div class="success-message">Thank you for your message! We'll get back to you soon.</div>
 	{/if}
 
-	<form class="contact-form" on:submit={handleSubmit}>
-		<div class="form-row">
-			<div class="form-group half-width">
-				<input
-					type="text"
-					class="form-control {errors.first_name ? 'error' : ''}"
-					placeholder="First Name"
-					bind:value={formData.first_name}
-				/>
-				{#if errors.first_name}
-					<span class="error-message">{errors.first_name}</span>
-				{/if}
-			</div>
-			<div class="form-group half-width">
-				<input
-					type="text"
-					class="form-control {errors.last_name ? 'error' : ''}"
-					placeholder="Last Name"
-					bind:value={formData.last_name}
-				/>
-				{#if errors.last_name}
-					<span class="error-message">{errors.last_name}</span>
-				{/if}
-			</div>
+	<form class="d-flex" on:submit={handleSubmit}>
+		<div class="form-group">
+			<input
+				type="text"
+				class="form-control {errors.first_name ? 'error' : ''}"
+				placeholder="First Name"
+				bind:value={formData.first_name}
+			/>
+			{#if errors.first_name}
+				<span class="error-message">{errors.first_name}</span>
+			{/if}
 		</div>
-
+		<div class="form-group">
+			<input
+				type="text"
+				class="form-control {errors.last_name ? 'error' : ''}"
+				placeholder="Last Name"
+				bind:value={formData.last_name}
+			/>
+			{#if errors.last_name}
+				<span class="error-message">{errors.last_name}</span>
+			{/if}
+		</div>
 		<div class="form-group">
 			<input
 				type="email"
@@ -158,10 +152,9 @@
 				<span class="error-message">{errors.email}</span>
 			{/if}
 		</div>
-
 		<div class="form-group">
 			<input
-				type="tel"
+				type="number"
 				class="form-control {errors.phone ? 'error' : ''}"
 				placeholder="+1 (000) 000-0000"
 				bind:value={formData.phone}
@@ -170,306 +163,151 @@
 				<span class="error-message">{errors.phone}</span>
 			{/if}
 		</div>
-
 		<div class="form-group">
-			<input
-				type="text"
+			<select
 				class="form-control {errors.scam_type ? 'error' : ''}"
-				placeholder="Scam Type"
 				bind:value={formData.scam_type}
-			/>
-			<!-- <select 
-        class="form-control {errors.scam_type ? 'error' : ''}" 
-        bind:value={formData.scam_type}
-      >
-        <option value="type1" selected disabled>Choose a Scam Type</option>
-        <option value="type2">Phishing</option>
-        <option value="type3">Tech Support Scams</option>
-        <option value="type4">Online Shopping Scams</option>
-      </select> -->
+			>
+				<option value="type1" selected disabled>Choose a Scam Type</option>
+				{#each scamTypes as scam}
+					<option value={scam.label}>{scam.label}</option>
+				{/each}
+			</select>
 			{#if errors.scam_type}
 				<span class="error-message">{errors.scam_type}</span>
 			{/if}
-
-			<!-- <i class="dropdown-icon">⌵</i> -->
 		</div>
-
 		<div class="form-group">
 			<textarea
-				placeholder="Your message here..."
-				rows="4"
-				class="form-control {errors.scam_type ? 'error' : ''}"
+				placeholder="Message"
+				rows="3"
+				class="form-control {errors.message ? 'error' : ''}"
 				bind:value={formData.message}
 			></textarea>
 			{#if errors.message}
 				<span class="error-message">{errors.message}</span>
 			{/if}
 		</div>
-
 		{#if errors.submit}
 			<div class="error-message submit-error">{errors.submit}</div>
 		{/if}
-
-		<button class="submit-btn" type="submit" disabled={isSubmitting}>
+		<button type="submit" disabled={isSubmitting}>
 			{#if isSubmitting}
 				<span>Submitting...</span>
-				<svg viewBox="0 0 24 24" height="20px" width="20px" class="spinner">
-					<path
-						d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z"
-						opacity=".25"
-					/>
-					<path
-						d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"
-					>
-						<animateTransform
-							attributeName="transform"
-							type="rotate"
-							dur="0.75s"
-							values="0 12 12;360 12 12"
-							repeatCount="indefinite"
-						/>
-					</path>
-				</svg>
 			{:else}
 				<span>Submit Now</span>
-				<svg viewBox="0 0 13 10" height="10px" width="15px">
-					<path d="M1,5 L11,5"></path>
-					<polyline points="8 1 12 5 8 9"></polyline>
-				</svg>
 			{/if}
 		</button>
 	</form>
 </div>
 
 <style>
-	.contact-form-container {
-		max-width: 800px;
-		margin: 0 auto;
-		padding: 2rem;
-
-		h3 {
-			margin-bottom: 1rem;
-			font-size: 1.5rem;
-			color: var(--primary-color);
-		}
-	}
-
-	.success-message {
-		background-color: #d4edda;
-		color: #155724;
-		padding: 1rem;
-		margin-bottom: 1.5rem;
-		border-radius: 0.5rem;
-		border: 1px solid #c3e6cb;
-	}
-
-	.contact-form {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-	}
-
-	.form-row {
-		display: flex;
-		gap: 1.5rem;
-		width: 100%;
-	}
-
-	.form-group {
-		position: relative;
-		width: 100%;
-	}
-
-	.half-width {
-		width: calc(50% - 0.75rem);
-	}
-
 	.form-control {
-		width: 100%;
-		padding: 0.7rem 1.2rem;
-		font-size: 0.9rem;
-		color: var(--dark-color);
-		background-color: white;
-		border: 1px solid var(--light-gray);
-		border-radius: 0.5rem;
-		transition: all 0.3s ease;
-		outline: none;
+		border: 0.06rem solid #c1c1c1;
+		border-radius: 6.25rem;
+		padding: 0.94rem 1.13rem;
+		font-size: var(--font-size-16);
+		color: #8b8989;
+		width: -moz-available;
+		width: -webkit-fill-available;
+		width: stretch;
+		background-color: #fff;
+		font-weight: 300;
+		font-family: var(--font-name) !important;
 	}
-
-	.form-control.error {
-		border-color: #dc3545;
+	.error {
+		border-color: red;
 	}
-
-	.form-control.error:focus {
-		box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2);
-	}
-
-	.form-control:focus {
-		border-color: var(--primary-color);
-		box-shadow: 0 0 0 3px rgba(8, 100, 228, 0.2);
-	}
-
-	.form-control::placeholder {
-		color: #c1c1c1;
-		opacity: 1;
-	}
-
-	textarea.form-control {
-		border-radius: 0.5rem;
-		min-height: 120px;
-		resize: vertical;
-	}
-
-	/* Focus border animation */
-	/* .focus-border {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background-color: var(--primary-color);
-    transition: all 0.3s ease;
-  }
-
-  .form-control:focus ~ .focus-border {
-    width: 100%;
-    left: 0;
-  } */
-
-	/* Error message styling */
 	.error-message {
-		color: #dc3545;
+		color: red;
 		font-size: 0.8rem;
-		margin-top: 0.25rem;
+		margin-top: 0.2rem;
 		display: block;
 	}
-
-	.submit-error {
-		margin-top: -0.5rem;
-		margin-bottom: -0.5rem;
-		text-align: center;
+	.success-message {
+		color: green;
+		margin-bottom: 1rem;
+		font-weight: bold;
 	}
-
-	/* Select dropdown styling */
-	.select-wrapper {
-		position: relative;
+	textarea{
+		resize: vertical;
 	}
-
-	select.form-control {
+	select,
+	.form-control::placeholder {
+		color: #8b8989 !important;
 		appearance: none;
-		padding-right: 2.5rem;
-		cursor: pointer;
+	}
+	select {
+		background-image: url('/selectarrow.svg');
+		background-position: 95%;
+		background-repeat: no-repeat;
 	}
 
-	.dropdown-icon {
-		position: absolute;
-		right: 1rem;
-		top: 50%;
-		transform: translateY(-50%);
-		pointer-events: none;
-		color: #c1c1c1;
-		font-size: 1.2rem;
+	option {
+		color: #8b8989;
+	}
+	.form-group {
+		width: 100%;
 	}
 
-	/* Submit button styling */
-	.submit-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.75rem;
-		background-color: var(--blue-color);
-		color: white;
-		padding: 1rem 2rem;
-		font-size: 1rem;
+	.form-group:first-child,
+	.form-group:nth-child(2) {
+		width: 48%;
+	}
+	form {
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1.31rem 1.13rem;
+		margin-top: 2.94rem;
+	}
+	textarea {
+		border-radius: 2rem !important;
+	}
+	button {
+		background-color: #0864e4;
+		color: var(--white-color);
+		padding: 0.69rem 1.87rem;
+		font-size: var(--font-size-16);
 		font-weight: 600;
+		border-radius: 6.25rem;
 		border: none;
-		border-radius: 0.5rem;
+		margin-top: 0.75rem;
 		cursor: pointer;
-		transition: all 0.3s ease;
-		margin-top: 0.5rem;
-		overflow: hidden;
-		position: relative;
 	}
 
-	.submit-btn:hover:not(:disabled) {
-		background-color: #0758c8;
-		transform: translateY(-2px);
-		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-	}
-
-	.submit-btn:active:not(:disabled) {
-		transform: translateY(0);
-	}
-
-	.submit-btn:disabled {
-		opacity: 0.7;
-		cursor: not-allowed;
-	}
-
-	.submit-btn svg {
-		fill: none;
-		stroke: white;
-		stroke-width: 2;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		transition: all 0.3s ease;
-		width: 1rem;
-		height: 1rem;
-	}
-
-	.submit-btn:hover:not(:disabled) svg {
-		transform: translateX(3px);
-	}
-
-	.spinner {
-		animation: rotate 1.5s linear infinite;
-	}
-
-	@keyframes rotate {
-		100% {
-			transform: rotate(360deg);
+	@media only screen and (max-width: 767px) {
+		form {
+			gap: 0.71rem 0.5rem;
+			margin-top: 1.26rem;
 		}
-	}
-
-	/* Responsive adjustments */
-	@media (max-width: 768px) {
-		.contact-form-container {
-			padding: 1.5rem;
-		}
-
-		.form-row {
-			flex-direction: column;
-			gap: 1.5rem;
-		}
-
-		.half-width {
-			width: 100%;
-		}
-
 		.form-control {
-			padding: 0.875rem 1rem;
-			font-size: 0.9375rem;
+			padding: 0.44rem 0.81rem;
+			font-size: 0.63rem;
 		}
 
-		.submit-btn {
-			padding: 0.875rem 1.5rem;
-			font-size: 0.9375rem;
+		button {
+			padding: 0.33rem 1.13rem;
+			font-size: var(--font-size-10);
+			margin-top: 0.91rem;
 		}
 	}
-
-	@media (max-width: 480px) {
-		.contact-form-container {
-			padding: 1rem;
-		}
-
+	@media only screen and (min-width: 900px) and (max-width: 1024px) {
 		.form-control {
-			padding: 0.5rem 0.8rem;
-			font-size: 0.8rem;
+			padding: 0.54rem 1.13rem;
+			font-size: var(--font-size-14);
 		}
-
-		.submit-btn {
-			width: 100%;
-			padding: 0.6rem 1.2rem;
+		.form-group:first-child,
+		.form-group:nth-child(2) {
+			width: 47%;
+		}
+	}
+	@media only screen and (min-width: 1024px) and (max-width: 1400px) {
+		.form-group:first-child,
+		.form-group:nth-child(2) {
+			width: 47%;
+		}
+		.form-control {
+			padding: 0.64rem 1.13rem;
 		}
 	}
 </style>

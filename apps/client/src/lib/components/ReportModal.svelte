@@ -1,88 +1,129 @@
 <script>
-	import Wrapper from '$lib/components/Wrapper.svelte';
-	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { modalStore } from '../../stores/storeModal';
+	import { fetchData } from '../../utils/fetch';
+	import { onDestroy } from 'svelte';
 
-	const handleReportButtonClick = () => {
-		if ($page.url.pathname === '/safety') {
-			window.location.hash = 'report-form';
-		} else {
-			toggleModal();
+	// Subscribe to the store
+	let modalState;
+	const unsubscribe = modalStore.subscribe((state) => {
+		modalState = state;
+	});
+	let modalKey = 0;
+
+	let formData = modalState.formData;
+	let isSubmitting = modalState.isSubmitting;
+	let submitSuccess = modalState.submitSuccess;
+	const toggleModal = () => {
+		modalStore.toggleModal();
+	};
+	const phoneRegex = /^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
+
+	const validateForm = () => {
+		let errors = {};
+		let isValid = true;
+
+		if (!modalState.formData.first_name.trim()) {
+			errors.first_name = 'First name is required';
+			isValid = false;
 		}
-	};
 
-	// Modal state
-	let showModal = false;
-	let modalKey = 0; // Used to force re-render
-
-	// Form data
-	let formData = {
-		firstName: '',
-		lastName: '',
-		email: '',
-		phone: '',
-		scamType: '',
-		scammerName: '',
-		website: '',
-		contactMethod: '',
-		currencyType: '',
-		amountLost: '',
-		transactionId: '',
-		walletAddress: '',
-		details: '',
-		evidence: null,
-		agreeTerms: false
-	};
-
-	// Open/close modal
-	const toggleModal = (e) => {
-		showModal = !showModal;
-		modalKey += 1; // Force re-render
-		if (showModal) {
-			document.body.style.overflow = 'hidden';
-		} else {
-			document.body.style.overflow = '';
+		if (!modalState.formData.last_name.trim()) {
+			errors.last_name = 'Last name is required';
+			isValid = false;
 		}
+
+		if (!modalState.formData.email.trim()) {
+			errors.email = 'Email is required';
+			isValid = false;
+		} else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(modalState.formData.email)) {
+			errors.email = 'Please enter a valid email';
+			isValid = false;
+		}
+
+		if (modalState.formData.phone_no && !phoneRegex.test(modalState.formData.phone_no)) {
+			errors.phone_no = 'Please enter a valid phone number';
+			isValid = false;
+		}
+
+		if (!modalState.formData.scam_type) {
+			errors.scam_type = 'Please select a scam type';
+			isValid = false;
+		}
+
+		if (!modalState.formData.details.trim()) {
+			errors.details = 'Details are required';
+			isValid = false;
+		}
+
+		if (!modalState.formData.agreeTerms) {
+			errors.agreeTerms = 'You must agree to submit a truthful report';
+			isValid = false;
+		}
+
+		modalStore.setErrors(errors);
+		return isValid;
 	};
 
-	// Handle form submission
-	const handleSubmit = (e) => {
+	
+	const handleSubmit = async (e) => {
 		e.preventDefault();
-		// Process form data here
-		// Close modal after submission
-		toggleModal();
-		// Reset form
-		formData = {
-			firstName: '',
-			lastName: '',
-			email: '',
-			phone: '',
-			scamType: '',
-			scammerName: '',
-			website: '',
-			contactMethod: '',
-			currencyType: '',
-			amountLost: '',
-			transactionId: '',
-			walletAddress: '',
-			details: '',
-			evidence: null,
-			agreeTerms: false
-		};
+		console.log(formData, 'formdata', modalState.formData);
+		if (!validateForm()) {
+			return;
+		}
+
+		delete formData.agreeTerms;
+
+		modalStore.setSubmitting(true);
+
+		try {
+			console.log('called');
+			const result = await fetchData('report-forms', {
+				method: 'POST',
+				body: JSON.stringify({ data: formData })
+			});
+			console.log(result, 'result');
+
+			if (result.error) {
+				throw new Error(result.error);
+			}
+
+			modalStore.setSubmitSuccess(true);
+
+			// Close the modal after 2 seconds (you can adjust the timing)
+			setTimeout(() => {
+				modalStore.toggleModal();
+			}, 2000);
+		} catch (error) {
+			console.error('Submission error:', error);
+			modalStore.setErrors({ submit: 'Failed to submit report. Please try again.' });
+		} finally {
+			modalStore.setSubmitting(false);
+		}
 	};
 
-	// Handle file upload
 	const handleFileUpload = (e) => {
-		formData.evidence = e.target.files;
+		modalStore.updateFormData('evidence', e.target.files);
 	};
+
+	const handleInputChange = (field, value) => {
+		modalStore.updateFormData(field, value);
+	};
+
+	const handleCheckboxChange = (field, e) => {
+		modalStore.updateFormData(field, e.target.checked);
+	};
+
+	// Don't forget to unsubscribe when component is destroyed
+	onDestroy(unsubscribe);
+
+	export let data;
 </script>
 
-<button on:click={handleReportButtonClick} class="btn report-btn btn-secondary btn-md font-300">
-	Report a Scam Now
-</button>
+<button on:click={() => modalStore.toggleModal()} class="report-btn"> Report a Scam Now </button>
 
 <!-- Modal Overlay -->
-{#if showModal}
+{#if modalState.showModal}
 	<div
 		class="modal-overlay"
 		role="button"
@@ -99,138 +140,250 @@
 			on:keydown={(e) => e.key === 'Enter' || e.key === ' '}
 		>
 			<button class="modal-close" on:click={toggleModal}>×</button>
-			<div class="header">
-				<h2 class="heading">Report Scam/Fraud</h2>
-				<p class="description">
-					Help us protect others by reporting scams you've encountered. Your report will be added to
-					our database and shared with law enforcement agencies worldwide.
-				</p>
-			</div>
-			<form on:submit|preventDefault={handleSubmit} class="form">
-				<div class="form-group">
-					<label for="firstName">First Name</label>
-					<input
-						type="text"
-						id="firstName"
-						class="input"
-						bind:value={formData.firstName}
-						required
-					/>
+
+			{#if modalState.submit}
+				<div class="success-message">
+					<h3>Thank You for Your Report!</h3>
+					<p>
+						Your scam report has been submitted successfully. We'll review it and add it to our
+						database.
+					</p>
+					<div class="success-icon">✓</div>
+				</div>
+			{:else}
+				<div class="header">
+					<h2 class="heading">Report Scam/Fraud</h2>
+					<p class="description">Help us protect others by reporting scams you've encountered.</p>
 				</div>
 
-				<div class="form-group">
-					<label for="lastName">Last Name</label>
-					<input type="text" id="lastName" class="input" bind:value={formData.lastName} required />
-				</div>
+				<form on:submit={handleSubmit} class="form">
+					<div class="form-row">
+						<div class="form-group">
+							<input
+								type="text"
+								class="form-control {modalState.errors.first_name ? 'error' : ''}"
+								placeholder="First Name *"
+								bind:value={formData.first_name}
+							/>
+							{#if modalState.errors.first_name}
+								<span class="error-message">{modalState.errors.first_name}</span>
+							{/if}
+						</div>
 
-				<div class="form-group">
-					<label for="email">Email Address</label>
-					<input type="email" id="email" class="input" bind:value={formData.email} required />
-				</div>
-
-				<div class="form-group">
-					<label for="phone">Phone Number (optional)</label>
-					<input type="tel" id="phone" class="input" bind:value={formData.phone} />
-				</div>
-
-				<div class="form-group">
-					<label for="scamType">Scam Type</label>
-					<select id="scamType" class="input" bind:value={formData.scamType} required>
-						<option value="">Select Scam Type</option>
-						<option value="crypto">Cryptocurrency Scam</option>
-						<option value="investment">Investment Fraud</option>
-						<option value="romance">Romance Scam</option>
-						<option value="tech-support">Tech Support Scam</option>
-						<option value="phishing">Phishing</option>
-						<option value="other">Other</option>
-					</select>
-				</div>
-
-				<div class="form-group">
-					<label for="scammerName">Scammer/Business Name</label>
-					<input type="text" id="scammerName" class="input" bind:value={formData.scammerName} />
-				</div>
-
-				<div class="form-group">
-					<label for="website">Website URL (if applicable)</label>
-					<input type="url" id="website" class="input" bind:value={formData.website} />
-				</div>
-
-				<div class="form-group">
-					<label for="contactMethod">How they contacted you</label>
-					<input type="text" id="contactMethod" class="input" bind:value={formData.contactMethod} />
-				</div>
-
-				<div class="form-group">
-					<label for="currencyType">Currency Type</label>
-					<select id="currencyType" class="input" bind:value={formData.currencyType} required>
-						<option value="">Currency Type</option>
-						<option value="usd">US Dollars</option>
-						<option value="crypto">Cryptocurrency</option>
-						<option value="other">Other</option>
-					</select>
-				</div>
-
-				<div class="form-group">
-					<label for="amountLost">Amount Lost</label>
-					<input
-						type="number"
-						id="amountLost"
-						class="input"
-						bind:value={formData.amountLost}
-						min="0"
-						step="0.01"
-					/>
-				</div>
-
-				<div class="form-group">
-					<label for="transactionId">Transaction ID (if crypto)</label>
-					<input type="text" id="transactionId" class="input" bind:value={formData.transactionId} />
-				</div>
-
-				<div class="form-group">
-					<label for="walletAddress">Recipient Wallet Address</label>
-					<input type="text" id="walletAddress" class="input" bind:value={formData.walletAddress} />
-				</div>
-
-				<div class="form-group full-width">
-					<h3>Additional Information</h3>
-					<label for="details">Details</label>
-					<textarea
-						id="details"
-						class="input textarea"
-						bind:value={formData.details}
-						placeholder="Please provide details about what happened..."
-					></textarea>
-				</div>
-
-				<div class="form-group full-width">
-					<label for="evidence">Upload Evidence (screenshots, documents)</label>
-					<input type="file" id="evidence" on:change={handleFileUpload} multiple />
-					<small class="file-hint">Max file size: 10MB. Supported formats: JPG, PNG, PDF</small>
-				</div>
-
-				<div class="form-footer full-width">
-					<div class="checkbox-group">
-						<input type="checkbox" id="agreeTerms" bind:checked={formData.agreeTerms} required />
-						<label for="agreeTerms"
-							>I confirm this report is truthful to the best of my knowledge</label
-						>
+						<div class="form-group">
+							<input
+								type="text"
+								class="form-control {modalState.errors.last_name ? 'error' : ''}"
+								placeholder="Last Name *"
+								bind:value={formData.last_name}
+							/>
+							{#if modalState.errors.last_name}
+								<span class="error-message">{modalState.errors.last_name}</span>
+							{/if}
+						</div>
 					</div>
-					<button type="submit" class="submit-btn">Submit Report</button>
-				</div>
-			</form>
+
+					<div class="form-group">
+						<input
+							type="email"
+							class="form-control {modalState.errors.email ? 'error' : ''}"
+							placeholder="Email Address *"
+							bind:value={formData.email}
+						/>
+						{#if modalState.errors.email}
+							<span class="error-message">{modalState.errors.email}</span>
+						{/if}
+					</div>
+
+					<div class="form-group">
+						<input
+							type="tel"
+							class="form-control {modalState.errors.phone_no ? 'error' : ''}"
+							placeholder="Phone Number (optional)"
+							bind:value={formData.phone_no}
+						/>
+						{#if modalState.errors.phone_no}
+							<span class="error-message">{modalState.errors.phone_no}</span>
+						{/if}
+					</div>
+
+					<div class="form-group">
+						<select
+							class="form-control {modalState.errors.scam_type ? 'error' : ''}"
+							bind:value={formData.scam_type}
+						>
+							<option value="" selected disabled>Select Scam Type *</option>
+							{#each data.scam_types as scam}
+								<option value={scam.label}>{scam.label}</option>
+							{/each}
+						</select>
+						{#if modalState.errors.scam_type}
+							<span class="error-message">{modalState.errors.scam_type}</span>
+						{/if}
+					</div>
+
+					<div class="form-group">
+						<input
+							type="text"
+							class="form-control"
+							placeholder="Scammer/Business Name"
+							bind:value={formData.scammer_name}
+						/>
+					</div>
+
+					<div class="form-group">
+						<input
+							type="url"
+							class="form-control {modalState.errors.website ? 'error' : ''}"
+							placeholder="Website URL (if applicable)"
+							bind:value={formData.website}
+						/>
+						{#if modalState.errors.website}
+							<span class="error-message">{modalState.errors.website}</span>
+						{/if}
+					</div>
+
+					<div class="form-group">
+						<input
+							type="text"
+							class="form-control"
+							placeholder="How they contacted you"
+							bind:value={formData.contact_method}
+						/>
+					</div>
+
+					<!-- <div class="form-group">
+						<select class="form-control" bind:value={formData.currencyType}>
+							<option value="" selected disabled>Currency Type (if money was lost)</option>
+							{#each data.currency_types as currency}
+								<option value={currency.label}>{currency.label}</option>
+							{/each}
+						</select>
+					</div> -->
+
+					<div class="form-row">
+						<div class="form-group">
+							<input
+								type="number"
+								class="form-control {modalState.errors.amount_lost ? 'error' : ''}"
+								placeholder="Amount Lost"
+								bind:value={formData.amount_lost}
+								min="0"
+								step="0.01"
+								disabled={!formData.currencyType}
+							/>
+							{#if modalState.errors.amount_lost}
+								<span class="error-message">{modalState.errors.amount_lost}</span>
+							{/if}
+						</div>
+
+						<div class="form-group">
+							<input
+								type="text"
+								class="form-control {modalState.errors.wallet_address ? 'error' : ''}"
+								placeholder="Recipient Wallet Address"
+								bind:value={formData.wallet_address}
+								disabled={formData.currencyType !== 'crypto'}
+							/>
+							{#if modalState.errors.wallet_address}
+								<span class="error-message">{modalState.errors.wallet_address}</span>
+							{/if}
+						</div>
+					</div>
+
+					<!-- <div class="form-group">
+						<input
+							type="text"
+							class="form-control"
+							placeholder="Transaction ID (if crypto)"
+							bind:value={formData.transactionId}
+							disabled={formData.currencyType !== 'crypto'}
+						/>
+					</div> -->
+
+					<div class="form-group">
+						<textarea
+							class="form-control {modalState.errors.details ? 'error' : ''}"
+							placeholder="Additional Information *"
+							bind:value={formData.details}
+							rows="3"
+						></textarea>
+						{#if modalState.errors.details}
+							<span class="error-message">{modalState.errors.details}</span>
+						{/if}
+					</div>
+
+					<div class="form-group">
+						<label class="file-upload-label">
+							<input type="file" on:change={handleFileUpload} multiple class="file-upload-input" />
+							<span class="file-upload-text">Upload Evidence (screenshots, documents)</span>
+						</label>
+						<small class="file-hint">Max file size: 10MB. Supported formats: JPG, PNG, PDF</small>
+						{#if modalState.errors.evidence}
+							<span class="error-message">{modalState.errors.evidence}</span>
+						{/if}
+						{#if formData.evidence && formData.evidence.length > 0}
+							<div class="file-preview">
+								<strong>Selected files:</strong>
+								<ul>
+									{#each Array.from(formData.evidence) as file}
+										<li>{file.name} ({(file.size / 1024 / 1024).toFixed(2)}MB)</li>
+									{/each}
+								</ul>
+							</div>
+						{/if}
+					</div>
+
+					<div class="form-group checkbox-group {modalState.errors.agreeTerms ? 'error' : ''}">
+						<input type="checkbox" id="agreeTerms" bind:checked={formData.agreeTerms} />
+						<label for="agreeTerms"
+							>I confirm this report is truthful to the best of my knowledge *</label
+						>
+						{#if modalState.errors.agreeTerms}
+							<span class="error-message">{modalState.errors.agreeTerms}</span>
+						{/if}
+					</div>
+
+					{#if modalState.errors.submit}
+						<div class="error-message submit-error">{modalState.errors.submit}</div>
+					{/if}
+
+					<button type="submit" disabled={isSubmitting} class="submit-btn">
+						{#if isSubmitting}
+							Submitting...
+						{:else}
+							Submit Report
+						{/if}
+					</button>
+				</form>
+			{/if}
 		</div>
 	</div>
 {/if}
 
 <style>
-	/* Base Styles */
-	:global(body.modal-open) {
-		overflow: hidden;
+	.form {
+		display: flex;
+		flex-direction: column;
+	}
+	/* Base button style */
+	.report-btn {
+		background-color: #0864e4;
+		color: white;
+		padding: 0.69rem 1.87rem;
+		font-size: var(--font-size-16);
+		font-weight: 600;
+		border-radius: 6.25rem;
+		border: none;
+		cursor: pointer;
+		transition: background-color 0.3s;
 	}
 
-	/* Modal Styles */
+	.report-btn:hover {
+		background-color: #0754c0;
+	}
+
+	/* Modal styles */
 	.modal-overlay {
 		position: fixed;
 		top: 0;
@@ -241,22 +394,19 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		z-index: 1002;
+		z-index: 1000;
 		padding: 1rem;
-		overflow-y: auto;
-		backdrop-filter: blur(5px);
 	}
 
 	.modal-content {
 		background: white;
-		border-radius: 12px;
+		border-radius: 1rem;
 		width: 100%;
-		max-width: min(900px, 95vw);
+		max-width: 800px;
 		max-height: 90vh;
 		overflow-y: auto;
 		padding: 2rem;
 		position: relative;
-		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 	}
 
 	.modal-close {
@@ -267,225 +417,229 @@
 		border: none;
 		font-size: 1.5rem;
 		cursor: pointer;
-		color: var(--gray-700);
-		padding: 0.5rem;
-		line-height: 1;
-		width: 2.5rem;
-		height: 2.5rem;
+		color: #8b8989;
+	}
+
+	/* Success message */
+	.success-message {
+		text-align: center;
+		padding: 2rem;
+		color: green;
+	}
+
+	.success-message h3 {
+		font-size: 1.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.success-message p {
+		font-size: 1rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.success-icon {
+		font-size: 3rem;
+		color: green;
+		border: 3px solid green;
+		border-radius: 50%;
+		width: 5rem;
+		height: 5rem;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 50%;
-		transition: background-color 0.2s;
+		margin: 0 auto;
 	}
 
-	.modal-close:hover {
-		background-color: rgba(0, 0, 0, 0.05);
-	}
-
-	/* Form Styles */
+	/* Form styling to match original */
 	.header {
 		margin-bottom: 2rem;
-		padding-right: 2rem;
 	}
 
 	.heading {
-		font-size: clamp(1.5rem, 3vw, 2rem);
-		font-weight: 700;
+		font-size: 1.5rem;
 		color: var(--primary-color);
-		margin-bottom: 1rem;
-		line-height: 1.2;
+		margin-bottom: 0.5rem;
 	}
 
 	.description {
+		color: #8b8989;
 		font-size: 1rem;
-		line-height: 1.6;
-		color: var(--gray-600);
 	}
 
-	.form {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.25rem;
+	.form-row {
+		display: flex;
+		gap: 1.13rem;
+		width: 100%;
 	}
 
 	.form-group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	.form-group label {
-		font-size: 0.875rem;
-		font-weight: 500;
-		color: var(--gray-700);
-	}
-
-	.full-width {
-		grid-column: 1 / -1;
-	}
-
-	.input {
-		padding: 0.875rem 1.25rem;
-		border: 1px solid var(--border-color);
-		border-radius: 0.5rem;
-		font-size: 1rem;
-		transition: all 0.3s;
+		margin-bottom: 1.31rem;
 		width: 100%;
-		background-color: white;
 	}
 
-	.input:focus {
-		outline: none;
-		border-color: var(--blue-color);
-		box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+	.form-control {
+		border: 0.06rem solid #c1c1c1;
+		border-radius: 6.25rem;
+		padding: 0.94rem 1.13rem;
+		font-size: var(--font-size-16);
+		color: #8b8989;
+		width: -moz-available;
+		width: -webkit-fill-available;
+		width: stretch;
+		background-color: #fff;
+		font-weight: 300;
+		font-family: var(--font-name) !important;
 	}
 
-	select.input {
-		appearance: none;
-		background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-		background-repeat: no-repeat;
-		background-position: right 1rem center;
-		background-size: 1rem;
+	.form-control.error {
+		border-color: red;
 	}
 
-	.textarea {
-		min-height: 150px;
+	.error-message {
+		color: red;
+		font-size: 0.8rem;
+		margin-top: 0.2rem;
+		display: block;
+	}
+
+	textarea.form-control {
+		border-radius: 2rem !important;
+		min-height: 120px;
 		resize: vertical;
 	}
+	select,
+	.form-control::placeholder {
+		color: #8b8989 !important;
+		appearance: none;
+	}
 
-	input[type='file'] {
-		margin-top: 0.5rem;
-		padding: 0.5rem;
-		border: 1px dashed var(--border-color);
-		border-radius: 0.5rem;
-		width: 100%;
+	select.form-control {
+		background-image: url('/selectarrow.svg');
+		background-position: 95%;
+		background-repeat: no-repeat;
+	}
+
+	option {
+		color: #8b8989;
+	}
+
+	/* File upload styling */
+	.file-upload-label {
+		display: block;
+		cursor: pointer;
+	}
+
+	.file-upload-input {
+		display: none;
+	}
+
+	.file-upload-text {
+		display: block;
+		padding: 0.94rem 1.13rem;
+		border: 0.06rem solid #c1c1c1;
+		border-radius: 6.25rem;
+		font-size: var(--font-size-16);
+		color: #8b8989;
+		background-color: #fff;
+		font-weight: 300;
 	}
 
 	.file-hint {
 		display: block;
-		margin-top: 0.25rem;
-		color: var(--gray-500);
-		font-size: 0.75rem;
+		margin-top: 0.5rem;
+		color: #8b8989;
+		font-size: 0.8rem;
 	}
 
+	.file-preview {
+		margin-top: 0.5rem;
+		font-size: 0.8rem;
+		color: #8b8989;
+	}
+
+	.file-preview ul {
+		padding-left: 1rem;
+		margin-top: 0.3rem;
+	}
+
+	/* Checkbox styling */
 	.checkbox-group {
 		display: flex;
-		align-items: flex-start;
-		gap: 0.75rem;
+		align-items: center;
+		gap: 0.5rem;
 		margin-bottom: 1rem;
 	}
 
 	.checkbox-group input[type='checkbox'] {
-		margin-top: 0.25rem;
-		flex-shrink: 0;
+		width: 1rem;
+		height: 1rem;
 	}
 
 	.checkbox-group label {
-		font-size: 0.875rem;
-		color: var(--gray-700);
-		line-height: 1.4;
+		font-size: 0.9rem;
+		color: #8b8989;
 	}
 
-	.form-footer {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		margin-top: 1rem;
-	}
-
+	/* Submit button */
 	.submit-btn {
-		background-color: var(--blue-color);
+		background-color: #0864e4;
 		color: white;
-		border: none;
-		padding: 1rem 2rem;
-		font-size: 1rem;
+		padding: 0.69rem 1.87rem;
+		font-size: var(--font-size-16);
 		font-weight: 600;
-		border-radius: 0.5rem;
+		border-radius: 6.25rem;
+		border: none;
 		cursor: pointer;
-		transition: all 0.3s;
 		width: 100%;
+		transition: background-color 0.3s;
 	}
 
-	.submit-btn:hover {
-		background-color: var(--blue-color-dark);
-		transform: translateY(-1px);
-		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	.submit-btn:hover:not(:disabled) {
+		background-color: #0754c0;
 	}
 
-	/* Responsive Styles */
-	@media (min-width: 640px) {
-		.form {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.form-footer {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
-		}
-
-		.submit-btn {
-			width: auto;
-		}
+	.submit-btn:disabled {
+		opacity: 0.7;
+		cursor: not-allowed;
 	}
 
-	@media (min-width: 768px) {
-		.modal-content {
-			padding: 2.5rem;
-		}
-
-		.form {
-			gap: 1.5rem;
-		}
+	.submit-error {
+		text-align: center;
+		margin-bottom: 1rem;
 	}
 
-	@media (max-width: 480px) {
+	/* Responsive styles */
+	@media only screen and (max-width: 767px) {
 		.modal-content {
 			padding: 1.5rem;
 		}
-		.form {
-			gap: 1rem;
-			h3 {
-				font-size: 1rem;
-			}
+
+		.form-control {
+			padding: 0.44rem 0.81rem;
+			font-size: 0.63rem;
 		}
 
-		.header {
-			margin-bottom: 1.5rem;
+		.submit-btn {
+			padding: 0.33rem 1.13rem;
+			font-size: var(--font-size-10);
 		}
+
 		.heading {
-			font-size: 1.3rem;
+			font-size: 1.2rem;
 		}
+
 		.description {
 			font-size: 0.8rem;
 		}
-		.input {
-			font-size: 0.9rem;
-			padding: 0.5rem 1rem;
-			border-radius: 0.4rem;
-		}
-		.form-group {
-			gap: 0.3rem;
-		}
-		.form-group label {
-			font-size: 0.75rem;
-		}
-		.submit-btn {
-			font-size: 0.9rem;
-			padding: 0.6rem 1.2rem;
-		}
-		.checkbox-group label {
-			font-size: 0.8rem;
-		}
-
-		input[type='file'] {
-			padding: 0.75rem;
-		}
-	}
-	@media (max-width: 767px) {
 		.report-btn {
 			display: none;
+		}
+	}
+
+	@media only screen and (min-width: 768px) and (max-width: 1024px) {
+		.form-control {
+			padding: 0.64rem 1.13rem;
+			font-size: var(--font-size-14);
 		}
 	}
 </style>

@@ -164,3 +164,10 @@ a{
 		color: #fff;
 	}
   }
+
+
+  @media only screen and  (max-width:767px){
+	.dm-none{
+		display: none;
+	}
+  }

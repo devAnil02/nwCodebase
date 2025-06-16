@@ -54,8 +54,8 @@ main {
 		gap: clamp(10px, 2vw, 20px);
 
 		img {
-			width: 20px;
-			height: 20px;
+			width: 2rem;
+			height: 2rem;
 			vertical-align: middle;
 			margin-right: 5px;
 		}

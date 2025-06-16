@@ -4,7 +4,8 @@
 	const IconMap = {
 		Facebook: '/fb.svg',
 		Instagram: '/insta.svg',
-		Tiktok: '/tiktok.svg'
+		Tiktok: '/tiktok.svg',
+		Twitter:'./twitter.svg'
 	};
 
 	let {
@@ -86,7 +87,7 @@ Array(3)
 					<img src="/insta.svg" alt="Instagram" />
 					<img src="/tiktok.svg" alt="TikTok" /> -->
 					{#each social_links || [] as item}
-						<a href={item.url}>
+						<a target="_blank" href={item.url}>
 							<img src={IconMap[item.platform]} alt={item.platform} />
 						</a>
 					{/each}

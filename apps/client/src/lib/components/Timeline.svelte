@@ -3,7 +3,7 @@
 	export let data;
 </script>
 
-<Wrapper>
+<Wrapper   className="dm-none">
 	<section class="timeline">
 		<h2>{data?.heading}</h2>
 		<h3>{data?.sub_heading}</h3>
@@ -31,5 +31,11 @@
             font-weight: 400;
             font-size: 1.25rem;
         }
+
+
     }
+    @media only screen and  (max-width:767px){
+        .timeline{
+            display: none;
+        }}
 </style>

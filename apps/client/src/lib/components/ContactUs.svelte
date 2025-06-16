@@ -1,12 +1,11 @@
 <script>
 	import CommonForm from './CommonForm.svelte';
 	import Wrapper from './Wrapper.svelte';
-    export let data;
+	export let data;
 </script>
 
-
 <Wrapper>
-	<section class="worry">
+	<section id="contact" class="worry">
 		<div class="left">
 			<h3>{data?.heading}</h3>
 			<p>{data?.sub_heading}</p>

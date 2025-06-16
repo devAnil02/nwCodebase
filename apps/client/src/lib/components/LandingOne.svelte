@@ -1,11 +1,16 @@
 <script>
+	import { modalStore } from '../../stores/storeModal';
 	import { generateStars } from '../../utils';
 	import Star from './icon/Star.svelte';
+	import ReportModal from './ReportModal.svelte';
 	import TextAnimate from './ui/TextAnimate.svelte';
 	import Wrapper from './Wrapper.svelte';
 	// You can replace these with your actual data
-
 	const { hero } = $props();
+	const isOpen = $state(false);
+	const toggle =()=>{
+		modalStore.toggleModal()
+	}
 </script>
 
 <div class="hero-container">
@@ -22,7 +27,7 @@
 				to get your money back
 			</h1>
 			<p class="hero-subheading">{hero.sub_heading}</p>
-			<button style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500"
+			<button on:click={toggle} style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500"
 				>Report a Scam for free</button
 			>
 

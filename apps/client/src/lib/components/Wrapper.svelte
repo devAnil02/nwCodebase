@@ -1,15 +1,14 @@
 <!-- Wrapper component -->
 <script>
 	export let style;
+	export let className;
 </script>
 
-<div class="wrapper responsive" style={style}>
+<div class={`wrapper responsive ${className}`} {style}>
 	<slot />
 </div>
 
 <style>
-	
-
 	@media (max-width: 1400px) {
 		.responsive {
 			padding-left: 2rem;

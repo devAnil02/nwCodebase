@@ -1,20 +1,22 @@
 <script>
 	import CommonForm from './CommonForm.svelte';
 	import Wrapper from './Wrapper.svelte';
+	
     export let data;
+	const {home,scamTypes} =data
 </script>
 
 
 <Wrapper>
-	<section class="worry">
+	<section id="contact" class="worry">
 		<div class="left">
-			<h3>{data.heading}</h3>
-			<p>{data.sub_heading}</p>
+			<h3>{home.heading}</h3>
+			<p>{home.sub_heading}</p>
 			<img src="/location.png" alt="location" />
 		</div>
 		<div class="right">
-			<h4 class="text-center">{data.form_heading}</h4>
-			<CommonForm />
+			<h4 class="text-center">{home.form_heading}</h4>
+			<CommonForm  scamTypes={scamTypes}/>
 		</div>
 	</section>
 </Wrapper>
