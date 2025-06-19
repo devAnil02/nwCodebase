@@ -45,18 +45,8 @@
 			isValid = false;
 		}
 
-		if (!modalState.formData.scam_type) {
-			errors.scam_type = 'Please select a scam type';
-			isValid = false;
-		}
-
 		if (!modalState.formData.details.trim()) {
 			errors.details = 'Details are required';
-			isValid = false;
-		}
-
-		if (!modalState.formData.agreeTerms) {
-			errors.agreeTerms = 'You must agree to submit a truthful report';
 			isValid = false;
 		}
 
@@ -64,15 +54,12 @@
 		return isValid;
 	};
 
-	
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		console.log(formData, 'formdata', modalState.formData);
 		if (!validateForm()) {
 			return;
 		}
-
-		delete formData.agreeTerms;
 
 		modalStore.setSubmitting(true);
 
@@ -88,12 +75,10 @@
 				throw new Error(result.error);
 			}
 
-			modalStore.setSubmitSuccess(true);
+			formData={}
 
-			// Close the modal after 2 seconds (you can adjust the timing)
-			setTimeout(() => {
-				modalStore.toggleModal();
-			}, 2000);
+			modalStore.setSubmitSuccess(true);
+			modalStore.resetFormData(); // Reset form after successful submission
 		} catch (error) {
 			console.error('Submission error:', error);
 			modalStore.setErrors({ submit: 'Failed to submit report. Please try again.' });
@@ -117,7 +102,6 @@
 	// Don't forget to unsubscribe when component is destroyed
 	onDestroy(unsubscribe);
 
-	export let data;
 </script>
 
 <button on:click={() => modalStore.toggleModal()} class="report-btn"> Report a Scam Now </button>
@@ -141,7 +125,7 @@
 		>
 			<button class="modal-close" on:click={toggleModal}>×</button>
 
-			{#if modalState.submit}
+			{#if modalState.submitSuccess}
 				<div class="success-message">
 					<h3>Thank You for Your Report!</h3>
 					<p>
@@ -149,6 +133,7 @@
 						database.
 					</p>
 					<div class="success-icon">✓</div>
+					<button class="submit-btn" on:click={toggleModal}>Close</button>
 				</div>
 			{:else}
 				<div class="header">
@@ -157,6 +142,13 @@
 				</div>
 
 				<form on:submit={handleSubmit} class="form">
+					{#if isSubmitting}
+						<div class="loading-overlay">
+							<div class="loading-spinner"></div>
+							<p>Submitting your report...</p>
+						</div>
+					{/if}
+
 					<div class="form-row">
 						<div class="form-group">
 							<input
@@ -164,6 +156,7 @@
 								class="form-control {modalState.errors.first_name ? 'error' : ''}"
 								placeholder="First Name *"
 								bind:value={formData.first_name}
+								disabled={isSubmitting}
 							/>
 							{#if modalState.errors.first_name}
 								<span class="error-message">{modalState.errors.first_name}</span>
@@ -176,6 +169,7 @@
 								class="form-control {modalState.errors.last_name ? 'error' : ''}"
 								placeholder="Last Name *"
 								bind:value={formData.last_name}
+								disabled={isSubmitting}
 							/>
 							{#if modalState.errors.last_name}
 								<span class="error-message">{modalState.errors.last_name}</span>
@@ -189,6 +183,7 @@
 							class="form-control {modalState.errors.email ? 'error' : ''}"
 							placeholder="Email Address *"
 							bind:value={formData.email}
+							disabled={isSubmitting}
 						/>
 						{#if modalState.errors.email}
 							<span class="error-message">{modalState.errors.email}</span>
@@ -201,6 +196,7 @@
 							class="form-control {modalState.errors.phone_no ? 'error' : ''}"
 							placeholder="Phone Number (optional)"
 							bind:value={formData.phone_no}
+							disabled={isSubmitting}
 						/>
 						{#if modalState.errors.phone_no}
 							<span class="error-message">{modalState.errors.phone_no}</span>
@@ -208,98 +204,19 @@
 					</div>
 
 					<div class="form-group">
-						<select
-							class="form-control {modalState.errors.scam_type ? 'error' : ''}"
-							bind:value={formData.scam_type}
-						>
-							<option value="" selected disabled>Select Scam Type *</option>
-							{#each data.scam_types as scam}
-								<option value={scam.label}>{scam.label}</option>
-							{/each}
-						</select>
-						{#if modalState.errors.scam_type}
-							<span class="error-message">{modalState.errors.scam_type}</span>
+						<input
+							type="number"
+							class="form-control {modalState.errors.amount_lost ? 'error' : ''}"
+							placeholder="Amount Lost"
+							bind:value={formData.amount_lost}
+							min="0"
+							step="0.01"
+							disabled={isSubmitting}
+						/>
+						{#if modalState.errors.amount_lost}
+							<span class="error-message">{modalState.errors.amount_lost}</span>
 						{/if}
 					</div>
-
-					<div class="form-group">
-						<input
-							type="text"
-							class="form-control"
-							placeholder="Scammer/Business Name"
-							bind:value={formData.scammer_name}
-						/>
-					</div>
-
-					<div class="form-group">
-						<input
-							type="url"
-							class="form-control {modalState.errors.website ? 'error' : ''}"
-							placeholder="Website URL (if applicable)"
-							bind:value={formData.website}
-						/>
-						{#if modalState.errors.website}
-							<span class="error-message">{modalState.errors.website}</span>
-						{/if}
-					</div>
-
-					<div class="form-group">
-						<input
-							type="text"
-							class="form-control"
-							placeholder="How they contacted you"
-							bind:value={formData.contact_method}
-						/>
-					</div>
-
-					<!-- <div class="form-group">
-						<select class="form-control" bind:value={formData.currencyType}>
-							<option value="" selected disabled>Currency Type (if money was lost)</option>
-							{#each data.currency_types as currency}
-								<option value={currency.label}>{currency.label}</option>
-							{/each}
-						</select>
-					</div> -->
-
-					<div class="form-row">
-						<div class="form-group">
-							<input
-								type="number"
-								class="form-control {modalState.errors.amount_lost ? 'error' : ''}"
-								placeholder="Amount Lost"
-								bind:value={formData.amount_lost}
-								min="0"
-								step="0.01"
-								disabled={!formData.currencyType}
-							/>
-							{#if modalState.errors.amount_lost}
-								<span class="error-message">{modalState.errors.amount_lost}</span>
-							{/if}
-						</div>
-
-						<div class="form-group">
-							<input
-								type="text"
-								class="form-control {modalState.errors.wallet_address ? 'error' : ''}"
-								placeholder="Recipient Wallet Address"
-								bind:value={formData.wallet_address}
-								disabled={formData.currencyType !== 'crypto'}
-							/>
-							{#if modalState.errors.wallet_address}
-								<span class="error-message">{modalState.errors.wallet_address}</span>
-							{/if}
-						</div>
-					</div>
-
-					<!-- <div class="form-group">
-						<input
-							type="text"
-							class="form-control"
-							placeholder="Transaction ID (if crypto)"
-							bind:value={formData.transactionId}
-							disabled={formData.currencyType !== 'crypto'}
-						/>
-					</div> -->
 
 					<div class="form-group">
 						<textarea
@@ -307,40 +224,10 @@
 							placeholder="Additional Information *"
 							bind:value={formData.details}
 							rows="3"
+							disabled={isSubmitting}
 						></textarea>
 						{#if modalState.errors.details}
 							<span class="error-message">{modalState.errors.details}</span>
-						{/if}
-					</div>
-
-					<div class="form-group">
-						<label class="file-upload-label">
-							<input type="file" on:change={handleFileUpload} multiple class="file-upload-input" />
-							<span class="file-upload-text">Upload Evidence (screenshots, documents)</span>
-						</label>
-						<small class="file-hint">Max file size: 10MB. Supported formats: JPG, PNG, PDF</small>
-						{#if modalState.errors.evidence}
-							<span class="error-message">{modalState.errors.evidence}</span>
-						{/if}
-						{#if formData.evidence && formData.evidence.length > 0}
-							<div class="file-preview">
-								<strong>Selected files:</strong>
-								<ul>
-									{#each Array.from(formData.evidence) as file}
-										<li>{file.name} ({(file.size / 1024 / 1024).toFixed(2)}MB)</li>
-									{/each}
-								</ul>
-							</div>
-						{/if}
-					</div>
-
-					<div class="form-group checkbox-group {modalState.errors.agreeTerms ? 'error' : ''}">
-						<input type="checkbox" id="agreeTerms" bind:checked={formData.agreeTerms} />
-						<label for="agreeTerms"
-							>I confirm this report is truthful to the best of my knowledge *</label
-						>
-						{#if modalState.errors.agreeTerms}
-							<span class="error-message">{modalState.errors.agreeTerms}</span>
 						{/if}
 					</div>
 
@@ -350,6 +237,9 @@
 
 					<button type="submit" disabled={isSubmitting} class="submit-btn">
 						{#if isSubmitting}
+							<svg class="spinner" viewBox="0 0 50 50">
+								<circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+							</svg>
 							Submitting...
 						{:else}
 							Submit Report
@@ -365,7 +255,51 @@
 	.form {
 		display: flex;
 		flex-direction: column;
+		position: relative;
 	}
+	
+	/* Loading overlay */
+	.loading-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: rgba(255, 255, 255, 0.8);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		z-index: 10;
+	}
+	
+	.loading-spinner {
+		width: 40px;
+		height: 40px;
+		border: 4px solid #f3f3f3;
+		border-top: 4px solid #0864e4;
+		border-radius: 50%;
+		animation: spin 1s linear infinite;
+		margin-bottom: 1rem;
+	}
+	
+	@keyframes spin {
+		0% { transform: rotate(0deg); }
+		100% { transform: rotate(360deg); }
+	}
+	
+	/* Button spinner */
+	.spinner {
+		animation: spin 1s linear infinite;
+		width: 20px;
+		height: 20px;
+		margin-right: 8px;
+	}
+	
+	.spinner circle {
+		stroke: white;
+	}
+	
 	/* Base button style */
 	.report-btn {
 		background-color: #0864e4;
@@ -447,7 +381,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin: 0 auto;
+		margin: 0 auto 1.5rem;
 	}
 
 	/* Form styling to match original */
@@ -507,79 +441,11 @@
 		min-height: 120px;
 		resize: vertical;
 	}
-	select,
+	
 	.form-control::placeholder {
 		color: #8b8989 !important;
 		appearance: none;
 	}
-
-	select.form-control {
-		background-image: url('/selectarrow.svg');
-		background-position: 95%;
-		background-repeat: no-repeat;
-	}
-
-	option {
-		color: #8b8989;
-	}
-
-	/* File upload styling */
-	.file-upload-label {
-		display: block;
-		cursor: pointer;
-	}
-
-	.file-upload-input {
-		display: none;
-	}
-
-	.file-upload-text {
-		display: block;
-		padding: 0.94rem 1.13rem;
-		border: 0.06rem solid #c1c1c1;
-		border-radius: 6.25rem;
-		font-size: var(--font-size-16);
-		color: #8b8989;
-		background-color: #fff;
-		font-weight: 300;
-	}
-
-	.file-hint {
-		display: block;
-		margin-top: 0.5rem;
-		color: #8b8989;
-		font-size: 0.8rem;
-	}
-
-	.file-preview {
-		margin-top: 0.5rem;
-		font-size: 0.8rem;
-		color: #8b8989;
-	}
-
-	.file-preview ul {
-		padding-left: 1rem;
-		margin-top: 0.3rem;
-	}
-
-	/* Checkbox styling */
-	.checkbox-group {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-bottom: 1rem;
-	}
-
-	.checkbox-group input[type='checkbox'] {
-		width: 1rem;
-		height: 1rem;
-	}
-
-	.checkbox-group label {
-		font-size: 0.9rem;
-		color: #8b8989;
-	}
-
 	/* Submit button */
 	.submit-btn {
 		background-color: #0864e4;
@@ -592,6 +458,9 @@
 		cursor: pointer;
 		width: 100%;
 		transition: background-color 0.3s;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	.submit-btn:hover:not(:disabled) {

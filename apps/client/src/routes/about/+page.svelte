@@ -90,6 +90,9 @@
 								</foreignObject>
 						</svg>
 				`;
+				export let data;
+	const { about} = data;
+	console.log(about,'about')
 </script>
 
 <section class="about-us">

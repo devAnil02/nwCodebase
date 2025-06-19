@@ -21,12 +21,12 @@
 	async function handleSearch() {
 		currentPage = 1;
 		// Navigate to the same page but with search query
-		// await navigate(`/blogs?q=${encodeURIComponent(searchQuery)}`, {
+		// await navigate(`/online-safety?q=${encodeURIComponent(searchQuery)}`, {
 		// 	replaceState: true,
 		// 	keepFocus: true,
 		// 	noScroll: true
 		// });
-		goto(`/blogs?q=${encodeURIComponent(searchQuery)}`, {
+		goto(`/online-safety?q=${encodeURIComponent(searchQuery)}`, {
 			replaceState: true,
 			keepFocus: true,
 			noScroll: true
@@ -54,7 +54,7 @@
 			<h2>Featured Articles</h2>
 			<div class="articles">
 				{#each featuredBlogs as article (article.id)}
-					<a href={`/blogs/${article.slug}`} class="article" key={article.id}>
+					<a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
 						<img src={article.thumbnail} alt={article.title} width="100%" />
 						<div class="article-content">
 							<h3>{article.title}</h3>
@@ -82,14 +82,14 @@
 				<h4>Categories</h4>
 				<div class="chips">
 					{#each categories as category}
-						<a href="/blogs/category/{category.slug}" class="chip">{category.name}</a>
+						<a href="/online-safety/category/{category.slug}" class="chip">{category.name}</a>
 					{/each}
 				</div>
 				<br /><br />
 				<h4>Tags</h4>
 				<div class="chips">
 					{#each tags as tag}
-						<a href="/blogs/category/{tag.slug}" class="chip">{tag.name}</a>
+						<a href="/online-safety/category/{tag.slug}" class="chip">{tag.name}</a>
 					{/each}
 				</div>
 			</section>
@@ -106,7 +106,7 @@
 							<img src={article.thumbnail} alt={article.title} />
 						</div>
 						<div class="article-content">
-							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
+							<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
 							<p>{article.description}</p>
 							<span>Published: {formatDate(article.publishedAt)} </span>
 						</div>
@@ -144,7 +144,7 @@
 							<img src={article.thumbnail} alt={article.title} />
 						</div>
 						<div class="article-content">
-							<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
+							<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
 							<small>{article.description}</small>
 						</div>
 					</div>
@@ -153,8 +153,8 @@
 		</section>
 	</div>
 </Wrapper>
-<FreeServices  />
-<ScamTypes  />
+<FreeServices />
+<ScamTypes />
 
 <style>
 	.banner {

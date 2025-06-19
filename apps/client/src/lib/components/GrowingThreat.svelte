@@ -1,5 +1,6 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
+	import { modalStore } from '../../stores/storeModal';
 	export let data;
 </script>
 
@@ -39,7 +40,7 @@
 			</div>
 		</div>
 		<div class="scam-btn">
-			<button class="btn">Get Protected Now</button>
+			<button class="btn" on:click={modalStore.toggleModal()}>Get Protected Now</button>
 		</div>
 	</Wrapper>
 </section>

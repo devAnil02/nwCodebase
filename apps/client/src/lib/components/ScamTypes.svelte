@@ -4,6 +4,7 @@
 	import { onMount } from 'svelte';
 	import { fetchData } from '../../utils/fetch';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
+	import { modalStore } from '../../stores/storeModal';
 
 	let data = $state(null);
 	let error = $state(null);
@@ -64,7 +65,7 @@
 			</div>
 
 			<div class="scam-btn center">
-				<button class="btn">Get Protected Now</button>
+				<button class="btn" onclick={modalStore.toggleModal()}>Get Protected Now</button>
 			</div>
 		{/if}
 	</Wrapper>
@@ -123,10 +124,6 @@
 					z-index: 1;
 				}
 
-				svg {
-					color: #c9c9c9;
-					transition: all 0.3s ease;
-				}
 
 				span {
 					color: #020202;
@@ -145,15 +142,9 @@
 			}
 			.scam-item:hover {
 				box-shadow: 0px 0px 15px 0px rgba(8, 100, 228, 0.26);
-				svg {
-					color: black !important;
-					fill: black;
-					stroke: black;
-				}
+				
 			}
-			.scam-item img {
-				width: 44px;
-			}
+			
 		}
 	}
 	@media only screen and (max-width: 767px) {
@@ -177,10 +168,7 @@
 			.scam-item {
 				padding: 1rem;
 
-				img {
-					width: 22px !important;
-					height: 22px !important;
-				}
+
 
 				span {
 					font-size: var(--font-size-14) !important;

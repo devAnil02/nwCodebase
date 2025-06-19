@@ -27,7 +27,7 @@
 				to get your money back
 			</h1>
 			<p class="hero-subheading">{hero.sub_heading}</p>
-			<button on:click={toggle} style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500"
+			<button onclick={toggle} style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500"
 				>Report a Scam for free</button
 			>
 

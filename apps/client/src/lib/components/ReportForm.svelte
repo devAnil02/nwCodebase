@@ -14,7 +14,6 @@
 		wallet_address: '',
 		details: '',
 		evidence: null,
-		agreeTerms: false
 	};
 
 	let errors = {};
@@ -61,10 +60,7 @@
 			isValid = false;
 		}
 
-		if (!formData.agreeTerms) {
-			errors.agreeTerms = 'You must agree to submit a truthful report';
-			isValid = false;
-		}
+		
 
 		return isValid;
 	};
@@ -77,7 +73,6 @@
 		isSubmitting = true;
 
 		try {
-			delete formData.agreeTerms;
 			const result = await fetchData('report-forms', {
 				method: 'POST',
 				body: JSON.stringify({ data: formData })
@@ -287,15 +282,7 @@
 					{/if}
 				</div>
 
-				<div class="form-group checkbox-group {errors.agreeTerms ? 'error' : ''}">
-					<input type="checkbox" id="agreeTerms" bind:checked={formData.agreeTerms} />
-					<label for="agreeTerms"
-						>I confirm this report is truthful to the best of my knowledge *</label
-					>
-					{#if errors.agreeTerms}
-						<span class="error-message">{errors.agreeTerms}</span>
-					{/if}
-				</div>
+				
 
 				{#if errors.submit}
 					<div class="error-message submit-error">{errors.submit}</div>
@@ -464,23 +451,6 @@
 		margin-top: 0.3rem;
 	}
 
-	.checkbox-group {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-bottom: 1rem;
-	}
-
-	.checkbox-group input[type='checkbox'] {
-		width: 1rem;
-		height: 1rem;
-	}
-
-	.checkbox-group label {
-		font-size: 0.9rem;
-		color: #8b8989;
-	}
-
 	.submit-btn {
 		background-color: #0864e4;
 		color: white;
@@ -564,17 +534,12 @@
 		.form-group {
 			margin-bottom: 1rem;
 		}
-
-		.checkbox-group {
-			padding: 0.5rem;
-		}
-
 		.file-upload-text {
 			padding: 0.8rem 1rem;
 			font-size: 0.9rem;
 		}
 
-		.file-hint, 
+		.file-hint,
 		.error-message {
 			font-size: 0.8rem;
 		}
@@ -599,7 +564,5 @@
 		.description {
 			font-size: 1rem;
 		}
-
-		
 	}
 </style>

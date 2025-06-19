@@ -12,7 +12,7 @@
 	onMount(() => {
 		interval = setInterval(() => {
 			currentIndex = (currentIndex + 1) % slides.length;
-		}, 5000);
+		}, 10000);
 
 		return () => clearInterval(interval);
 	});
