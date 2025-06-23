@@ -42,8 +42,8 @@
 	.disclaimer {
 		background-color: var(--white-color);
 		position: fixed;
-		bottom: 15%;
-		left: 3%;
+		bottom: 2%;
+		left: 2%;
 		z-index: 1000;
 		max-width: 300px;
 		border-radius: 10px;

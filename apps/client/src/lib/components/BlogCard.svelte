@@ -5,7 +5,7 @@
 <div class="article" key={article.id}>
 	<img src={article.thumbnail} alt={article.title} width="100%" />
 	<div class="article-content">
-		<h3><a href={`/blogs/${article.slug}`}>{article.title}</a></h3>
+		<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
 		<p>{article.description}</p>
 		<span>Published: {article.publishedAt} </span>
 	</div>

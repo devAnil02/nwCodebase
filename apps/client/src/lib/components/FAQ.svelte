@@ -3,6 +3,12 @@
 	import Wrapper from './Wrapper.svelte';
 	import { onMount } from 'svelte';
 	import { fetchData } from '../../utils/fetch';
+	import { modalStore } from '../../stores/storeModal';
+	// Subscribe to the store
+	let modalState;
+	const unsubscribe = modalStore.subscribe((state) => {
+		modalState = state;
+	});
 	// export let data;
 
 	let data = $state(null);
@@ -38,7 +44,7 @@
 					{data.description}
 				</p>
 
-				<button class="btn">Get Protected Now</button>
+				<button class="btn" onclick={modalStore.toggleModal()}>Get Protected Now</button>
 			</section>
 
 			<section>

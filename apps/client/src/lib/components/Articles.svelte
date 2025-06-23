@@ -93,13 +93,16 @@
 		>
 			{#each articles as article}
 				<a
-					href={`/blogs/${article.slug}`}
+					href={`/online-safety/${article.slug}`}
 					class="article-card"
 					style="width: {mobileView ? '100%' : `${100 / slidesPerView}%`};"
 				>
 					<div class="article-image">
 						<img src={article.thumbnail} alt="Article thumbnail" />
 						<span class="article-tag">LATEST NEWS</span>
+						<span class="article-arrow">
+							<img src="./right-arrow-up.webp" alt="arrow" />
+						</span>
 					</div>
 					<div class="article-content">
 						<h3>{article.title}</h3>
@@ -204,6 +207,25 @@
 		padding: 0.5rem 1.2rem;
 		font-size: var(--font-size-14);
 		font-weight: 500;
+	}
+	.article-arrow {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		background-color: black;
+		color: white;
+		padding: 0.5rem;
+		width: 40px;
+		display: grid;
+		place-content: center;
+		height: 40px;
+		font-size: var(--font-size-14);
+		font-weight: 500;
+
+		img {
+			height: 20px;
+			width: 20px;
+		}
 	}
 
 	.article-content h3 {

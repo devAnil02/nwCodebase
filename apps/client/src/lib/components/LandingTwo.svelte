@@ -17,6 +17,12 @@
 				<p>{label.top_label}</p>
 			</div>
 		{/each}
+		<img
+			class="badge-logo"
+			style="position: absolute;"
+			src={hero.slide.logo}
+			alt={hero.slide.heading}
+		/>
 
 		<h1>
 			{hero.slide.heading}
@@ -99,13 +105,17 @@
 		height: 24px;
 		margin-right: 0.5rem;
 	}
-
+	.badge-logo {
+		top: 5%;
+		left: 5%;
+		width: 250px;
+	}
 	.badge-0 {
-		top: 10%;
-		left: 10%;
+		top: 30%;
+		left: 5%;
 	}
 	.badge-1 {
-		top: 10%;
+		top: 20%;
 		right: 10%;
 	}
 	.badge-2 {
@@ -125,7 +135,6 @@
 	}
 
 	/* Hero container */
-	
 
 	/* Responsive styles */
 	@media (max-width: 1024px) {
@@ -151,12 +160,17 @@
 			}
 		}
 
+		.badge-logo {
+			top: 5%;
+			left: 3%;
+			width: 230px;
+		}
 		.badge-0 {
-			top: 10%;
+			top: 30%;
 			left: 3%;
 		}
 		.badge-1 {
-			top: 10%;
+			top: 20%;
 			right: 3%;
 		}
 		.badge-2 {
@@ -175,12 +189,17 @@
 			transform: scale(0.9);
 		}
 
+		.badge-logo {
+			top: 5%;
+			left: 2%;
+			width: 220px;
+		}
 		.badge-0 {
-			top: 8%;
+			top: 22%;
 			left: 2%;
 		}
 		.badge-1 {
-			top: 8%;
+			top: 15%;
 			right: 2%;
 		}
 		.badge-2 {
@@ -203,7 +222,7 @@
 				font-size: 1rem;
 			}
 		}
-		
+
 		.bar-badge {
 			padding: 0.2rem 0.5rem;
 			transform: scale(0.8);
@@ -218,8 +237,14 @@
 			}
 		}
 
-		.badge-0 {
+		.badge-logo {
 			top: 5%;
+			left: 2%;
+			right: auto;
+			width: 180px;
+		}
+		.badge-0 {
+			top: 23%;
 			left: 2%;
 			right: auto;
 		}
@@ -238,9 +263,5 @@
 			right: 2%;
 			left: auto;
 		}
-
-		
 	}
-
-	
 </style>

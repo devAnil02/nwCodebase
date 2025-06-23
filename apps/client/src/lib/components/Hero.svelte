@@ -5,17 +5,17 @@
 
 	export let hero;
 
-	let currentIndex = 0;
+	let currentIndex = 1;
 	let interval;
 	const slides = [LandingOne, LandingTwo];
 
-	onMount(() => {
-		interval = setInterval(() => {
-			currentIndex = (currentIndex + 1) % slides.length;
-		}, 5000);
+	// onMount(() => {
+	// 	interval = setInterval(() => {
+	// 		currentIndex = (currentIndex + 1) % slides.length;
+	// 	}, 10000);
 
-		return () => clearInterval(interval);
-	});
+	// 	return () => clearInterval(interval);
+	// });
 </script>
 
 <!-- Slider container -->
@@ -75,9 +75,9 @@
 		}
 	}
 	@media (max-width: 768px) {
-		.slide{
+		.slide {
 			min-height: 550px;
-		max-height: 70vh;
+			max-height: 70vh;
 		}
 	}
 
@@ -85,5 +85,4 @@
 		gap: 1.38rem;
 		padding-left: 1.38rem;
 	}
-
 </style>
