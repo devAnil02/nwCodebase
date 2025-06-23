@@ -107,7 +107,7 @@
 	}
 	.badge-logo {
 		top: 5%;
-		left: 5%;
+		left: 10%;
 		width: 250px;
 	}
 	.badge-0 {
