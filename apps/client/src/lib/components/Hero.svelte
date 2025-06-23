@@ -9,13 +9,13 @@
 	let interval;
 	const slides = [LandingOne, LandingTwo];
 
-	onMount(() => {
-		interval = setInterval(() => {
-			currentIndex = (currentIndex + 1) % slides.length;
-		}, 10000);
+	// onMount(() => {
+	// 	interval = setInterval(() => {
+	// 		currentIndex = (currentIndex + 1) % slides.length;
+	// 	}, 10000);
 
-		return () => clearInterval(interval);
-	});
+	// 	return () => clearInterval(interval);
+	// });
 </script>
 
 <!-- Slider container -->

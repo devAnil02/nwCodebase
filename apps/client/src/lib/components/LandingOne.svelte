@@ -8,9 +8,9 @@
 	// You can replace these with your actual data
 	const { hero } = $props();
 	const isOpen = $state(false);
-	const toggle =()=>{
-		modalStore.toggleModal()
-	}
+	const toggle = () => {
+		modalStore.toggleModal();
+	};
 </script>
 
 <div class="hero-container">
@@ -27,8 +27,10 @@
 				to get your money back
 			</h1>
 			<p class="hero-subheading">{hero.sub_heading}</p>
-			<button onclick={toggle} style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500"
-				>Report a Scam for free</button
+			<button
+				onclick={toggle}
+				style="letter-spacing: 1px;"
+				class="btn btn-arrow btn-secondary btn-lg font-500">Report a Scam for free</button
 			>
 
 			<div class="trust-indicators">
@@ -142,7 +144,7 @@
 	/* Hero container */
 	.hero-container {
 		width: 100%;
-		
+
 		height: 100%;
 		background: var(--light-blue);
 		/* padding-top: 2rem; */
@@ -175,6 +177,9 @@
 		font-weight: 300;
 		margin-bottom: 1.44rem;
 		color: var(--dark-color);
+	}
+	.btn-arrow {
+		padding-inline: 4.7rem;
 	}
 	.btn-arrow:hover {
 		padding-right: 3.5rem;
@@ -449,7 +454,7 @@
 		.badge-rating {
 			font-size: 0.9rem !important;
 		}
-		
+
 		.bubble-text {
 			font-size: 0.7rem;
 		}
@@ -592,6 +597,9 @@
 		} */
 		.wrapper::-webkit-scrollbar {
 			display: none;
+		}
+		.btn-arrow {
+			padding-inline: 2.7rem;
 		}
 	}
 
