@@ -10,25 +10,86 @@
 	const perPage = 4;
 
 	export let data;
-	const { page: pageData, featuredBlogs, blogs, categories, tags } = data;
+	const { page: pageData, featuredBlogs, blogs, categories, tags, scam_types } = data;
 	let searchQuery = $page.url.searchParams.get('q') || '';
+	let selectedCategory = $page.url.searchParams.get('category') || '';
+	let selectedTag = $page.url.searchParams.get('tag') || '';
 
 	// Use data.blogs which now comes pre-filtered from the server
 	$: filteredBlogs = data.blogs;
 	$: totalPages = Math.ceil(filteredBlogs.length / perPage);
 	$: paginatedArticles = filteredBlogs.slice((currentPage - 1) * perPage, currentPage * perPage);
 
+	// async function handleSearch() {
+	// 	currentPage = 1;
+	// 	// Navigate to the same page but with search query
+	// 	// await navigate(`/online-safety?q=${encodeURIComponent(searchQuery)}`, {
+	// 	// 	replaceState: true,
+	// 	// 	keepFocus: true,
+	// 	// 	noScroll: true
+	// 	// });
+	// 	goto(`/online-safety?q=${encodeURIComponent(searchQuery)}`, {
+	// 		replaceState: true,
+	// 		keepFocus: true,
+	// 		noScroll: true
+	// 	});
+	// }
+	function goToPage(page) {
+		if (page >= 1 && page <= totalPages) {
+			currentPage = page;
+		}
+	}
+
 	async function handleSearch() {
 		currentPage = 1;
-		// Navigate to the same page but with search query
-		// await navigate(`/online-safety?q=${encodeURIComponent(searchQuery)}`, {
-		// 	replaceState: true,
-		// 	keepFocus: true,
-		// 	noScroll: true
-		// });
-		goto(`/online-safety?q=${encodeURIComponent(searchQuery)}`, {
+		const params = new URLSearchParams();
+		if (searchQuery) params.set('q', searchQuery);
+		if (selectedCategory) params.set('category', selectedCategory);
+		if (selectedTag) params.set('tag', selectedTag);
+
+		await goto(`/online-safety?${params.toString()}`, {
 			replaceState: true,
 			keepFocus: true,
+			noScroll: true
+		});
+	}
+
+	async function filterByCategory(categorySlug) {
+		currentPage = 1;
+		selectedCategory = categorySlug === selectedCategory ? '' : categorySlug;
+		const params = new URLSearchParams();
+		if (searchQuery) params.set('q', searchQuery);
+		if (selectedCategory) params.set('category', selectedCategory);
+		if (selectedTag) params.set('tag', selectedTag);
+
+		await goto(`/online-safety?${params.toString()}`, {
+			replaceState: true,
+			noScroll: true
+		});
+	}
+
+	async function filterByTag(tagSlug) {
+		currentPage = 1;
+		selectedTag = tagSlug === selectedTag ? '' : tagSlug;
+		const params = new URLSearchParams();
+		if (searchQuery) params.set('q', searchQuery);
+		if (selectedCategory) params.set('category', selectedCategory);
+		if (selectedTag) params.set('tag', selectedTag);
+
+		await goto(`/online-safety?${params.toString()}`, {
+			replaceState: true,
+			noScroll: true
+		});
+	}
+
+	// Clear all filters
+	async function clearFilters() {
+		currentPage = 1;
+		searchQuery = '';
+		selectedCategory = '';
+		selectedTag = '';
+		await goto('/online-safety', {
+			replaceState: true,
 			noScroll: true
 		});
 	}
@@ -82,16 +143,31 @@
 				<h4>Categories</h4>
 				<div class="chips">
 					{#each categories as category}
-						<a href="/online-safety/category/{category.slug}" class="chip">{category.name}</a>
+						<button
+							class="chip"
+							class:active={selectedCategory === category.slug}
+							on:click={() => filterByCategory(category.slug)}
+						>
+							{category.name}
+						</button>
 					{/each}
 				</div>
 				<br /><br />
 				<h4>Tags</h4>
 				<div class="chips">
 					{#each tags as tag}
-						<a href="/online-safety/category/{tag.slug}" class="chip">{tag.name}</a>
+						<button
+							class="chip"
+							class:active={selectedTag === tag.slug}
+							on:click={() => filterByTag(tag.slug)}
+						>
+							{tag.name}
+						</button>
 					{/each}
 				</div>
+				{#if selectedCategory || selectedTag || searchQuery}
+					<button on:click={clearFilters} class="clear-filters"> Clear all filters </button>
+				{/if}
 			</section>
 		</div>
 	</section>
@@ -153,7 +229,7 @@
 		</section>
 	</div>
 </Wrapper>
-<FreeServices />
+<FreeServices scamTypes={scam_types} />
 <ScamTypes />
 
 <style>
@@ -258,7 +334,7 @@
 		.filters {
 			border: 1px solid #e6e6e6;
 			background-color: #f3fbff;
-			height: 82%;
+			/* height: 82%; */
 			padding: clamp(0.8rem, 3vw, 1.8rem);
 			border-radius: 2.5rem;
 			h4 {
@@ -274,6 +350,7 @@
 				margin-top: 1rem;
 
 				.chip {
+					cursor: pointer;
 					background-color: var(--white-color);
 					padding: 0.8rem 1rem;
 					border-radius: 4rem;
@@ -287,6 +364,22 @@
 					box-sizing: border-box;
 				}
 			}
+		}
+	}
+
+	.clear-filters {
+		margin-top: 1rem;
+		padding: 0.5rem 1rem;
+		background-color: #f9f9f9;
+		border: 1px solid #e6e6e6;
+		border-radius: 4rem;
+		color: var(--blue-color);
+		cursor: pointer;
+		transition: all 0.3s ease;
+		font-size: var(--font-size-14);
+
+		&:hover {
+			background-color: #e6e6e6;
 		}
 	}
 
