@@ -17,7 +17,7 @@
 	function toggleFAQ(index) {
 		faqs = data.faqs.map((faq, i) => ({
 			...faq,
-			open: i === index ? !faq.open : false
+			open: i === index ? !faq.open : faq.open
 		}));
 	}
 
