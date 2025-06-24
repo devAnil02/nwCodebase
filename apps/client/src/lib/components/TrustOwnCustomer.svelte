@@ -70,6 +70,7 @@
 		column-count: 3;
 		column-gap: 1em;
 		padding: 1em;
+		
 	}
 
 	.slide {
@@ -78,6 +79,8 @@
 		box-sizing: border-box;
 		break-inside: avoid;
 		margin-top: 1rem;
+		
+	
 	}
 
 	.card {
@@ -86,6 +89,7 @@
 		border-radius: 16px;
 		box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 		text-align: left;
+		
 	}
 	.top {
 		display: flex;

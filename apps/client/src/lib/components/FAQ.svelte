@@ -15,9 +15,11 @@
 	let error = $state(null);
 	let faqs = $state(null);
 	function toggleFAQ(index) {
-		faqs = data.faqs.map((faq, i) => ({
+		// faqs = data.faqs.map((faq, i) => ({
+		faqs = faqs.map((faq, i) => ({
 			...faq,
-			open: i === index ? !faq.open : faq.open
+			// open: i === index ? !faq.open : faq.open
+			open: i === index ? !faq.open : false
 		}));
 	}
 
