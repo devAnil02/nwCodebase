@@ -189,7 +189,7 @@
 		/* background: var(--blue-color1); */
 		background: #DFF3FF;
 		font-family: var(--font-name);
-		z-index: -10;
+		 z-index: 10; 
 		
 	}
 
@@ -206,7 +206,7 @@
 		padding: 1rem;
 	}
 
-	.sidebar li {
+	.sidebar  li {
 		font-weight: 600;
 		margin-bottom: 0.85rem;
 		font-size: clamp(0.9rem, 2vw, 1rem);
@@ -217,7 +217,7 @@
 		line-height: var(--font-size-25);
 	}
 
-	.sidebar li:hover {
+	.sidebar ul li:hover {
 		color: var(--blue-color);
 		
 	}
