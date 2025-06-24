@@ -6,50 +6,47 @@
 	text-align: center;
 	cursor: pointer;
 	font-family: inherit;
-    position: relative;
-    overflow: hidden;
-		transition: all 0.3s ease;
-outline: none;
-border: none;
+	position: relative;
+	overflow: hidden;
+	transition: all 0.3s ease;
+	outline: none;
+	border: none;
 	font-size: var(--font-size-24);
 	/* font-weight: 600; */
 
 	line-height: 1;
 }
 
-
 .btn-primary {
-    color: var(--white-color);
-    background-color: var(--primary-color);
+	color: var(--white-color);
+	background-color: var(--primary-color);
 }
-.btn-secondary{
-    color: var(--white-color);
-    background-color: var(--blue-color);
+.btn-secondary {
+	color: var(--white-color);
+	background-color: var(--blue-color);
 }
-.btn-outline{
-    color: var(--black-color);
-    background-color: transparent;
-    border: 2px solid var(--black-color);
+.btn-outline {
+	color: var(--black-color);
+	background-color: transparent;
+	border: 2px solid var(--black-color);
 }
 
 .btn-sm {
-    padding: var(--padding-5) var(--padding-10);
-    font-size: var(--font-size-14);
+	padding: var(--padding-5) var(--padding-10);
+	font-size: var(--font-size-14);
 }
 
 .btn-md {
-    padding: var(--padding-10) var(--padding-20);
-    font-size: var(--font-size-16);
-    height: 40px;
+	padding: var(--padding-10) var(--padding-20);
+	font-size: var(--font-size-16);
+	height: 40px;
 }
 
 .btn-lg {
-    padding: var(--padding-10) var(--padding-50);
-    font-size: var(--font-size-24);
-    height: 54px;
-
+	padding: var(--padding-10) var(--padding-50);
+	font-size: var(--font-size-24);
+	height: 54px;
 }
-
 
 /* .btn-arrow:hover {
     padding-right: 3rem;

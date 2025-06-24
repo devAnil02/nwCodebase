@@ -242,7 +242,7 @@
 			gap: 3rem;
 			h1 {
 				color: var(--blue-color);
-				font-weight: normal;
+				font-weight: 500;
 			}
 			h4 {
 				font-size: var(--font-size-24);
@@ -288,7 +288,8 @@
 		}
 		h2 {
 			color: var(--blue-color);
-			font-weight: normal;
+			font-weight:500;
+			font-size: var(--font-size-40);
 			margin-bottom: 1.5rem;
 		}
 	}
@@ -387,15 +388,13 @@
 		display: grid;
 		grid-template-columns: 1fr 33%;
 		gap: 1rem;
-
 		margin-block: 2rem;
-
 		.left_section {
 			h2 {
 				color: var(--blue-color);
-				font-weight: normal;
-				font-size: clamp(1.5rem, 2vw, 2rem);
-
+				font-weight:500;
+				/* font-size: clamp(1.5rem, 2vw, 2rem); */
+				font-size: var(--font-size-40);
 				margin-bottom: 1rem;
 			}
 			.articles {

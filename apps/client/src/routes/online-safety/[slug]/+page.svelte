@@ -6,6 +6,7 @@
 	import BlogCard from '$lib/components/BlogCard.svelte';
 
 	export let data;
+	// console.log("data",data.blog)
 	const { page, blog, featuredBlogs } = data;
 </script>
 
@@ -29,7 +30,7 @@
 						<img src="/Share.svg" alt="share" /> Share:
 						<span>
 							<a href="/" target="_blank"> <img src="/instagram.svg" alt="insta" /></a>
-							<a href="/" target="_blank"> <img src="/twitter.svg" alt="twitter" /></a>
+							<a href="/" target="_blank"> <img src="/twitter1.svg" alt="twitter" /></a>
 							<a href="/" target="_blank"> <img src="/whatsapp.svg" alt="whatsapp" /></a>
 							<a href="/" target="_blank"> <img src="/telegram.svg" alt="telegram" /></a>
 							<a href="/" target="_blank"> <img src="/linkdin.svg" alt="linkdin" /></a>
@@ -46,7 +47,7 @@
 				</div>
 
 				<div class="sidebar">
-					<h5>In this article</h5>
+					<h2>In this Article</h2>
 					<ul>
 						<li><a href="#1">Romance Scam</a></li>
 						<li><a href="#2">Red Flags</a></li>
@@ -61,12 +62,14 @@
 			<h2>Featured Articles</h2>
 			<div class="articles">
 				{#each featuredBlogs as article}
+				<div>  
 					<BlogCard {article} />
+				</div>
 				{/each}
 			</div>
 		</section>
 	</article>
-</Wrapper>
+</Wrapper>	
 
 <FreeServices />
 <ScamTypes />
@@ -85,8 +88,13 @@
 		padding: clamp(3rem, 5vw, 2rem) 0;
 		border-bottom: 1px solid #b3b3b3;
 		align-items: start;
+		/* border: 4px solid black !important; */
 	}
 
+	.left-content{
+		background: white;
+		z-index: 50;
+	}
 	.left-content h1,
 	.left-content h4 {
 		position: sticky;
@@ -98,13 +106,18 @@
 		top: 0;
 		font-size: clamp(1.8rem, 4vw, 2.25rem);
 		color: var(--blue-color);
+		z-index: 10;
+
 	}
 
 	.left-content h4 {
-		top: 3.5rem;
+		top: 2.7rem;
+		/* top: 6rem; */
 		font-size: clamp(1.3rem, 3vw, 1.625rem);
 		font-weight: 500;
 		padding-block: 0.5rem;
+		z-index: 10;
+
 	}
 
 	.left-content p {
@@ -152,13 +165,17 @@
 		overflow: hidden;
 		object-fit: cover;
 		aspect-ratio: 16/9;
+		z-index: 40;
+
 	}
 
 	.inner {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
+		z-index: 100;
 	}
+	
 
 	.sidebar {
 		position: sticky;
@@ -166,14 +183,23 @@
 		max-height: calc(100vh - 2rem);
 		overflow-y: auto;
 		border: 1px solid var(--border-color);
-		padding: 1rem;
-		border-radius: 0.5rem;
-		background: white;
+		padding-top: 2rem;
+		padding-left: 2.5rem;
+		border-radius: 1.5rem;
+		/* background: var(--blue-color1); */
+		background: #DFF3FF;
+		font-family: var(--font-name);
+		z-index: -10;
+		
 	}
 
-	.sidebar h5 {
-		font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-		font-weight: 400;
+	.sidebar h2 {
+		/* font-size: clamp(1.1rem, 2.5vw, 1.5rem); */
+		font-size: var(--font-size-28);
+		font-weight: 500;
+		color:var(--blue-color);
+		line-height: var(--font-size-45);
+
 	}
 
 	.sidebar ul {
@@ -182,14 +208,28 @@
 
 	.sidebar li {
 		font-weight: 600;
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.85rem;
 		font-size: clamp(0.9rem, 2vw, 1rem);
 		cursor: pointer;
+		color: var(--light-gray1);
+		font-weight: 500;
+		font-size: var(--font-size-16);
+		line-height: var(--font-size-25);
 	}
 
 	.sidebar li:hover {
 		color: var(--blue-color);
-		list-style: disc;
+		
+	}
+	
+	.sidebar li:hover::before {
+		content: "";
+		position: absolute;
+		left: 2rem;
+		width: 1rem;
+		height: 1rem;
+		background: url('/rightv.png') no-repeat center;
+		background-size: contain;
 	}
 
 	.featured_articles {
@@ -204,9 +244,14 @@
 	.articles {
 		margin-block: 1rem;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+ 		/* flex-wrap: wrap; */
+		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)) ;
+		/* grid-template-columns: repeat(4, 1fr); */
 		gap: 1rem;
+		
 	}
+	
+	
 
 	@media only screen and (max-width: 1500px) {
 		article {
@@ -222,6 +267,15 @@
 		.sidebar {
 			order: -1;
 			margin-bottom: 2rem;
+		}
+		.left-content h4 {
+			/* top: 2.7rem; */
+			top: 4rem;
+			font-size: clamp(1.3rem, 3vw, 1.625rem);
+			font-weight: 500;
+			padding-block: 0.5rem;
+			z-index: 10;
+
 		}
 	}
 

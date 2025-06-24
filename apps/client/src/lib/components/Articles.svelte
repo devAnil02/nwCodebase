@@ -73,7 +73,7 @@
 	</div>
 
 	<div class="slider-container" bind:this={sliderContainer}>
-		<button
+		<!-- <button
 			aria-label="Previous article"
 			class="nav-button prev"
 			on:click={prevSlide}
@@ -82,7 +82,7 @@
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
 				<path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
 			</svg>
-		</button>
+		</button> -->
 
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div
@@ -113,7 +113,7 @@
 			{/each}
 		</div>
 
-		<button
+		<!-- <button
 			class="nav-button next"
 			on:click={nextSlide}
 			disabled={currentIndex >= articles.length - slidesPerView}
@@ -122,7 +122,7 @@
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
 				<path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
 			</svg>
-		</button>
+		</button> -->
 	</div>
 
 	<div class="pagination-dots">

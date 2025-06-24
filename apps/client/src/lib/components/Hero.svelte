@@ -37,7 +37,7 @@
 	</div>
 </section>
 
-<style>
+<style>	
 	.slider-container {
 		overflow: hidden;
 		width: 100%;
