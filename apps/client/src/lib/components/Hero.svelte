@@ -75,9 +75,9 @@
 		}
 	}
 	@media (max-width: 768px) {
-		.slide{
+		.slide {
 			min-height: 550px;
-		max-height: 70vh;
+			max-height: 70vh;
 		}
 	}
 
@@ -85,5 +85,4 @@
 		gap: 1.38rem;
 		padding-left: 1.38rem;
 	}
-
 </style>
