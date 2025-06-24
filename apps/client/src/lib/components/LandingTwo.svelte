@@ -6,6 +6,7 @@
 	// You can replace these with your actual data
 
 	const { hero } = $props();
+	// console.log("hero",hero)
 </script>
 
 <div class="hero-slide" style={`background-image:url(${hero.slide.banner_image});`}>
@@ -107,7 +108,7 @@
 	}
 	.badge-logo {
 		top: 5%;
-		left: 10%;
+		left: 13%;
 		width: 250px;
 	}
 	.badge-0 {
