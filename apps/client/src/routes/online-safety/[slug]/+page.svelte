@@ -224,7 +224,8 @@
 	
 	.sidebar li:hover::before {
 		content: "";
-		position: absolute;
+		position: absolute; 
+		margin-top: 4px;
 		left: 2rem;
 		width: 1rem;
 		height: 1rem;
