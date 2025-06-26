@@ -108,7 +108,7 @@
 					{pageData.description}
 				</p>
 			</span>
-			<img src={pageData.banner_image} alt="blog banner" width="100%" />
+			<img src={pageData.banner_image} alt="blog banner" width="100%" class="b_img" />
 		</div>
 	</section>
 	<!-- featured articles -->
@@ -119,7 +119,7 @@
 			<div class="articles">
 				{#each featuredBlogs as article (article.id)}
 					<a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
-						<img src={article.thumbnail} alt={article.title} width="100%" />
+						<img src={article.thumbnail} alt={article.title} width="100%" class="featured_img"/>
 						<div class="article-content">
 							<h3>{article.title}</h3>
 							<p>{article.description}</p>
@@ -253,6 +253,11 @@
 				font-weight: normal;
 				margin-block: 0.5rem;
 			}
+			.b_img{
+				width:571px;
+				height: 369px;
+				margin-left: 3rem;
+			}
 		}
 	}
 
@@ -287,10 +292,12 @@
 		display: grid;
 		grid-template-columns: 1fr 33%;
 		gap: 1.7rem;
-		padding-top: 3rem;
+		padding-top: 2rem;
 		/* border:1px solid green; */
 		.article {
 			max-width: 450px;
+			/* border:1px solid black; */
+
 		}
 		h2 {
 			color: var(--blue-color);
@@ -298,6 +305,12 @@
 			font-size: var(--font-size-40);
 			margin-bottom: 1.5rem;
 		}
+	}
+	.featured_img{
+		height: 403px;
+		width: 448px;
+		border-radius: 2.5rem;
+		
 	}
 
 	.sidebar {
@@ -506,6 +519,7 @@
 			}
 		}
 	}
+	
 
 	@media only screen and (max-width: 1500px) {
 		.banner,

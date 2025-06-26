@@ -15,6 +15,12 @@
 
 <div class="hero-container">
 	<div class="hero-content wrapper">
+		<img
+			class="badge-logo"
+			style="position: absolute;"
+			src={hero.slide.logo}
+			alt={hero.slide.heading}
+		/>
 		<div class="hero-text">
 			<h1 class="hero-heading text-black">
 				<div style="gap: .8rem;" class="flex align-center">
@@ -322,6 +328,13 @@
 			width: 27px;
 			height: 27px;
 		}
+	}
+	.badge-logo {
+		top: 4%;
+		width: 250px;
+		/* background: var(--light-blue); */
+		background-color: var(--primary-color);
+		border-radius: 1rem;
 	}
 
 	.bubble-text {
