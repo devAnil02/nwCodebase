@@ -119,7 +119,9 @@
 			<div class="articles">
 				{#each featuredBlogs as article (article.id)}
 					<a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
-						<img src={article.thumbnail} alt={article.title} width="100%" class="featured_img"/>
+						<div class="img_container">
+							<img src={article.thumbnail} alt={article.title} width="100%" class="featured_img"/>
+						</div>
 						<div class="article-content">
 							<h3>{article.title}</h3>
 							<p>{article.description}</p>
@@ -306,11 +308,22 @@
 			margin-bottom: 1.5rem;
 		}
 	}
+	
 	.featured_img{
-		height: 403px;
-		width: 448px;
-		border-radius: 2.5rem;
-		
+		 height: 100%;
+         width: 100%;
+  		 object-fit: cover;
+  		 object-position: center;
+  		 display: block;
+	}
+	.img_container{
+		 height: 25.1875rem;
+		 width: 28rem;
+	 	 border-radius: 2.5rem;
+		 overflow: hidden; 
+		 display: flex;
+		 align-items: center;
+		 justify-content: center; 	
 	}
 
 	.sidebar {
@@ -353,8 +366,8 @@
 
 		.filters {
 			border: 1px solid #e6e6e6;
-			background-color: #f3fbff;
-			/* height: 82%; */
+			 background-color: rgba(243, 251, 255, 0.5); /* 50% transparent */
+			height:610px;
 			padding: clamp(0.8rem, 3vw, 1.8rem);
 			border-radius: 2.5rem;
 			h4 {
@@ -527,6 +540,15 @@
 		.latest_articles {
 			padding-inline: 1.7rem;	
 		}
+		.img_container{
+		 height: 21.1875rem;
+		 width: 27rem;
+	 	 border-radius: 2.5rem;
+		 overflow: hidden; 
+		 display: flex;
+		 align-items: center;
+		 justify-content: center; 	
+	}
 	}
 
 	@media only screen and (max-width: 1100px) {
