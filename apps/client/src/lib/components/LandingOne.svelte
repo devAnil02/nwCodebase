@@ -15,6 +15,12 @@
 
 <div class="hero-container">
 	<div class="hero-content wrapper">
+		<img
+			class="badge-logo"
+			style="position: absolute;"
+			src={hero.slide.logo}
+			alt={hero.slide.heading}
+		/>
 		<div class="hero-text">
 			<h1 class="hero-heading text-black">
 				<div style="gap: .8rem;" class="flex align-center">
@@ -205,6 +211,7 @@
 		display: flex;
 		gap: 0.5rem;
 		margin-top: 1rem;
+		/* border: 1px solid black; */
 	}
 
 	.trust-badge {
@@ -323,6 +330,12 @@
 			height: 27px;
 		}
 	}
+	.badge-logo {
+		top: 4%;
+		width: 250px;
+		background-color: var(--primary-color);
+		border-radius: 1rem;
+	}
 
 	.bubble-text {
 		font-size: var(--font-size-20);
@@ -387,7 +400,7 @@
 
 	.stars {
 		display: inline-flex;
-		gap: 2px;
+		/* gap: 2px; */
 		align-items: center;
 	}
 
@@ -447,12 +460,18 @@
 			width: 57% !important;
 		}
 		.btn-lg {
-			font-size: 1rem !important;
+			font-size: 0.9rem !important;
 			padding: 0.8rem 1.6rem !important;
 		}
 		.badge-title,
 		.badge-rating {
-			font-size: 0.9rem !important;
+			font-size: 10px !important;
+		}
+		.badge-title {
+			font-weight: 500;
+			letter-spacing:0.07rem;
+		}.badge-rating {
+			gap: 0;
 		}
 
 		.bubble-text {
@@ -492,6 +511,9 @@
 	}
 
 	@media (max-width: 991px) {
+		.badge-logo {
+			display:  none;
+		}
 		.hero-container {
 			min-height: fit-content;
 		}
@@ -508,7 +530,8 @@
 		}
 		.trust-badge {
 			gap: 0;
-			padding: 0.06rem 0.44rem 0.06rem 0;
+			padding: 0.04rem 0.20rem 0.04rem 0;
+			/* padding:0.1rem; */
 			text-align: start;
 		}
 		.hero-heading {
@@ -516,8 +539,9 @@
 			line-height: 0;
 		}
 		.hero-heading span {
-			font-size: 1.6rem;
-			line-height: 2.7;
+			font-size: 2rem;
+			font-weight: 500;
+			line-height: 2;
 			width: 56% !important;
 			text-align: start;
 		}

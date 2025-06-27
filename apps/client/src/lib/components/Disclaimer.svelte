@@ -22,8 +22,8 @@
 {#if isOpen}
 	<div
 		class="disclaimer"
-		in:fly={{ x: 0, y: -200, duration: 500 }}
-		out:fly={{ x: 0, y: -200, duration: 500 }}
+		in:fly={{ x: 0, y: -200, duration: 1000 }}
+		out:fly={{ x: 0, y: +200, duration: 1000 }}
 	>
 		<div class="header">
 			<img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
@@ -85,7 +85,7 @@
 		p {
 			font-size: clamp(var(--font-size-12), 1.2vw, var(--font-size-14));
 			line-height: 1.5;
-			text-align: justify;
+			/* text-align: justify; */
 		}
 	}
 

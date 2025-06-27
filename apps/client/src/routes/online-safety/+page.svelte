@@ -11,6 +11,7 @@
 
 	export let data;
 	const { page: pageData, featuredBlogs, blogs, categories, tags, scam_types } = data;
+		// console.log("Featue Blog :",featuredBlogs,)
 	let searchQuery = $page.url.searchParams.get('q') || '';
 	let selectedCategory = $page.url.searchParams.get('category') || '';
 	let selectedTag = $page.url.searchParams.get('tag') || '';
@@ -55,13 +56,15 @@
 	}
 
 	async function filterByCategory(categorySlug) {
+		// console.log("search-category-slug:",categorySlug)
 		currentPage = 1;
 		selectedCategory = categorySlug === selectedCategory ? '' : categorySlug;
 		const params = new URLSearchParams();
 		if (searchQuery) params.set('q', searchQuery);
 		if (selectedCategory) params.set('category', selectedCategory);
 		if (selectedTag) params.set('tag', selectedTag);
-
+		const quryString = `/online-safety?${params.toString()}`
+		// console.log("query-string:",quryString)
 		await goto(`/online-safety?${params.toString()}`, {
 			replaceState: true,
 			noScroll: true
@@ -105,7 +108,7 @@
 					{pageData.description}
 				</p>
 			</span>
-			<img src={pageData.banner_image} alt="blog banner" width="100%" />
+			<img src={pageData.banner_image} alt="blog banner" width="100%" class="b_img" />
 		</div>
 	</section>
 	<!-- featured articles -->
@@ -116,7 +119,9 @@
 			<div class="articles">
 				{#each featuredBlogs as article (article.id)}
 					<a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
-						<img src={article.thumbnail} alt={article.title} width="100%" />
+						<div class="img_container">
+							<img src={article.thumbnail} alt={article.title} width="100%" class="featured_img"/>
+						</div>
 						<div class="article-content">
 							<h3>{article.title}</h3>
 							<p>{article.description}</p>
@@ -235,6 +240,7 @@
 <style>
 	.banner {
 		padding: clamp(1rem, 5vw, 3rem) 0 0 0;
+		/* border:1px solid green; */
 		div {
 			display: grid;
 			grid-template-columns: repeat(2, 1fr);
@@ -249,8 +255,14 @@
 				font-weight: normal;
 				margin-block: 0.5rem;
 			}
+			.b_img{
+				width:571px;
+				height: 369px;
+				margin-left: 3rem;
+			}
 		}
 	}
+
 	.articles {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -272,7 +284,7 @@
 					font-size: var(--font-size-14);
 				}
 			}
-			&:hover a {
+			&:hover h3 {
 				color: var(--blue-color);
 			}
 		}
@@ -282,9 +294,12 @@
 		display: grid;
 		grid-template-columns: 1fr 33%;
 		gap: 1.7rem;
-		padding-top: 3rem;
+		padding-top: 2rem;
+		/* border:1px solid green; */
 		.article {
 			max-width: 450px;
+			/* border:1px solid black; */
+
 		}
 		h2 {
 			color: var(--blue-color);
@@ -292,6 +307,23 @@
 			font-size: var(--font-size-40);
 			margin-bottom: 1.5rem;
 		}
+	}
+	
+	.featured_img{
+		 height: 100%;
+         width: 100%;
+  		 object-fit: cover;
+  		 object-position: center;
+  		 display: block;
+	}
+	.img_container{
+		 height: 25.1875rem;
+		 width: 28rem;
+	 	 border-radius: 2.5rem;
+		 overflow: hidden; 
+		 display: flex;
+		 align-items: center;
+		 justify-content: center; 	
 	}
 
 	.sidebar {
@@ -334,8 +366,8 @@
 
 		.filters {
 			border: 1px solid #e6e6e6;
-			background-color: #f3fbff;
-			/* height: 82%; */
+			 background-color: rgba(243, 251, 255, 0.5); /* 50% transparent */
+			height:610px;
 			padding: clamp(0.8rem, 3vw, 1.8rem);
 			border-radius: 2.5rem;
 			h4 {
@@ -359,7 +391,6 @@
 					color: var(--blue-color);
 					font-size: var(--font-size-14);
 					font-weight: 500;
-
 					box-shadow: 0 0 0 1px #dadada;
 					transition: all 0.3s ease-in-out;
 					box-sizing: border-box;
@@ -399,24 +430,28 @@
 			}
 			.articles {
 				grid-template-columns: 1fr;
-				overflow: hidden;
-
+				overflow: hidden;	
 				.article {
 					display: grid;
 					border-radius: 2rem;
-					/* max-height: 200px; */
 					grid-template-columns: 1fr 1fr;
 					.latestimg {
 						height: 280px;
 						overflow: hidden;
-						border-radius: 2rem;
+						border-radius: 2rem; 
+						position: relative;
+						
 						img {
 							width: 100%;
 							object-fit: cover;
 							height: 100%;
 						}
 					}
+					/* .article-content{
+						border:1px solid transparent;
+					} */
 				}
+				
 			}
 		}
 
@@ -433,6 +468,7 @@
 				margin-bottom: 1rem;
 			}
 			.articles {
+				
 				.article {
 					display: flex;
 					border-radius: 1rem;
@@ -496,13 +532,23 @@
 			}
 		}
 	}
+	
 
 	@media only screen and (max-width: 1500px) {
 		.banner,
 		.featured_articles,
 		.latest_articles {
-			padding-inline: 1.7rem;
+			padding-inline: 1.7rem;	
 		}
+		.img_container{
+		 height: 21.1875rem;
+		 width: 27rem;
+	 	 border-radius: 2.5rem;
+		 overflow: hidden; 
+		 display: flex;
+		 align-items: center;
+		 justify-content: center; 	
+	}
 	}
 
 	@media only screen and (max-width: 1100px) {
@@ -545,6 +591,26 @@
 			}
 		}
 	}
+	@media only screen and (max-width: 720px) {
+		.featured_articles {
+			padding-top: 1.5rem;
+			.articles {
+				grid-template-columns: 1fr !important;
+				.article{
+					border-radius: 1.5rem;
+				}
+			}
+		}
+		.sidebar{
+			.filters{
+				border-radius: 1.5rem;
+			}
+		}
+
+		/* .latest_articles {
+			grid-template-columns: 1fr;
+		} */
+	}
 	@media only screen and (max-width: 800px) {
 		.featured_articles,
 		.latest_articles {
@@ -575,6 +641,29 @@
 			.article {
 				.article-content {
 					padding: 0.5rem 0.5rem 1rem;
+				}
+			}
+		}
+	}
+	@media only screen and (max-width: 480px) {
+		.banner,
+		.featured_articles,
+		.latest_articles {
+			padding-inline: 0.5rem;
+		}
+		.latest_articles{
+			.left_section{
+				.articles{
+					.article{
+						display: flex;
+						flex-direction: column;
+						.latestimg{
+							height:12rem;
+						}
+						.article-content{					
+							text-align: center;
+						}
+					}
 				}
 			}
 		}

@@ -109,7 +109,7 @@
 <!-- Modal Overlay -->
 {#if modalState.showModal}
 	<div
-		class="modal-overlay"
+		class="modal-overlay" 
 		role="button"
 		tabindex="0"
 		on:click={toggleModal}
@@ -235,7 +235,22 @@
 						<div class="error-message submit-error">{modalState.errors.submit}</div>
 					{/if}
 
-					<button type="submit" disabled={isSubmitting} class="submit-btn">
+					<!-- <button type="submit" disabled={isSubmitting} class="submit-btn">
+						{#if isSubmitting}
+							<svg class="spinner" viewBox="0 0 50 50">
+								<circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+							</svg>
+							Submitting...
+						{:else}
+							Submit Report
+						{/if}
+					</button> -->
+				</form>
+				<div class="footer_submit">
+					<button class="cancel_button" on:click={toggleModal}>
+						cancel
+					</button>
+					<button type="submit" on:click={handleSubmit} disabled={isSubmitting} class="submit-btn">
 						{#if isSubmitting}
 							<svg class="spinner" viewBox="0 0 50 50">
 								<circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
@@ -245,18 +260,14 @@
 							Submit Report
 						{/if}
 					</button>
-				</form>
+				</div>
 			{/if}
 		</div>
 	</div>
 {/if}
 
 <style>
-	.form {
-		display: flex;
-		flex-direction: column;
-		position: relative;
-	}
+	
 	
 	/* Loading overlay */
 	.loading-overlay {
@@ -320,38 +331,41 @@
 	/* Modal styles */
 	.modal-overlay {
 		position: fixed;
+		width: 100%;
 		top: 0;
-		left: 0;
+		
 		right: 0;
 		bottom: 0;
 		background-color: rgba(0, 0, 0, 0.7);
 		display: flex;
 		align-items: center;
-		justify-content: center;
+		justify-content: end;
 		z-index: 1000;
-		padding: 1rem;
+		/* padding: 1rem; */
 	}
 
 	.modal-content {
 		background: white;
-		border-radius: 1rem;
 		width: 100%;
-		max-width: 800px;
-		max-height: 90vh;
+		max-width: 500px;
+		max-height: 100vh;
+		height: 100%;
 		overflow-y: auto;
-		padding: 2rem;
+		/* padding-left: 2rem;
+		padding-right: 2rem;
+		padding-bottom: 2rem; */
+		/* margin-right: -1rem; */
 		position: relative;
 	}
 
 	.modal-close {
 		position: absolute;
-		top: 1rem;
 		right: 1rem;
 		background: none;
 		border: none;
-		font-size: 1.5rem;
+		font-size: 2.5rem;
 		cursor: pointer;
-		color: #8b8989;
+		color: var(--primary-color);
 	}
 
 	/* Success message */
@@ -386,22 +400,37 @@
 
 	/* Form styling to match original */
 	.header {
+		background-color: #F1F7FF;
 		margin-bottom: 2rem;
+		/* padding-left: -rem; */
 	}
 
 	.heading {
 		font-size: 1.5rem;
 		color: var(--primary-color);
+		padding-top: 0.5rem;
 		margin-bottom: 0.5rem;
+		padding-left: 2rem;
+		padding-right: 2rem;
 	}
-
+	
 	.description {
 		color: #8b8989;
 		font-size: 1rem;
+		padding-left: 2rem;
+		padding-right: 2rem;
+		padding-bottom: 0.5rem;
 	}
-
-	.form-row {
+	.form {
 		display: flex;
+		flex-direction: column;
+		position: relative;
+		/* position: absolute; */
+		padding: 2rem;
+		/* border: 1px solid black;  */
+		width:100%;
+	}
+	.form-row {
 		gap: 1.13rem;
 		width: 100%;
 	}
@@ -458,9 +487,33 @@
 		cursor: pointer;
 		width: 100%;
 		transition: background-color 0.3s;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		width: 12rem;
+		
+	}
+	.cancel_button{
+		/* background-color: #0864e4; */
+		color: var(--primary-color);
+		padding: 0.69rem 1.87rem;
+		font-size: var(--font-size-16);
+		font-weight: 600;
+		border-radius: 6.25rem;
+		border: 1px solid var(--primary-color);;
+		cursor: pointer;
+		width: 100%;
+		transition: background-color 0.3s;
+		width: 10rem;
+	}
+	.footer_submit{
+		bottom: 0;
+		position: absolute;
+		background-color: #F1F7FF;
+		padding-top: 1.5rem;
+		padding-bottom: 1.5rem; 
+		padding-right: 2rem;
+		width: 100%;
+		 display: flex;
+  		justify-content: end;
+		gap: 1rem;
 	}
 
 	.submit-btn:hover:not(:disabled) {
