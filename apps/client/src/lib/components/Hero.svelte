@@ -78,6 +78,14 @@
 		.slide {
 			min-height: 550px;
 			max-height: 70vh;
+			/* max-height: fit-content; */
+		}
+	}
+	@media (max-width: 569px) {
+		.slide {
+			min-height: 500px;
+			max-height: 70vh;
+			/* max-height: fit-content; */
 		}
 	}
 

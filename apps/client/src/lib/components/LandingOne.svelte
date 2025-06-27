@@ -138,13 +138,14 @@
 			</div>
 		</div>
 	</div>
-</div>
+</div>	
 
 <style>
 	.badge-icon {
 		width: 24px;
 		height: 24px;
 		margin-right: 0.5rem;
+		/* border: 1px solid black; */
 	}
 
 	/* Hero container */
@@ -154,6 +155,7 @@
 		height: 100%;
 		background: var(--light-blue);
 		/* padding-top: 2rem; */
+		padding: 2rem;
 		display: flex;
 
 		width: 100%;
@@ -169,6 +171,7 @@
 		padding: 0;
 		margin: 0 auto;
 		position: relative;
+		
 	}
 
 	.hero-heading {
@@ -233,6 +236,7 @@
 		justify-content: center;
 		margin-right: 0.5rem;
 		font-weight: bold;
+		
 	}
 
 	.google .badge-icon {
@@ -301,7 +305,6 @@
 
 	/* Message bubbles */
 	.message-bubble {
-		/* max-width: 237px; */
 		position: absolute;
 		background-color: white;
 		border-radius: 1rem;
@@ -331,7 +334,7 @@
 		}
 	}
 	.badge-logo {
-		top: 4%;
+		top: -10%;
 		width: 250px;
 		background-color: var(--primary-color);
 		border-radius: 1rem;
@@ -400,7 +403,7 @@
 
 	.stars {
 		display: inline-flex;
-		/* gap: 2px; */
+		gap: 2px;
 		align-items: center;
 	}
 
@@ -423,6 +426,7 @@
 	@media (max-width: 768px) {
 		.hero-heading {
 			font-size: 2.5rem;
+			font-weight: 500;
 		}
 		.badge-icon {
 			margin-right: 0;
@@ -450,42 +454,85 @@
 	}
 	@media (max-width: 568px) {
 		.ai {
-			left: -53% !important;
+			/* right: 100% !important; */
+			left: 65% !important;
+			width: 75%;
+			/* top: -10% !important; */
+		}
+		.hero-container {
+			padding: 0;
+			height: fit-content;
+		}
+		.hero-text {
+			margin-bottom:0rem;
+			/* margin-top: 10px; */
+		}
+		.wrapper {
+			gap: 1.38rem;
+			
 		}
 		.message-bubble img {
 			width: 19px;
 		}
 		.message-bubble.federal {
-			right: auto !important;
-			width: 57% !important;
+			/* right: auto !important; */
+			width:60% !important;
+		}
+		.federal {
+			top: 40% !important;
+			left: -35% !important;
+			/* width: 100% !important; */
+			.bubble-text {
+				width: 76%;
+			}
+			.bubble-text{
+				 font-size: 12px;
+				 font-weight: 600;
+			}
+			/* width: fit-content; */
 		}
 		.btn-lg {
 			font-size: 0.9rem !important;
-			padding: 0.8rem 1.6rem !important;
+			padding: 0.8rem 1.7rem !important;
 		}
 		.badge-title,
 		.badge-rating {
-			font-size: 10px !important;
-		}
-		.badge-title {
+			font-size: 8px !important;
 			font-weight: 500;
-			letter-spacing:0.07rem;
-		}.badge-rating {
+			letter-spacing: 0.51px;
+		}
+		.badge-content{
+			gap:1px;
+		}
+		.badge-rating {
 			gap: 0;
 		}
 
-		.bubble-text {
-			font-size: 0.7rem;
+		/* .bubble-text {
+			font-size: 2px;
+		} */
+		 .bubble-text {
+			font-size: 12px !important;
+			letter-spacing: -0.25px;
 		}
 		.badge-icon {
-			width: 34px !important;
-			height: 31px !important;
+			width: 16px !important;
+			height: 16px !important;
 		}
-
+		.stars{
+			gap: 0;
+		}
 		.badge-icon {
 			margin-right: 0;
 			margin-bottom: 0.25rem;
 		}
+		.powered {
+		top: 70%;
+		/* right: 0%; */
+			left: -35%;
+		padding-inline: 1.5rem;
+		width:fit-content;
+	}
 		/* .count-container {
 			padding: 0.5rem 0;
 			div {
@@ -529,21 +576,23 @@
 			height: 13px;
 		}
 		.trust-badge {
-			gap: 0;
-			padding: 0.04rem 0.20rem 0.04rem 0;
-			/* padding:0.1rem; */
+			gap:0.4rem;
+			padding: 0.4rem 0.5rem 0.4rem 0.5rem;
+			/* padding:0.4rem; */
 			text-align: start;
 		}
 		.hero-heading {
 			font-size: 1.56rem;
 			line-height: 0;
+			font-weight: 500;
 		}
 		.hero-heading span {
-			font-size: 2rem;
+			font-size: 1.65rem;
 			font-weight: 500;
-			line-height: 2;
+			line-height: 2.5;
 			width: 56% !important;
 			text-align: start;
+			letter-spacing: -5%;
 		}
 		.trust-indicators {
 			margin-top: 0.56rem;
@@ -554,7 +603,7 @@
 			font-size: 0.94rem;
 			letter-spacing: 0 !important;
 			font-weight: 600;
-			padding: 0.5rem 1.6rem;
+			padding: 0.5rem 1.7rem;
 		}
 		h1 div {
 			justify-content: center;
@@ -581,18 +630,18 @@
 		}
 		.message-bubble {
 			border-radius: 0.5rem;
-			padding: 0.31rem 0.7rem 0.31rem 0.31rem;
+			padding: 0.31rem 0.3rem 0.31rem 0.3rem;
 			gap: 0.31rem;
 			text-align: left;
 		}
-		.federal {
+		/* .federal {
 			top: 43.5%;
 			right: 73%;
 			width: 59% !important;
 			.bubble-text {
 				width: 76%;
 			}
-		}
+		} */
 		.police {
 			bottom: 21%;
 			right: -35%;
@@ -611,8 +660,7 @@
 		} */
 		.wrapper {
 			gap: 1.38rem;
-			/* overflow-x: scroll; */
-			padding-left: 1.38rem;
+			
 		}
 		/* .count-card {
 			width: 191px;
