@@ -55,6 +55,13 @@ Array(3)
 				<p>{email}</p>
 				<h5>Phone No.</h5>
 				<p>{phone_no}</p>
+				<div class="social-icons_phone">
+					{#each social_links || [] as item}
+						<a target="_blank" href={item.url}>
+							<img src={IconMap[item.platform]} alt={item.platform} />
+						</a>
+					{/each}
+				</div>
 			</section>
 
 			<div class="footer-links">
@@ -78,14 +85,8 @@ Array(3)
 				</ul>
 			</div>
 			<div class="footer-links">
-				<h4>Follow Us</h4>
+				<h4 class="sh4">Follow Us</h4>
 				<div class="social-icons">
-					<!-- <a href="#">
-
-					</a>
-					<img src="/fb.svg" alt="Facebook" />
-					<img src="/insta.svg" alt="Instagram" />
-					<img src="/tiktok.svg" alt="TikTok" /> -->
 					{#each social_links || [] as item}
 						<a target="_blank" href={item.url}>
 							<img src={IconMap[item.platform]} alt={item.platform} />
@@ -131,7 +132,11 @@ Array(3)
 	h4 {
 		margin-bottom: 1.25rem;
 	}
-
+	h5 {
+		font-size: clamp(1rem, 3vw, 1.125rem);
+		font-weight: 500;
+		line-height: 1.5;
+	}
 	.small_screen_disclaimer {
 		display: none;
 		padding: clamp(var(--padding-10), 3vw, var(--padding-15));
@@ -140,13 +145,32 @@ Array(3)
 		display: flex;
 		gap: 1rem;
 	}
+	.social-icons_phone{
+		display: none ;
+	}
+	
 	@media only screen and (max-width: 767px) {
 		.disclaimer_icon {
 			display: none;
 		}
-
+		
 		.small_screen_disclaimer {
 			display: block;
+			font-size: 8px;
+			line-height: 1.67;
+		}
+		.social-icons{
+			display: none;
+		}
+		.social-icons_phone{
+			display: block ;
+			display: flex;
+			gap: 1rem;
+			padding-top: 0.5rem;
+			padding-bottom: 0.5rem;
+		}
+		.sh4{
+			display: none;
 		}
 
 		.top {
@@ -157,16 +181,25 @@ Array(3)
 			small {
 				font-size: 14px;
 				text-align: center;
+				font-weight: 400;
+				line-height: 1.86;
+				border: 1px solid transparent;
+				/* padding-top: rem; */
+				/* padding-bottom: 0.25rem; */
 			}
 		}
 		h4,
 		h5 {
 			font-size: var(--font-size-18);
+			font-weight: 500;
+			color: var(--dark-gray);
 		}
 		.contact-details {
 			min-width: 100%;
 			p {
 				font-size: var(--font-size-16);
+				font-weight: 400;
+				color: var(--dark-gray);
 			}
 		}
 		.footer-links {
@@ -174,13 +207,20 @@ Array(3)
 		}
 		li {
 			font-size: var(--font-size-16);
+			font-weight: 400; 
+			line-height: 2rem;
+			color: #060606;
+		}
+		.middle{
+			padding-bottom: 1.5rem;
+		}
+		.bottom-para{
+			font-size: 14px;
+			text-align: center;
 			font-weight: 400;
+			line-height: 2.14;
 		}
 	}
 
-	h5 {
-		font-size: clamp(1rem, 3vw, 1.125rem);
-		font-weight: 500;
-		line-height: 1.5;
-	}
+	
 </style>

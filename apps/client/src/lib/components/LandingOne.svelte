@@ -454,10 +454,8 @@
 	}
 	@media (max-width: 568px) {
 		.ai {
-			/* right: 100% !important; */
 			left: 65% !important;
-			width: 75%;
-			/* top: -10% !important; */
+			width: 62%;
 		}
 		.hero-container {
 			padding: 0;
@@ -465,28 +463,26 @@
 		}
 		.hero-text {
 			margin-bottom:0rem;
-			/* margin-top: 10px; */
 		}
 		.wrapper {
 			gap: 1.38rem;
-			
 		}
 		.message-bubble img {
 			width: 19px;
 		}
 		.message-bubble.federal {
 			/* right: auto !important; */
-			width:60% !important;
+			width:50% !important;
 		}
 		.federal {
 			top: 40% !important;
-			left: -35% !important;
+			left: -25% !important;
 			/* width: 100% !important; */
 			.bubble-text {
-				width: 76%;
+				width: 70%;
 			}
 			.bubble-text{
-				 font-size: 12px;
+				 font-size: 10px;
 				 font-weight: 600;
 			}
 			/* width: fit-content; */
@@ -512,7 +508,7 @@
 			font-size: 2px;
 		} */
 		 .bubble-text {
-			font-size: 12px !important;
+			font-size: 10px !important;
 			letter-spacing: -0.25px;
 		}
 		.badge-icon {
@@ -529,10 +525,16 @@
 		.powered {
 		top: 70%;
 		/* right: 0%; */
-			left: -35%;
+			left: -25%;
 		padding-inline: 1.5rem;
 		width:fit-content;
-	}
+		}
+		.police {
+			bottom: 21%;
+			right: -30% !important;
+			gap: 0.69rem;
+		}
+
 		/* .count-container {
 			padding: 0.5rem 0;
 			div {

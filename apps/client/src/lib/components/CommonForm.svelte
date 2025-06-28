@@ -281,7 +281,7 @@
 			margin-top: 1.26rem;
 		}
 		.form-control {
-			padding: 0.44rem 0.81rem;
+			padding: 0.75rem 0.81rem;
 			font-size: 0.63rem;
 		}
 

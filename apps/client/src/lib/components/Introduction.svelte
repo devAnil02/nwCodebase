@@ -11,7 +11,7 @@
 			<h5>{data.heading}</h5>
 			<div class="left-div">
 				<span>{data.sub_heading}</span>
-				{data.description}
+				<div>{data.description}</div>
 			</div>
 			<p>{data.bottom_description}</p>
 		</div>
@@ -199,9 +199,6 @@
 			margin-left: -1.5rem;
 			width: 48%;
 		}
-		.elephantimg img {
-			/* padding-top: 61px; */
-		}
 	}
 
 	@media only screen and (min-width: 1024px) and (max-width: 1400px) {
@@ -224,9 +221,9 @@
 	}
 
 	@media only screen and (max-width: 520px) {
-		.mobile-girl {
-			width: 50%;
-		}
+		/* .mobile-girl {
+			width:40%;
+		} */
 		.introduction{
 			padding: 2rem 1rem;
 		}
@@ -234,20 +231,20 @@
 		.mobile-girl {
 			display: block;
 			position: absolute;
-			top: -1%;
-			width: 65%;
-			left: 7%;
+			top: -2%;
+			width: 63%;
+			left: 5%;
 		}
-		.elephantimg {
-			/* margin-left: -1.5rem; */ 
+		.elephantimg { 
 			margin-left: -17%;
-			/* width: 48%; */
+			width: 45%;
 		}
 		.w-100{
 			width: 135%;
 		}
 		.left{
 			margin-top: 2rem;
+			padding: 0 0 3rem 4rem;
 		}
 		.mobile-girl{
 			margin-top: 2rem;
@@ -257,15 +254,24 @@
 			color: #111111;
 			font-weight: 400;
 		}
-		.left-div{
+		 .left-div div{
 			font-size: 12px;
-			font-weight: 300;
+			font-weight: 400;
+			padding-left: 2rem;
+			padding-right: 1.75rem;
+			line-height: 1.5;
+		 }
+		 .left h5:first-of-type {
+			line-height: 1.5;
+			letter-spacing: -0.2px !important;
+		}
+		.left div span {
+			font-size: var(--font-size-22);
+			/* width: 100%;	 */
+			letter-spacing: -0.8px;
+			line-height: 1.2;
 		}
 
-		/* .left h5  {
-			font-size: 14px;
-			font-weight: 400;
-		} */
 	}
 
 	@media only screen and (min-width: 700px) and (max-width: 900px) {

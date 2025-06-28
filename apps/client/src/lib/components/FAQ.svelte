@@ -39,17 +39,17 @@
 <section id="faqs" class="faq-container">
 	<Wrapper>
 		{#if data}
-			<section>
+			<section class=" top">
 				<h1 class="faq-header">{data.heading}</h1>
 				<p class="faq-subheader">{data.sub_heading}</p>
-				<p>
+				<p class="faq_desc">
 					{data.description}
 				</p>
 
 				<button class="btn" onclick={modalStore.toggleModal()}>Get Protected Now</button>
 			</section>
 
-			<section>
+			<section class="bottom">
 				{#each faqs as faq, index}
 					<div class="faq-item">
 						<button class="faq-question flex justify-between" onclick={() => toggleFAQ(index)}>
@@ -76,7 +76,7 @@
 	.btn {
 		margin-top: 2rem;
 	}
-
+	
 	@media only screen and (min-width: 1200px) {
 		.faq-subheader {
 			font-size: var(--font-size-30);
@@ -87,14 +87,22 @@
 	}
 	@media only screen and (max-width: 767px) {
 		section {
-			h1 {
+			.faq-header{
 				font-size: var(--font-size-26);
 				text-align: center;
 				font-weight: 500;
+				line-height: 1.73;
+			}
+			.btn {
+				margin-top: 1rem;
+				margin-bottom: 1rem;
 			}
 			p.faq-subheader {
 				font-weight: 500;
-				margin-block: 0.4rem;
+				text-align: center; 
+				/* margin-block: 0.4rem; */
+				color: #111111;
+				font-size: 14px;
 			}
 			button {
 				font-size: var(--font-size-18);
@@ -104,18 +112,29 @@
 				font-weight: 600;
 			}
 		}
-		p {
-			font-size: var(--font-size-14);
+		.faq-container{
+				/* padding: 1rem 0 !important; */
+				padding-top: 1rem;
+				padding-bottom: 0rem;
+			}
+		.faq_desc {
+			font-size: var(--size-14);
 			text-align: center;
+			line-height: 1.57;
+			font-weight: 400;
 		}
 		.faq-item {
 			border-color: #f9f9f9;
 			padding: 0.8rem 0 0.5rem;
-			transition: all 0.3s ease-in-out;
+			transition: all 0.5s ease-in-out;
 			cursor: pointer;
 		}
 		.faq-question {
 			font-size: var(--font-size-14) !important;
+			font-weight: 500;
+			line-height: 2.14;
+			color: var(--dark-gray);
+			/* color: #141414; */
 			padding: 0 !important;
 			margin-top: 0;
 
@@ -125,7 +144,10 @@
 		}
 		.faq-answer {
 			font-size: var(--font-size-12);
+			font-weight: 400;
+			line-height: 1.83;
 			padding: 0.5rem 0 0 !important;
+			color: var(--dark-gray);
 		}
 	}
 </style>

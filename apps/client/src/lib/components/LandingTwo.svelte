@@ -217,17 +217,20 @@
 			min-height: 500px;
 
 			h1 {
-				font-size: 2.2rem;
+				font-size: 2rem;
+				margin-top: 2rem;
+				/* margin-bottom: 0.25rem; */
 			}
 			p {
 				font-size: 1rem;
+				line-height: 1.5;
 			}
 		}
 
 		.bar-badge {
 			padding: 0.2rem 0.5rem;
 			transform: scale(0.8);
-
+			margin-top: 1rem;
 			p {
 				font-size: 0.8rem !important;
 			}
