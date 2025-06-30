@@ -88,7 +88,7 @@
 		// startAutoPlay();
 
 		return () => {
-			stopAutoPlay();
+			// stopAutoPlay();
 			window.removeEventListener('resize', checkIfMobile);
 		};
 	});
@@ -110,7 +110,6 @@
 					on:touchmove={handleTouchMove}
 					on:touchend={handleTouchEnd}
 					on:mouseenter={stopAutoPlay}
-					on:mouseleave={startAutoPlay}
 				>
 					{#each data.scam_types as service, index}
 						<div
