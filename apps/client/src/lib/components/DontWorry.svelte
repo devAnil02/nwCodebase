@@ -23,7 +23,7 @@
 
 <style>
 	.worry {
-		padding: 5rem 0 2.94rem;
+		padding: 4rem 0 2.94rem;
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 5.44rem;
@@ -49,8 +49,9 @@
 		box-shadow: 0px 0px 22px 0px #0864e426;
 		padding: 2.69rem 3.56rem;
 		border-radius: 2rem;
-		margin-top: 8rem;
+		margin-top: 7rem;
 	}
+	
 
 	@media only screen and (max-width: 900px) {
 		h3 {
@@ -63,10 +64,9 @@
 			margin-bottom: 1.06rem;
 		}
 		.worry {
-			padding: 2.19rem 1.38rem;
+			padding: 0rem 1.38rem;
 			grid-template-columns: 1fr;
-			gap: 2.13rem;
-			margin-top: 2rem;
+			gap: 0rem;
 			.left {
 				img {
 					width: 100%;
@@ -74,10 +74,10 @@
 			}
 		}
 		.right {
-			padding: 1.44rem 1.19rem;
+			padding: 2.25rem 1.19rem;
 			border-radius: 1.94rem;
+			margin-top: 2rem;
 		}
-
 		h4 {
 			font-size: var(--font-size-20);
 			padding-inline: 4%;

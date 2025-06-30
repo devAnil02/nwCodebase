@@ -9,13 +9,13 @@
 	let interval;
 	const slides = [LandingOne, LandingTwo];
 
-	// onMount(() => {
-	// 	interval = setInterval(() => {
-	// 		currentIndex = (currentIndex + 1) % slides.length;
-	// 	}, 10000);
+	onMount(() => {
+		interval = setInterval(() => {
+			currentIndex = (currentIndex + 1) % slides.length;
+		}, 10000);
 
-	// 	return () => clearInterval(interval);
-	// });
+		return () => clearInterval(interval);
+	});
 </script>
 
 <!-- Slider container -->
@@ -24,9 +24,9 @@
 		<div class="slide">
 			<LandingOne {hero} />
 		</div>
-		<!-- <div class="slide">
+		<div class="slide">
 			<LandingTwo {hero} />
-		</div> -->
+		</div>
 	</div>
 </div>
 
@@ -78,6 +78,17 @@
 		.slide {
 			min-height: 550px;
 			max-height: 70vh;
+			/* max-height: fit-content; */
+		}
+	}
+	@media (max-width: 569px) {
+		.slide {
+			min-height: 500px;
+			max-height: 70vh;
+			/* max-height: fit-content; */
+		}
+		.bar-banner{
+			display: none;
 		}
 	}
 

@@ -281,14 +281,14 @@
 			margin-top: 1.26rem;
 		}
 		.form-control {
-			padding: 0.44rem 0.81rem;
+			padding: 0.75rem 0.81rem;
 			font-size: 0.63rem;
 		}
 
 		button {
-			padding: 0.33rem 1.13rem;
+			padding: 0.75rem 1.5rem;
 			font-size: var(--font-size-10);
-			margin-top: 0.91rem;
+			margin-top: 0.75rem;
 		}
 	}
 	@media only screen and (min-width: 900px) and (max-width: 1024px) {

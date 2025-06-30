@@ -1,3 +1,4 @@
+
 <script>
 	import { onMount } from 'svelte';
 	import { formatDate } from '../../utils';
@@ -9,6 +10,27 @@
 	let mobileView = false;
 	let sliderWidth = 0;
 	let sliderContainer;
+	let startX = 0;
+	let endX = 0;
+	
+	function handleTouchStart(event) {
+		startX = event.touches[0].clientX;
+	}
+
+	function handleTouchMove(event) {
+		endX = event.touches[0].clientX;
+	}
+	function handleTouchEnd() {
+		const deltaX = endX - startX;
+
+		if (Math.abs(deltaX) > 50) {
+			if (deltaX < 0 && currentIndex < totalSlides - 1) {
+				currentIndex += 1;
+			} else if (deltaX > 0 && currentIndex > 0) {
+				currentIndex -= 1;
+			}
+		}
+	}
 
 	// Calculate total pages for dots
 	const totalPages = Math.ceil(articles.length / slidesPerView);
@@ -46,7 +68,7 @@
 	// 	} else {
 	// 	  nextSlide();
 	// 	}
-	//   }, 5000);
+	//   }, 3000);
 	// };
 
 	const stopAutoPlay = () => {
@@ -89,6 +111,9 @@
 			class="slider-track"
 			style={`transform: translateX(-${currentIndex * (100 / slidesPerView)}%)`}
 			on:mouseenter={stopAutoPlay}
+			on:touchstart={handleTouchStart}
+			on:touchmove={handleTouchMove}
+			on:touchend={handleTouchEnd}
 			aria-hidden="true"
 		>
 			{#each articles as article}
@@ -250,7 +275,7 @@
 		margin: 0;
 	}
 
-	.nav-button {
+	/* .nav-button {
 		position: absolute;
 		top: 50%;
 		transform: translateY(-50%);
@@ -266,9 +291,9 @@
 		align-items: center;
 		justify-content: center;
 		transition: all 0.3s ease;
-	}
+	} */
 
-	.nav-button:hover {
+	/* .nav-button:hover {
 		background-color: #f5f5f5;
 	}
 
@@ -288,7 +313,7 @@
 
 	.nav-button svg {
 		fill: #333;
-	}
+	} */
 
 	.pagination-dots {
 		display: flex;
@@ -357,9 +382,9 @@
 			padding-bottom: 0.375rem;
 			border-bottom: 1px solid #85858580;
 		}
-		.nav-button {
+		/* .nav-button {
 			display: none;
-		}
+		} */
 		.dot {
 			width: 12px;
 			height: 12px;

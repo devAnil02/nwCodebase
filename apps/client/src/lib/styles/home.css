@@ -62,7 +62,6 @@ main {
 	}
 }
 
-
 .scam-btn,
 .faq-container {
 	.btn {
@@ -171,7 +170,6 @@ main {
 @media only screen and (max-width: 1600px) {
 	.article-section,
 	.growing,
-	.worry,
 	.count-container {
 		padding-inline: 1rem !important;
 	}
@@ -183,6 +181,10 @@ main {
 			justify-content: space-evenly;
 		}
 	}
+	.worry{
+		padding-inline: 0rem !important;
+	}
+
 }
 
 @media only screen and (min-width: 991px) and (max-width: 1100px) {

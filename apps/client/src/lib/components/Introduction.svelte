@@ -9,10 +9,10 @@
 		<img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" />
 		<div class="left text-center">
 			<h5>{data.heading}</h5>
-			<h5>
+			<div class="left-div">
 				<span>{data.sub_heading}</span>
-				{data.description}
-			</h5>
+				<div>{data.description}</div>
+			</div>
 			<p>{data.bottom_description}</p>
 		</div>
 		<div class="right">
@@ -20,7 +20,10 @@
 				<h6>{data.intro_card.heading}</h6>
 				<h3>{data.intro_card.sub_heading}</h3>
 				<p>{data.intro_card.description}</p>
-				<a href="tel:1-800-UNSCAMY"><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
+				<a href="tel:1-800-UNSCAMY">
+					<img src="phone-calling.svg" alt="call"  class="img_call"/>
+					Talk to unscammy
+				</a>
 				<p>{data.intro_card.bottom_description}</p>
 			</div>
 			<div class="elephantimg">
@@ -68,7 +71,7 @@
 		color: var(--black-color);
 		font-weight: 400;
 	}
-	h5 span {
+	.left div span {
 		color: rgba(8, 100, 228, 1);
 		font-size: var(--font-size-40);
 		font-weight: 700;
@@ -134,7 +137,7 @@
 			padding-inline: 0;
 			line-height: 1.5;
 		}
-		h5 span {
+		.left div span {
 			font-size: var(--font-size-22);
 		}
 		p {
@@ -175,6 +178,8 @@
 			font-weight: 600;
 			margin: 0.56rem 0 0.38rem;
 			width: fit-content;
+			position:relative;
+
 		}
 		.right p {
 			font-size: var(--font-size-12);
@@ -193,9 +198,6 @@
 		.elephantimg {
 			margin-left: -1.5rem;
 			width: 48%;
-		}
-		.elephantimg img {
-			padding-top: 61px;
 		}
 	}
 
@@ -219,9 +221,57 @@
 	}
 
 	@media only screen and (max-width: 520px) {
-		.mobile-girl {
-			width: 50%;
+		/* .mobile-girl {
+			width:40%;
+		} */
+		.introduction{
+			padding: 2rem 1rem;
 		}
+		
+		.mobile-girl {
+			display: block;
+			position: absolute;
+			top: -2%;
+			width: 63%;
+			left: 5%;
+		}
+		.elephantimg { 
+			margin-left: -17%;
+			width: 45%;
+		}
+		.w-100{
+			width: 135%;
+		}
+		.left{
+			margin-top: 2rem;
+			padding: 0 0 3rem 4rem;
+		}
+		.mobile-girl{
+			margin-top: 2rem;
+		}
+		h6{
+			font-size: 16px;
+			color: #111111;
+			font-weight: 400;
+		}
+		 .left-div div{
+			font-size: 12px;
+			font-weight: 400;
+			padding-left: 2rem;
+			padding-right: 1.75rem;
+			line-height: 1.5;
+		 }
+		 .left h5:first-of-type {
+			line-height: 1.5;
+			letter-spacing: -0.2px !important;
+		}
+		.left div span {
+			font-size: var(--font-size-22);
+			/* width: 100%;	 */
+			letter-spacing: -0.8px;
+			line-height: 1.2;
+		}
+
 	}
 
 	@media only screen and (min-width: 700px) and (max-width: 900px) {
@@ -246,7 +296,7 @@
 
 	@media only screen and (min-width: 1024px) and (max-width: 1300px) {
 		.left {
-			h5 {
+			div {
 				font-size: var(--font-size-16) !important;
 				span {
 					font-size: var(--font-size-34);
@@ -261,7 +311,7 @@
 	}
 	@media only screen and (min-width: 768px) and (max-width: 900px) {
 		.left {
-			h5 {
+			div {
 				font-size: 14px !important;
 				span {
 					font-size: var(--font-size-26) !important;
@@ -292,7 +342,7 @@
 	}
 	@media only screen and (min-width: 901px) and (max-width: 1023px) {
 		.left {
-			h5 {
+			div {
 				font-size: var(--font-size-16) !important;
 				span {
 					font-size: var(--font-size-30);
