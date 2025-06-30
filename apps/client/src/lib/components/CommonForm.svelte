@@ -286,9 +286,9 @@
 		}
 
 		button {
-			padding: 0.33rem 1.13rem;
+			padding: 0.75rem 1.5rem;
 			font-size: var(--font-size-10);
-			margin-top: 0.91rem;
+			margin-top: 0.75rem;
 		}
 	}
 	@media only screen and (min-width: 900px) and (max-width: 1024px) {

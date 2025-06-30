@@ -114,7 +114,7 @@
 		}
 		.faq-container{
 				/* padding: 1rem 0 !important; */
-				padding-top: 1rem;
+				padding-top: 0rem;
 				padding-bottom: 0rem;
 			}
 		.faq_desc {
