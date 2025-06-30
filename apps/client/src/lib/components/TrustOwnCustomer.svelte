@@ -77,7 +77,6 @@
 					class="carousel-track"
 					style={isMobile ? `transform: translateX(-${currentIndex * (100/slidesPerView)}%);` : ''}
 					on:mouseenter={stopAutoPlay}
-					on:mouseleave={startAutoPlay}
 					on:touchstart={handleTouchStart}
 					on:touchmove={handleTouchMove}
 					on:touchend={handleTouchEnd}

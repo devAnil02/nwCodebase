@@ -277,7 +277,7 @@
 
 	@media only screen and (max-width: 767px) {
 		form {
-			gap: 0.71rem 0.5rem;
+			gap: 0.71rem 0.5rem;	
 			margin-top: 1.26rem;
 		}
 		.form-control {
