@@ -19,6 +19,9 @@
 			</div>
 
 			<div class="pricing-container">
+				<div class="image_slide">
+					<img src={data.showcase_image} alt="our plans" class="men" />
+				</div>
 				<!-- Premium Plan Container -->
 				<div class="premium-container">
 					<!-- Premium Plan Card -->
@@ -110,6 +113,9 @@
 		font-weight: 500;
 		font-size: clamp(28px, 3.5vw, 40px);
 	}
+	.image_slide{
+		display: none;
+	}
 	.plan-para {
 		color: black;
 		font-size: 20px;
@@ -134,8 +140,9 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		padding-bottom: 15px;
+		padding-bottom: 1.5rem;
 		z-index: 2;
+		border: 1px solid black;
 
 		/* h4 {
 			margin-bottom: calc(var(--padding-20) * 2);
@@ -166,6 +173,7 @@
 			width: 35%;
 			display: flex;
 			flex-direction: column;
+			background-color: pink;
 		}
 
 		.free-plan-title {
@@ -325,6 +333,7 @@
 		}
 		.images-illustration {
 			max-width: 80vw;
+			display: none;
 		}
 		.plans {
 			flex-wrap: wrap;
@@ -346,7 +355,7 @@
 			align-items: flex-start !important;
 			overflow-x: scroll;
 			flex-wrap: nowrap;
-			background: #fff;
+			/* background: #fff; */
 			border-radius: 1rem;
 			margin-top: 2.68rem;
 			margin-bottom: -80px;
@@ -354,8 +363,9 @@
 			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 			.free-plan-card {
 				padding: 2rem 0.33rem 2rem 1.44rem;
-				width: 70%;
+				width: 100%;
 				box-shadow: none;
+				background-color: red;
 			}
 			.premium-price,
 			.free-plan-title {
@@ -387,6 +397,9 @@
 			.best-plan-sidebar {
 				display: none;
 			}
+		}
+		.image_slide{
+			display: block;
 		}
 		.men {
 			max-width: 80vw;
@@ -442,14 +455,15 @@
 		.plans {
 			flex-wrap: wrap;
 			.free-plan-card {
-				width: 40%;
+				width:fit-content;	
 			}
 			.premium-price,
 			.free-plan-title {
 				font-size: 30px;
 			}
 			.premium-plan-card {
-				width: 60%;
+				width:fit-content;
+				border: 1px solid black;
 			}
 			.premium-container {
 				flex: 1;
@@ -469,7 +483,11 @@
 				font-size: 0.9rem;
 			}
 		}
+		.image_slide{
+			display: block;
+		}
 		.images-illustration {
+			display: none;
 			text-align: center;
 			.men {
 				width: 49.5%;
@@ -478,6 +496,12 @@
 		}
 		.pricing-container {
 			margin-block: 36px;
+			display:  flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+		}
+		.premium-plan-card{
+			width:fit-content !important;
 		}
 	}
 

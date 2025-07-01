@@ -18,7 +18,7 @@
 
 </script>
 
-<!-- Hero -->
+<!-- Hero --> 
 <Hero hero={home?.hero} />
 <!-- counter -->
 <Counter stats={home.stats} />

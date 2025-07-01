@@ -38,7 +38,7 @@
 				style="letter-spacing: 1px;"
 				class="btn btn-arrow btn-secondary btn-lg font-500">Report a Scam for free</button
 			>
-
+			
 			<div class="trust-indicators">
 				{#each hero.ratings as rating}
 					{#if rating.platform === 'Google'}
@@ -94,6 +94,13 @@
 						</div>
 					{/if}
 				{/each}
+			</div>
+			<div>
+			<img
+				class="badge-logo-1"
+				src={hero.slide.logo}
+				alt={hero.slide.heading}
+			/>
 			</div>
 		</div>
 
@@ -280,6 +287,7 @@
 		display: flex;
 		justify-content: center;
 		min-height: 500px;
+		/* margin-top: 4rem; */
 	}
 
 	.hero-image-container::after {
@@ -334,7 +342,7 @@
 		}
 	}
 	.badge-logo {
-		top: -10%;
+		top: 0;
 		width: 250px;
 		background-color: var(--primary-color);
 		border-radius: 1rem;
@@ -378,6 +386,9 @@
 			background-color: #6fe9b4;
 		}
 	}
+	.badge-logo-1{
+			display: none;
+	}
 
 	/* count container */
 	/* 
@@ -416,6 +427,9 @@
 
 		.hero-text {
 			margin-bottom: 2rem;
+			display:  flex;
+			flex-direction: column;
+			align-items: center;
 		}
 
 		.trust-indicators {
@@ -456,6 +470,12 @@
 		.ai {
 			left: 65% !important;
 			width: 62%;
+		}
+		.badge-logo-1{
+			height: 4rem !important;
+			margin-top: 1.25rem !important;
+			height: 3rem !important;
+			border-radius: 0.65rem !important;
 		}
 		.hero-container {
 			padding: 0;
@@ -559,7 +579,15 @@
 		} */
 	}
 
-	@media (max-width: 991px) {
+	/* @media (max-width: 991px) { */
+	@media (max-width: 1024px) {
+		.badge-logo-1{
+			background-color: var(--primary-color);
+			border-radius: 1.25rem;
+			height: 5rem;
+			display: block;
+			margin-top: 1rem;
+		}
 		.badge-logo {
 			display:  none;
 		}
@@ -599,6 +627,7 @@
 		.trust-indicators {
 			margin-top: 0.56rem;
 			gap: 0.38rem;
+			display: none;
 		}
 		.btn-lg {
 			height: fit-content;
@@ -661,7 +690,7 @@
 			font-size: 2.19rem;
 		} */
 		.wrapper {
-			gap: 1.38rem;
+			/* gap: 1.38rem; */
 			
 		}
 		/* .count-card {

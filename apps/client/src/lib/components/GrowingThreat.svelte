@@ -1,7 +1,32 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
 	import { modalStore } from '../../stores/storeModal';
+	import { onMount } from 'svelte';
+	import { tweened } from 'svelte/motion';
+	import { cubicOut} from 'svelte/easing';
 	export let data;
+
+	// Initialize tweened value
+	const animatedValue = tweened(0,{ duration:3000, easing:cubicOut})
+	let formattedValue = '0';
+	// Format number with commas
+	function formatNumber(num) {
+		return num.toLocaleString();
+	}
+
+	onMount(() =>{
+		// Extract number 
+		const match = data.cards[0]?.desc?.match(/\d[\d,]*/);
+		if (match) {
+			const target = parseInt(match[0].replace(/,/g, ''));
+			animatedValue.set(target);
+		}
+		// Subscribe to animation store to update the formatted number
+		animatedValue.subscribe((value) => {
+			formattedValue = formatNumber(Math.floor(value));
+		});
+	})
+	console.log("data",data.cards[0]?.desc)
 </script>
 
 <section class="growing">
@@ -15,7 +40,8 @@
 					<span class="phishing">
 						<h5>{data.cards[0]?.heading}</h5>
 						<!-- <h4 class="counter-digit">{@html data.cards[0]?.description}</h4> -->
-						{@html data.cards[0]?.desc}
+						<!-- {@html data.cards[0]?.desc} -->
+						 <p>{formattedValue}</p>
 					</span>
 				</div>
 
@@ -27,8 +53,6 @@
 					<div class="end">
 						<div class="inner">
 							<h6>{data.cards[2]?.heading}</h6>
-							<!-- We are extending our helping hand to you, come and join us in reporting against
-								<span>scams</span>, reporting is <span>free</span> -->
 							{@html data.cards[2]?.desc}
 						</div>
 					</div>
@@ -59,7 +83,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		position: absolute;
-		width: fit-content;
+		/* width: fit-content; */
 		top: 74px;
 		height: 100%;
 		gap: 18%;
@@ -127,6 +151,7 @@
 		position: absolute;
 		right: -70%;
 		bottom: 28%;
+		
 	}
 	.end .inner {
 		background-color: #fff;
@@ -171,42 +196,62 @@
 		}
 	}
 	@media only screen and (max-width: 767px) {
+		.phishing {
+			:global(p) {
+				padding: 5px 34px;
+			}
+		}
 		.phishing :global(p) {
 			font-size: 18px !important;
 		}
 		.growing {
 			background-color: transparent;
-			padding: 0 1rem 0;
-			margin-bottom: 4rem;
+			padding: 0 5rem 0;
+			margin-bottom: .25rem;
 		}
 		h3 {
 			font-size: var(--font-size-26);
 			text-align: center;
+			text-wrap: wrap;
+			line-height: 1.23;
 		}
 		h5 {
 			font-size: var(--font-size-14);
 			text-align: center;
-			padding-inline: 16%;
+			padding-inline: 10%;
+			padding: 0rem;
 		}
+	
 		button {
 			font-size: var(--font-size-18);
-			padding: 0.5rem 1.5rem;
+			padding:0.7rem 1.5rem;
 			margin: 0.75rem auto;
+			margin-top: 1.5rem;
 			display: flex;
 		}
+		.growing{
+			padding-inline: 0rem !important;
+			align-items: center ;
+			display:  flex;
+		}
 		.content {
-			display: grid;
-			grid-template-columns: auto;
+			/* display: grid; */
+			/* width: 100%; */
+			/* grid-template-columns: auto; */
 			position: relative;
 			top: 0;
 			gap: 0;
 			.left {
+				display: flex;
+				flex-direction: column;
 				width: 100%;
+				align-items: center;
 			}
 			.right {
-				width: 58%;
-				align-items: end;
-				margin-top: 2rem;
+				width: 100%;
+				align-items: center;
+				position: relative;
+				margin-top: 1rem;
 			}
 		}
 		img {
@@ -218,11 +263,13 @@
 			left: 0;
 			right: 0;
 			margin: auto;
+			display: none;
 		}
 		.inner h6 {
-			font-size: var(--font-size-12);
+			font-size: var(--font-size-16);
+			margin-bottom: 0.5rem;
 		}
-		.inner span,
+		/* .inner span, */
 		/* p {
 			font-size: 0.4rem !important;
 			line-height: 1.6 !important;
@@ -232,10 +279,10 @@
 		/* h2 {
 			font-size: var(--font-size-12);
 		} */
-		.inner {
-			padding: 0.38rem 0.69rem;
-			width: 71%;
-		}
+		/* .inner { */
+			/* padding: 1rem ; */
+			/* width: 71%; */
+		/* } */
 		/* .right .end + .inner {
 			margin-top: 7.81rem;
 			width: 6rem;
@@ -253,6 +300,7 @@
 			right: -20.5rem;
 			bottom: 29%;
 			z-index: 1;
+			display: none;
 		}
 	}
 
@@ -262,6 +310,7 @@
 		}
 		.content {
 			gap: 3%;
+			height: fit-content;
 			.left {
 				width: 100%;
 				text-align: center;
@@ -282,6 +331,7 @@
 					h6 {
 						font-size: var(--font-size-16) !important;
 					}
+				
 					/* h2 {
 						font-size: var(--font-size-22);
 					} */
@@ -289,6 +339,9 @@
 			}
 			.end {
 				right: -128% !important;
+				/* right: -70%; */
+				/* bottom: 45%; */
+				bottom: 0;
 			}
 		}
 	}
