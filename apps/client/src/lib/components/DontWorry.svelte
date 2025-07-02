@@ -53,7 +53,7 @@
 	}
 	
 
-	@media only screen and (max-width: 900px) {
+	@media only screen and (max-width: 767px) {
 		h3 {
 			font-size: var(--font-size-26);
 			text-align: center;
@@ -68,6 +68,7 @@
 			grid-template-columns: 1fr;
 			gap: 0rem;
 			.left {
+				margin-top: -4rem;
 				img {
 					width: 100%;
 				}
@@ -92,7 +93,7 @@
 			padding-inline: 1rem !important;
 		}
 	}
-	@media only screen and (min-width: 901px) and (max-width: 1024px) {
+	@media only screen and (min-width:768px) and (max-width: 1024px) {
 		.worry {
 			.left {
 				img {
