@@ -2,107 +2,318 @@
 	import { onMount } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
 	export let data;
+
+	let currentIndex = 1; 
+	let isMobile = false;
+
+	let checkMobile = () => {
+		isMobile = window.innerWidth < 767;
+	}
+	
+	onMount(() => {
+		checkMobile()
+		window.addEventListener('resize', checkMobile);
+		return () => window.removeEventListener('resize', checkMobile);
+	})
+
+	// Enhanced touch handler
+	let startX = 0;
+	let startY = 0;
+	
+	function handleTouchStart(e) {
+		startX = e.touches[0].clientX;
+		startY = e.touches[0].clientY;
+	}
+
+	function handleTouchEnd(e) {
+		const endX = e.changedTouches[0].clientX;
+		const endY = e.changedTouches[0].clientY;
+		const diffX = startX - endX;
+		const diffY = startY - endY;
+		const threshold = 50;
+
+		// Only trigger horizontal swipe if it's more horizontal than vertical
+		if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) {
+			if (diffX > 0 && currentIndex < slides.length - 1) {
+				currentIndex++; // Swipe left (next)
+			} else if (diffX < 0 && currentIndex > 0) {
+				currentIndex--; // Swipe right (previous)
+			}
+		}
+	}
+
+	const slides = [
+		{
+			type: 'image',
+			content: data.showcase_image
+		},
+		{
+			type: 'premium',
+			content: data.cards[0]
+		},
+		{
+			type: 'free',
+			content: data.cards[1]
+		}
+	];
+
+	// Navigation functions
+	function goToSlide(index) {
+		currentIndex = index;
+	}
+
+	function nextSlide() {
+		if (currentIndex < slides.length - 1) {
+			currentIndex++;
+		}
+	}
+
+	function prevSlide() {
+		if (currentIndex > 0) {
+			currentIndex--;
+		}
+	}
 </script>
 
 <section id="plans" class="plans-container">
 	<img src="./leaves-bg.svg" alt="bg" class="leaves-bg" />
 	<img src={data.showcase_image} class="plans-bg" alt="plans" />
-	<Wrapper>
-		<h1 class="plan-title center">{data.heading}</h1>
-		<h4 class="plan-para center font-weight-normal">{data.sub_heading}</h4>
+	{#if !isMobile}
+		<Wrapper>
+			<h1 class="plan-title center">{data.heading}</h1>
+			<h4 class="plan-para center font-weight-normal">{data.sub_heading}</h4>
 
-		<div class="plans">
-			<div class="images-illustration">
-				<!-- <h3>Sponser By California</h3>
-				<h4>Trusted by millions</h4> -->
-				<img src={data.showcase_image} alt="our plans" class="men" />
-			</div>
-
-			<div class="pricing-container">
-				<!-- Premium Plan Container -->
-				<div class="premium-container">
-					<!-- Premium Plan Card -->
-					<div class="premium-plan-card">
-						<div class="premium-price">
-							{data.cards[0].price}<span class="per-month">{data.cards[0].heading}</span>
+			<div class="plans">
+				<div class="images-illustration">
+					<img src={data.showcase_image} alt="our plans" class="men" />
+				</div>
+					<div class="pricing-container">
+						<div class="image_slide">
+							<img src={data.showcase_image} alt="our plans" class="men" />
 						</div>
-
-						<button class="select-button premium-select-button">
-							Select Plan <svg
-								width="24"
-								height="24"
-								viewBox="0 0 24 24"
-								fill="none"
-								xmlns="http://www.w3.org/2000/svg"
-								class="arrow"
-							>
-								<path
-									d="M4 12H20M20 12L14 6M20 12L14 18"
-									stroke="white"
-									stroke-width="3"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</svg>
-						</button>
-
-						<div class="features-list">
-							{#each data.cards[0].features as feature}
-								<div class="feature-item">
-									<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
-
-									<span class="feature-text">{feature.label}</span>
-									<!-- <span class="feature-text">{@html feature.replace(/\n/g, '<br>')}</span> -->
+						<!-- Premium Plan Container -->
+						<div class="premium-container">
+							<!-- Premium Plan Card -->
+							<div class="premium-plan-card">
+								<div class="premium-price">
+									{data.cards[0].price}<span class="per-month">{data.cards[0].heading}</span>
 								</div>
+
+								<button class="select-button premium-select-button">
+									Select Plan <svg
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+										class="arrow"
+									>
+										<path
+											d="M4 12H20M20 12L14 6M20 12L14 18"
+											stroke="white"
+											stroke-width="3"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+									</svg>
+								</button>
+
+								<div class="features-list">
+									{#each data.cards[0].features as feature}
+										<div class="feature-item">
+											<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
+											<span class="feature-text">{feature.label}</span>
+										</div>
+									{/each}
+								</div>
+							</div>
+
+							<!-- Best Plan Sidebar -->
+							{#if data.cards[0].best_plan}
+								<div class="best-plan-sidebar">
+									<div class="best-plan-text">Best Plan</div>
+								</div>
+							{/if}
+						</div>
+						<!-- Free Plan Card -->
+						<div class="free-plan-card">
+							<h2 class="free-plan-title">
+								{data.cards[1].heading}
+							</h2>
+
+							<button class="select-button free-select-button">
+								Select Plan <svg
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+									class="arrow"
+								>
+									<path
+										d="M4 12H20M20 12L14 6M20 12L14 18"
+										stroke="white"
+										stroke-width="3"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</button>
+
+							<div class="features-list">
+								{#each data.cards[1].features as feature}
+									<div class="feature-item">
+										<img src={feature.icon ? feature.icon : '/bluetick.svg'} alt="tick" />
+										<span class="feature-text">{feature.label}</span>
+									</div>
+								{/each}
+							</div>
+						</div>
+					</div>
+			</div>
+		</Wrapper>
+	{:else}
+		<div>
+			<h1 class="plan-title center">{data.heading}</h1>
+			<h4 class="plan-para center font-weight-normal">{data.sub_heading}</h4>
+
+			<div class="plans">
+				<div class="images-illustration">
+					<img src={data.showcase_image} alt="our plans" class="men" />
+				</div>
+					<div class="mobile-slider-wrapper">
+						<div
+							class="pricing-slider"
+							on:touchstart={handleTouchStart}
+							on:touchend={handleTouchEnd}
+							style={`transform: translateX(-${currentIndex === 1 ? 33.33 : currentIndex * 32}%);`}
+						>
+							{#each slides as slide}
+								<!-- <div class="slide"> -->
+									{#if slide.type === 'image'}
+										<div class="image_slide">
+											<img src={slide.content} alt="our plans" class="men" />
+										</div>
+									{:else if slide.type === 'premium'}
+										<div class="premium-container">
+											<div class="premium-plan-card">
+												<div class="premium-price">
+													{slide.content.price}<span class="per-month">{slide.content.heading}</span>
+												</div>
+												<button class="select-button premium-select-button">
+													Select Plan
+													<svg
+														width="20"
+														height="20"
+														viewBox="0 0 24 24"
+														fill="none"
+														xmlns="http://www.w3.org/2000/svg"
+														class="arrow"
+													>
+														<path
+															d="M4 12H20M20 12L14 6M20 12L14 18"
+															stroke="white"
+															stroke-width="3"
+															stroke-linecap="round"
+															stroke-linejoin="round"
+														/>
+													</svg>
+												</button>
+												<div class="features-list">
+													{#each slide.content.features as feature}
+														<div class="feature-item">
+															<img src={feature.icon || '/tickwhite.svg'} alt="tick" />
+															<span class="feature-text">{feature.label}</span>
+														</div>
+													{/each}
+												</div>
+											</div>
+											{#if slide.content.best_plan}
+												<div class="best-plan-sidebar">
+													<div class="best-plan-text">Best Plan</div>
+												</div>
+											{/if}
+										</div>
+									{:else if slide.type === 'free'}
+										<div class="free-plan-card">
+											<h2 class="free-plan-title">{slide.content.heading}</h2>
+											<button class="select-button free-select-button">
+												Select Plan
+												<svg
+													width="20"
+													height="20"
+													viewBox="0 0 24 24"
+													fill="none"
+													xmlns="http://www.w3.org/2000/svg"
+													class="arrow"
+												>
+													<path
+														d="M4 12H20M20 12L14 6M20 12L14 18"
+														stroke="currentColor"
+														stroke-width="3"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													/>
+												</svg>
+											</button>
+											
+											<div class="features-list">
+												{#each slide.content.features as feature}
+													<div class="feature-item">
+														<img src={feature.icon || '/bluetick.svg'} alt="tick" />
+														<span class="feature-text">{feature.label}</span>
+													</div>
+												{/each}
+											</div>
+											
+										</div>
+									{/if}
+								<!-- </div> -->
 							{/each}
 						</div>
-					</div>
 
-					<!-- Best Plan Sidebar -->
-					{#if data.cards[0].best_plan}
-						<div class="best-plan-sidebar">
-							<div class="best-plan-text">Best Plan</div>
+						<!-- Slide Indicators -->
+						<!-- <div class="slider-indicators">
+							{#each slides as _, index}
+								<button 
+									class="slider-indicator {currentIndex === index ? 'active' : ''}"
+									on:click={() => goToSlide(index)}
+									aria-label={`Go to slide ${index + 1}`}
+								></button>
+							{/each}
+						</div> -->
+
+						<!-- Navigation Arrows (Optional) -->
+						<div class="slider-nav">
+							<button 
+								class="nav-arrow nav-prev {currentIndex === 0 ? 'disabled' : ''}"
+								on:click={prevSlide}
+								disabled={currentIndex === 0}
+								aria-label="Previous slide"
+							>
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+									<path d="M20 12H4M4 12L10 18M4 12L10 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							</button>
+							<button 
+								class="nav-arrow nav-next {currentIndex === slides.length - 1 ? 'disabled' : ''}"
+								on:click={nextSlide}
+								disabled={currentIndex === slides.length - 1}
+								aria-label="Next slide"
+							>
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+									<path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							</button>
 						</div>
-					{/if}
-				</div>
-				<!-- Free Plan Card -->
-				<div class="free-plan-card">
-					<h2 class="free-plan-title">
-						{data.cards[1].heading}
-					</h2>
-
-					<button class="select-button free-select-button">
-						Select Plan <svg
-							width="24"
-							height="24"
-							viewBox="0 0 24 24"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-							class="arrow"
-						>
-							<path
-								d="M4 12H20M20 12L14 6M20 12L14 18"
-								stroke="white"
-								stroke-width="3"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							/>
-						</svg>
-					</button>
-
-					<div class="features-list">
-						{#each data.cards[1].features as feature}
-							<div class="feature-item">
-								<img src={feature.icon ? feature.icon : '/bluetick.svg'} alt="tick" />
-								<span class="feature-text">{feature.label}</span>
-							</div>
-						{/each}
 					</div>
-				</div>
 			</div>
 		</div>
-	</Wrapper>
-</section>
+	{/if}
+
+
+	
+</section>	
 
 <style>
 	.plan-title {
@@ -110,6 +321,11 @@
 		font-weight: 500;
 		font-size: clamp(28px, 3.5vw, 40px);
 	}
+	
+	.image_slide {
+		display: none;
+	}
+	
 	.plan-para {
 		color: black;
 		font-size: 20px;
@@ -120,407 +336,519 @@
 	.plans-container {
 		padding: 3em 0;
 		padding-bottom: 0rem;
-		/* position: relative; */
-		.leaves-bg {
-			position: absolute;
-			bottom: 0;
-			left: 4%;
-			max-width: 800px;
-			z-index: 1;
-		}
+		background-color: #e8f1ff;
+		position: relative;
 	}
+	
+	.leaves-bg {
+		position: absolute;
+		bottom: 0;
+		left: 4%;
+		max-width: 800px;
+		z-index: 1;
+	}
+	
+	.plans-bg {
+		position: absolute;
+		display: none;
+		z-index: -1;
+	}
+
 	.plans {
 		position: relative;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		padding-bottom: 15px;
+		padding-bottom: 1.5rem;
 		z-index: 2;
-
-		/* h4 {
-			margin-bottom: calc(var(--padding-20) * 2);
-			font-weight: 400;
-		}
-		h3 {
-			padding-top: 32px;
-		} */
-		.images-illustration {
-			position: relative;
-			min-width: clamp(460px, 5vw, 480px);
-			align-items: center;
-		}
-
-		.pricing-container {
-			display: flex;
-			justify-content: start;
-			align-items: center;
-			margin-right: auto;
-		}
-
-		/* Free Plan Card */
-		.free-plan-card {
-			background-color: white;
-			border-radius: 1rem;
-			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-			padding: 1.2rem 36px 1.5rem;
-			width: 35%;
-			display: flex;
-			flex-direction: column;
-		}
-
-		.free-plan-title {
-			font-weight: 600;
-			margin-bottom: 32px;
-			line-height: 1;
-			color: #0864e4;
-		}
-
-		/* Premium Plan Container */
-		.premium-container {
-			display: flex;
-			/* flex: 1; */
-		}
-
-		.premium-plan-card {
-			max-width: 400px;
-			background-color: var(--primary-color); /* Dark blue */
-			color: white;
-			border-top-left-radius: 1rem;
-			border-bottom-left-radius: 1rem;
-			padding: 70px 36px 58px;
-			flex: 1;
-		}
-
-		.premium-price {
-			font-size: 40px;
-			font-weight: 700;
-			margin-bottom: 2.5rem;
-			line-height: 1;
-		}
-
-		.per-month {
-			font-size: 20px;
-			font-weight: normal;
-		}
-
-		/* Best Plan Sidebar */
-		.best-plan-sidebar {
-			background-color: var(--blue-color); /* Bright blue */
-			color: white;
-			border-top-right-radius: 1rem;
-			border-bottom-right-radius: 1rem;
-			width: 64px;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			padding: 25px 0;
-		}
-
-		.best-plan-text {
-			transform: rotate(90deg);
-			white-space: nowrap;
-			font-size: 24px;
-			font-weight: 400;
-			letter-spacing: 0.05em;
-		}
-
-		/* Buttons */
-		.select-button {
-			border: 2px solid;
-			border-radius: 9999px;
-			padding: 12px;
-			font-size: 20px;
-			font-weight: 600;
-			margin-bottom: 35px;
-			width: 100%;
-			cursor: pointer;
-			background: none;
-			text-align: center;
-			overflow: hidden;
-
-			display: flex;
-			justify-content: center;
-			position: relative;
-			transition: background-color 1s;
-			svg {
-				margin-left: 8px;
-				opacity: 0;
-				position: absolute;
-				right: -30px;
-				transition:
-					background-color 0.3s,
-					right 0.5s,
-					opacity 0.5s;
-			}
-		}
-
-		.select-button:hover {
-			background-color: #0182fe;
-
-			color: white;
-			border-color: white;
-			svg {
-				opacity: 1;
-				right: calc(25% - 15px);
-			}
-		}
-
-		.premium-select-button:hover {
-			background-color: #0182fe;
-			border-color: var(--primary-color);
-			svg {
-				opacity: 1;
-				right: calc(25% - 15px);
-			}
-		}
-
-		.free-select-button {
-			border-color: black;
-			color: black;
-		}
-
-		.premium-select-button {
-			border-color: white;
-			color: white;
-		}
-
-		/* Features List */
-		.features-list {
-			display: flex;
-			flex-direction: column;
-			gap: 1.7rem;
-		}
-
-		.feature-item {
-			display: flex;
-			align-items: baseline;
-		}
-
-		.feature-text {
-			margin-left: 12px;
-			font-weight: 300;
-			line-height: 1.4;
-		}
 	}
+
+	.images-illustration {
+		position: relative;
+		align-items: center;
+	}
+
+	.pricing-container {
+		display: flex;
+		justify-content: start;
+		align-items: center;
+		margin-right: auto;
+	}
+
+	/* Desktop Card Styles */
+	.free-plan-card {
+		background-color: white;
+		border-radius: 1rem;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		padding: 1.2rem 36px 1.5rem;
+		width: 40%;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.free-plan-title {
+		font-weight: 600;
+		margin-bottom: 32px;
+		line-height: 1;
+		color: #0864e4;
+	}
+
+	.premium-container {
+		display: flex;
+		z-index: 100;
+	}
+
+	.premium-plan-card {
+		max-width: 400px;
+		min-width: 300px;
+		background-color: var(--primary-color);
+		color: white;
+		border-top-left-radius: 1rem;
+		border-bottom-left-radius: 1rem;
+		padding: 70px 36px 58px;
+		flex: 1;
+	}
+
+	.premium-price {
+		font-size: 40px;
+		font-weight: 700;
+		margin-bottom: 2.5rem;
+		line-height: 1;
+	}
+
+	.per-month {
+		font-size: 20px;
+		font-weight: normal;
+	}
+
+	.best-plan-sidebar {
+		background-color: var(--blue-color);
+		color: white;
+		border-top-right-radius: 1rem;
+		border-bottom-right-radius: 1rem;
+		width: 64px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		padding: 25px 0;
+	}
+
+	.best-plan-text {
+		transform: rotate(90deg);
+		white-space: nowrap;
+		font-size: 24px;
+		font-weight: 400;
+		letter-spacing: 0.05em;
+	}
+
+	/* Button Styles */
+	.select-button {
+		border: 2px solid;
+		border-radius: 9999px;
+		padding: 12px;
+		font-size: 20px;
+		font-weight: 600;
+		margin-bottom: 35px;
+		width: 100%;
+		cursor: pointer;
+		background: none;
+		text-align: center;
+		overflow: hidden;
+		display: flex;
+		justify-content: center;
+		position: relative;
+		transition: all 0.3s ease;
+	}
+
+	.select-button svg {
+		margin-left: 8px;
+		opacity: 0;
+		position: absolute;
+		right: -30px;
+		transition: all 0.3s ease;
+	}
+
+	.select-button:hover {
+		background-color: #0182fe;
+		color: white;
+		border-color: white;
+	}
+
+	.select-button:hover svg {
+		opacity: 1;
+		right: calc(25% - 15px);
+	}
+
+	.free-select-button {
+		border-color: black;
+		color: black;
+	}
+
+	.premium-select-button {
+		border-color: white;
+		color: white;
+	}
+
+	/* Features List */
+	.features-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.7rem;
+	}
+
+	.feature-item {
+		display: flex;
+		align-items: baseline;
+	}
+
+	.feature-text {
+		margin-left: 12px;
+		font-weight: 300;
+		line-height: 1.4;
+	}
+
 	.men {
 		object-fit: contain;
-		max-height: 73vh;
+		max-height: 60vh;
 		min-height: 500px;
-		margin-left: 5%;
 		margin-top: 0;
 		display: block;
 		position: relative !important;
 		bottom: 0 !important;
 	}
+
 	svg path {
 		fill: transparent;
 	}
+
+	/* Mobile Slider Styles */
+	.mobile-slider-wrapper {
+		width: 100%;
+		/* border: 1px solid black; */
+		position: relative;
+		overflow: hidden;
+		/* padding-left: 1rem; */
+	}
+
+	.pricing-slider {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: transform 0.5s ease-in-out;
+		width: 295%; 
+		/* width: fit-content; */
+		/* 3 slides */
+		height: auto;
+		touch-action: pan-x;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.slide {
+		/* flex: 0 0 33.333%;
+		box-sizing: border-box;
+		padding: 0 10px; 
+		border:1px solid black;
+		width: 100%;
+		box-sizing: border-box;*/
+	}
+
+	/* Slide Indicators */
+	.slider-indicators {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		margin-top: 1.5rem;
+		padding: 0 1rem;
+	}
+
+	.slider-indicator {
+		width: 10px;
+		height: 12px;
+		border-radius: 80%;
+		background-color: #ccc;
+		border: none;
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+
+	.slider-indicator.active {
+		background-color: var(--primary-color, #0864e4);
+		transform: scale(1.2);
+	}
+
+	.slider-indicator:hover {
+		background-color: #999;
+	}
+
+	/* Navigation Arrows */
+	.slider-nav {
+		display: flex;
+		justify-content: space-between;
+		position: absolute;
+		top: 50%;
+		left: 0;
+		right: 0;
+		transform: translateY(-50%);
+		pointer-events: none;
+		padding: 0 10px;
+	}
+
+	.nav-arrow {
+		background: rgba(255, 255, 255, 0.9);
+		border: 1px solid #ddd;
+		border-radius: 50%;
+		width: 44px;
+		height: 44px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		pointer-events: auto;
+		transition: all 0.3s ease;
+		color: #333;
+	}
+
+	.nav-arrow:hover:not(.disabled) {
+		background: white;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+		transform: scale(1.1);
+	}
+
+	.nav-arrow.disabled {
+		opacity: 0.3;
+		cursor: not-allowed;
+	}
+
+	/* Mobile Responsive Styles */
 	@media only screen and (max-width: 767px) {
-		h1 {
-			font-size: var(--font-size-26);
+		.plan-title {
+			font-size: clamp(24px, 6vw, 32px);
 		}
-		h4 {
-			font-size: var(--font-size-14);
+		
+		.plan-para {
+			font-size: 16px;
+			margin-bottom: 1.5rem;
 		}
+
 		.images-illustration {
-			max-width: 80vw;
+			display: none;
 		}
+
 		.plans {
 			flex-wrap: wrap;
+			padding: 0 !important;
+			overflow: hidden;
+			margin-bottom: 2rem;
 		}
-		/* h3 {
-			padding-top: 0 !important;
-			text-align: center;
-			font-size: var(--font-size-26) !important;
-		}
-		h4 {
-			font-size: var(--font-size-18);
-			text-align: center;
-		} */
-		svg {
-			width: 8.25rem !important;
-		}
-		.pricing-container {
-			justify-content: flex-start !important;
-			align-items: flex-start !important;
-			overflow-x: scroll;
-			flex-wrap: nowrap;
-			background: #fff;
-			border-radius: 1rem;
-			margin-top: 2.68rem;
-			margin-bottom: -80px;
-			z-index: 2;
-			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-			.free-plan-card {
-				padding: 2rem 0.33rem 2rem 1.44rem;
-				width: 70%;
-				box-shadow: none;
-			}
-			.premium-price,
-			.free-plan-title {
-				font-size: 1.5rem;
-				margin-bottom: 20px;
-			}
-			.premium-plan-card {
-				padding: 2rem 0.33rem 2rem 1.44rem;
-				width: 70%;
-				box-shadow: none;
-			}
-			.premium-container {
-				flex: 1;
-			}
-			.premium-plan-card {
-				padding: 2rem 0.33rem 2rem 1.44rem;
-				width: 70%;
-				border-radius: 1rem;
-				box-shadow: none;
-			}
-			.select-button,
-			.free-select-button {
-				padding: 0.5rem 0;
-				font-size: 0.9rem;
-			}
-			.feature-text {
-				font-size: 0.9rem;
-			}
-			.best-plan-sidebar {
-				display: none;
-			}
-		}
-		.men {
-			max-width: 80vw;
-			margin: auto;
-		}
-		h2 {
-			font-size: var(--font-size-40);
-			margin-bottom: 0.54rem;
-		}
-		.features-list {
-			gap: 0.44rem !important;
-			width: 65vw;
-		}
-		.feature-text {
-			font-size: var(--font-size-14);
-		}
-		.feature-item img {
-			width: 10px;
-			padding-top: 5px;
-		}
-		.select-button {
-			margin-bottom: 0.77rem !important;
-		}
+
 		.plans-container {
-			background-color: #e8f1ff !important;
 			margin-bottom: 6rem;
+			padding: 1em 0;
+			overflow-x: hidden;
+		}
+
+		.leaves-bg {
+			display: none;
+		}
+
+		/* Mobile Slider Adjustments */
+		.slide {
+			/* flex: 0 0 28.333%; */
+			/* flex: 0 0 100%;	 */
+			/* width: 33.333%; */
+			/* min-width: 0; */
+			/* margin-right:1rem; */
+			/* padding: 0 0px 0px 16px; */
+			flex: 0 0 33.33%;
+	width: 33.33%;
+	box-sizing: border-box;
+		}
+
+		/* Mobile Image Slide */
+		.pricing-slider .image_slide {
+			display: block;
+			width: 100%;
+			padding: 0;
+			border: none;
+		}
+
+		.pricing-slider .image_slide .men {
+			width: 100%;
+			max-width: 100%;
+			/* height: auto; */
+			min-height: 300px;
+			max-height: 350px;
+			object-fit: contain;
+			margin: 0;
+		}
+
+		/* Mobile Premium Card */
+		.pricing-slider .premium-container {
+			width: 85%;
+			max-width: none;
+			border: none;
+			z-index: 500 !important; 
+		}
+
+		.pricing-slider .premium-plan-card {
+			width: 100% !important;
+			min-width: 0 !important;
+			max-width: none !important;
+			padding: 1.5rem 1rem !important;
+			border-radius: 1rem 0rem 0rem 1rem !important;
+			box-sizing: border-box;
+		}
+
+		.pricing-slider .best-plan-sidebar {
+			/* display: none; */
+			width: 42px;
+			min-height: 414px;
+			.best-plan-text{
+				font-size: var(--font-size-30) !important;
+				font-weight: 400;
+			}
+		}
+		
+
+		/* Mobile Free Card */
+		.pricing-slider .free-plan-card {
+			width: 100% !important;
+			padding: 1.5rem 1rem 1.5rem 1rem !important;
+			/* margin-right: 4rem; */
+			box-sizing: border-box;
+			border: 1px solid #ddd;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+			z-index: 100;
+			.features-list{
+				padding-right: 3rem;
+			}
+		}
+
+		/* Mobile Text Sizing */
+		.pricing-slider .premium-price,
+		.pricing-slider .free-plan-title {
+			font-size: 2.5rem !important;
+			font-weight: 500;
+			line-height: 1.125;
+			margin-bottom: 1rem;
+		}
+
+		.pricing-slider .select-button {
+			min-width: 12.5rem;
+			max-width: 13.5rem;
+			padding: 0.75rem 1rem !important;
+			font-size: 1.5rem !important;
+			margin-bottom: 1rem !important;
+			font-weight: 600;
+		}
+
+		.pricing-slider .feature-text {
+			font-size: 0.85rem !important;
+			line-height: 1.5;
+		}
+
+		.pricing-slider .features-list {
+			gap: 0.75rem !important;
+		}
+		.free-plan-card .features-list{
+			padding-right: rem;
+			/* border: 1px solid black; */
+		}	
+
+		.pricing-slider .feature-item img {
+			width: 12px;
+			height: 12px;
+			flex-shrink: 0;
+		}
+
+		.pricing-slider .per-month {
+			font-size: 2.5rem !important;
+			font-weight: 500;
+			line-height: 1.125;
+		}
+
+		/* Mobile Navigation */
+		.slider-nav {
+			display: none; 
+			/* Hide arrows on very small screens */
+		}
+
+		.slider-indicators {
+			margin-top: 1rem;
+			margin-bottom: 1.5rem;
+		}
+	}
+
+	/* Tablet Responsive Styles */
+	@media only screen and (min-width: 768px) and (max-width: 1180px) {
+		.plans {
+			flex-wrap: wrap;
+			padding: 0 !important;
+		}
+
+		.image_slide {
+			display: block;
+			width: 33%;
 			position: relative;
+			height: 100%;
 		}
-		.pricing-container {
-			display: flex;
-			flex-direction: column;
-			.feature-text {
-				width: 100%;
-			}
-		}
-		.premium-container {
-			height: inherit;
-		}
-	}
 
-	@media only screen and (min-width: 991px) and (max-width: 1100px) {
-		.plans {
-			flex-wrap: wrap;
-			justify-content: center;
-			padding-bottom: 20px;
-			.images-illustration {
-				text-align: center;
-			}
+		.image_slide .men {
+			object-fit: cover;
+			max-height: 100vh !important;
+			min-height: 350px;
+			width: 100% !important;
+			margin-left: 0%;
+			margin-top: 0;
+			display: block;
+			position: relative !important;
+			bottom: 0 !important;
 		}
-	}
 
-	@media only screen and (min-width: 700px) and (max-width: 1180px) {
-		.plans {
-			flex-wrap: wrap;
-			.free-plan-card {
-				width: 40%;
-			}
-			.premium-price,
-			.free-plan-title {
-				font-size: 30px;
-			}
-			.premium-plan-card {
-				width: 60%;
-			}
-			.premium-container {
-				flex: 1;
-			}
-			.premium-plan-card {
-				padding: 36px 20px 47px;
-			}
-			.free-plan-card {
-				padding: 36px 20px 47px;
-			}
-			.select-button,
-			.free-select-button {
-				padding: 0.5rem 0;
-				font-size: 1rem;
-			}
-			.feature-text {
-				font-size: 0.9rem;
-			}
-		}
 		.images-illustration {
-			text-align: center;
-			.men {
-				width: 49.5%;
-				margin: 0 auto !important;
-			}
+			display: none;
 		}
+
 		.pricing-container {
 			margin-block: 36px;
+			display: flex;
+			justify-content: space-between;
+		}
+
+		.free-plan-card {
+			padding: 36px 20px 47px;
+		}
+
+		.premium-plan-card {
+			max-width: 300px;
+			min-width: 200px;
+			padding: 36px 20px 47px;
+			width: fit-content !important;
+		}
+
+		.premium-price,
+		.free-plan-title {
+			font-size: 30px;
+		}
+
+		.select-button {
+			padding: 0.5rem 0;
+			font-size: 1rem;
+		}
+
+		.feature-text {
+			font-size: 0.9rem;
 		}
 	}
 
 	@media only screen and (min-width: 1180px) and (max-width: 1500px) {
-		
 		.premium-plan-card {
 			padding: 45px 20px 47px !important;
 		}
-		.free-plan-card{
-			padding: 24px 20px 40px !important;
-
-		}
-	}
-	@media only screen and (min-width: 1400px) and (max-width: 1499px) {
 		
-		.premium-plan-card {
-			padding: 45px 20px 47px !important;
-		}
-		.free-plan-card{
+		.free-plan-card {
 			padding: 24px 20px 40px !important;
-
 		}
-	}
-
-	@media only screen and (min-width: 1300px) {
-		.men {
-			width: 100%;
-			margin-left: 0px;
-			margin-bottom: 0px;
-		}
-	}
-	@media only screen and (min-width: 1170px) and (max-width: 1300px) {
-		.men {
-			width: 95%;
-		}
-	}
-
-	.plans-container {
-		background-color: #e8f1ff !important;
-		position: relative;
-	}
-	.plans-bg {
-		position: absolute;
-		z-index: -1;
 	}
 </style>

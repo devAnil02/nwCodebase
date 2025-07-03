@@ -169,7 +169,6 @@
 		border-radius: 16px;
 		box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 		text-align: left;
-		border: 1px solid #ccc;
 		width: 100%;
 	}
 	.top {
