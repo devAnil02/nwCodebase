@@ -39,6 +39,7 @@
 
 <style>	
 	.slider-container {
+		/* margin-top:6rem; */
 		overflow: hidden;
 		width: 100%;
 		position: relative;
