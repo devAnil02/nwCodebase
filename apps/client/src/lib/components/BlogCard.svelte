@@ -61,7 +61,14 @@
 			}
 		}
 	}
-
+	@media only screen and (max-width: 698px) {
+		.article{
+			max-width: 100% !important;
+			img{
+				max-height: 230px !important;
+			}
+		}
+	}
 	/* Mobile sizes */
 	@media (max-width: 600px) {
 		.article {

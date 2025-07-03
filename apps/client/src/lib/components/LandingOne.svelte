@@ -42,7 +42,7 @@
 			<div class="trust-indicators">
 				{#each hero.ratings as rating}
 					{#if rating.platform === 'Google'}
-						<div class="trust-badge google">
+						<!-- <div class="trust-badge google">
 							<div class="badge-icon">
 								<img src="/images/Google.png" alt="Google" />
 							</div>
@@ -67,7 +67,12 @@
 									</div>
 								</div>
 							</div>
-						</div>
+						</div> -->
+					<img
+						class="badge-logo-1"
+						src={hero.slide.logo}
+						alt={hero.slide.heading}
+					/>
 					{:else}
 						<div class="trust-badge trustpilot">
 							<div class="badge-icon">
@@ -97,7 +102,7 @@
 			</div>
 			<div>
 			<img
-				class="badge-logo-1"
+				class="badge-logo-1-1"
 				src={hero.slide.logo}
 				alt={hero.slide.heading}
 			/>
@@ -218,19 +223,25 @@
 
 	/* Trust indicators */
 	.trust-indicators {
+		/* display: none; */
+		width: fit-content;
 		display: flex;
 		gap: 0.5rem;
 		margin-top: 1rem;
+		/* border: 1px solid red; */
+		align-items: center;
+		justify-items: center;
 		/* border: 1px solid black; */
 	}
 
 	.trust-badge {
 		display: flex;
+		margin-top: 1rem;
 		align-items: center;
 		background-color: white;
 		border-radius: 2rem;
 		gap: 0.5rem;
-		padding: 0.5rem 1rem;
+		padding: 0.7rem 1rem;
 		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 		border: 1px solid #707070;
 	}
@@ -342,6 +353,7 @@
 		}
 	}
 	.badge-logo {
+		display: none;
 		top: 0;
 		width: 250px;
 		background-color: var(--primary-color);
@@ -387,8 +399,16 @@
 		}
 	}
 	.badge-logo-1{
-			display: none;
+			display: block;
+			margin-top: 1rem;
+			background-color: var(--primary-color);
+			border-radius: 0.9rem;
+			width: 35%;
+			/* height: 50px; */
 	}
+	.badge-logo-1-1{
+		display: none;
+		}
 
 	/* count container */
 	/* 
@@ -581,10 +601,10 @@
 
 	/* @media (max-width: 991px) { */
 	@media (max-width: 1024px) {
-		.badge-logo-1{
+		.badge-logo-1-1{
 			background-color: var(--primary-color);
 			border-radius: 1.25rem;
-			height: 5rem;
+			height: 3.75rem;
 			display: block;
 			margin-top: 1rem;
 		}
