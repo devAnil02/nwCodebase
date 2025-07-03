@@ -55,10 +55,11 @@
 			aria-expanded={isOpen}
 			aria-controls="mobile-navigation"
 		>
-			{#if isOpen}
-				<span aria-hidden="true">x</span>
+			{#if !isOpen}
+			<img src="/menu.svg" alt="" aria-hidden="true" />
+				
 			{:else}
-				<img src="/menu.svg" alt="" aria-hidden="true" />
+				<span aria-hidden="true">x</span>
 			{/if}
 		</button>
 
@@ -107,6 +108,7 @@
 </header>
 
 <style>
+	
 	.menu-btn {
 		display: none;
 		background: #0864e4;
@@ -121,7 +123,11 @@
 		top: 11px;
 		left: 18px;
 		font-size: 24px;
-		padding: 0;
+		padding: 0; 
+		
+	}
+	.menu-btn img {
+		pointer-events: none;
 	}
 
 	.sidebar {
@@ -189,7 +195,7 @@
 			top: 0;
 			bottom: 0;
 			margin: auto;
-			z-index: -1;
+			/* z-index: -1; */
 		}
 
 		.contact-link span {
