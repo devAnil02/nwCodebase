@@ -92,7 +92,7 @@
 				`;
 	export let data;
 	const { about, scam_types } = data;
-	console.log(about, 'about');
+	// console.log(about, 'about');
 </script>
 
 <section class="about-us">
@@ -187,7 +187,7 @@
 						{about.vision.description}
 					</p>
 				</section>
-				<img src={about.vision.banner_image} alt="vision" />
+				<img src={about.vision.banner_image} class="vision-bulb" alt="vision" />
 			</div>
 		</div>
 
@@ -201,7 +201,7 @@
 
 	<FreeServices scamTypes={scam_types} />
 
-	<Faq  />
+	<Faq />
 </section>
 
 <style>
@@ -209,11 +209,11 @@
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		align-items: center;
-		gap: 20px;
-		padding: 1.5rem 0 4rem;
+		gap: 1.25rem;
+		padding: 1.5rem 0;
 		div {
 			width: 84%;
-			padding-top: 11%;
+			/* padding-top: 11%; */
 			h2 {
 				color: var(--blue-color);
 				font-size: var(--font-size-40);
@@ -278,12 +278,13 @@
 		} */
 
 		.about-content {
-			padding-block: var(--padding-30);
+			/* padding-block: var(--padding-30); */
+			padding-top: 0.5rem;
 			max-width: 80%;
 			margin: 0 auto;
 			text-align: center;
 			color: var(--dark-color);
-			padding-bottom: 3.75rem;
+			padding-bottom: 2rem;
 			h2 {
 				color: var(--blue-color);
 				font-weight: normal;
@@ -303,15 +304,15 @@
 
 			padding-block: 4rem;
 			margin-bottom: 2rem;
-			margin-inline: 1rem;
+			/* margin-inline: 1rem; */
 			border-radius: 4rem;
 
 			.sections-container {
-				width: 80%;
+				width: 90%;
 				color: var(--white-color);
-
 				display: grid;
 				grid-template-columns: 2fr 1fr;
+				align-items: center;
 
 				section {
 					max-width: 80%;
@@ -372,14 +373,14 @@
 		grid-template-columns: repeat(2, 1fr);
 		gap: 1.25rem;
 		.inner {
-			box-shadow: 0px 0px 18.4px 0px #a7dfff45;
+			box-shadow: 0px 0px 1rem 0.3rem #a7dfff45;
 			border-radius: 20px;
 			padding: 2.75rem 2.5rem !important;
 			display: flex;
 			flex-direction: column;
 			max-width: 360px;
 			gap: 1rem;
-			img{
+			img {
 				width: 34px;
 				height: 34px;
 			}
@@ -400,7 +401,7 @@
 	.our-vision {
 		background-color: #e8f1ff;
 		.sections-container {
-			gap: 4rem !important;
+			gap: 2rem !important;
 		}
 		h4,
 		p {
@@ -427,15 +428,19 @@
 		} */
 		.about-inner {
 			grid-template-columns: auto;
-			gap: 20px;
-			padding-inline: 20px;
+			gap: 0rem;
+			padding: 0 1rem;
+			/* padding-inline: 1.25rem;*/
 			div {
 				width: 100%;
 				h2 {
 					font-size: var(--font-size-30);
+					margin-bottom: 0.5rem !important;
 				}
 				h3 {
 					font-size: var(--font-size-20);
+					margin-block: 1rem;
+					text-align: center;
 				}
 				p {
 					font-size: var(--font-size-14);
@@ -443,21 +448,36 @@
 			}
 
 			img {
-				margin-left: 0;
+				/* margin-left: 0; */
+				margin: 0 auto;
+				width: 90%;
+			}
+		}
+
+		.awardimg {
+			padding: 1.5rem;
+			img {
 				width: 100%;
 			}
 		}
 
 		.our-mission {
 			border-radius: 2rem !important;
+			padding-block: 2rem !important;
 			.sections-container {
 				grid-template-columns: 1fr !important;
 
 				section {
 					max-width: 100% !important;
+
+					h4 {
+						margin-top: 0.5rem;
+						font-size: 1rem !important;
+					}
 				}
 				img {
 					justify-self: center !important;
+					width: 40%;
 				}
 			}
 		}
@@ -466,16 +486,19 @@
 			font-size: var(--font-size-14) !important;
 		}
 		.men {
-			width: 189px;
-			margin-left: 25%;
-			padding-top: 82px;
+			width: 16rem;
+			margin: 0 auto;
+			/* margin-left: 25%; */
+			/* padding-top: 82px; */
 		}
 		.what-inner {
 			grid-template-columns: auto;
 			gap: 1rem;
+			margin: 2rem 0 !important;
 			.blocks {
 				grid-template-columns: auto;
 				gap: 1rem;
+				margin: 1rem auto;
 				h4 {
 					font-size: var(--font-size-20) !important;
 					line-height: 1.5rem !important;
@@ -485,16 +508,16 @@
 				}
 			}
 		}
-		
+
 		/* .awards {
 			img {
 				width: 100%;
 			}
 		} */
 		.our-vision {
-			img {
-				width: 49%;
-				padding-top: 26px;
+			.vision-bulb {
+				width: 10rem !important;
+				/* padding-top: 26px; */
 			}
 		}
 		.blocks {
@@ -508,14 +531,13 @@
 	}
 
 	@media only screen and (min-width: 300px) and (max-width: 767px) {
-		
-		.what-inner {
+		/* .what-inner {
 			padding-inline: 1rem;
 			.blocks {
 				grid-template-columns: auto;
 			}
-		}
-		.our-mission {
+		} */
+		/* .our-mission {
 			padding: 2rem 0 !important;
 			.sections-container {
 				gap: 1rem !important;
@@ -531,21 +553,27 @@
 				width: 30%;
 				padding-top: 0;
 			}
-		}
+		} */
 	}
 
-	@media only screen and (min-width: 768px) and (max-width: 1200px) {
+	@media only screen and (min-width: 768px) and (max-width: 1100px) {
 		.about-inner {
 			grid-template-columns: auto;
-			gap: 20px;
-			padding-inline: 20px;
+			gap: 0;
+			padding: 0 1rem;
+			/* padding-inline: 1.25rem; */
+
+			h3 {
+				text-align: center;
+			}
 			div {
 				width: 100%;
 			}
 
 			img {
-				margin-left: 0;
-				width: 100%;
+				margin: 0 auto;
+				/* margin-left: 0; */
+				width: 80%;
 				max-height: 450px;
 			}
 		}
@@ -553,10 +581,18 @@
 		.what-inner {
 			grid-template-columns: auto;
 			padding: 0 20px;
-			
+			margin: 2rem 0 !important;
+		}
+
+		.men {
+			width: 20rem;
+			margin: 0 auto;
+			/* margin-left: 25%; */
+			/* padding-top: 82px; */
 		}
 		.blocks {
 			.inner {
+				max-width: unset;
 				h4 {
 					height: auto;
 				}
@@ -565,11 +601,42 @@
 		.about-us {
 			.our-mission {
 				border-radius: 3rem;
+				padding-block: 2rem;
 				.sections-container {
 					width: 95%;
 					section {
 						max-width: 100%;
+
+						h4 {
+							font-size: 1.25rem;
+						}
 					}
+
+					img {
+						width: 80%;
+					}
+				}
+			}
+		}
+	}
+
+	@media only screen and (min-width: 1100px) and (max-width: 1200px) {
+		.what-inner {
+			grid-template-columns: auto;
+			padding: 0 20px;
+		}
+
+		.men {
+			width: 30rem;
+			margin: 0 auto;
+			/* margin-left: 25%; */
+			/* padding-top: 82px; */
+		}
+		.blocks {
+			.inner {
+				max-width: unset;
+				h4 {
+					height: auto;
 				}
 			}
 		}
@@ -588,7 +655,7 @@
 
 		.what-inner {
 			padding: 0 1rem;
-			
+
 			.blocks {
 				gap: 2rem;
 				padding-inline: 1rem;

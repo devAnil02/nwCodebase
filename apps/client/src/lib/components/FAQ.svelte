@@ -1,5 +1,5 @@
 <script>
-	import { fade, fly } from 'svelte/transition';
+	import { fade, fly, slide } from 'svelte/transition';
 	import Wrapper from './Wrapper.svelte';
 	import { onMount } from 'svelte';
 	import { fetchData } from '../../utils/fetch';
@@ -27,7 +27,11 @@
 		try {
 			const result = await fetchData('common-section?populate[faq][populate]=*');
 			data = result.data.faq;
-			faqs = data?.faqs?.map((faq) => ({ ...faq, open: false }));
+			// faqs = data?.faqs?.map((faq) => ({ ...faq, open: false }));
+			faqs = data?.faqs?.map((faq, index) => ({
+				...faq,
+				open: index === 0
+			}));
 		} catch (err) {
 			error = err;
 			console.error('Failed to fetch data:', err);
@@ -62,7 +66,7 @@
 						</button>
 						<div>
 							{#if faq.open}
-								<small class="faq-answer show">{faq.answer}</small>
+								<small class="faq-answer show" transition:slide>{faq.answer}</small>
 							{/if}
 						</div>
 					</div>
@@ -76,7 +80,7 @@
 	.btn {
 		margin-top: 2rem;
 	}
-	
+
 	@media only screen and (min-width: 1200px) {
 		.faq-subheader {
 			font-size: var(--font-size-30);
@@ -87,7 +91,7 @@
 	}
 	@media only screen and (max-width: 767px) {
 		section {
-			.faq-header{
+			.faq-header {
 				font-size: var(--font-size-26);
 				text-align: center;
 				font-weight: 500;
@@ -99,7 +103,7 @@
 			}
 			p.faq-subheader {
 				font-weight: 500;
-				text-align: center; 
+				text-align: center;
 				/* margin-block: 0.4rem; */
 				color: #111111;
 				font-size: 14px;
@@ -112,11 +116,11 @@
 				font-weight: 600;
 			}
 		}
-		.faq-container{
-				/* padding: 1rem 0 !important; */
-				padding-top: 0rem;
-				padding-bottom: 0rem;
-			}
+		.faq-container {
+			/* padding: 1rem 0 !important; */
+			padding-top: 0rem;
+			padding-bottom: 0rem;
+		}
 		.faq_desc {
 			font-size: var(--size-14);
 			text-align: center;
@@ -124,24 +128,23 @@
 			font-weight: 400;
 		}
 		.faq-item {
-			border-color: #f9f9f9;
+			border-color: #cccccc;
 			padding: 0.8rem 0 0.5rem;
 			transition: all 0.5s ease-in-out;
 			cursor: pointer;
 		}
-		.faq-question {
+		/* .faq-question {
 			font-size: var(--font-size-14) !important;
 			font-weight: 500;
 			line-height: 2.14;
 			color: var(--dark-gray);
-			/* color: #141414; */
 			padding: 0 !important;
 			margin-top: 0;
 
 			img {
 				width: 16px;
 			}
-		}
+		} */
 		.faq-answer {
 			font-size: var(--font-size-12);
 			font-weight: 400;

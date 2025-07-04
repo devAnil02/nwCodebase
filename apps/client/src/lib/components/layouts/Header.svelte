@@ -7,6 +7,7 @@
 	import ReportModal from '../ReportModal.svelte';
 
 	let isOpen = $state(false);
+	let scrolled = $state(false);
 
 	let { logo, menus, phone_no, scam_types, currency_types } = $props();
 
@@ -39,9 +40,22 @@
 		});
 		return () => unsubscribe();
 	});
+
+	onMount(() => {
+		const handleScroll = () => {
+			scrolled = window.scrollY > 10;
+		};
+
+		window.addEventListener('scroll', handleScroll);
+		handleScroll(); // initial check
+
+		return () => {
+			window.removeEventListener('scroll', handleScroll);
+		};
+	});
 </script>
 
-<header>
+<header class:scrolled>
 	<div class="flex justify-between align-center wrapper">
 		<a href="/"><img src={logo} alt="Unscammed" class="logo" /></a>
 
@@ -56,8 +70,7 @@
 			aria-controls="mobile-navigation"
 		>
 			{#if !isOpen}
-			<img src="/menu.svg" alt="" aria-hidden="true" />
-				
+				<img src="/menu.svg" alt="" aria-hidden="true" />
 			{:else}
 				<span aria-hidden="true">x</span>
 			{/if}
@@ -102,13 +115,12 @@
 				<Phone size="20" aria-hidden="true" />
 				<span>{phone_no}</span>
 			</a>
-			<ReportModal data={{scam_types,currency_types}} />
+			<ReportModal data={{ scam_types, currency_types }} />
 		</div>
 	</div>
 </header>
 
 <style>
-	
 	.menu-btn {
 		display: none;
 		background: #0864e4;
@@ -123,8 +135,7 @@
 		top: 11px;
 		left: 18px;
 		font-size: 24px;
-		padding: 0; 
-		
+		padding: 0;
 	}
 	.menu-btn img {
 		pointer-events: none;

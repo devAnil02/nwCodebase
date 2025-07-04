@@ -5,7 +5,7 @@
 		Facebook: '/fb.svg',
 		Instagram: '/insta.svg',
 		Tiktok: '/tiktok.svg',
-		Twitter:'./twitter.svg'
+		Twitter: './twitter.svg'
 	};
 
 	let {
@@ -143,33 +143,35 @@ Array(3)
 	}
 	.social-icons {
 		display: flex;
+		align-items: center;
 		gap: 1rem;
 	}
-	.social-icons_phone{
-		display: none ;
+	.social-icons_phone {
+		display: none;
 	}
-	
+
 	@media only screen and (max-width: 767px) {
 		.disclaimer_icon {
 			display: none;
 		}
-		
+
 		.small_screen_disclaimer {
 			display: block;
 			font-size: 8px;
 			line-height: 1.67;
 		}
-		.social-icons{
+		.social-icons {
 			display: none;
 		}
-		.social-icons_phone{
-			display: block ;
+		.social-icons_phone {
+			display: block;
 			display: flex;
 			gap: 1rem;
 			padding-top: 0.5rem;
 			padding-bottom: 0.5rem;
+			align-items: center;
 		}
-		.sh4{
+		.sh4 {
 			display: none;
 		}
 
@@ -207,20 +209,18 @@ Array(3)
 		}
 		li {
 			font-size: var(--font-size-16);
-			font-weight: 400; 
+			font-weight: 400;
 			line-height: 2rem;
 			color: #060606;
 		}
-		.middle{
+		.middle {
 			padding-bottom: 1.5rem;
 		}
-		.bottom-para{
+		.bottom-para {
 			font-size: 14px;
 			text-align: center;
 			font-weight: 400;
 			line-height: 2.14;
 		}
 	}
-
-	
 </style>
