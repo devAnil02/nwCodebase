@@ -26,7 +26,7 @@
 			formattedValue = formatNumber(Math.floor(value));
 		});
 	})
-	console.log("data",data.cards[0]?.desc)
+	// console.log("data",data.cards[0]?.desc)
 </script>
 
 <section class="growing">

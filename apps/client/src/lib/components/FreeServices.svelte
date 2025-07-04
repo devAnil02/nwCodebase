@@ -125,6 +125,8 @@
 			}
 		}
 		.features{
+			text-align: left;
+			justify-content: start !important;
 			gap: 0.25rem;
 			.service_point{
 				font-size: 12px;
