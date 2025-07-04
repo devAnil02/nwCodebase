@@ -540,7 +540,7 @@
 		/* width: fit-content; */
 		/* 3 slides */
 		height: auto;
-		touch-action: pan-x;
+		/* touch-action: pan-x; */
 		-webkit-overflow-scrolling: touch;
 	}
 

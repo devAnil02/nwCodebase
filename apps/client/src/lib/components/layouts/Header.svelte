@@ -115,7 +115,7 @@
 				<Phone size="20" aria-hidden="true" />
 				<span>{phone_no}</span>
 			</a>
-			<ReportModal data={{ scam_types, currency_types }} />
+			<ReportModal data={{scam_types,currency_types}} />
 		</div>
 	</div>
 </header>

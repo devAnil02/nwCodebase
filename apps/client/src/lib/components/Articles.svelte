@@ -11,20 +11,29 @@
 	let sliderWidth = 0;
 	let sliderContainer;
 	let startX = 0;
+	let startY = 0;
 	let endX = 0;
-	
+	let endY = 0;
+
 	function handleTouchStart(event) {
 		startX = event.touches[0].clientX;
+		startY = event.touches[0].clientY;
 	}
 
 	function handleTouchMove(event) {
 		endX = event.touches[0].clientX;
+		endY = event.touches[0].clientY;
 	}
+
 	function handleTouchEnd() {
 		const deltaX = endX - startX;
+		const deltaY = endY - startY;
+
+		// If vertical movement is more than horizontal, allow scroll
+		if (Math.abs(deltaY) > Math.abs(deltaX)) return;
 
 		if (Math.abs(deltaX) > 50) {
-			if (deltaX < 0 && currentIndex < totalSlides - 1) {
+			if (deltaX < 0 && currentIndex < articles.length - slidesPerView) {
 				currentIndex += 1;
 			} else if (deltaX > 0 && currentIndex > 0) {
 				currentIndex -= 1;

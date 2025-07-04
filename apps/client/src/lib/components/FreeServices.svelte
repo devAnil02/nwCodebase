@@ -1,4 +1,5 @@
 <script>
+	import { modalStore } from '../../stores/multilevelStoreModel';
 	import { onMount } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
 	import { fetchData } from '../../utils/fetch';
@@ -40,11 +41,8 @@
 					{#each scamTypes as scam}
 					<option value={scam.label} >{scam.label}</option>
 					{/each}
-
-
-					
 				</select>
-				<button class="btn"> Submit </button>
+				<button onclick={() => modalStore.toggleModal()} class="btn"> Submit </button>
 			</form>
 		</div>
 
@@ -58,6 +56,9 @@
 			
 		</div>
 		{/if}
+		<div>
+
+		</div>
 	</Wrapper>
 </section>
 <!-- {#each data.scam_types as scam}
