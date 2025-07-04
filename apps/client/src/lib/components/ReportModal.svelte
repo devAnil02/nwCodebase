@@ -75,7 +75,7 @@
 				throw new Error(result.error);
 			}
 
-			formData={}
+			formData = {};
 
 			modalStore.setSubmitSuccess(true);
 			modalStore.resetFormData(); // Reset form after successful submission
@@ -101,7 +101,6 @@
 
 	// Don't forget to unsubscribe when component is destroyed
 	onDestroy(unsubscribe);
-
 </script>
 
 <button on:click={() => modalStore.toggleModal()} class="report-btn"> Report a Scam Now </button>
@@ -109,7 +108,7 @@
 <!-- Modal Overlay -->
 {#if modalState.showModal}
 	<div
-		class="modal-overlay" 
+		class="modal-overlay"
 		role="button"
 		tabindex="0"
 		on:click={toggleModal}
@@ -123,7 +122,7 @@
 			key={modalKey}
 			on:keydown={(e) => e.key === 'Enter' || e.key === ' '}
 		>
-			<button class="modal-close" on:click={toggleModal}>×</button>
+			<!-- <button class="modal-close" on:click={toggleModal}>×</button> -->
 
 			{#if modalState.submitSuccess}
 				<div class="success-message">
@@ -136,9 +135,12 @@
 					<button class="submit-btn" on:click={toggleModal}>Close</button>
 				</div>
 			{:else}
-				<div class="header">
-					<h2 class="heading">Report Scam/Fraud</h2>
-					<p class="description">Help us protect others by reporting scams you've encountered.</p>
+				<div class="header-container">
+					<div class="header">
+						<h2 class="heading">Report Scam/Fraud</h2>
+						<p class="description">Help us protect others by reporting scams you've encountered.</p>
+					</div>
+					<button class="modal-close" on:click={toggleModal}>×</button>
 				</div>
 
 				<form on:submit={handleSubmit} class="form">
@@ -247,9 +249,7 @@
 					</button> -->
 				</form>
 				<div class="footer_submit">
-					<button class="cancel_button" on:click={toggleModal}>
-						cancel
-					</button>
+					<button class="cancel_button" on:click={toggleModal}> Cancel </button>
 					<button type="submit" on:click={handleSubmit} disabled={isSubmitting} class="submit-btn">
 						{#if isSubmitting}
 							<svg class="spinner" viewBox="0 0 50 50">
@@ -267,8 +267,6 @@
 {/if}
 
 <style>
-	
-	
 	/* Loading overlay */
 	.loading-overlay {
 		position: absolute;
@@ -283,7 +281,7 @@
 		justify-content: center;
 		z-index: 10;
 	}
-	
+
 	.loading-spinner {
 		width: 40px;
 		height: 40px;
@@ -293,12 +291,16 @@
 		animation: spin 1s linear infinite;
 		margin-bottom: 1rem;
 	}
-	
+
 	@keyframes spin {
-		0% { transform: rotate(0deg); }
-		100% { transform: rotate(360deg); }
+		0% {
+			transform: rotate(0deg);
+		}
+		100% {
+			transform: rotate(360deg);
+		}
 	}
-	
+
 	/* Button spinner */
 	.spinner {
 		animation: spin 1s linear infinite;
@@ -306,11 +308,11 @@
 		height: 20px;
 		margin-right: 8px;
 	}
-	
+
 	.spinner circle {
 		stroke: white;
 	}
-	
+
 	/* Base button style */
 	.report-btn {
 		background-color: #0864e4;
@@ -333,7 +335,7 @@
 		position: fixed;
 		width: 100%;
 		top: 0;
-		
+
 		right: 0;
 		bottom: 0;
 		background-color: rgba(0, 0, 0, 0.7);
@@ -399,8 +401,15 @@
 	}
 
 	/* Form styling to match original */
+
+	.header-container {
+		display: flex;
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
 	.header {
-		background-color: #F1F7FF;
+		background-color: #f1f7ff;
 		margin-bottom: 2rem;
 		/* padding-left: -rem; */
 	}
@@ -413,7 +422,7 @@
 		padding-left: 2rem;
 		padding-right: 2rem;
 	}
-	
+
 	.description {
 		color: #8b8989;
 		font-size: 1rem;
@@ -426,9 +435,9 @@
 		flex-direction: column;
 		position: relative;
 		/* position: absolute; */
-		padding: 2rem;
+		padding: 0 2rem;
 		/* border: 1px solid black;  */
-		width:100%;
+		width: 100%;
 	}
 	.form-row {
 		gap: 1.13rem;
@@ -470,7 +479,7 @@
 		min-height: 120px;
 		resize: vertical;
 	}
-	
+
 	.form-control::placeholder {
 		color: #8b8989 !important;
 		appearance: none;
@@ -488,31 +497,30 @@
 		width: 100%;
 		transition: background-color 0.3s;
 		width: 12rem;
-		
 	}
-	.cancel_button{
+	.cancel_button {
 		/* background-color: #0864e4; */
 		color: var(--primary-color);
 		padding: 0.69rem 1.87rem;
 		font-size: var(--font-size-16);
 		font-weight: 600;
 		border-radius: 6.25rem;
-		border: 1px solid var(--primary-color);;
+		border: 1px solid var(--primary-color);
 		cursor: pointer;
 		width: 100%;
 		transition: background-color 0.3s;
 		width: 10rem;
 	}
-	.footer_submit{
-		bottom: 0;
+	.footer_submit {
+		/* bottom: 0; */
 		position: absolute;
-		background-color: #F1F7FF;
+		background-color: #f1f7ff;
 		padding-top: 1.5rem;
-		padding-bottom: 1.5rem; 
+		padding-bottom: 1.5rem;
 		padding-right: 2rem;
 		width: 100%;
-		 display: flex;
-  		justify-content: end;
+		display: flex;
+		justify-content: end;
 		gap: 1rem;
 	}
 
