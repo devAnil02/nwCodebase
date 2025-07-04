@@ -6,7 +6,8 @@
 <Wrapper style="padding:0;">
 	<section class="introduction">
 		<img src={data.banner_image || data.mobile_banner} alt="girl" class="girl-image" />
-		<img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" />
+		<!-- <img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" /> -->
+		<img src="/gtk.png" alt="girl" class="mobile-girl" />
 		<div class="left text-center">
 			<h5>{data.heading}</h5>
 			<div class="left-div">
@@ -169,7 +170,7 @@
 			font-size: var(--font-size-30);
 		}
 		.right {
-			padding: 2.56rem 0 0.2rem 1.19rem;
+			padding: 2rem 0 0.2rem 1.19rem;
 			border-radius: 1.25rem;
 		}
 		.right a {
@@ -231,7 +232,7 @@
 		.mobile-girl {
 			display: block;
 			position: absolute;
-			top: -2%;
+			top: -0.5%;
 			width: 63%;
 			left: 5%;
 		}
