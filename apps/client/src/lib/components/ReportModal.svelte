@@ -135,12 +135,13 @@
 					<button class="submit-btn" on:click={toggleModal}>Close</button>
 				</div>
 			{:else}
-				<div class="header-container">
-					<div class="header">
+				<div class="header">
+					<div class="header-container">
 						<h2 class="heading">Report Scam/Fraud</h2>
-						<p class="description">Help us protect others by reporting scams you've encountered.</p>
+						<button class="modal-close" on:click={toggleModal}>×</button>
 					</div>
-					<button class="modal-close" on:click={toggleModal}>×</button>
+
+					<p class="description">Help us protect others by reporting scams you've encountered.</p>
 				</div>
 
 				<form on:submit={handleSubmit} class="form">
@@ -357,6 +358,9 @@
 		padding-right: 2rem;
 		padding-bottom: 2rem; */
 		/* margin-right: -1rem; */
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
 		position: relative;
 	}
 
@@ -402,16 +406,18 @@
 
 	/* Form styling to match original */
 
-	.header-container {
-		display: flex;
+	.header {
 		position: sticky;
 		top: 0;
 		z-index: 10;
-	}
-	.header {
 		background-color: #f1f7ff;
 		margin-bottom: 2rem;
 		/* padding-left: -rem; */
+	}
+
+	.header-container {
+		display: flex;
+		align-items: center;
 	}
 
 	.heading {
@@ -513,14 +519,14 @@
 	}
 	.footer_submit {
 		/* bottom: 0; */
-		position: absolute;
+		/* position: absolute; */
 		background-color: #f1f7ff;
 		padding-top: 1.5rem;
 		padding-bottom: 1.5rem;
-		padding-right: 2rem;
+		/* padding-right: 2rem; */
 		width: 100%;
 		display: flex;
-		justify-content: end;
+		justify-content: center;
 		gap: 1rem;
 	}
 
@@ -540,18 +546,27 @@
 
 	/* Responsive styles */
 	@media only screen and (max-width: 767px) {
-		.modal-content {
+		/* .modal-content {
 			padding: 1.5rem;
+		} */
+
+		textarea.form-control {
+			border-radius: 1rem !important;
 		}
 
 		.form-control {
 			padding: 0.44rem 0.81rem;
-			font-size: 0.63rem;
+			font-size: 1rem;
 		}
 
 		.submit-btn {
 			padding: 0.33rem 1.13rem;
-			font-size: var(--font-size-10);
+			/* font-size: var(--font-size-10); */
+			font-size: var(--font-size-16);
+		}
+
+		.cancel_button {
+			width: 8rem;
 		}
 
 		.heading {
@@ -567,6 +582,9 @@
 	}
 
 	@media only screen and (min-width: 768px) and (max-width: 1024px) {
+		.report-btn {
+			display: none;
+		}
 		.form-control {
 			padding: 0.64rem 1.13rem;
 			font-size: var(--font-size-14);
