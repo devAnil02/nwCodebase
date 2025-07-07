@@ -296,9 +296,9 @@
 		position: relative;
 		flex: 1;
 		display: flex;
-		justify-content: center;
+		justify-content: center;	
 		min-height: 500px;
-		/* margin-top: 4rem; */
+		margin-bottom: -2rem;
 	}
 
 	.hero-image-container::after {
@@ -315,7 +315,7 @@
 	}
 
 	.hero-image {
-		max-height: 70vh;
+		max-height: 65vh;
 		min-height: 450px;
 		object-fit: contain;
 		position: relative;
@@ -505,7 +505,7 @@
 			margin-bottom:0rem;
 		}
 		.wrapper {
-			gap: 1.38rem;
+			gap: 1rem;
 		}
 		.message-bubble img {
 			width: 19px;
@@ -574,6 +574,9 @@
 			right: -30% !important;
 			gap: 0.69rem;
 		}
+		.hero-image-container {
+			margin-bottom: 0rem !important;
+		}
 
 		/* .count-container {
 			padding: 0.5rem 0;
@@ -604,7 +607,7 @@
 		.badge-logo-1-1{
 			background-color: var(--primary-color);
 			border-radius: 1.25rem;
-			height: 3.75rem;
+			height: 3.5rem;
 			display: block;
 			margin-top: 1rem;
 		}
@@ -678,6 +681,7 @@
 			display: flex;
 			justify-content: center;
 			min-height: fit-content;
+			margin-bottom: -2rem;
 		}
 		.message-bubble {
 			border-radius: 0.5rem;
