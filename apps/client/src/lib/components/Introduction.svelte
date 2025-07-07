@@ -40,6 +40,7 @@
 
 <style>
 	.introduction {
+		/* border: 1px solid red; */
 		padding: 3.88rem 0 5.63rem 10.81rem;
 		display: grid;
 		grid-template-columns: auto auto;

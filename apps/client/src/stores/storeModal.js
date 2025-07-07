@@ -21,6 +21,13 @@ const initialState = {
 function createModalStore() {
 	const { subscribe, set, update } = writable(initialState);
 
+	// Helper function to handle body overflow
+	const setBodyOverflow = (hidden) => {
+		if (typeof document !== 'undefined') {
+			document.body.style.overflow = hidden ? 'hidden' : '';
+		}
+	};
+
 	return {
 		subscribe,
 		toggleModal: () =>
@@ -31,6 +38,9 @@ function createModalStore() {
 					showModal,
 					modalKey: state.modalKey + 1
 				};
+
+				// Set body overflow based on modal state
+				setBodyOverflow(showModal);
 
 				if (!showModal) {
 					// Reset form when closing
@@ -67,7 +77,10 @@ function createModalStore() {
 				...state,
 				submitSuccess: success
 			})),
-		reset: () => set(initialState)
+		reset: () => {
+			setBodyOverflow(false);
+			set(initialState);
+		}
 	};
 }
 

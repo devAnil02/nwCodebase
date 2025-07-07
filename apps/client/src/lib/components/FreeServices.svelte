@@ -1,12 +1,15 @@
 <script>
 	import { modalStore } from '../../stores/multilevelStoreModel';
 	import { onMount } from 'svelte';
+	// import { event } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
 	import { fetchData } from '../../utils/fetch';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
-
+	import MultiLevelReportModal from './MultiLevelReportModal.svelte';
+import '$lib/styles/home.css'
 	let data = $state(null);
 	let error = $state(null);
+	let selectScame="";
 	let {scamTypes}= $props()
 	onMount(async () => {
 		try {
@@ -24,6 +27,14 @@
 		} finally {
 		}
 	});
+	function handleSubmit(e){
+		e.preventDefault();
+		if(selectScame){
+			modalStore.toggleModal();
+		}else{
+			alert("please select a scame type")
+		}
+	}
 </script>
 
 <section class="free-services">
@@ -35,14 +46,14 @@
 		</div>
 
 		<div class="search-form flex justify-center">
-			<form>
-				<select class="">
+			<form onsubmit={handleSubmit}>
+				<select class="" bind:value={selectScame}>
 					<option value="" disabled selected>Choose a scam type</option>
 					{#each scamTypes as scam}
 					<option value={scam.label} >{scam.label}</option>
 					{/each}
 				</select>
-				<button onclick={() => modalStore.toggleModal()} class="btn"> Submit </button>
+				<button type="submit" class="btn"> Submit </button>
 			</form>
 		</div>
 
@@ -61,6 +72,9 @@
 		</div>
 	</Wrapper>
 </section>
+<div>
+	<MultiLevelReportModal/>
+</div>
 <!-- {#each data.scam_types as scam}
 						<option value={scam.value}>{scam.label}</option>
 					{/each} -->

@@ -9,6 +9,13 @@
 	let isOpen = $state(false);
 	let scrolled = $state(false);
 
+	$effect(() => {
+		if (isOpen) {
+			document.body.style.overflow = 'hidden';
+		} else {
+			document.body.style.overflow = '';
+		}
+	});
 	let { logo, menus, phone_no, scam_types, currency_types } = $props();
 
 	function toggleMenu() {
@@ -71,8 +78,8 @@
 		>
 			{#if !isOpen}
 				<img src="/menu.svg" alt="" aria-hidden="true" />
-			{:else}
-				<span aria-hidden="true">x</span>
+				<!-- {:else} -->
+				<!-- <span aria-hidden="true">x</span> -->
 			{/if}
 		</button>
 
@@ -90,6 +97,7 @@
 
 		<!-- Sidebar with proper ID for aria-controls -->
 		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}" aria-hidden={!isOpen}>
+			<button class="close-btn" onclick={toggleMenu}><span aria-hidden="true">X</span></button>
 			<ul class="flex align-center justify-between">
 				{#each menus as item}
 					<li class="font-lg">
@@ -115,7 +123,7 @@
 				<Phone size="20" aria-hidden="true" />
 				<span>{phone_no}</span>
 			</a>
-			<ReportModal data={{scam_types,currency_types}} />
+			<ReportModal data={{ scam_types, currency_types }} />
 		</div>
 	</div>
 </header>
@@ -127,7 +135,7 @@
 		color: white;
 		border: none;
 		border-radius: 5px;
-		z-index: 1001;
+		/* z-index: 1001; */
 		width: 40px;
 		height: 40px;
 		cursor: pointer;
@@ -139,6 +147,10 @@
 	}
 	.menu-btn img {
 		pointer-events: none;
+	}
+
+	.close-btn {
+		display: none;
 	}
 
 	.sidebar {
@@ -209,6 +221,14 @@
 			/* z-index: -1; */
 		}
 
+		.close-btn {
+			display: block;
+			background: transparent;
+			border: none;
+			color: white;
+			font-size: 1.5rem;
+		}
+
 		.contact-link span {
 			text-indent: -9999px;
 			white-space: nowrap;
@@ -251,7 +271,7 @@
 
 		.sidebar ul {
 			flex-direction: column;
-			margin-top: 2.5rem;
+			margin-top: 2rem;
 			align-items: flex-start;
 			gap: 0;
 		}
