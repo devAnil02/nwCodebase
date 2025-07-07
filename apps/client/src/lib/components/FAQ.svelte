@@ -1,53 +1,67 @@
+<script context="module">
+	export async function load({ fetch }) {
+		try {
+			const response = await fetch('common-section?populate[faq][populate]=*');
+			if (!response.ok) {
+				throw new Error(`Failed to fetch: ${response.status}`);
+			}
+			const result = await response.json();
+			const faqData = result.data.faq;
+			
+			// Initialize faqs with first item open by default
+			const faqs = faqData?.faqs?.map((faq, index) => ({
+				...faq,
+				open: index === 0
+			}));
+
+			return {
+				props: {
+					serverData: faqData,
+					serverFaqs: faqs
+				}
+			};
+		} catch (err) {
+			console.error('Failed to fetch data:', err);
+			return {
+				status: 500,
+				error: 'Failed to load FAQ data'
+			};
+		}
+	}
+</script>
+
 <script>
-	import { fade, fly, slide } from 'svelte/transition';
+	import { slide } from 'svelte/transition';
 	import Wrapper from './Wrapper.svelte';
-	import { onMount } from 'svelte';
-	import { fetchData } from '../../utils/fetch';
 	import { modalStore } from '../../stores/storeModal';
-	// Subscribe to the store
+	import '$lib/styles/home.css'
+	
+	// Data from server
+	const { serverData, serverFaqs } = $props();
+	
+	// Client-side state
+	let faqs = $state(serverFaqs);
 	let modalState;
 	const unsubscribe = modalStore.subscribe((state) => {
 		modalState = state;
 	});
-	// export let data;
 
-	let data = $state(null);
-	let error = $state(null);
-	let faqs = $state(null);
 	function toggleFAQ(index) {
-		// faqs = data.faqs.map((faq, i) => ({
 		faqs = faqs.map((faq, i) => ({
 			...faq,
-			// open: i === index ? !faq.open : faq.open
 			open: i === index ? !faq.open : false
 		}));
 	}
-
-	onMount(async () => {
-		try {
-			const result = await fetchData('common-section?populate[faq][populate]=*');
-			data = result.data.faq;
-			// faqs = data?.faqs?.map((faq) => ({ ...faq, open: false }));
-			faqs = data?.faqs?.map((faq, index) => ({
-				...faq,
-				open: index === 0
-			}));
-		} catch (err) {
-			error = err;
-			console.error('Failed to fetch data:', err);
-		} finally {
-		}
-	});
 </script>
 
+{#if serverData}
 <section id="faqs" class="faq-container">
 	<Wrapper>
-		{#if data}
 			<section class=" top">
-				<h1 class="faq-header">{data.heading}</h1>
-				<p class="faq-subheader">{data.sub_heading}</p>
+				<h1 class="faq-header">{serverData.heading}</h1>
+				<p class="faq-subheader">{serverData.sub_heading}</p>
 				<p class="faq_desc">
-					{data.description}
+					{serverData.description}
 				</p>
 
 				<button class="btn" onclick={modalStore.toggleModal()}>Get Protected Now</button>
@@ -72,14 +86,96 @@
 					</div>
 				{/each}
 			</section>
-		{/if}
-	</Wrapper>
-</section>
+		</Wrapper>
+	</section>
+	{/if}
 
 <style>
 	.btn {
 		margin-top: 2rem;
 	}
+	.faq-container {
+	.btn {
+		border: none;
+		background-color: var(--primary-color);
+		color: var(--white-color);
+		position: relative;
+		overflow: hidden;
+		transition: all 0.3s ease;
+	}
+
+	.btn:hover {
+		padding-right: 3rem;
+	}
+
+	.btn::after {
+		content: '→';
+		font-weight: bold;
+		position: absolute;
+		right: 1rem;
+		opacity: 0;
+		transform: translateX(-10px);
+		transition: all 0.3s ease;
+	}
+
+	.btn:hover::after {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.faq-container {
+	padding: 2rem 0;
+	.wrapper {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+		gap: clamp(var(--padding-10), 5vw, var(--padding-25));
+
+		/* padding: clamp(var(--padding-15), 5vw, var(--padding-30))
+			clamp(var(--padding-10), 5vw, var(--padding-20)); */
+	}
+
+	.faq-header {
+		font-size: clamp(28px, 3.5vw, 36px);
+		font-weight: 400;
+		color: var(--blue-color);
+	}
+
+	.faq-subheader {
+		font-size: clamp(1rem, 3.5vw, 18px);
+		line-height: 1.5;
+		color: var(--dark-gray);
+		margin: 0 0 clamp(var(--padding-10), 3.5vw, var(--padding-20)) 0;
+	}
+
+	.btn {
+		background-color: var(--blue-color) !important;
+	}
+
+	.faq-item {
+		border-bottom: 1px solid var(--border-color);
+
+		&:last-of-type {
+			border-bottom: none;
+		}
+		.faq-question {
+			font-family: inherit;
+			font-size: clamp(1.1rem, 5vw, var(--font-size-20));
+			padding: var(--padding-15) 0;
+			background: none;
+			border: none;
+			cursor: pointer;
+			width: 100%;
+			text-align: left;
+		}
+		.faq-answer {
+			color: var(--dark-gray);
+			padding-bottom: var(--padding-15);
+			display: block;
+		}
+	}
+}
 
 	@media only screen and (min-width: 1200px) {
 		.faq-subheader {
@@ -133,18 +229,6 @@
 			transition: all 0.5s ease-in-out;
 			cursor: pointer;
 		}
-		/* .faq-question {
-			font-size: var(--font-size-14) !important;
-			font-weight: 500;
-			line-height: 2.14;
-			color: var(--dark-gray);
-			padding: 0 !important;
-			margin-top: 0;
-
-			img {
-				width: 16px;
-			}
-		} */
 		.faq-answer {
 			font-size: var(--font-size-12);
 			font-weight: 400;
