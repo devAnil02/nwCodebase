@@ -6,7 +6,7 @@
 	import { fetchData } from '../../utils/fetch';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
 	import MultiLevelReportModal from './MultiLevelReportModal.svelte';
-
+import '$lib/styles/home.css'
 	let data = $state(null);
 	let error = $state(null);
 	let selectScame="";

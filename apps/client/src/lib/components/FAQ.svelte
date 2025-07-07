@@ -126,15 +126,7 @@
 
 .faq-container {
 	padding: 2rem 0;
-	.wrapper {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-
-		gap: clamp(var(--padding-10), 5vw, var(--padding-25));
-
-		/* padding: clamp(var(--padding-15), 5vw, var(--padding-30))
-			clamp(var(--padding-10), 5vw, var(--padding-20)); */
-	}
+	
 
 	.faq-header {
 		font-size: clamp(28px, 3.5vw, 36px);
