@@ -380,7 +380,7 @@
 					font-size: var(--font-size-14);
 				}
 			}
-			&:hover a {
+			&:hover h3 {
 				color: var(--blue-color);
 			}
 		}
