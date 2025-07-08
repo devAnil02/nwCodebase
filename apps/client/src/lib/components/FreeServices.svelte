@@ -9,7 +9,7 @@
 import '$lib/styles/home.css'
 	let data = $state(null);
 	let error = $state(null);
-	let selectScame="";
+	let selectScame=$state('');
 	let {scamTypes}= $props()
 	onMount(async () => {
 		try {

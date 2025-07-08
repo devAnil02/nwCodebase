@@ -1,4 +1,4 @@
-<script context="module">
+<script module>
 	export async function load({ fetch }) {
 		try {
 			const response = await fetch('common-section?populate[faq][populate]=*');

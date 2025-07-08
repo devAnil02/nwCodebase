@@ -257,9 +257,9 @@
 		
 	}
 
-	.google .badge-icon {
+	/* .google .badge-icon {
 		color: #4285f4;
-	}
+	} */
 
 	.trustpilot .badge-icon {
 		color: #00b67a;
@@ -280,11 +280,11 @@
 		gap: 0.2rem;
 	}
 
-	.google {
+	/* .google {
 		.badge-rating {
 			color: #f1a10c;
 		}
-	}
+	} */
 
 	.trustpilot {
 		.badge-rating {
@@ -713,10 +713,10 @@
 		.count-card h3 {
 			font-size: 2.19rem;
 		} */
-		.wrapper {
+		/* .wrapper { */
 			/* gap: 1.38rem; */
 			
-		}
+		/* } */
 		/* .count-card {
 			width: 191px;
 			max-width: 192px;
