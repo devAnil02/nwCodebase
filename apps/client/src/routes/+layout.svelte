@@ -24,16 +24,26 @@
 		isDisclaimerOpen = false;
 		localStorage.setItem(storageKey, 'true');
 	}
+
+	export let data;
 </script>
 
+<svelte:head>
+  <title>{data.meta_title || "Default Title"}</title>
+  <meta name="description" content={data.meta_description || "Default description"} />
+  
+  <!-- Facebook Domain Verification -->
+  <meta name="facebook-domain-verification" content={data.fb_verification_code} />
+</svelte:head>
 <div class="app__container">
-	<Header />
+	
+	<Header {...data} />
 
 	<main>
 		<slot />
 	</main>
 
-	<Footer {openDisclaimer} />
+	<Footer {openDisclaimer} {...data} />
 
 	<Disclaimer isOpen={isDisclaimerOpen} close={closeDisclaimer} />
 </div>

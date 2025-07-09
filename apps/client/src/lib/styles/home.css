@@ -1,5 +1,5 @@
 @import url('variables.css');
-main{
+main {
 	overflow-x: hidden;
 }
 .title {
@@ -54,43 +54,44 @@ main{
 		gap: clamp(10px, 2vw, 20px);
 
 		img {
-			width: 20px;
-			height: 20px;
+			width: 2rem;
+			height: 2rem;
 			vertical-align: middle;
 			margin-right: 5px;
 		}
 	}
 }
 
-/* Scam Types */
-.scam-types {
-	.title {
-		color: var(--blue-color);
+.scam-btn{
+	.btn {
+		border: none;
+		background-color: var(--primary-color);
+		color: var(--white-color);
+		position: relative;
+		overflow: hidden;
+		transition: all 0.3s ease;
 	}
-	.wrapper {
-		padding: var(--padding-30) 0;
+
+	.btn:hover {
+		padding-right: 3rem;
 	}
 
-	.scam-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(clamp(140px, 45%, 300px), 1fr));
-		gap: var(--padding-25);
-		padding: calc(10px + 2vw) 0;
-		place-items: center;
-		text-align: center;
+	.btn::after {
+		content: '→';
+		font-weight: bold;
+		position: absolute;
+		right: 1rem;
+		opacity: 0;
+		transform: translateX(-10px);
+		transition: all 0.3s ease;
+	}
 
-		@media (max-width: 600px) {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.scam-item img {
-			width: 52px;
-			height: 52px;
-		}
+	.btn:hover::after {
+		opacity: 1;
+		transform: translateX(0);
 	}
 }
 
-.scam-btn,
 .faq-container {
 	.btn {
 		border: none;
@@ -123,14 +124,15 @@ main{
 
 /* FAQ */
 .faq-container {
+	padding: 2rem 0;
 	.wrapper {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 
 		gap: clamp(var(--padding-10), 5vw, var(--padding-25));
 
-		padding: clamp(var(--padding-15), 5vw, var(--padding-30))
-			clamp(var(--padding-10), 5vw, var(--padding-20));
+		/* padding: clamp(var(--padding-15), 5vw, var(--padding-30))
+			clamp(var(--padding-10), 5vw, var(--padding-20)); */
 	}
 
 	.faq-header {
@@ -162,13 +164,13 @@ main{
 			padding: var(--padding-15) 0;
 			background: none;
 			border: none;
-
+			cursor: pointer;
 			width: 100%;
 			text-align: left;
 		}
 		.faq-answer {
 			color: var(--dark-gray);
-			padding: var(--padding-10) 0;
+			padding-bottom: var(--padding-15);
 			display: block;
 		}
 	}
@@ -194,12 +196,13 @@ main{
 	}
 }
 
-
-@media only screen and (max-width:1600px){
-	.article-section,.growing ,.worry ,.count-container  {
+@media only screen and (max-width: 1600px) {
+	.article-section,
+	.growing,
+	.count-container {
 		padding-inline: 1rem !important;
 	}
-	.introduction  {
+	.introduction {
 		padding-right: 1rem !important;
 	}
 	.count-container {
@@ -207,92 +210,100 @@ main{
 			justify-content: space-evenly;
 		}
 	}
+	.worry {
+		padding-inline: 0rem !important;
+	}
 }
 
-@media only screen and (min-width:991px) and (max-width:1100px){
+@media only screen and (min-width: 991px) and (max-width: 1100px) {
 	.count-card {
 		span {
-		  font-size: 1rem;
-		  font-weight: 500;
+			font-size: 1rem;
+			font-weight: 500;
 		}
-	  }
+	}
 }
 
 @media (max-width: 991px) {
 	.count-card:last-child {
 		min-width: 174px !important;
-	  }
-	  .carousel {
+	}
+	.carousel {
 		min-height: 70px !important;
 	}
-  }
-@media only screen and (max-width:767px){
+}
+@media only screen and (max-width: 767px) {
 	.count-container {
 		overflow-x: scroll;
 	}
-	.images-illustration  div svg {
-	width: 117px;
-}
-.count-container {
-	width: 96% !important;
-  }
-
-}
-@media only screen and (min-width:1180px) and (max-width:1400px){
-	.images-illustration svg {
-width: 170px !important; 
-}
-}
-@media only screen and (min-width:700px) and (max-width:900px){
-	.count-container {
-	  width: 96% !important;
-	  overflow: hidden;
+	.images-illustration div svg {
+		width: 117px;
 	}
-	.images-illustration  div svg {
+	.count-container {
+		width: 96% !important;
+	}
+
+	.faq-item {
+		.faq-question {
+			margin: 0 auto 0 !important;
+		}
+	}
+}
+@media only screen and (min-width: 1180px) and (max-width: 1400px) {
+	.images-illustration svg {
+		width: 170px !important;
+	}
+}
+@media only screen and (min-width: 700px) and (max-width: 900px) {
+	.count-container {
+		width: 96% !important;
+		overflow: hidden;
+	}
+	.images-illustration div svg {
 		width: 125px;
 	}
 	.count-card {
-		span{
-		font-size: 0.75rem !important;
-		font-weight: 500;
-		width: 94px !important;
-	  }
-	  h3{
-		font-size: 2.19rem !important;
-	  }
-  }
+		span {
+			font-size: 0.75rem !important;
+			font-weight: 500;
+			width: 94px !important;
+		}
+		h3 {
+			font-size: 2.19rem !important;
+		}
+	}
 }
-@media only screen and (min-width:901px) and (max-width:1300px){
-	.images-illustration  div svg {
+@media only screen and (min-width: 901px) and (max-width: 1300px) {
+	.images-illustration div svg {
 		width: 150px;
 	}
 	.count-card {
-		span{
-		font-size: 1rem !important;
-		font-weight: 500;
-		/* width: 94px !important; */
-		padding-block:0.4rem
-	  }
-	  h3{
-		font-size: 2.19rem !important;
-	  }
-	  
-  }
+		span {
+			font-size: 1rem !important;
+			font-weight: 500;
+			/* width: 94px !important; */
+			padding-block: 0.4rem;
+		}
+		h3 {
+			font-size: 2.19rem !important;
+		}
+	}
 }
-@media only screen and (min-width:1024px) and (max-width:1500px){
+@media only screen and (min-width: 1024px) and (max-width: 1500px) {
 	header {
 		padding-inline: 2rem;
 	}
 }
 
-@media only screen and (min-width:1024px) and (max-width:1200px){
+@media only screen and (min-width: 1024px) and (max-width: 1200px) {
 	header {
 		padding-inline: 2rem;
-		img{
-				width: 211px;
+		img {
+			width: 211px;
 		}
-		a,li{
-		  font-size: 15px !important;
+		a,
+		li {
+			font-size: 15px !important;
 		}
 	}
 }

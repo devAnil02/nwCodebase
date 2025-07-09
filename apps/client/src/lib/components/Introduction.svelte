@@ -1,29 +1,38 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
+	export let data;
 </script>
 
-<Wrapper>
+<Wrapper style="padding:0;">
 	<section class="introduction">
-		<img src="grl.png" alt="girl" class="girl-image" />
-		<img src="mobilegirl.svg" alt="girl" class="mobile-girl" />
+		<img src={data.banner_image || data.mobile_banner} alt="girl" class="girl-image" />
+		<!-- <img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" /> -->
+		<img src="/gtk.png" alt="girl" class="mobile-girl" />
 		<div class="left text-center">
-			<h5>Have you been scammed or suspect fraudulent activity?</h5>
-			<h5>
-				<span>Call 1-800-UNSCAMY</span>
-				for confidential assistance—no one has to know.
-			</h5>
-			<p>We are your trusted partner, always here to help—24/7. Reach out anytime!</p>
+			<h5>{data.heading}</h5>
+			<div class="left-div">
+				<span>{data.sub_heading}</span>
+				<div>{data.description}</div>
+			</div>
+			<p>{data.bottom_description}</p>
 		</div>
 		<div class="right">
 			<div class="content">
-				<h6>Introducing</h6>
-				<h3>Unscamy</h3>
-				<p>your friendly AI companion</p>
-				<a href="tel:1-800-UNSCAMY"><img src="phone-calling.svg" alt="call" />Talk to unscammy</a>
-				<p>Free to use for all Customers</p>
+				<h6>{data.intro_card.heading}</h6>
+				<h3>{data.intro_card.sub_heading}</h3>
+				<p>{data.intro_card.description}</p>
+				<a href="tel:1-800-UNSCAMY">
+					<img src="phone-calling.svg" alt="call"  class="img_call"/>
+					Talk to unscammy
+				</a>
+				<p>{data.intro_card.bottom_description}</p>
 			</div>
 			<div class="elephantimg">
-				<img src="elephatn.gif" alt="elephant" class="w-100" />
+				<img
+					src={data.intro_card.banner_image}
+					alt={data.intro_card.heading || data.intro_card.sub_heading}
+					class="w-100"
+				/>
 			</div>
 		</div>
 	</section>
@@ -31,6 +40,7 @@
 
 <style>
 	.introduction {
+		/* border: 1px solid red; */
 		padding: 3.88rem 0 5.63rem 10.81rem;
 		display: grid;
 		grid-template-columns: auto auto;
@@ -63,7 +73,7 @@
 		color: var(--black-color);
 		font-weight: 400;
 	}
-	h5 span {
+	.left div span {
 		color: rgba(8, 100, 228, 1);
 		font-size: var(--font-size-40);
 		font-weight: 700;
@@ -129,7 +139,7 @@
 			padding-inline: 0;
 			line-height: 1.5;
 		}
-		h5 span {
+		.left div span {
 			font-size: var(--font-size-22);
 		}
 		p {
@@ -161,7 +171,7 @@
 			font-size: var(--font-size-30);
 		}
 		.right {
-			padding: 2.56rem 0 0.2rem 1.19rem;
+			padding: 2rem 0 0.2rem 1.19rem;
 			border-radius: 1.25rem;
 		}
 		.right a {
@@ -170,6 +180,8 @@
 			font-weight: 600;
 			margin: 0.56rem 0 0.38rem;
 			width: fit-content;
+			position:relative;
+
 		}
 		.right p {
 			font-size: var(--font-size-12);
@@ -188,9 +200,6 @@
 		.elephantimg {
 			margin-left: -1.5rem;
 			width: 48%;
-		}
-		.elephantimg img {
-			padding-top: 61px;
 		}
 	}
 
@@ -214,9 +223,57 @@
 	}
 
 	@media only screen and (max-width: 520px) {
-		.mobile-girl {
-			width: 50%;
+		/* .mobile-girl {
+			width:40%;
+		} */
+		.introduction{
+			padding: 2rem 1rem;
 		}
+		
+		.mobile-girl {
+			display: block;
+			position: absolute;
+			top: -0.5%;
+			width: 63%;
+			left: 5%;
+		}
+		.elephantimg { 
+			margin-left: -17%;
+			width: 45%;
+		}
+		.w-100{
+			width: 135%;
+		}
+		.left{
+			margin-top: 2rem;
+			padding: 0 0 3rem 4rem;
+		}
+		.mobile-girl{
+			margin-top: 2rem;
+		}
+		h6{
+			font-size: 16px;
+			color: #111111;
+			font-weight: 400;
+		}
+		 .left-div div{
+			font-size: 12px;
+			font-weight: 400;
+			padding-left: 2rem;
+			padding-right: 1.75rem;
+			line-height: 1.5;
+		 }
+		 .left h5:first-of-type {
+			line-height: 1.5;
+			letter-spacing: -0.2px !important;
+		}
+		.left div span {
+			font-size: var(--font-size-22);
+			/* width: 100%;	 */
+			letter-spacing: -0.8px;
+			line-height: 1.2;
+		}
+
 	}
 
 	@media only screen and (min-width: 700px) and (max-width: 900px) {
@@ -241,7 +298,7 @@
 
 	@media only screen and (min-width: 1024px) and (max-width: 1300px) {
 		.left {
-			h5 {
+			div {
 				font-size: var(--font-size-16) !important;
 				span {
 					font-size: var(--font-size-34);
@@ -256,7 +313,7 @@
 	}
 	@media only screen and (min-width: 768px) and (max-width: 900px) {
 		.left {
-			h5 {
+			div {
 				font-size: 14px !important;
 				span {
 					font-size: var(--font-size-26) !important;
@@ -287,7 +344,7 @@
 	}
 	@media only screen and (min-width: 901px) and (max-width: 1023px) {
 		.left {
-			h5 {
+			div {
 				font-size: var(--font-size-16) !important;
 				span {
 					font-size: var(--font-size-30);

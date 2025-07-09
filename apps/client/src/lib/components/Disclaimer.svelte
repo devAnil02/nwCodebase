@@ -1,4 +1,3 @@
-<!-- Disclaimer.svelte -->
 <script>
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
@@ -6,23 +5,29 @@
 	let isOpen = false;
 	export let close;
 
+	// Check localStorage when component mounts
+	onMount(() => {
+		const disclaimerDismissed = localStorage.getItem('disclaimerDismissed');
+		if (disclaimerDismissed !== 'true') {
+			isOpen = true;
+		}
+	});
+
 	function handleClose() {
 		isOpen = false;
+		// Store in localStorage that the user closed the disclaimer
+		localStorage.setItem('disclaimerDismissed', 'true');
 		if (typeof close === 'function') {
 			close();
 		}
 	}
-
-	onMount(() => {
-		isOpen = true;
-	});
 </script>
 
 {#if isOpen}
 	<div
 		class="disclaimer"
-		in:fly={{ x: 0, y: -200, duration: 500 }}
-		out:fly={{ x: 0, y: -200, duration: 500 }}
+		in:fly={{ x: 0, y: -200, duration: 1000 }}
+		out:fly={{ x: 0, y: +200, duration: 1000 }}
 	>
 		<div class="header">
 			<img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
@@ -30,9 +35,9 @@
 			<button class="close-btn" on:click={handleClose}>&times;</button>
 		</div>
 		<p>
-			The information provided on this unscammed is for general informational purposes only.
-			All content is provided in good faith; however, we make no representations or warranties,
-			express or completeness of any information.
+			The information provided on this unscammed is for general informational purposes only. All
+			content is provided in good faith; however, we make no representations or warranties, express
+			or completeness of any information.
 		</p>
 	</div>
 {/if}
@@ -41,15 +46,15 @@
 	.disclaimer {
 		background-color: var(--white-color);
 		position: fixed;
-		bottom: 15%;
-		left: 3%;
+		bottom: 2%;
+		left: 2%;
 		z-index: 1000;
 		max-width: 300px;
 		border-radius: 10px;
 		box-shadow: 5px 0px 10px 5px #06336133;
 		padding: var(--padding-15);
 		border: 1px solid var(--border-color);
-		
+
 		img {
 			width: 24px;
 			height: 24px;
@@ -84,7 +89,7 @@
 		p {
 			font-size: clamp(var(--font-size-12), 1.2vw, var(--font-size-14));
 			line-height: 1.5;
-			text-align: justify;
+			/* text-align: justify; */
 		}
 	}
 

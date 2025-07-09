@@ -1,80 +1,119 @@
 <script>
 	import Wrapper from '../Wrapper.svelte';
 	import Disclaimer from '../Disclaimer.svelte';
-	let showDisclaimer = false;
-	
+	const IconMap = {
+		Facebook: '/fb.svg',
+		Instagram: '/insta.svg',
+		Tiktok: '/tiktok.svg',
+		Twitter: './twitter.svg'
+	};
+
+	let {
+		logo,
+		email,
+		phone_no,
+		footer_description,
+		company_links,
+		quick_links,
+		social_links,
+		copy_right_text,
+		disclaimer_description
+	} = $props();
+	let showDisclaimer = $state(false);
+
 	const toggleDisclaimer = () => {
 		showDisclaimer = !showDisclaimer;
-	}
+	};
 </script>
+
+<!-- social_links
+: 
+Array(3)
+0
+: 
+{id: 4, platform: 'Facebook', url: '#'}
+1
+: 
+{id: 5, platform: 'Instagram', url: '#'}
+2
+: 
+{id: 6, platform: 'Tiktok', url: '#'} -->
 
 <footer>
 	<Wrapper>
 		<section class="top">
-			<img src="/logo.svg" alt="Unscammed" />
+			<img src={logo} alt="Unscammed" />
 
 			<small>
-				Unscammed is a platform that helps you to avoid scams and frauds. We provide you with the
-				latest information on scams and frauds, and how to avoid them. We also provide you with
-				tools to help you protect yourself from scams and frauds.
+				{footer_description}
 			</small>
 		</section>
 
 		<div class="middle">
 			<section class="contact-details">
 				<h5>Email ID</h5>
-				<p>support@unscammed.com</p>
+				<p>{email}</p>
 				<h5>Phone No.</h5>
-				<p>+1-800-UNSCAMMED</p>
+				<p>{phone_no}</p>
+				<div class="social-icons_phone">
+					{#each social_links || [] as item}
+						<a target="_blank" href={item.url}>
+							<img src={IconMap[item.platform]} alt={item.platform} />
+						</a>
+					{/each}
+				</div>
 			</section>
 
 			<div class="footer-links">
-				<h4>Company</h4>
+				<h4>{company_links.heading}</h4>
 				<ul>
-					<li><a href="/about">About Unscammed</a></li>
-					<li><a href="/safety">Online safety</a></li>
-					<li><a href="/privacy">Privacy Policy</a></li>
+					{#each company_links.menus || [] as item}
+						<li>
+							<a href={item.slug.slug}>{item.label}</a>
+						</li>
+					{/each}
 				</ul>
 			</div>
 			<div class="footer-links">
-				<h4>Quick Links</h4>
+				<h4>{quick_links.heading}</h4>
 				<ul>
-					<li><a href="/faq">FAQs</a></li>
-					<li><a href="/pricing">Pricing</a></li>
-					<li><a href="/contact">Contact us</a></li>
+					{#each quick_links.menus || [] as item}
+						<li>
+							<a href={item.slug.slug}>{item.label}</a>
+						</li>
+					{/each}
 				</ul>
 			</div>
 			<div class="footer-links">
-				<h4>Follow Us</h4>
+				<h4 class="sh4">Follow Us</h4>
 				<div class="social-icons">
-					<img src="/fb.svg" alt="Facebook" />
-					<img src="/insta.svg" alt="Instagram" />
-					<img src="/tiktok.svg" alt="TikTok" />
+					{#each social_links || [] as item}
+						<a target="_blank" href={item.url}>
+							<img src={IconMap[item.platform]} alt={item.platform} />
+						</a>
+					{/each}
 				</div>
 			</div>
 		</div>
 	</Wrapper>
 
-	<button class="disclaimer_icon" on:click={toggleDisclaimer}>
+	<button class="disclaimer_icon" onclick={toggleDisclaimer}>
 		<img src="/disclaimer.svg" alt="Disclaimer Icon" />
 	</button>
 
-	<small class="bottom-para">@2025 unscammed. All right reserved</small>
+	<small class="bottom-para">{copy_right_text}</small>
 
 	{#if showDisclaimer}
-		<Disclaimer />
+		<Disclaimer disclaimer_description />
 	{/if}
 
 	<p class="small_screen_disclaimer">
-		<strong>Disclaimer :</strong> The information provided on this is for general informational purposes
-		only. All content is provided in good faith. however, we make no representations or warranties, express
-		or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness
-		of any information.
+		<strong>Disclaimer :</strong>
+		{disclaimer_description}
 	</p>
 </footer>
 
 <style>
-
 	.disclaimer_icon {
 		position: sticky;
 		left: 2%;
@@ -93,15 +132,24 @@
 	h4 {
 		margin-bottom: 1.25rem;
 	}
-
+	h5 {
+		font-size: clamp(1rem, 3vw, 1.125rem);
+		font-weight: 500;
+		line-height: 1.5;
+	}
 	.small_screen_disclaimer {
 		display: none;
 		padding: clamp(var(--padding-10), 3vw, var(--padding-15));
 	}
 	.social-icons {
 		display: flex;
+		align-items: center;
 		gap: 1rem;
 	}
+	.social-icons_phone {
+		display: none;
+	}
+
 	@media only screen and (max-width: 767px) {
 		.disclaimer_icon {
 			display: none;
@@ -109,6 +157,22 @@
 
 		.small_screen_disclaimer {
 			display: block;
+			font-size: 8px;
+			line-height: 1.67;
+		}
+		.social-icons {
+			display: none;
+		}
+		.social-icons_phone {
+			display: block;
+			display: flex;
+			gap: 1rem;
+			padding-top: 0.5rem;
+			padding-bottom: 0.5rem;
+			align-items: center;
+		}
+		.sh4 {
+			display: none;
 		}
 
 		.top {
@@ -119,15 +183,25 @@
 			small {
 				font-size: 14px;
 				text-align: center;
+				font-weight: 400;
+				line-height: 1.86;
+				border: 1px solid transparent;
+				/* padding-top: rem; */
+				/* padding-bottom: 0.25rem; */
 			}
 		}
-		h4, h5 {
+		h4,
+		h5 {
 			font-size: var(--font-size-18);
+			font-weight: 500;
+			color: var(--dark-gray);
 		}
 		.contact-details {
 			min-width: 100%;
 			p {
 				font-size: var(--font-size-16);
+				font-weight: 400;
+				color: var(--dark-gray);
 			}
 		}
 		.footer-links {
@@ -136,12 +210,17 @@
 		li {
 			font-size: var(--font-size-16);
 			font-weight: 400;
+			line-height: 2rem;
+			color: #060606;
 		}
-	}
-
-	h5 {
-		font-size: clamp(1rem, 3vw, 1.125rem);
-		font-weight: 500;
-		line-height: 1.5;
+		.middle {
+			padding-bottom: 1.5rem;
+		}
+		.bottom-para {
+			font-size: 14px;
+			text-align: center;
+			font-weight: 400;
+			line-height: 2.14;
+		}
 	}
 </style>

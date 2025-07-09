@@ -11,32 +11,37 @@
 	import Articles from '$lib/components/Articles.svelte';
 	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
 	import Counter from '$lib/components/Counter.svelte';
+	import Timeline from '$lib/components/Timeline.svelte';
+	export let data;
+	const { home ,scam_types} = data;
+	// console.log(home)
+
 </script>
 
-<!-- Hero -->
-<Hero />
+<!-- Hero --> 
+<Hero hero={home?.hero} />
 <!-- counter -->
- <Counter/>
+<Counter stats={home.stats} />
+<!-- Timeline -->
+<Timeline data={home.timeline} />
 <!-- Introduction -->
-<Introduction />
+<Introduction data={home.introduction} />
 <!-- Plans -->
-<Plans />
+<Plans data={home.plans} />
 <!-- don't worry -->
-<DontWorry />
+<DontWorry  data={{home:home.plans.contact_form,scamTypes:scam_types}} />
 <!-- growing threat -->
-<GrowingThreat />
+<GrowingThreat data={home.growth} />
 <!-- Free Services -->
-<FreeServices />
-
-
+<FreeServices  scamTypes={scam_types} />
 
 <!-- Scam Types -->
-<ScamTypes />
+<ScamTypes  data={home.service_offer} />
 
 <!-- Trust Own Customers -->
-<TrustOwnCustomer />
+<TrustOwnCustomer data={home.testimonial} />
 
 <!-- FAQ -->
 <Faq />
 <!-- Articles -->
-<Articles />
+<Articles data={home.articles} />

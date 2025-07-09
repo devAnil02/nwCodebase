@@ -2,8 +2,21 @@
 	import Chevron from '$lib/components/ui/icons/Chevron.svelte';
 	import Phone from '$lib/components/ui/icons/Phone.svelte';
 	import { onMount } from 'svelte';
+	import { page } from '$app/stores';
+	import { afterNavigate } from '$app/navigation';
+	import ReportModal from '../ReportModal.svelte';
 
-	let isOpen = false;
+	let isOpen = $state(false);
+	let scrolled = $state(false);
+
+	$effect(() => {
+		if (isOpen) {
+			document.body.style.overflow = 'hidden';
+		} else {
+			document.body.style.overflow = '';
+		}
+	});
+	let { logo, menus, phone_no, scam_types, currency_types } = $props();
 
 	function toggleMenu() {
 		isOpen = !isOpen;
@@ -27,26 +40,46 @@
 		document.addEventListener('click', handleClickOutside);
 		return () => document.removeEventListener('click', handleClickOutside);
 	});
+
+	onMount(() => {
+		const unsubscribe = afterNavigate(() => {
+			isOpen = false;
+		});
+		return () => unsubscribe();
+	});
+
+	onMount(() => {
+		const handleScroll = () => {
+			scrolled = window.scrollY > 10;
+		};
+
+		window.addEventListener('scroll', handleScroll);
+		handleScroll(); // initial check
+
+		return () => {
+			window.removeEventListener('scroll', handleScroll);
+		};
+	});
 </script>
 
-<header>
+<header class:scrolled>
 	<div class="flex justify-between align-center wrapper">
-		<a href="/"><img src="/logo.svg" alt="Unscammed" class="logo" /></a>
+		<a href="/"><img src={logo} alt="Unscammed" class="logo" /></a>
 
 		<!-- Toggle button - now fully accessible -->
 		<button
 			class="menu-btn"
 			style={isOpen && 'position:fixed;'}
-			on:click={toggleMenu}
-			on:keydown={handleKeyDown}
+			onclick={toggleMenu}
+			onkeydown={handleKeyDown}
 			aria-label="Toggle menu"
 			aria-expanded={isOpen}
 			aria-controls="mobile-navigation"
 		>
-			{#if isOpen}
-				<span aria-hidden="true">x</span>
-			{:else}
+			{#if !isOpen}
 				<img src="/menu.svg" alt="" aria-hidden="true" />
+				<!-- {:else} -->
+				<!-- <span aria-hidden="true">x</span> -->
 			{/if}
 		</button>
 
@@ -54,8 +87,8 @@
 		{#if isOpen}
 			<div
 				class="overlay"
-				on:click={toggleMenu}
-				on:keydown={handleKeyDown}
+				onclick={toggleMenu}
+				onkeydown={handleKeyDown}
 				role="button"
 				tabindex="0"
 				aria-label="Close menu"
@@ -64,10 +97,23 @@
 
 		<!-- Sidebar with proper ID for aria-controls -->
 		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}" aria-hidden={!isOpen}>
+			<button class="close-btn" onclick={toggleMenu}><span aria-hidden="true">X</span></button>
 			<ul class="flex align-center justify-between">
-				<li class="font-lg"><a href="/" on:click={toggleMenu}>Home</a></li>				
-				<li class="font-lg"><a href="/safety" on:click={toggleMenu}>Online Safety<img src="arrownav.svg" alt="arrow"> </a></li>
-				<li class="font-lg"><a href="/about" on:click={toggleMenu}>About Unscammed</a></li>
+				{#each menus as item}
+					<li class="font-lg">
+						<a
+							href={item.slug.slug}
+							onclick={toggleMenu}
+							onkeydown={handleKeyDown}
+							class={$page.url.pathname === item.slug.slug ? 'active' : ''}
+						>
+							{item.label}
+							{#if item.chidrens?.length}
+								<Chevron size="16" />
+							{/if}
+						</a>
+					</li>
+				{/each}
 			</ul>
 		</nav>
 
@@ -75,9 +121,9 @@
 		<div class="flex align-center contact-container">
 			<a href="tel:+18008672269" class="flex align-center font-500 font-lg contact-link">
 				<Phone size="20" aria-hidden="true" />
-				<span>+1 -800-UNSCAMY</span>
+				<span>{phone_no}</span>
 			</a>
-			<button class="btn btn-secondary btn-md font-300">Report a Scam Now</button>
+			<ReportModal data={{ scam_types, currency_types }} />
 		</div>
 	</div>
 </header>
@@ -89,7 +135,7 @@
 		color: white;
 		border: none;
 		border-radius: 5px;
-		z-index: 1001;
+		/* z-index: 1001; */
 		width: 40px;
 		height: 40px;
 		cursor: pointer;
@@ -98,6 +144,13 @@
 		left: 18px;
 		font-size: 24px;
 		padding: 0;
+	}
+	.menu-btn img {
+		pointer-events: none;
+	}
+
+	.close-btn {
+		display: none;
 	}
 
 	.sidebar {
@@ -112,21 +165,23 @@
 		list-style: none;
 		padding: 0;
 		display: flex;
-		gap: 40px;
+		gap: 3.5rem;
 	}
 
 	.sidebar ul li {
-		font-size: 16px;
-		
+		font-size: 1.1rem;
 	}
 
 	.sidebar ul li a {
 		color: #060606;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 3px;
+		text-decoration: none;
+		display: flex;
+		align-items: center;
+		gap: 3px;
+	}
 
+	.sidebar ul li a.active {
+		color: var(--blue-color);
 	}
 
 	.overlay {
@@ -146,7 +201,7 @@
 
 	.contact-link {
 		gap: 5px;
-		span{
+		span {
 			font-weight: 600 !important;
 		}
 	}
@@ -163,7 +218,15 @@
 			top: 0;
 			bottom: 0;
 			margin: auto;
-			z-index: -1;
+			/* z-index: -1; */
+		}
+
+		.close-btn {
+			display: block;
+			background: transparent;
+			border: none;
+			color: white;
+			font-size: 1.5rem;
 		}
 
 		.contact-link span {
@@ -174,6 +237,9 @@
 
 		header {
 			padding: 1.13rem;
+			.wrapper {
+				padding: 0 !important;
+			}
 		}
 
 		.sidebar {
@@ -205,7 +271,7 @@
 
 		.sidebar ul {
 			flex-direction: column;
-			margin-top: 2.5rem;
+			margin-top: 2rem;
 			align-items: flex-start;
 			gap: 0;
 		}
@@ -220,13 +286,15 @@
 			text-decoration: none;
 		}
 
-		.btn-secondary {
-			display: none;
+		.sidebar ul li a.active {
+			color: white;
+			font-weight: bold;
+			text-decoration: underline;
 		}
 
 		.logo {
-			width: 153px;
-			margin: 0 auto;
+			height: 1.7rem;
+			margin-left: auto;
 			padding-left: 3rem;
 		}
 	}

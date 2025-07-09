@@ -90,6 +90,9 @@
 								</foreignObject>
 						</svg>
 				`;
+	export let data;
+	const { about, scam_types } = data;
+	// console.log(about, 'about');
 </script>
 
 <section class="about-us">
@@ -108,67 +111,47 @@
 	<Wrapper>
 		<div class="about-inner">
 			<div>
-				<h2>About Us</h2>
+				<h2>{about.hero.heading}</h2>
 				<p>
-					At UNSCAMMED, we are committed to fighting online financial fraud and protecting
-					individuals and businesses from scams. In today’s digital world, cybercriminals use
-					sophisticated tactics to deceive people, leading to significant financial losses. Our
-					mission is to educate, prevent, and assist victims of online fraud.
+					{about.hero.description}
 				</p>
-				<h3>Verified, Trusted,<br /> Unscammed – Always.</h3>
+				<h3>{about.hero?.sub_heading}</h3>
 			</div>
-			<img src="aboutvector.png" alt="aboutvector" />
+			<img src={about.hero.banner_image} alt={about.hero.heading} />
 		</div>
 		<div class="awardimg">
-			<img src="awards.svg" alt="awards" />
+			<img src={about.stats_image} alt="awards" />
 		</div>
 
 		<div class="our-mission bg-primary">
 			<div class="sections-container">
 				<section>
-					<h2>Our Mission</h2>
-					<h4>Stay Safe. Stay Aware. Stay UNSCAMMED.</h4>
+					<h2>{about.mission.heading}</h2>
+					<h4>{about.mission.sub_heading}</h4>
 					<p>
-						At UNSCAM, our mission is to protect individuals and businesses from online financial
-						fraud by providing awareness, solutions, and support. Our goal is to create a scam-free
-						digital world where individuals and businesses can transact with confidence and
-						security.
+						{about.mission.description}
 					</p>
 				</section>
-				<img src="/target-icon.svg" alt="Target Icon" />
+				<img src={about.mission.banner_image} alt="Target Icon" />
 			</div>
 		</div>
 
 		<div class="what-we-do">
-			<h2 class="center font-400 text-blue">What We Do</h2>
-			<p class="center">Our process will help you to get out</p>
+			<h2 class="center font-400 text-blue">{about.what_we_do.heading}</h2>
+			<p class="center">{about.what_we_do.sub_heading}</p>
 			<div class="what-inner">
-				<div class="images-illustration">
-					<img src="plans-men.svg" alt="Plans Men" class="men" />
-					<img src="plans-flower.svg" alt="Plans Flower" class="flower" />
-
-					<div class="message-right">
-						{@html svgMarkup}
-					</div>
-
-					<div class="message-left-1">
-						{@html svgMarkup2}
-					</div>
-
-					<div class="message-left-2">
-						{@html svgMarkup3}
-					</div>
-				</div>
+				<img src={about.what_we_do.banner_image} alt="Plans Men" class="men" />
 				<div class="blocks">
-					<div class="inner">
-						<img src="/Fraud.svg" alt="Fraud" />
-						<h4>Fraud Awareness & Education</h4>
-						<p>
-							We provide up-to-date information on the latest online scams, phishing tactics, and
-							fraud prevention techniques.
-						</p>
-					</div>
-					<div class="inner">
+					{#each about.what_we_do.cards as card}
+						<div class="inner">
+							<img src={card.icon} alt="Fraud" />
+							<h4>{card.heading}</h4>
+							<p>
+								{card.description}
+							</p>
+						</div>
+					{/each}
+					<!-- <div class="inner">
 						<img src="/victim.svg" alt="victim" />
 						<h4>Victim Assistance</h4>
 						<p>
@@ -190,7 +173,7 @@
 							Working with cybersecurity experts, financial institutions, and law enforcement to
 							create a safer digital space.
 						</p>
-					</div>
+					</div> -->
 				</div>
 			</div>
 		</div>
@@ -198,42 +181,26 @@
 		<div class="our-mission bg-primary our-vision">
 			<div class="sections-container">
 				<section>
-					<h2 class="title">Our Vision</h2>
-					<h4>A Future Without Fraud – Safe, Secure, and Scam-Free!</h4>
+					<h2 class="title">{about.vision.heading}</h2>
+					<h4>{about.vision.sub_heading}</h4>
 					<p>
-						To build a world where online transactions are safe, transparent, and scam-free,
-						empowering people to navigate the digital economy with confidence. we Work with law
-						enforcement, financial institutions, and cybersecurity experts to combat online fraud
-						effectively.
+						{about.vision.description}
 					</p>
 				</section>
-				<img src="/vision.svg" alt="vision" />
+				<img src={about.vision.banner_image} class="vision-bulb" alt="vision" />
 			</div>
 		</div>
 
 		<div class="about-content ceo">
-			<h2>Our CEO</h2>
+			<h2>{about.ceo.heading}</h2>
 			<p>
-				As the visionary leader of <span>UNSCAMMED</span>, <b>He</b> is dedicated to creating a
-				scam-free digital world by empowering individuals and businesses with the knowledge and
-				tools to fight online financial fraud. With a strong background in cybersecurity, finance,
-				and consumer protection, <b>He</b> has been at the forefront of fraud prevention, working
-				tirelessly to expose scams and safeguard digital transactions. Under his leadership,
-				<span>UNSCAMMED</span> has grown into a trusted platform for fraud awareness, victim assistance,
-				and scam reporting, collaborating with financial institutions, law enforcement agencies, and
-				cybersecurity experts to combat online threats.
+				{@html about.ceo.description}
 			</p>
 		</div>
 	</Wrapper>
 
-	<FreeServices />
-	<Wrapper>
-		<section class="awards">
-			<h2 class="title">Awards & Recognitions</h2>
-			<h4>Our process will help you to get out</h4>
-			<!-- <img src="/awards.png" alt="awards" /> -->
-		</section>
-	</Wrapper>
+	<FreeServices scamTypes={scam_types} />
+
 	<Faq />
 </section>
 
@@ -242,11 +209,11 @@
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		align-items: center;
-		gap: 20px;
-		padding: 1.5rem 0 4rem;
+		gap: 1.25rem;
+		padding: 1.5rem 0;
 		div {
 			width: 84%;
-			padding-top: 11%;
+			/* padding-top: 11%; */
 			h2 {
 				color: var(--blue-color);
 				font-size: var(--font-size-40);
@@ -311,12 +278,13 @@
 		} */
 
 		.about-content {
-			padding-block: var(--padding-30);
+			/* padding-block: var(--padding-30); */
+			padding-top: 0.5rem;
 			max-width: 80%;
 			margin: 0 auto;
 			text-align: center;
 			color: var(--dark-color);
-			padding-bottom: 3.75rem;
+			padding-bottom: 2rem;
 			h2 {
 				color: var(--blue-color);
 				font-weight: normal;
@@ -324,9 +292,9 @@
 			p {
 				margin-top: 1rem;
 			}
-			span {
+			/* span {
 				color: #0864e4;
-			}
+			} */
 		}
 
 		.our-mission {
@@ -336,15 +304,15 @@
 
 			padding-block: 4rem;
 			margin-bottom: 2rem;
-			margin-inline: 1rem;
+			/* margin-inline: 1rem; */
 			border-radius: 4rem;
 
 			.sections-container {
-				width: 80%;
+				width: 90%;
 				color: var(--white-color);
-
 				display: grid;
 				grid-template-columns: 2fr 1fr;
+				align-items: center;
 
 				section {
 					max-width: 80%;
@@ -371,11 +339,11 @@
 			}
 		}
 	}
-	.images-illustration {
+	.men {
 		position: relative;
-		min-width: clamp(520px, 5vw, 540px);
+		max-width: clamp(600px, 5vw, 540px);
 		align-self: end;
-		.message-right,
+		/* .message-right,
 		.message-left-1,
 		.message-left-2 {
 			position: absolute;
@@ -392,7 +360,7 @@
 		.message-left-2 {
 			top: 144px;
 			left: -7px;
-		}
+		} */
 	}
 	.what-inner {
 		display: grid;
@@ -405,9 +373,17 @@
 		grid-template-columns: repeat(2, 1fr);
 		gap: 1.25rem;
 		.inner {
-			box-shadow: 0px 0px 18.4px 0px #a7dfff45;
+			box-shadow: 0px 0px 1rem 0.3rem #a7dfff45;
 			border-radius: 20px;
-			padding: 2.75rem 2.5rem;
+			padding: 2.75rem 2.5rem !important;
+			display: flex;
+			flex-direction: column;
+			max-width: 360px;
+			gap: 1rem;
+			img {
+				width: 34px;
+				height: 34px;
+			}
 			h4 {
 				color: #0864e4;
 				font-size: var(--font-size-22);
@@ -425,7 +401,7 @@
 	.our-vision {
 		background-color: #e8f1ff;
 		.sections-container {
-			gap: 4rem !important;
+			gap: 2rem !important;
 		}
 		h4,
 		p {
@@ -435,18 +411,7 @@
 			color: #0864e4 !important;
 		}
 	}
-	.awards {
-		text-align: center;
-		padding-block: 3.81rem;
-		h2 {
-			color: var(--blue-color);
-		}
-		/* img {
-			margin: 3.88rem auto 0;
-			display: block;
-			width: 100%;
-		} */
-	}
+
 	.awardimg {
 		padding: 2rem;
 		img {
@@ -463,15 +428,19 @@
 		} */
 		.about-inner {
 			grid-template-columns: auto;
-			gap: 20px;
-			padding-inline: 20px;
+			gap: 0rem;
+			padding: 0 1rem;
+			/* padding-inline: 1.25rem;*/
 			div {
 				width: 100%;
 				h2 {
 					font-size: var(--font-size-30);
+					margin-bottom: 0.5rem !important;
 				}
 				h3 {
 					font-size: var(--font-size-20);
+					margin-block: 1rem;
+					text-align: center;
 				}
 				p {
 					font-size: var(--font-size-14);
@@ -479,21 +448,36 @@
 			}
 
 			img {
-				margin-left: 0;
+				/* margin-left: 0; */
+				margin: 0 auto;
+				width: 90%;
+			}
+		}
+
+		.awardimg {
+			padding: 1.5rem;
+			img {
 				width: 100%;
 			}
 		}
 
 		.our-mission {
 			border-radius: 2rem !important;
+			padding-block: 2rem !important;
 			.sections-container {
 				grid-template-columns: 1fr !important;
 
 				section {
 					max-width: 100% !important;
+
+					h4 {
+						margin-top: 0.5rem;
+						font-size: 1rem !important;
+					}
 				}
 				img {
 					justify-self: center !important;
+					width: 40%;
 				}
 			}
 		}
@@ -502,54 +486,38 @@
 			font-size: var(--font-size-14) !important;
 		}
 		.men {
-			width: 189px;
-			margin-left: 25%;
-			padding-top: 82px;
-		}
-		.flower {
-			width: 46px !important;
-			right: 27% !important;
-		}
-		.message-left-1 {
-			top: 20% !important;
-			left: 17% !important;
-		}
-		.message-left-2 {
-			top: 137px !important;
-			left: 23% !important;
-		}
-		.message-right {
-			left: 235px !important;
-			top: 51px !important;
+			width: 16rem;
+			margin: 0 auto;
+			/* margin-left: 25%; */
+			/* padding-top: 82px; */
 		}
 		.what-inner {
 			grid-template-columns: auto;
 			gap: 1rem;
+			margin: 2rem 0 !important;
 			.blocks {
 				grid-template-columns: auto;
 				gap: 1rem;
-				h4{
+				margin: 1rem auto;
+				h4 {
 					font-size: var(--font-size-20) !important;
 					line-height: 1.5rem !important;
-					
 				}
-				p{
+				p {
 					font-size: var(--font-size-14) !important;
 				}
 			}
 		}
-		.images-illustration {
-			min-width: fit-content !important;
-		}
+
 		/* .awards {
 			img {
 				width: 100%;
 			}
 		} */
 		.our-vision {
-			img {
-				width: 49%;
-				padding-top: 26px;
+			.vision-bulb {
+				width: 10rem !important;
+				/* padding-top: 26px; */
 			}
 		}
 		.blocks {
@@ -563,21 +531,13 @@
 	}
 
 	@media only screen and (min-width: 300px) and (max-width: 767px) {
-		.images-illustration {
-			text-align: center;
-			.men {
-				margin: 0;
-				width: 35%;
-				padding-top: 0;
-			}
-		}
-		.what-inner {
+		/* .what-inner {
 			padding-inline: 1rem;
 			.blocks {
 				grid-template-columns: auto;
 			}
-		}
-		.our-mission {
+		} */
+		/* .our-mission {
 			padding: 2rem 0 !important;
 			.sections-container {
 				gap: 1rem !important;
@@ -593,21 +553,27 @@
 				width: 30%;
 				padding-top: 0;
 			}
-		}
+		} */
 	}
 
-	@media only screen and (min-width: 768px) and (max-width: 1200px) {
+	@media only screen and (min-width: 768px) and (max-width: 1100px) {
 		.about-inner {
 			grid-template-columns: auto;
-			gap: 20px;
-			padding-inline: 20px;
+			gap: 0;
+			padding: 0 1rem;
+			/* padding-inline: 1.25rem; */
+
+			h3 {
+				text-align: center;
+			}
 			div {
 				width: 100%;
 			}
 
 			img {
-				margin-left: 0;
-				width: 100%;
+				margin: 0 auto;
+				/* margin-left: 0; */
+				width: 80%;
 				max-height: 450px;
 			}
 		}
@@ -615,27 +581,18 @@
 		.what-inner {
 			grid-template-columns: auto;
 			padding: 0 20px;
-			.images-illustration {
-				text-align: center;
-				.men {
-					width: 30%;
-				}
-				.message-right {
-					left: 52%;
-					top: -17px !important;
-				}
-				.message-left-1 {
-					top: -9px;
-					left: 25%;
-				}
-				.message-left-2 {
-					top: 73px;
-					left: 28.5%;
-				}
-			}
+			margin: 2rem 0 !important;
+		}
+
+		.men {
+			width: 20rem;
+			margin: 0 auto;
+			/* margin-left: 25%; */
+			/* padding-top: 82px; */
 		}
 		.blocks {
 			.inner {
+				max-width: unset;
 				h4 {
 					height: auto;
 				}
@@ -644,17 +601,44 @@
 		.about-us {
 			.our-mission {
 				border-radius: 3rem;
+				padding-block: 2rem;
 				.sections-container {
 					width: 95%;
 					section {
 						max-width: 100%;
+
+						h4 {
+							font-size: 1.25rem;
+						}
+					}
+
+					img {
+						width: 80%;
 					}
 				}
 			}
 		}
+	}
 
-		.awards {
-			padding-inline: 1rem;
+	@media only screen and (min-width: 1100px) and (max-width: 1200px) {
+		.what-inner {
+			grid-template-columns: auto;
+			padding: 0 20px;
+		}
+
+		.men {
+			width: 30rem;
+			margin: 0 auto;
+			/* margin-left: 25%; */
+			/* padding-top: 82px; */
+		}
+		.blocks {
+			.inner {
+				max-width: unset;
+				h4 {
+					height: auto;
+				}
+			}
 		}
 	}
 
@@ -662,11 +646,6 @@
 		.about-inner {
 			gap: 10px;
 			padding-inline: 20px;
-			div {
-				img {
-					margin: 0;
-				}
-			}
 
 			img {
 				margin-left: 0;
@@ -676,23 +655,7 @@
 
 		.what-inner {
 			padding: 0 1rem;
-			.images-illustration {
-				text-align: center;
-				.men {
-					width: 55%;
-				}
-				.message-right {
-					top: -18px;
-				}
-				.message-left-1 {
-					top: -6px;
-					left: 1%;
-				}
-				.message-left-2 {
-					top: 105px;
-					left: 4%;
-				}
-			}
+
 			.blocks {
 				gap: 2rem;
 				padding-inline: 1rem;
@@ -701,17 +664,9 @@
 				}
 			}
 		}
-		.awards {
-			padding-inline: 1rem;
-		}
 	}
 
-	@media only screen and (max-width: 450px) and (min-width: 400px) {
-		.message-right {
-			left: 252px !important;
-		}
-	}
-	@media only screen and (max-width: 500px) and (min-width: 451px) {
+	/* @media only screen and (max-width: 500px) and (min-width: 451px) {
 		.message-right {
 			left: 57% !important;
 			top: 52px !important;
@@ -724,8 +679,8 @@
 			top: 136px !important;
 			left: 23% !important;
 		}
-	}
-	@media only screen and (max-width: 600px) and (min-width: 501px) {
+	} */
+	/* @media only screen and (max-width: 600px) and (min-width: 501px) {
 		.message-right {
 			left: 57% !important;
 			top: -28px !important;
@@ -738,8 +693,8 @@
 			top: 19% !important;
 			left: 23% !important;
 		}
-	}
-	@media only screen and (max-width: 767px) and (min-width: 600px) {
+	} */
+	/* @media only screen and (max-width: 767px) and (min-width: 600px) {
 		.message-right {
 			left: 55% !important;
 			top: -28px !important;
@@ -766,5 +721,5 @@
 			top: 115px !important;
 			left: 32.5% !important;
 		}
-	}
+	} */
 </style>
