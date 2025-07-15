@@ -1,22 +1,26 @@
-<!-- Disclaimer.svelte -->
 <script>
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
+
 	let isOpen = false;
 	export let close;
-	
 
+	// Check localStorage when component mounts
+	onMount(() => {
+		const disclaimerDismissed = localStorage.getItem('disclaimerDismissed');
+		if (disclaimerDismissed !== 'true') {
+			isOpen = true;
+		}
+	});
 
 	function handleClose() {
 		isOpen = false;
+		// Store in localStorage that the user closed the disclaimer
+		localStorage.setItem('disclaimerDismissed', 'true');
 		if (typeof close === 'function') {
 			close();
 		}
 	}
-
-	onMount(() => {
-		isOpen = true;
-	});
 </script>
 
 {#if isOpen}
@@ -31,9 +35,9 @@
 			<button class="close-btn" on:click={handleClose}>&times;</button>
 		</div>
 		<p>
-			The information provided on this unscammed is for general informational purposes only.
-			All content is provided in good faith; however, we make no representations or warranties,
-			express or completeness of any information.
+			The information provided on this unscammed is for general informational purposes only. All
+			content is provided in good faith; however, we make no representations or warranties, express
+			or completeness of any information.
 		</p>
 	</div>
 {/if}
@@ -50,7 +54,7 @@
 		box-shadow: 5px 0px 10px 5px #06336133;
 		padding: var(--padding-15);
 		border: 1px solid var(--border-color);
-		
+
 		img {
 			width: 24px;
 			height: 24px;

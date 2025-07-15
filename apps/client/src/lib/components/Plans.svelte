@@ -544,25 +544,25 @@
 		-webkit-overflow-scrolling: touch;
 	}
 
-	.slide {
+	/* .slide { */
 		/* flex: 0 0 33.333%;
 		box-sizing: border-box;
 		padding: 0 10px; 
 		border:1px solid black;
 		width: 100%;
 		box-sizing: border-box;*/
-	}
+	/* } */
 
 	/* Slide Indicators */
-	.slider-indicators {
+	/* .slider-indicators {
 		display: flex;
 		justify-content: center;
 		gap: 8px;
 		margin-top: 1.5rem;
 		padding: 0 1rem;
-	}
+	} */
 
-	.slider-indicator {
+	/* .slider-indicator {
 		width: 10px;
 		height: 12px;
 		border-radius: 80%;
@@ -579,7 +579,7 @@
 
 	.slider-indicator:hover {
 		background-color: #999;
-	}
+	} */
 
 	/* Navigation Arrows */
 	.slider-nav {
@@ -653,17 +653,17 @@
 		}
 
 		/* Mobile Slider Adjustments */
-		.slide {
+		/* .slide { */
 			/* flex: 0 0 28.333%; */
 			/* flex: 0 0 100%;	 */
 			/* width: 33.333%; */
 			/* min-width: 0; */
 			/* margin-right:1rem; */
 			/* padding: 0 0px 0px 16px; */
-			flex: 0 0 33.33%;
+			/* flex: 0 0 33.33%;
 	width: 33.33%;
 	box-sizing: border-box;
-		}
+		} */
 
 		/* Mobile Image Slide */
 		.pricing-slider .image_slide {
@@ -774,10 +774,10 @@
 			/* Hide arrows on very small screens */
 		}
 
-		.slider-indicators {
+		/* .slider-indicators {
 			margin-top: 1rem;
 			margin-bottom: 1.5rem;
-		}
+		} */
 	}
 
 	/* Tablet Responsive Styles */
