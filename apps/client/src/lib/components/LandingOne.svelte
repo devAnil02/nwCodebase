@@ -406,9 +406,10 @@
 			width: 35%;
 			/* height: 50px; */
 	}
+
 	.badge-logo-1-1{
 		display: none;
-		}
+	}
 
 	/* count container */
 	/* 
@@ -606,8 +607,8 @@
 	@media (max-width: 1024px) {
 		.badge-logo-1-1{
 			background-color: var(--primary-color);
-			border-radius: 1.25rem;
-			height: 3.5rem;
+			border-radius: 0.5rem;
+			height: 2.5rem;
 			display: block;
 			margin-top: 1rem;
 		}

@@ -1,6 +1,8 @@
 <script>
 	import Wrapper from '../Wrapper.svelte';
-	import Disclaimer from '../Disclaimer.svelte';
+	import { fly } from 'svelte/transition';
+	import { onMount } from 'svelte';
+
 	const IconMap = {
 		Facebook: '/fb.svg',
 		Instagram: '/insta.svg',
@@ -19,34 +21,36 @@
 		copy_right_text,
 		disclaimer_description
 	} = $props();
+
 	let showDisclaimer = $state(false);
+	let hasBeenDismissed = $state(false);
+	let initialized = $state(false);
 
-	const toggleDisclaimer = () => {
-		showDisclaimer = !showDisclaimer;
-	};
+	onMount(() => {
+		if (localStorage.getItem('disclaimerDismissed') === 'true') {
+			hasBeenDismissed = true;
+			showDisclaimer = false;
+		} else {
+			showDisclaimer = true;
+		}
+
+		initialized = true;
+	});
+
+	function handleClose() {
+		showDisclaimer = false;
+		setTimeout(() => {
+			hasBeenDismissed = true;
+		}, 500);
+		localStorage.setItem('disclaimerDismissed', 'true');
+	}
 </script>
-
-<!-- social_links
-: 
-Array(3)
-0
-: 
-{id: 4, platform: 'Facebook', url: '#'}
-1
-: 
-{id: 5, platform: 'Instagram', url: '#'}
-2
-: 
-{id: 6, platform: 'Tiktok', url: '#'} -->
 
 <footer>
 	<Wrapper>
 		<section class="top">
 			<img src={logo} alt="Unscammed" />
-
-			<small>
-				{footer_description}
-			</small>
+			<small>{footer_description}</small>
 		</section>
 
 		<div class="middle">
@@ -97,15 +101,32 @@ Array(3)
 		</div>
 	</Wrapper>
 
-	<button class="disclaimer_icon" onclick={toggleDisclaimer}>
-		<img src="/disclaimer.svg" alt="Disclaimer Icon" />
-	</button>
+	{#if initialized}
+		<div class="disclaimer_container" class:dismissed={hasBeenDismissed}>
+			<div class="second-wrapper">
+				<button class="disclaimer_icon" onclick={() => (showDisclaimer = !showDisclaimer)}>
+					<img src="/disclaimer.svg" alt="Disclaimer Icon" />
+				</button>
+
+				{#if showDisclaimer}
+					<div class="disclaimer" transition:fly={{ y: 20, duration: 300 }}>
+						<div class="header">
+							<img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
+							<h4>Disclaimer</h4>
+							<button class="close-btn" onclick={handleClose}>&times;</button>
+						</div>
+						<p>
+							The information provided on this unscammed is for general informational purposes only.
+							All content is provided in good faith; however, we make no representations or
+							warranties, express or completeness of any information.
+						</p>
+					</div>
+				{/if}
+			</div>
+		</div>
+	{/if}
 
 	<small class="bottom-para">{copy_right_text}</small>
-
-	{#if showDisclaimer}
-		<Disclaimer disclaimer_description />
-	{/if}
 
 	<p class="small_screen_disclaimer">
 		<strong>Disclaimer :</strong>
@@ -114,6 +135,73 @@ Array(3)
 </footer>
 
 <style>
+	footer {
+		position: relative;
+	}
+	.disclaimer_container {
+		position: fixed;
+
+		bottom: 6dvh;
+		left: 2dvw;
+		z-index: 100;
+	}
+
+	.disclaimer_container.dismissed {
+		position: absolute;
+		bottom: calc(20%);
+		left: 2dvw;
+	}
+
+	.second-wrapper {
+		position: relative;
+	}
+	.disclaimer {
+		background-color: var(--white-color);
+		position: absolute;
+		bottom: 100%;
+		left: 100%;
+		z-index: 99;
+		width: 300px;
+		border-radius: 10px;
+		box-shadow: 0px 0px 10px 5px #06336133;
+		padding: var(--padding-15);
+		border: 1px solid var(--border-color);
+
+		display: grid;
+		grid-template-rows: 2rem 1fr;
+		row-gap: 0.5rem;
+	}
+	.disclaimer img {
+		width: 24px;
+		height: 24px;
+	}
+	.disclaimer .header {
+		display: flex;
+		gap: 0.8rem;
+		align-items: center;
+		position: relative;
+	}
+	.disclaimer .header h4 {
+		font-size: var(--font-size-20);
+		margin-bottom: 0;
+		font-weight: 400;
+	}
+	.disclaimer .header .close-btn {
+		background: none;
+		border: none;
+		font-size: 2rem;
+		font-weight: 300;
+		cursor: pointer;
+		margin-left: auto;
+		color: var(--light-gray);
+		position: absolute;
+		top: -10px;
+		right: -10px;
+	}
+	.disclaimer p {
+		font-size: var(--font-size-12);
+		line-height: 20px;
+	}
 	.disclaimer_icon {
 		position: sticky;
 		left: 2%;
@@ -122,13 +210,11 @@ Array(3)
 		border: none;
 		cursor: pointer;
 		z-index: 100;
-
-		img {
-			width: 60px;
-			height: 60px;
-		}
 	}
-
+	.disclaimer_icon img {
+		width: 60px;
+		height: 60px;
+	}
 	h4 {
 		margin-bottom: 1.25rem;
 	}
@@ -151,10 +237,9 @@ Array(3)
 	}
 
 	@media only screen and (max-width: 767px) {
-		.disclaimer_icon {
+		.disclaimer_container {
 			display: none;
 		}
-
 		.small_screen_disclaimer {
 			display: block;
 			font-size: 8px;
@@ -174,21 +259,16 @@ Array(3)
 		.sh4 {
 			display: none;
 		}
-
-		.top {
-			img {
-				max-width: 215px;
-				margin: 0 auto;
-			}
-			small {
-				font-size: 14px;
-				text-align: center;
-				font-weight: 400;
-				line-height: 1.86;
-				border: 1px solid transparent;
-				/* padding-top: rem; */
-				/* padding-bottom: 0.25rem; */
-			}
+		.top img {
+			max-width: 215px;
+			margin: 0 auto;
+		}
+		.top small {
+			font-size: 14px;
+			text-align: center;
+			font-weight: 400;
+			line-height: 1.86;
+			border: 1px solid transparent;
 		}
 		h4,
 		h5 {
@@ -198,11 +278,11 @@ Array(3)
 		}
 		.contact-details {
 			min-width: 100%;
-			p {
-				font-size: var(--font-size-16);
-				font-weight: 400;
-				color: var(--dark-gray);
-			}
+		}
+		.contact-details p {
+			font-size: var(--font-size-16);
+			font-weight: 400;
+			color: var(--dark-gray);
 		}
 		.footer-links {
 			min-width: 50%;

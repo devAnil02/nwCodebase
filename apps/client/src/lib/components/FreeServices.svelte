@@ -6,14 +6,19 @@
 	import { fetchData } from '../../utils/fetch';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
 	import MultiLevelReportModal from './MultiLevelReportModal.svelte';
-import '$lib/styles/home.css'
+	import '$lib/styles/home.css';
 	let data = $state(null);
 	let error = $state(null);
-	let selectScame=$state('');
-	let {scamTypes}= $props()
+	let selectScame = $state('');
+	let { scamTypes } = $props();
+
+	console.log(scamTypes, "FreeServices")
+
 	onMount(async () => {
 		try {
-			const result = await fetchData('common-section?populate[service_form][populate][features][populate]=*');
+			const result = await fetchData(
+				'common-section?populate[service_form][populate][features][populate]=*'
+			);
 			data = {
 				...result.data.service_form,
 				features: result.data.service_form?.features?.map((feature) => ({
@@ -27,58 +32,58 @@ import '$lib/styles/home.css'
 		} finally {
 		}
 	});
-	function handleSubmit(e){
+
+	function handleSubmit(e) {
 		e.preventDefault();
-		if(selectScame){
+		if (selectScame) {
 			modalStore.toggleModal();
-		}else{
-			alert("please select a scame type")
+		} else {
+			alert('please select a scame type');
 		}
 	}
+
 </script>
 
 <section class="free-services">
 	<Wrapper>
 		{#if data}
-		<div class="mobile_padding">
-			<h2 class="title">{data.heading}</h2>
-			<h4 class="para">{data.sub_heading}</h4>
-		</div>
+			<div class="mobile_padding">
+				<h2 class="title">{data.heading}</h2>
+				<h4 class="para">{data.sub_heading}</h4>
+			</div>
 
-		<div class="search-form flex justify-center">
-			<form onsubmit={handleSubmit}>
-				<select class="" bind:value={selectScame}>
-					<option value="" disabled selected>Choose a scam type</option>
-					{#each scamTypes as scam}
-					<option value={scam.label} >{scam.label}</option>
-					{/each}
-				</select>
-				<button type="submit" class="btn"> Submit </button>
-			</form>
-		</div>
+			<div class="search-form flex justify-center">
+				<form onsubmit={handleSubmit}>
+					<select class="" bind:value={selectScame}>
+						<option value="" disabled selected>Choose a scam type</option>
+						{#each scamTypes as scam}
+							<option value={scam.label}>{scam.label}</option>
+						{/each}
+					</select>
+					<button type="submit" class="btn"> Submit </button>
+				</form>
+			</div>
 
-		<div class="features">
-			{#each data.features as feature}
-				<div class="service_point">
-					<img src={feature?.icon ? feature.icon : '/check.svg'} alt={feature.title} />
-					{feature.label}
-				</div>
-			{/each}
-			
-		</div>
+			<div class="features">
+				{#each data.features as feature}
+					<div class="service_point">
+						<img src={feature?.icon ? feature.icon : '/check.svg'} alt={feature.title} />
+						{feature.label}
+					</div>
+				{/each}
+			</div>
 		{/if}
-		<div>
-
-		</div>
+		<div></div>
 	</Wrapper>
 </section>
 <div>
-	<MultiLevelReportModal/>
+	<MultiLevelReportModal />
 </div>
+
 <!-- {#each data.scam_types as scam}
 						<option value={scam.value}>{scam.label}</option>
 					{/each} -->
-					<!-- <option value="scam-assessment">Scam assessment</option>
+<!-- <option value="scam-assessment">Scam assessment</option>
 					<option value="case-evaluation">Case evaluation</option>
 					<option value="reporting-guidance">Reporting guidance</option> -->
 <style>
@@ -102,7 +107,7 @@ import '$lib/styles/home.css'
 		gap: 0;
 		font-size: var(--font-size-16) !important;
 	}
-	.service_point{
+	.service_point {
 		border: 0px solid white;
 	}
 	.features {
@@ -114,7 +119,7 @@ import '$lib/styles/home.css'
 	.features img {
 		padding-right: 0.63rem;
 	}
-	.search-form{
+	.search-form {
 		border: 0px solid white;
 	}
 	@media only screen and (max-width: 767px) {
@@ -127,7 +132,6 @@ import '$lib/styles/home.css'
 					font-size: var(--font-size-20) !important;
 					font-weight: 600;
 					margin-left: 0px !important;
-					
 				}
 				select {
 					padding: 0.9rem 1.63rem !important;
@@ -139,16 +143,16 @@ import '$lib/styles/home.css'
 				padding: var(--padding-10) 0 !important;
 			}
 		}
-		.features{
+		.features {
 			text-align: left;
 			justify-content: start !important;
 			gap: 0.25rem;
-			.service_point{
+			.service_point {
 				font-size: 12px;
 				font-weight: 400;
 			}
 		}
-		.mobile_padding{
+		.mobile_padding {
 			padding-left: 2rem;
 			padding-right: 2rem;
 		}
@@ -166,7 +170,7 @@ import '$lib/styles/home.css'
 			padding-left: 0.25rem;
 		}
 	}
-	
+
 	@media only screen and (min-width: 768px) and (max-width: 1024px) {
 		.search-form {
 			form {
