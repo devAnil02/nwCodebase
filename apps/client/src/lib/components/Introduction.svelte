@@ -7,7 +7,7 @@
 	<section class="introduction">
 		<img src={data.banner_image || data.mobile_banner} alt="girl" class="girl-image" />
 		<!-- <img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" /> -->
-		<img src="/gtk.png" alt="girl" class="mobile-girl" />
+		<img src="/gtk.svg" alt="girl" class="mobile-girl" />
 		<div class="left text-center">
 			<h5>{data.heading}</h5>
 			<div class="left-div">
@@ -124,7 +124,9 @@
 		margin: 1.63rem 0 0.94rem;
 		border-radius: 1.69rem;
 	}
+	
 	.elephantimg {
+		z-index: 20;
 		margin-left: -0.75rem;
 		width: 60%;
 	}

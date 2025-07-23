@@ -252,9 +252,7 @@
  		/* flex-wrap: wrap; */
 		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)) ;
 		/* grid-template-columns: repeat(4, 1fr); */
-		gap: 1rem;
-		border: 1px solid red;
-		
+		gap: 1rem;		
 	}
 	
 	

@@ -1,4 +1,4 @@
-<script>
+<!-- <script>
 	import Wrapper from './Wrapper.svelte';
 	import { modalStore } from '../../stores/storeModal';
 	import { onMount } from 'svelte';
@@ -27,9 +27,64 @@
 		});
 	})
 	// console.log("data",data.cards[0]?.desc)
+</script> -->
+
+<script>
+    import Wrapper from './Wrapper.svelte';
+    import { modalStore } from '../../stores/storeModal';
+    import { tweened } from 'svelte/motion';
+    import { cubicOut } from 'svelte/easing';
+    export let data;
+
+    // --- 1. Setup for the Counter ---
+    // Initialize the tweened value at 0. It won't start animating yet.
+    const animatedValue = tweened(0, { duration: 3000, easing: cubicOut });
+    let formattedValue = '0';
+
+    // Utility function to format the number with commas
+    function formatNumber(num) {
+        return num.toLocaleString();
+    }
+
+    // Subscribe to the tweened store to update the displayed value whenever it changes.
+    animatedValue.subscribe((value) => {
+        formattedValue = formatNumber(Math.floor(value));
+    });
+
+    // --- 2. Function to Start the Animation ---
+    // This function will be called only when the component is visible.
+    function startCounterAnimation() {
+        const match = data.cards[0]?.desc?.match(/\d[\d,]*/);
+        if (match) {
+            const target = parseInt(match[0].replace(/,/g, ''));
+            // This is where the animation is triggered by setting the new target value.
+            animatedValue.set(target);
+        }
+    }
+
+    // --- 3. The Lazy Load Action ---
+    function lazyAnimate(node, startAnimationCallback) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    startAnimationCallback();
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.1 } 
+        );
+
+        observer.observe(node);
+
+        return {
+            destroy() {
+                observer.disconnect();
+            }
+        };
+    }
 </script>
 
-<section class="growing">
+<section class="growing" use:lazyAnimate={startCounterAnimation}>
 	<Wrapper>
 		<div class="position-relative">
 			<img src={data.banner_image} alt={data.heading || data.sub_heading} />
@@ -39,8 +94,6 @@
 					<h5>{data.sub_heading}</h5>
 					<span class="phishing">
 						<h5>{data.cards[0]?.heading}</h5>
-						<!-- <h4 class="counter-digit">{@html data.cards[0]?.description}</h4> -->
-						<!-- {@html data.cards[0]?.desc} -->
 						 <p>{formattedValue}</p>
 					</span>
 				</div>

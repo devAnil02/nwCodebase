@@ -141,6 +141,10 @@
 	@media (max-width: 1024px) {
 		.hero-slide {
 			min-height: 593px;
+			background-position: center;
+			background-color: #031b32;
+			background-size: contain;
+			background-repeat: no-repeat;
 			h1 {
 				font-size: 3rem;
 			}
