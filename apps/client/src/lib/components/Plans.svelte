@@ -3,23 +3,23 @@
 	import Wrapper from './Wrapper.svelte';
 	export let data;
 
-	let currentIndex = 1; 
+	let currentIndex = 1;
 	let isMobile = false;
 
 	let checkMobile = () => {
 		isMobile = window.innerWidth < 767;
-	}
-	
+	};
+
 	onMount(() => {
-		checkMobile()
+		checkMobile();
 		window.addEventListener('resize', checkMobile);
 		return () => window.removeEventListener('resize', checkMobile);
-	})
+	});
 
 	// Enhanced touch handler
 	let startX = 0;
 	let startY = 0;
-	
+
 	function handleTouchStart(e) {
 		startX = e.touches[0].clientX;
 		startY = e.touches[0].clientY;
@@ -87,61 +87,19 @@
 				<div class="images-illustration">
 					<img src={data.showcase_image} alt="our plans" class="men" />
 				</div>
-					<div class="pricing-container">
-						<div class="image_slide">
-							<img src={data.showcase_image} alt="our plans" class="men" />
-						</div>
-						<!-- Premium Plan Container -->
-						<div class="premium-container">
-							<!-- Premium Plan Card -->
-							<div class="premium-plan-card">
-								<div class="premium-price">
-									{data.cards[0].price}<span class="per-month">{data.cards[0].heading}</span>
-								</div>
-
-								<button class="select-button premium-select-button">
-									Select Plan <svg
-										width="24"
-										height="24"
-										viewBox="0 0 24 24"
-										fill="none"
-										xmlns="http://www.w3.org/2000/svg"
-										class="arrow"
-									>
-										<path
-											d="M4 12H20M20 12L14 6M20 12L14 18"
-											stroke="white"
-											stroke-width="3"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-										/>
-									</svg>
-								</button>
-
-								<div class="features-list">
-									{#each data.cards[0].features as feature}
-										<div class="feature-item">
-											<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
-											<span class="feature-text">{feature.label}</span>
-										</div>
-									{/each}
-								</div>
+				<div class="pricing-container">
+					<div class="image_slide">
+						<img src={data.showcase_image} alt="our plans" class="men" />
+					</div>
+					<!-- Premium Plan Container -->
+					<div class="premium-container">
+						<!-- Premium Plan Card -->
+						<div class="premium-plan-card">
+							<div class="premium-price">
+								{data.cards[0].price}<span class="per-month">{data.cards[0].heading}</span>
 							</div>
 
-							<!-- Best Plan Sidebar -->
-							{#if data.cards[0].best_plan}
-								<div class="best-plan-sidebar">
-									<div class="best-plan-text">Best Plan</div>
-								</div>
-							{/if}
-						</div>
-						<!-- Free Plan Card -->
-						<div class="free-plan-card">
-							<h2 class="free-plan-title">
-								{data.cards[1].heading}
-							</h2>
-
-							<button class="select-button free-select-button">
+							<button class="select-button premium-select-button">
 								Select Plan <svg
 									width="24"
 									height="24"
@@ -161,15 +119,57 @@
 							</button>
 
 							<div class="features-list">
-								{#each data.cards[1].features as feature}
+								{#each data.cards[0].features as feature}
 									<div class="feature-item">
-										<img src={feature.icon ? feature.icon : '/bluetick.svg'} alt="tick" />
+										<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
 										<span class="feature-text">{feature.label}</span>
 									</div>
 								{/each}
 							</div>
 						</div>
+
+						<!-- Best Plan Sidebar -->
+						{#if data.cards[0].best_plan}
+							<div class="best-plan-sidebar">
+								<div class="best-plan-text">Best Plan</div>
+							</div>
+						{/if}
 					</div>
+					<!-- Free Plan Card -->
+					<div class="free-plan-card">
+						<h2 class="free-plan-title">
+							{data.cards[1].heading}
+						</h2>
+
+						<button class="select-button free-select-button">
+							Select Plan <svg
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+								class="arrow"
+							>
+								<path
+									d="M4 12H20M20 12L14 6M20 12L14 18"
+									stroke="white"
+									stroke-width="3"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+
+						<div class="features-list">
+							{#each data.cards[1].features as feature}
+								<div class="feature-item">
+									<img src={feature.icon ? feature.icon : '/bluetick.svg'} alt="tick" />
+									<span class="feature-text">{feature.label}</span>
+								</div>
+							{/each}
+						</div>
+					</div>
+				</div>
 			</div>
 		</Wrapper>
 	{:else}
@@ -181,99 +181,98 @@
 				<div class="images-illustration">
 					<img src={data.showcase_image} alt="our plans" class="men" />
 				</div>
-					<div class="mobile-slider-wrapper">
-						<div
-							class="pricing-slider"
-							on:touchstart={handleTouchStart}
-							on:touchend={handleTouchEnd}
-							style={`transform: translateX(-${currentIndex === 1 ? 33.33 : currentIndex * 32}%);`}
-						>
-							{#each slides as slide}
-								<!-- <div class="slide"> -->
-									{#if slide.type === 'image'}
-										<div class="image_slide">
-											<img src={slide.content} alt="our plans" class="men" />
+				<div class="mobile-slider-wrapper">
+					<div
+						class="pricing-slider"
+						on:touchstart={handleTouchStart}
+						on:touchend={handleTouchEnd}
+						style={`transform: translateX(-${currentIndex === 1 ? 33.33 : currentIndex * 32}%);`}
+					>
+						{#each slides as slide}
+							<!-- <div class="slide"> -->
+							{#if slide.type === 'image'}
+								<div class="image_slide" class:visible={currentIndex === 0}>
+									<img src={slide.content} alt="our plans" class="men" />
+								</div>
+							{:else if slide.type === 'premium'}
+								<div class="premium-container">
+									<div class="premium-plan-card">
+										<div class="premium-price">
+											{slide.content.price}<span class="per-month">{slide.content.heading}</span>
 										</div>
-									{:else if slide.type === 'premium'}
-										<div class="premium-container">
-											<div class="premium-plan-card">
-												<div class="premium-price">
-													{slide.content.price}<span class="per-month">{slide.content.heading}</span>
+										<button class="select-button premium-select-button">
+											Select Plan
+											<svg
+												width="20"
+												height="20"
+												viewBox="0 0 24 24"
+												fill="none"
+												xmlns="http://www.w3.org/2000/svg"
+												class="arrow"
+											>
+												<path
+													d="M4 12H20M20 12L14 6M20 12L14 18"
+													stroke="white"
+													stroke-width="3"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+												/>
+											</svg>
+										</button>
+										<div class="features-list">
+											{#each slide.content.features as feature}
+												<div class="feature-item">
+													<img src={feature.icon || '/tickwhite.svg'} alt="tick" />
+													<span class="feature-text">{feature.label}</span>
 												</div>
-												<button class="select-button premium-select-button">
-													Select Plan
-													<svg
-														width="20"
-														height="20"
-														viewBox="0 0 24 24"
-														fill="none"
-														xmlns="http://www.w3.org/2000/svg"
-														class="arrow"
-													>
-														<path
-															d="M4 12H20M20 12L14 6M20 12L14 18"
-															stroke="white"
-															stroke-width="3"
-															stroke-linecap="round"
-															stroke-linejoin="round"
-														/>
-													</svg>
-												</button>
-												<div class="features-list">
-													{#each slide.content.features as feature}
-														<div class="feature-item">
-															<img src={feature.icon || '/tickwhite.svg'} alt="tick" />
-															<span class="feature-text">{feature.label}</span>
-														</div>
-													{/each}
-												</div>
-											</div>
-											{#if slide.content.best_plan}
-												<div class="best-plan-sidebar">
-													<div class="best-plan-text">Best Plan</div>
-												</div>
-											{/if}
+											{/each}
 										</div>
-									{:else if slide.type === 'free'}
-										<div class="free-plan-card">
-											<h2 class="free-plan-title">{slide.content.heading}</h2>
-											<button class="select-button free-select-button">
-												Select Plan
-												<svg
-													width="20"
-													height="20"
-													viewBox="0 0 24 24"
-													fill="none"
-													xmlns="http://www.w3.org/2000/svg"
-													class="arrow"
-												>
-													<path
-														d="M4 12H20M20 12L14 6M20 12L14 18"
-														stroke="currentColor"
-														stroke-width="3"
-														stroke-linecap="round"
-														stroke-linejoin="round"
-													/>
-												</svg>
-											</button>
-											
-											<div class="features-list">
-												{#each slide.content.features as feature}
-													<div class="feature-item">
-														<img src={feature.icon || '/bluetick.svg'} alt="tick" />
-														<span class="feature-text">{feature.label}</span>
-													</div>
-												{/each}
-											</div>
-											
+									</div>
+									{#if slide.content.best_plan}
+										<div class="best-plan-sidebar">
+											<div class="best-plan-text">Best Plan</div>
 										</div>
 									{/if}
-								<!-- </div> -->
-							{/each}
-						</div>
+								</div>
+							{:else if slide.type === 'free'}
+								<div class="free-plan-card">
+									<h2 class="free-plan-title">{slide.content.heading}</h2>
+									<button class="select-button free-select-button">
+										Select Plan
+										<svg
+											width="20"
+											height="20"
+											viewBox="0 0 24 24"
+											fill="none"
+											xmlns="http://www.w3.org/2000/svg"
+											class="arrow"
+										>
+											<path
+												d="M4 12H20M20 12L14 6M20 12L14 18"
+												stroke="currentColor"
+												stroke-width="3"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+									</button>
 
-						<!-- Slide Indicators -->
-						<!-- <div class="slider-indicators">
+									<div class="features-list">
+										{#each slide.content.features as feature}
+											<div class="feature-item">
+												<img src={feature.icon || '/bluetick.svg'} alt="tick" />
+												<span class="feature-text">{feature.label}</span>
+											</div>
+										{/each}
+									</div>
+								</div>
+							{/if}
+							<!-- </div> -->
+						{/each}
+					</div>
+
+					<!-- Slide Indicators -->
+					<!-- <div class="slider-indicators">
 							{#each slides as _, index}
 								<button 
 									class="slider-indicator {currentIndex === index ? 'active' : ''}"
@@ -283,37 +282,46 @@
 							{/each}
 						</div> -->
 
-						<!-- Navigation Arrows (Optional) -->
-						<div class="slider-nav">
-							<button 
-								class="nav-arrow nav-prev {currentIndex === 0 ? 'disabled' : ''}"
-								on:click={prevSlide}
-								disabled={currentIndex === 0}
-								aria-label="Previous slide"
-							>
-								<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-									<path d="M20 12H4M4 12L10 18M4 12L10 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-								</svg>
-							</button>
-							<button 
-								class="nav-arrow nav-next {currentIndex === slides.length - 1 ? 'disabled' : ''}"
-								on:click={nextSlide}
-								disabled={currentIndex === slides.length - 1}
-								aria-label="Next slide"
-							>
-								<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-									<path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-								</svg>
-							</button>
-						</div>
+					<!-- Navigation Arrows (Optional) -->
+					<div class="slider-nav">
+						<button
+							class="nav-arrow nav-prev {currentIndex === 0 ? 'disabled' : ''}"
+							on:click={prevSlide}
+							disabled={currentIndex === 0}
+							aria-label="Previous slide"
+						>
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+								<path
+									d="M20 12H4M4 12L10 18M4 12L10 6"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+						<button
+							class="nav-arrow nav-next {currentIndex === slides.length - 1 ? 'disabled' : ''}"
+							on:click={nextSlide}
+							disabled={currentIndex === slides.length - 1}
+							aria-label="Next slide"
+						>
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+								<path
+									d="M4 12H20M20 12L14 6M20 12L14 18"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
 					</div>
+				</div>
 			</div>
 		</div>
 	{/if}
-
-
-	
-</section>	
+</section>
 
 <style>
 	.plan-title {
@@ -321,11 +329,11 @@
 		font-weight: 500;
 		font-size: clamp(28px, 3.5vw, 40px);
 	}
-	
+
 	.image_slide {
 		display: none;
 	}
-	
+
 	.plan-para {
 		color: black;
 		font-size: 20px;
@@ -339,7 +347,7 @@
 		background-color: #e8f1ff;
 		position: relative;
 	}
-	
+
 	.leaves-bg {
 		position: absolute;
 		bottom: 0;
@@ -347,7 +355,7 @@
 		max-width: 800px;
 		z-index: 1;
 	}
-	
+
 	.plans-bg {
 		position: absolute;
 		display: none;
@@ -477,7 +485,8 @@
 
 	.select-button:hover svg {
 		opacity: 1;
-		right: calc(25% - 15px);
+		right: calc(25% - 30px);
+		bottom: calc(100% - 35px);
 	}
 
 	.free-select-button {
@@ -536,7 +545,7 @@
 		align-items: center;
 		justify-content: center;
 		transition: transform 0.5s ease-in-out;
-		width: 295%; 
+		width: 295%;
 		/* width: fit-content; */
 		/* 3 slides */
 		height: auto;
@@ -545,7 +554,7 @@
 	}
 
 	/* .slide { */
-		/* flex: 0 0 33.333%;
+	/* flex: 0 0 33.333%;
 		box-sizing: border-box;
 		padding: 0 10px; 
 		border:1px solid black;
@@ -625,7 +634,7 @@
 		.plan-title {
 			font-size: clamp(24px, 6vw, 32px);
 		}
-		
+
 		.plan-para {
 			font-size: 16px;
 			margin-bottom: 1.5rem;
@@ -654,41 +663,46 @@
 
 		/* Mobile Slider Adjustments */
 		/* .slide { */
-			/* flex: 0 0 28.333%; */
-			/* flex: 0 0 100%;	 */
-			/* width: 33.333%; */
-			/* min-width: 0; */
-			/* margin-right:1rem; */
-			/* padding: 0 0px 0px 16px; */
-			/* flex: 0 0 33.33%;
+		/* flex: 0 0 28.333%; */
+		/* flex: 0 0 100%;	 */
+		/* width: 33.333%; */
+		/* min-width: 0; */
+		/* margin-right:1rem; */
+		/* padding: 0 0px 0px 16px; */
+		/* flex: 0 0 33.33%;
 	width: 33.33%;
 	box-sizing: border-box;
 		} */
 
 		/* Mobile Image Slide */
 		.pricing-slider .image_slide {
-			display: block;
+			display: flex;
+			justify-content: end;
+			text-align: end;
 			width: 100%;
 			padding: 0;
 			border: none;
 		}
 
+		.pricing-slider .image_slide:is(.visible) {
+			justify-content: center;
+
+			.men {
+				margin-left: -40px;
+			}
+		}
+
 		.pricing-slider .image_slide .men {
-			width: 100%;
-			max-width: 100%;
-			/* height: auto; */
-			min-height: 300px;
-			max-height: 350px;
-			object-fit: contain;
-			margin: 0;
+			width: 90%;
+			margin-right: -10px;
 		}
 
 		/* Mobile Premium Card */
 		.pricing-slider .premium-container {
-			width: 85%;
+			width: 70%;
 			max-width: none;
 			border: none;
-			z-index: 500 !important; 
+			z-index: 500 !important;
 		}
 
 		.pricing-slider .premium-plan-card {
@@ -704,12 +718,11 @@
 			/* display: none; */
 			width: 42px;
 			min-height: 414px;
-			.best-plan-text{
+			.best-plan-text {
 				font-size: var(--font-size-30) !important;
 				font-weight: 400;
 			}
 		}
-		
 
 		/* Mobile Free Card */
 		.pricing-slider .free-plan-card {
@@ -720,7 +733,7 @@
 			border: 1px solid #ddd;
 			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 			z-index: 100;
-			.features-list{
+			.features-list {
 				padding-right: 3rem;
 			}
 		}
@@ -728,7 +741,7 @@
 		/* Mobile Text Sizing */
 		.pricing-slider .premium-price,
 		.pricing-slider .free-plan-title {
-			font-size: 2.5rem !important;
+			font-size: 2.25rem !important;
 			font-weight: 500;
 			line-height: 1.125;
 			margin-bottom: 1rem;
@@ -738,7 +751,7 @@
 			min-width: 12.5rem;
 			max-width: 13.5rem;
 			padding: 0.75rem 1rem !important;
-			font-size: 1.5rem !important;
+			font-size: 1.25rem !important;
 			margin-bottom: 1rem !important;
 			font-weight: 600;
 		}
@@ -751,10 +764,10 @@
 		.pricing-slider .features-list {
 			gap: 0.75rem !important;
 		}
-		.free-plan-card .features-list{
+		.free-plan-card .features-list {
 			padding-right: rem;
 			/* border: 1px solid black; */
-		}	
+		}
 
 		.pricing-slider .feature-item img {
 			width: 12px;
@@ -763,14 +776,14 @@
 		}
 
 		.pricing-slider .per-month {
-			font-size: 2.5rem !important;
+			font-size: 1.25rem !important;
 			font-weight: 500;
 			line-height: 1.125;
 		}
 
 		/* Mobile Navigation */
 		.slider-nav {
-			display: none; 
+			display: none;
 			/* Hide arrows on very small screens */
 		}
 
@@ -846,7 +859,7 @@
 		.premium-plan-card {
 			padding: 45px 20px 47px !important;
 		}
-		
+
 		.free-plan-card {
 			padding: 24px 20px 40px !important;
 		}

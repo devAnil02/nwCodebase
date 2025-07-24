@@ -96,8 +96,11 @@
 		{/if}
 
 		<!-- Sidebar with proper ID for aria-controls -->
-		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}" aria-hidden={!isOpen}>
-			<button class="close-btn" onclick={toggleMenu}><span aria-hidden="true">X</span></button>
+		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}">
+			<div class="header">
+				<a href="/"><img src={logo} alt="Unscammed" class="logo" /></a>
+				<button class="close-btn" onclick={toggleMenu}><span aria-hidden="true">X</span></button>
+			</div>
 			<ul class="flex align-center justify-between">
 				{#each menus as item}
 					<li class="font-lg">
@@ -159,6 +162,10 @@
 		background: transparent;
 		width: auto;
 		padding: 10px;
+
+		.logo {
+			display: none;
+		}
 	}
 
 	.sidebar ul {
@@ -225,7 +232,7 @@
 			display: block;
 			background: transparent;
 			border: none;
-			color: white;
+			color: black;
 			font-size: 1.5rem;
 		}
 
@@ -247,17 +254,30 @@
 			position: fixed;
 			top: 0;
 			left: 0;
-			width: 80%;
-			max-width: 300px;
-			height: 100%;
-			background: #0864e4;
-			color: white;
+			width: 100%;
+			max-width: 250px;
+			height: 50%;
+			background: white;
+			color: black;
 			padding: 20px;
 			text-align: center;
 			z-index: 1000;
 			transform: translateX(-100%);
 			transition: transform 0.3s ease;
 			pointer-events: none;
+
+			.header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+			
+			.logo {
+				display: block;
+				height: 1.7rem;
+				padding-left: 0;
+			}
+
 		}
 
 		.sidebar.open {
@@ -282,14 +302,13 @@
 		}
 
 		.sidebar ul li a {
-			color: white;
+			color: inherit;
 			text-decoration: none;
 		}
 
 		.sidebar ul li a.active {
-			color: white;
+			color: #0864e4;
 			font-weight: bold;
-			text-decoration: underline;
 		}
 
 		.logo {

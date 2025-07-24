@@ -6,7 +6,6 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
-
 	// State management
 	let currentPage = $state(1);
 	const perPage = 4;
@@ -112,8 +111,6 @@
 				scamTypes.json()
 			]);
 
-						console.log(scamTypesJson, "DINESHSHSS")
-
 
 			// Process data
 			pageData = {
@@ -205,6 +202,7 @@
 			noScroll: true
 		});
 	}
+
 </script>
 
 {#if pageData}
@@ -355,7 +353,9 @@
 		</div>
 	</Wrapper>
 {/if}
-<FreeServices scamTypes={scam_types} />
+{#if scam_types.length > 0} 
+	<FreeServices scamTypes={scam_types} />
+{/if}
 <ScamTypes />
 
 <style>

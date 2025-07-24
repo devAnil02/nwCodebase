@@ -212,7 +212,7 @@
 			left: 2%;
 		}
 		.badge-3 {
-			bottom: 10%;
+			bottom: 40%;
 			right: 2%;
 		}
 	}
@@ -262,13 +262,13 @@
 			left: auto;
 		}
 		.badge-2 {
-			bottom: 5%;
+			bottom: 20%;
 			left: 2%;
 			right: auto;
 		}
 		.badge-3 {
-			bottom: 15%;
-			right: 2%;
+			bottom: 13%;
+			right: 5%;
 			left: auto;
 		}
 	}

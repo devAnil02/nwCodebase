@@ -1,0 +1,9 @@
+.svelte-select {
+    width: 100% !important;
+    color: black;
+    border-radius: 200px !important;
+
+    .svelte-select-list {
+        border-radius: 20px !important; 
+    }
+}

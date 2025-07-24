@@ -7,12 +7,14 @@
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
 	import MultiLevelReportModal from './MultiLevelReportModal.svelte';
 	import '$lib/styles/home.css';
+	import Select from 'svelte-select';
+
+	import "$lib/styles/select.css";
+
 	let data = $state(null);
 	let error = $state(null);
 	let selectScame = $state('');
 	let { scamTypes } = $props();
-
-	console.log(scamTypes, "FreeServices")
 
 	onMount(async () => {
 		try {
@@ -34,6 +36,8 @@
 	});
 
 	function handleSubmit(e) {
+
+		console.log(selectScame)
 		e.preventDefault();
 		if (selectScame) {
 			modalStore.toggleModal();
@@ -41,6 +45,8 @@
 			alert('please select a scame type');
 		}
 	}
+
+	let items = scamTypes?.map((s) => ({ value: s.label, label: s.label}));
 
 </script>
 
@@ -52,16 +58,15 @@
 				<h4 class="para">{data.sub_heading}</h4>
 			</div>
 
-			<div class="search-form flex justify-center">
-				<form onsubmit={handleSubmit}>
-					<select class="" bind:value={selectScame}>
-						<option value="" disabled selected>Choose a scam type</option>
-						{#each scamTypes as scam}
-							<option value={scam.label}>{scam.label}</option>
-						{/each}
-					</select>
+			<div class="search-form">
+				<div>
+					<form onsubmit={handleSubmit}>
+					<Select placeholder="Please select scam type" {items} {selectScame} on:clear={() => selectScame = ''}  on:select={(e) => {
+						selectScame = e.detail.value;
+					}} />
 					<button type="submit" class="btn"> Submit </button>
 				</form>
+				</div>
 			</div>
 
 			<div class="features">
@@ -90,14 +95,7 @@
 	.free-services {
 		padding-block: 2.625rem;
 	}
-	select {
-		min-width: 36.25rem !important;
-		padding: 1.063rem 1.625rem !important;
-		appearance: none;
-		background-image: url('/selectarrow.svg');
-		background-position: 95%;
-		background-repeat: no-repeat;
-	}
+	
 	.btn {
 		padding: 1.033rem 5.63rem !important;
 		margin-left: 5px;
@@ -120,7 +118,19 @@
 		padding-right: 0.63rem;
 	}
 	.search-form {
+		display: flex;
+		justify-content: center;
+		
 		border: 0px solid white;
+
+		> div {
+			width: 60%;
+		}
+
+		form {
+			display: flex;
+			gap: 0.5rem;
+		}
 	}
 	@media only screen and (max-width: 767px) {
 		.free-services {
@@ -132,13 +142,6 @@
 					font-size: var(--font-size-20) !important;
 					font-weight: 600;
 					margin-left: 0px !important;
-				}
-				select {
-					padding: 0.9rem 1.63rem !important;
-					min-width: 100% !important;
-					margin-bottom: 0.56rem;
-					font-size: var(--font-size-16);
-					font-weight: 200;
 				}
 				padding: var(--padding-10) 0 !important;
 			}
@@ -165,6 +168,19 @@
 		form {
 			width: 100%;
 		}
+
+		.search-form {
+		
+
+		> div {
+			width: 100%;
+		}
+
+		form {
+			flex-direction: column;
+		}
+	}
+		
 		.features img {
 			/* padding-right: 0.25rem; */
 			padding-left: 0.25rem;
