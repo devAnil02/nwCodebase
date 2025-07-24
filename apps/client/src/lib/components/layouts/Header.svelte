@@ -256,7 +256,7 @@
 			left: 0;
 			width: 100%;
 			max-width: 250px;
-			height: 25%;
+			height: 220px;
 			background: white;
 			color: black;
 			padding: 20px;
