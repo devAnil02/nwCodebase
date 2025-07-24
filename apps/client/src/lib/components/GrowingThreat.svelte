@@ -1,107 +1,74 @@
-<!-- <script>
+<script>
 	import Wrapper from './Wrapper.svelte';
 	import { modalStore } from '../../stores/storeModal';
-	import { onMount } from 'svelte';
 	import { tweened } from 'svelte/motion';
-	import { cubicOut} from 'svelte/easing';
+	import { cubicOut } from 'svelte/easing';
 	export let data;
 
-	// Initialize tweened value
-	const animatedValue = tweened(0,{ duration:3000, easing:cubicOut})
+	const animatedValue = tweened(0, { duration: 1000, easing: cubicOut });
 	let formattedValue = '0';
-	// Format number with commas
+
 	function formatNumber(num) {
-		return num.toLocaleString();
+		return num.toLocaleString('en-US');
 	}
 
-	onMount(() =>{
-		// Extract number 
+	const unsubscribe = animatedValue.subscribe((value) => {
+		formattedValue = formatNumber(Math.floor(value));
+	});
+
+	async function startCounterAnimation() {
 		const match = data.cards[0]?.desc?.match(/\d[\d,]*/);
-		if (match) {
-			const target = parseInt(match[0].replace(/,/g, ''));
-			animatedValue.set(target);
-		}
-		// Subscribe to animation store to update the formatted number
-		animatedValue.subscribe((value) => {
-			formattedValue = formatNumber(Math.floor(value));
-		});
-	})
-	// console.log("data",data.cards[0]?.desc)
-</script> -->
+		if (!match) return;
 
-<script>
-    import Wrapper from './Wrapper.svelte';
-    import { modalStore } from '../../stores/storeModal';
-    import { tweened } from 'svelte/motion';
-    import { cubicOut } from 'svelte/easing';
-    export let data;
+		const target = parseInt(match[0].replace(/,/g, ''), 10);
+		if (isNaN(target)) return;
 
-    // --- 1. Setup for the Counter ---
-    // Initialize the tweened value at 0. It won't start animating yet.
-    const animatedValue = tweened(0, { duration: 3000, easing: cubicOut });
-    let formattedValue = '0';
+		const ninetyFive = Math.floor(target * 0.99);
 
-    // Utility function to format the number with commas
-    function formatNumber(num) {
-        return num.toLocaleString();
-    }
+		await animatedValue.set(ninetyFive, { duration: 1000, easing: cubicOut });
 
-    // Subscribe to the tweened store to update the displayed value whenever it changes.
-    animatedValue.subscribe((value) => {
-        formattedValue = formatNumber(Math.floor(value));
-    });
+		await animatedValue.set(target, { duration: 1000 * 60 * 60 * 24, easing: cubicOut });
+	}
 
-    // --- 2. Function to Start the Animation ---
-    // This function will be called only when the component is visible.
-    function startCounterAnimation() {
-        const match = data.cards[0]?.desc?.match(/\d[\d,]*/);
-        if (match) {
-            const target = parseInt(match[0].replace(/,/g, ''));
-            // This is where the animation is triggered by setting the new target value.
-            animatedValue.set(target);
-        }
-    }
+	function lazyAnimate(node) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0].isIntersecting) {
+					startCounterAnimation();
+					observer.disconnect();
+				}
+			},
+			{ threshold: 0.1 }
+		);
 
-    // --- 3. The Lazy Load Action ---
-    function lazyAnimate(node, startAnimationCallback) {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting) {
-                    startAnimationCallback();
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.1 } 
-        );
+		observer.observe(node);
 
-        observer.observe(node);
-
-        return {
-            destroy() {
-                observer.disconnect();
-            }
-        };
-    }
+		return {
+			destroy() {
+				observer.disconnect();
+				unsubscribe();
+			}
+		};
+	}
 </script>
 
 <section class="growing" use:lazyAnimate={startCounterAnimation}>
 	<Wrapper>
 		<div class="position-relative">
-			<img src={data.banner_image} alt={data.heading || data.sub_heading} />
 			<div class="content">
 				<div class="left">
 					<h3>{data.heading}</h3>
 					<h5>{data.sub_heading}</h5>
 					<span class="phishing">
 						<h5>{data.cards[0]?.heading}</h5>
-						 <p>{formattedValue}</p>
+						<p>{formattedValue}</p>
 					</span>
 				</div>
 
 				<div class="right">
 					<div class="inner">
 						<h6>{data.cards[1]?.heading}</h6>
-						<span>{@html data.cards[1]?.desc}</span>
+						{@html data.cards[1]?.desc}
 					</div>
 					<div class="end">
 						<div class="inner">
@@ -109,12 +76,10 @@
 							{@html data.cards[2]?.desc}
 						</div>
 					</div>
-					<!-- <div class="inner">
-						<h2>20 millions</h2>
-						<p>People scammed last 3 years</p>
-					</div> -->
 				</div>
 			</div>
+			<img src={data.banner_image} alt={data.heading || data.sub_heading} />
+
 		</div>
 		<div class="scam-btn">
 			<button class="btn" on:click={modalStore.toggleModal()}>Get Protected Now</button>
@@ -183,7 +148,7 @@
 	.right .end + .inner {
 		margin-bottom: 9%;
 	} */
-	.inner :global(p) {
+	.inner p {
 		font-size: var(--font-size-14);
 		color: var(--black-color);
 		font-weight: 400;
@@ -204,7 +169,6 @@
 		position: absolute;
 		right: -70%;
 		bottom: 28%;
-		
 	}
 	.end .inner {
 		background-color: #fff;
@@ -260,7 +224,7 @@
 		.growing {
 			background-color: transparent;
 			padding: 0 5rem 0;
-			margin-bottom: .25rem;
+			margin-bottom: 0.25rem;
 		}
 		h3 {
 			font-size: var(--font-size-26);
@@ -274,18 +238,18 @@
 			padding-inline: 10%;
 			padding: 0rem;
 		}
-	
+
 		button {
 			font-size: var(--font-size-18);
-			padding:0.7rem 1.5rem;
+			padding: 0.7rem 1.5rem;
 			margin: 0.75rem auto;
 			margin-top: 1.5rem;
 			display: flex;
 		}
-		.growing{
+		.growing {
 			padding-inline: 0rem !important;
-			align-items: center ;
-			display:  flex;
+			align-items: center;
+			display: flex;
 		}
 		.content {
 			/* display: grid; */
@@ -302,7 +266,7 @@
 			}
 			.right {
 				width: 100%;
-				align-items: center;
+				align-items: flex-start;
 				position: relative;
 				margin-top: 1rem;
 			}
@@ -311,38 +275,25 @@
 			width: 100%;
 			height: 100%;
 			object-fit: contain;
-			position: absolute;
+			/* position: absolute; */
 			bottom: -13%;
 			left: 0;
 			right: 0;
 			margin: auto;
-			display: none;
 		}
-		.inner h6 {
-			font-size: var(--font-size-16);
-			margin-bottom: 0.5rem;
+		.inner {
+			padding: 1rem;
+			width: 70%;
+			h6 {
+				font-size: var(--font-size-14);
+				margin-bottom: 0.5rem;
+			}
+
+			 :global(p) {
+				font-size: 0.75rem !important;
+			}
 		}
-		/* .inner span, */
-		/* p {
-			font-size: 0.4rem !important;
-			line-height: 1.6 !important;
-			display: block;
-			margin-top: 0.2rem;
-		} */
-		/* h2 {
-			font-size: var(--font-size-12);
-		} */
-		/* .inner { */
-			/* padding: 1rem ; */
-			/* width: 71%; */
-		/* } */
-		/* .right .end + .inner {
-			margin-top: 7.81rem;
-			width: 6rem;
-			position: relative;
-			right: -18px;
-			padding: 0.94rem 0.38rem 0.38rem;
-		} */
+		
 		.end .inner {
 			padding: 0.5rem 0.44rem;
 			width: 46%;
@@ -384,7 +335,7 @@
 					h6 {
 						font-size: var(--font-size-16) !important;
 					}
-				
+
 					/* h2 {
 						font-size: var(--font-size-22);
 					} */

@@ -21,6 +21,7 @@
 		"vite": "^6.0.0"
 	},
 	"dependencies": {
-		"svelte-meta-tags": "^4.3.0"
+		"svelte-meta-tags": "^4.3.0",
+		"svelte-select": "^5.8.3"
 	}
 }

@@ -14,10 +14,8 @@
 	import Timeline from '$lib/components/Timeline.svelte';
 
 	export let data;
-	const { home , scam_types } = data;
+	const { home, scam_types } = data;
 	
-	console.log(scam_types, "Page")
-
 </script>
 
 <!-- Hero --> 

@@ -6,10 +6,11 @@ import { fetchData } from '../utils/fetch';
 
 export async function load() {
 	const { data } = await fetchData(
-		'home-page?populate[hero][populate][features][populate]=*&populate[hero][populate][slide][populate][banner_image][populate]=*&populate[hero][populate][slide][populate][logo][populate]=*&populate[hero][populate][slide][populate][banner_labels][populate]=*&populate[hero][populate][ratings][populate]=*&populate[hero][populate][banner_image][populate]=*&populate[hero][populate][banner_labels][populate]=*&populate[stats][populate]=*&populate[timeline][populate]=*&populate[introduction][populate][intro_card][populate]=*&populate[introduction][populate][banner_image][populate]=*&populate[introduction][populate][mobile_banner][populate]=*&populate[plans][populate][cards][populate][features][populate]=*&populate[plans][populate][showcase_image][populate]=*&populate[plans][populate][contact_form][populate][banner_image][populate]=*&populate[growth][populate]=*&populate[testimonial][populate][testimonials][populate]=*&populate[faq][populate]=*&populate[articles][populate][blogs][populate]=*'
+		'home-page?populate[hero][populate][features][populate]=*&populate[hero][populate][slide][populate][banner_image][populate]=*&populate[hero][populate][slide][populate][logo][populate]=*&populate[hero][populate][slide][populate][banner_labels][populate]=*&populate[hero][populate][ratings][populate]=*&populate[hero][populate][banner_image][populate]=*&populate[hero][populate][banner_labels][populate]=*&populate[stats][populate]=*&populate[timeline][populate]=*&populate[introduction][populate][intro_card][populate]=*&populate[introduction][populate][banner_image][populate]=*&populate[introduction][populate][mobile_banner][populate]=*&populate[plans][populate][cards][populate][features][populate]=*&populate[plans][populate][showcase_image][populate]=*&populate[plans][populate][contact_form][populate][banner_image][populate]=*&populate[growth][populate]=*&populate[testimonial][populate][testimonials][populate]=*&populate[faq][populate]=*&populate[articles][populate]=*'
 	);
 
-	// 'populate[service_form][populate]=*&populate[service_offer][populate][features][populate]=*&'
+	const blogs = await fetchData('blogs?sort[0]=createdAt:desc&pagination[limit]=3&populate=thumbnail');
+
 	const newHome = {
 		...data,
 		hero: {
@@ -94,7 +95,7 @@ export async function load() {
 
 		articles: {
 			...data.articles,
-			blogs: data.articles.blogs?.map((blog: any) => ({
+			blogs: blogs?.data.map((blog: any) => ({
 				...blog,
 				thumbnail: blog.thumbnail?.url ? `${SERVER_URL}${blog.thumbnail?.url}` : null
 			}))
