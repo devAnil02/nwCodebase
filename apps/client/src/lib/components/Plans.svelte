@@ -235,7 +235,7 @@
 									{/if}
 								</div>
 							{:else if slide.type === 'free'}
-								<div class="free-plan-card">
+								<div class="free-plan-card" class:visible={currentIndex === 2}>
 									<h2 class="free-plan-title">{slide.content.heading}</h2>
 									<button class="select-button free-select-button">
 										Select Plan
@@ -736,6 +736,10 @@
 			.features-list {
 				padding-right: 3rem;
 			}
+		}
+
+		.pricing-slider .free-plan-card.visible {
+			margin-left: 100px;
 		}
 
 		/* Mobile Text Sizing */

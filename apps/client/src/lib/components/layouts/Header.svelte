@@ -233,7 +233,7 @@
 			background: transparent;
 			border: none;
 			color: black;
-			font-size: 1.5rem;
+			font-size: 1rem;
 		}
 
 		.contact-link span {
@@ -256,7 +256,7 @@
 			left: 0;
 			width: 100%;
 			max-width: 250px;
-			height: 50%;
+			height: 25%;
 			background: white;
 			color: black;
 			padding: 20px;

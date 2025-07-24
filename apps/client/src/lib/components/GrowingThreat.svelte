@@ -23,7 +23,7 @@
 		const target = parseInt(match[0].replace(/,/g, ''), 10);
 		if (isNaN(target)) return;
 
-		const ninetyFive = Math.floor(target * 0.99);
+		const ninetyFive = target - 100000;
 
 		await animatedValue.set(ninetyFive, { duration: 1000, easing: cubicOut });
 
@@ -148,7 +148,7 @@
 	.right .end + .inner {
 		margin-bottom: 9%;
 	} */
-	.inner p {
+	.inner {
 		font-size: var(--font-size-14);
 		color: var(--black-color);
 		font-weight: 400;
@@ -280,10 +280,10 @@
 			left: 0;
 			right: 0;
 			margin: auto;
+			display: none;
 		}
 		.inner {
 			padding: 1rem;
-			width: 70%;
 			h6 {
 				font-size: var(--font-size-14);
 				margin-bottom: 0.5rem;

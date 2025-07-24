@@ -135,6 +135,8 @@
 		.introduction {
 			padding: 4.38rem 1rem;
 			grid-template-columns: auto;
+					gap: 2rem;
+
 		}
 		h5 {
 			font-size: var(--font-size-16);
@@ -240,7 +242,7 @@
 			left: 5%;
 		}
 		.elephantimg { 
-			margin-left: -17%;
+			margin-left: -14%;
 			width: 45%;
 		}
 		.w-100{
