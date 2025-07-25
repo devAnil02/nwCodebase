@@ -280,7 +280,7 @@
 			left: 0;
 			right: 0;
 			margin: auto;
-			display: none;
+			/* display: none; */
 		}
 		.inner {
 			padding: 1rem;

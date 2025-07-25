@@ -15,7 +15,7 @@
 			<div class="bar-badge badge-overlay"></div>
 			<div class="bar-badge badge-{i} ">
 				<img src={label.icon} alt="" class="badge-icon" />
-				<p>{label.top_label}</p>
+				<p class="text">{label.top_label}</p>
 			</div>
 		{/each}
 		<img
@@ -86,6 +86,7 @@
 		z-index: 10;
 		p {
 			font-size: 1.125rem !important;
+			text-align: start;
 		}
 	}
 
@@ -154,8 +155,6 @@
 		}
 
 		.bar-badge {
-			padding: 0.2rem 0.6rem;
-
 			.badge-icon {
 				width: 1rem;
 				height: 1rem;
@@ -208,11 +207,11 @@
 			right: 2%;
 		}
 		.badge-2 {
-			bottom: 10%;
+			bottom: 15%;
 			left: 2%;
 		}
 		.badge-3 {
-			bottom: 40%;
+			bottom: 25%;
 			right: 2%;
 		}
 	}
@@ -221,9 +220,9 @@
 			min-height: 500px;
 
 			h1 {
-				font-size: 2rem;
+				font-size: 1.6rem;
 				margin-top: 2rem;
-				/* margin-bottom: 0.25rem; */
+				line-height: 1.4;
 			}
 			p {
 				font-size: 1rem;
@@ -235,8 +234,18 @@
 			padding: 0.2rem 0.5rem;
 			transform: scale(0.8);
 			margin-top: 1rem;
+
+			.text {
+				max-width: 170px;
+				display: -webkit-box;
+				line-clamp: 2;
+				-webkit-line-clamp: 2;
+
+				-webkit-box-orient: vertical;
+				padding: 0.2rem 0.6rem;
+			}
 			p {
-				font-size: 0.8rem !important;
+				font-size: 0.9rem !important;
 			}
 			.badge-icon {
 				width: 1rem !important;
@@ -252,12 +261,12 @@
 			width: 180px;
 		}
 		.badge-0 {
-			top: 23%;
+			top: 13%;
 			left: 2%;
 			right: auto;
 		}
 		.badge-1 {
-			top: 15%;
+			top: 24%;
 			right: 2%;
 			left: auto;
 		}
@@ -267,7 +276,7 @@
 			right: auto;
 		}
 		.badge-3 {
-			bottom: 13%;
+			bottom: 9%;
 			right: 5%;
 			left: auto;
 		}
