@@ -220,9 +220,9 @@
 			min-height: 500px;
 
 			h1 {
-				font-size: 2rem;
+				font-size: 1.6rem;
 				margin-top: 2rem;
-				/* margin-bottom: 0.25rem; */
+				line-height: 1.4;
 			}
 			p {
 				font-size: 1rem;
@@ -261,12 +261,12 @@
 			width: 180px;
 		}
 		.badge-0 {
-			top: 23%;
+			top: 13%;
 			left: 2%;
 			right: auto;
 		}
 		.badge-1 {
-			top: 12%;
+			top: 24%;
 			right: 2%;
 			left: auto;
 		}
