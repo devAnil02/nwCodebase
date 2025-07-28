@@ -8,6 +8,12 @@
 	let currentIndex = 0;
 	let interval;
 	const slides = [LandingOne, LandingTwo];
+	
+	// Variables for touch handling
+	let startX = 0;
+	let currentX = 0;
+	let isDragging = false;
+	let sliderTrack;
 
 	onMount(() => {
 		interval = setInterval(() => {
@@ -16,11 +22,67 @@
 
 		return () => clearInterval(interval);
 	});
+	
+	function handleTouchStart(e) {
+		clearInterval(interval); // Stop auto-sliding when user interacts
+		isDragging = true;
+		startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+		currentX = -currentIndex * 100;
+		sliderTrack.style.transition = 'none';
+	}
+	
+	function handleTouchMove(e) {
+		if (!isDragging) return;
+		const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+		const diff = x - startX;
+		const newPosition = currentX + (diff / window.innerWidth) * 100;
+		
+		// Prevent sliding beyond the first/last slide
+		if ((currentIndex === 0 && newPosition > 0) || 
+			(currentIndex === slides.length - 1 && newPosition < -currentIndex * 100)) {
+			return;
+		}
+		
+		sliderTrack.style.transform = `translateX(${newPosition}vw)`;
+	}
+	
+	function handleTouchEnd(e) {
+		if (!isDragging) return;
+		isDragging = false;
+		
+		const x = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
+		const diff = x - startX;
+		
+		sliderTrack.style.transition = 'transform 0.6s ease-in-out';
+		
+		// Determine if we should switch slides based on drag distance
+		if (Math.abs(diff) > window.innerWidth * 0.2) { // 20% of screen width threshold
+			if (diff > 0 && currentIndex > 0) {
+				currentIndex--;
+			} else if (diff < 0 && currentIndex < slides.length - 1) {
+				currentIndex++;
+			}
+		}
+		
+		sliderTrack.style.transform = `translateX(${-currentIndex * 100}vw)`;
+		
+		// Restart auto-sliding
+		interval = setInterval(() => {
+			currentIndex = (currentIndex + 1) % slides.length;
+		}, 10000);
+	}
 </script>
 
 <!-- Slider container -->
-<div class="slider-container">
-	<div class="slider-track" style="transform: translateX({-currentIndex * 100}vw);">
+<div class="slider-container"
+	on:touchstart={handleTouchStart}
+	on:touchmove={handleTouchMove}
+	on:touchend={handleTouchEnd}
+	on:mousedown={handleTouchStart}
+	on:mousemove={handleTouchMove}
+	on:mouseup={handleTouchEnd}
+	on:mouseleave={handleTouchEnd}>
+	<div class="slider-track" bind:this={sliderTrack} style="transform: translateX({-currentIndex * 100}vw);">
 		<div class="slide">
 			<LandingOne {hero} />
 		</div>
@@ -39,10 +101,14 @@
 
 <style>	
 	.slider-container {
-		/* margin-top:6rem; */
 		overflow: hidden;
 		width: 100%;
 		position: relative;
+		cursor: grab;
+	}
+
+	.slider-container:active {
+		cursor: grabbing;
 	}
 
 	.slider-track {
@@ -62,7 +128,6 @@
 	.bar-banner {
 		background-color: var(--primary-color);
 		text-align: center;
-		/* margin-top: -1rem; */
 	}
 
 	.bar-banner p {
@@ -80,14 +145,12 @@
 		.slide {
 			min-height: 550px;
 			max-height: 70vh;
-			/* max-height: fit-content; */
 		}
 	}
 	@media (max-width: 569px) {
 		.slide {
 			min-height: 500px;
 			max-height: 70vh;
-			/* max-height: fit-content; */
 		}
 		.bar-banner{
 			display: none;
