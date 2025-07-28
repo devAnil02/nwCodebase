@@ -104,7 +104,7 @@
 	{#if initialized}
 		<div class="disclaimer_container" class:dismissed={hasBeenDismissed}>
 			<div class="second-wrapper">
-				<button class="disclaimer_icon" onclick={() => (showDisclaimer = !showDisclaimer)}>
+				<button class="disclaimer_icon" onclick={handleClose}>
 					<img src="/disclaimer.svg" alt="Disclaimer Icon" />
 				</button>
 

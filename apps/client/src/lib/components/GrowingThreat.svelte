@@ -92,14 +92,16 @@
 		position: relative;
 		overflow: hidden;
 		background-color: #fafafa80;
+		background-color: rgba(250, 250, 250, 0.5);
 		padding-bottom: 5.375rem;
 	}
 	.left {
 		width: 40%;
 	}
 	.content {
+		display: -webkit-box;
+		display: -ms-flexbox;
 		display: flex;
-		flex-wrap: wrap;
 		position: absolute;
 		/* width: fit-content; */
 		top: 74px;
@@ -112,6 +114,7 @@
 		font-weight: 500;
 		text-wrap: nowrap;
 		padding: 0.5rem;
+		min-width: 300px; /* Prevent collapsing in older browsers */
 	}
 	h5 {
 		font-size: var(--font-size-26);
@@ -120,15 +123,25 @@
 		padding: 0.5rem;
 	}
 	.right {
+		display: -webkit-box;
+		display: -ms-flexbox;
 		display: flex;
+		-webkit-box-orient: vertical;
+		-webkit-box-direction: normal;
+		-ms-flex-direction: column;
 		flex-direction: column;
+		-webkit-box-align: start;
+		-ms-flex-align: start;
 		align-items: flex-start;
+		-webkit-box-pack: justify;
+		-ms-flex-pack: justify;
 		justify-content: space-between;
 		margin-top: 3.625rem;
 		width: 32%;
 		position: relative;
 	}
 	.inner {
+		-webkit-box-shadow: 0.25rem 0.25rem 0.994rem 0 rgba(8, 100, 228, 0.1);
 		box-shadow: 0.25rem 0.25rem 0.994rem 0 #0864e41a;
 		background-color: #dff3ff;
 		border-radius: 0.625rem;
@@ -163,6 +176,9 @@
 		font-size: 24px;
 		font-weight: 600;
 		padding: 13px 40px;
+		-webkit-appearance: none;
+		color: white;
+		cursor: pointer;
 	}
 	.end {
 		width: 23.063rem;
@@ -190,6 +206,7 @@
 		text-align: center;
 	}
 	.phishing {
+		-webkit-box-shadow: 0 0 23.8px 0 rgba(8, 100, 228, 0.11);
 		box-shadow: 0px 0px 23.8px 0px #0864e41c;
 		background: #fff;
 		display: inline-block;
@@ -203,6 +220,7 @@
 			margin-bottom: 0.5rem;
 		}
 		:global(p) {
+			background: -webkit-gradient(linear, left top, right top, from(#0864e4), to(#c230cf));
 			background: linear-gradient(90deg, #0864e4 0%, #c230cf 100%);
 			padding: 3px 34px;
 			border-radius: 24px;
@@ -212,6 +230,25 @@
 			width: fit-content;
 		}
 	}
+	.phishing p {
+		/* Webkit prefix first for older Safari versions */
+		background: -webkit-linear-gradient(left, #0864e4, #c230cf);
+		background: linear-gradient(90deg, #0864e4 0%, #c230cf 100%);
+		padding: 3px 34px;
+		border-radius: 24px;
+		color: #fff;
+		font-size: 30px;
+		margin: 0 auto;
+		width: -webkit-fit-content;
+		width: -moz-fit-content;
+		width: fit-content;
+		
+		/* Additional Safari-specific fixes */
+		-webkit-background-clip: padding-box;
+		background-clip: padding-box;
+		display: inline-block; /* Helps with width: fit-content in Safari */
+	}
+
 	@media only screen and (max-width: 767px) {
 		.phishing {
 			:global(p) {
@@ -255,6 +292,10 @@
 			/* display: grid; */
 			/* width: 100%; */
 			/* grid-template-columns: auto; */
+			-webkit-box-orient: vertical;
+			-webkit-box-direction: normal;
+			-ms-flex-direction: column;
+			flex-direction: column;
 			position: relative;
 			top: 0;
 			gap: 0;
