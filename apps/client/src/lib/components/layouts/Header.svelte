@@ -149,6 +149,7 @@
 		padding: 0;
 	}
 	.menu-btn img {
+		position: relative;
 		pointer-events: none;
 	}
 
@@ -213,7 +214,7 @@
 		}
 	}
 
-	@media (max-width: 1024px) {
+	@media (max-width: 1025px) {
 		.menu-btn {
 			display: flex;
 			justify-content: center;
@@ -221,10 +222,12 @@
 		}
 
 		.menu-btn img {
-			position: absolute;
-			top: 0;
+			position: relative;
+			height: 24px;
+			width: 24px;
+			/* top: 0;
 			bottom: 0;
-			margin: auto;
+			margin: auto; */
 			/* z-index: -1; */
 		}
 
@@ -271,13 +274,12 @@
 				align-items: center;
 				justify-content: space-between;
 			}
-			
+
 			.logo {
 				display: block;
 				height: 1.7rem;
 				padding-left: 0;
 			}
-
 		}
 
 		.sidebar.open {
