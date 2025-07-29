@@ -8,12 +8,6 @@
 	let currentIndex = 0;
 	let interval;
 	const slides = [LandingOne, LandingTwo];
-	
-	// Variables for touch handling
-	let startX = 0;
-	let currentX = 0;
-	let isDragging = false;
-	let sliderTrack;
 
 	onMount(() => {
 		interval = setInterval(() => {
@@ -22,50 +16,10 @@
 
 		return () => clearInterval(interval);
 	});
-	
-	function handleTouchStart(e) {
-		clearInterval(interval); // Stop auto-sliding when user interacts
-		isDragging = true;
-		startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
-		currentX = -currentIndex * 100;
-		sliderTrack.style.transition = 'none';
-	}
-	
-	function handleTouchMove(e) {
-		if (!isDragging) return;
-		const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-		const diff = x - startX;
-		const newPosition = currentX + (diff / window.innerWidth) * 100;
-		
-		// Prevent sliding beyond the first/last slide
-		if ((currentIndex === 0 && newPosition > 0) || 
-			(currentIndex === slides.length - 1 && newPosition < -currentIndex * 100)) {
-			return;
-		}
-		
-		sliderTrack.style.transform = `translateX(${newPosition}vw)`;
-	}
-	
-	function handleTouchEnd(e) {
-		if (!isDragging) return;
-		isDragging = false;
-		
-		const x = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
-		const diff = x - startX;
-		
-		sliderTrack.style.transition = 'transform 0.6s ease-in-out';
-		
-		// Determine if we should switch slides based on drag distance
-		if (Math.abs(diff) > window.innerWidth * 0.2) { // 20% of screen width threshold
-			if (diff > 0 && currentIndex > 0) {
-				currentIndex--;
-			} else if (diff < 0 && currentIndex < slides.length - 1) {
-				currentIndex++;
-			}
-		}
-		
-		sliderTrack.style.transform = `translateX(${-currentIndex * 100}vw)`;
-		
+
+	function switchSlide() {
+		clearInterval(interval);
+		currentIndex = (currentIndex + 1) % slides.length;
 		// Restart auto-sliding
 		interval = setInterval(() => {
 			currentIndex = (currentIndex + 1) % slides.length;
@@ -74,15 +28,8 @@
 </script>
 
 <!-- Slider container -->
-<div class="slider-container"
-	on:touchstart={handleTouchStart}
-	on:touchmove={handleTouchMove}
-	on:touchend={handleTouchEnd}
-	on:mousedown={handleTouchStart}
-	on:mousemove={handleTouchMove}
-	on:mouseup={handleTouchEnd}
-	on:mouseleave={handleTouchEnd}>
-	<div class="slider-track" bind:this={sliderTrack} style="transform: translateX({-currentIndex * 100}vw);">
+<div class="slider-container">
+	<div class="slider-track" style="transform: translateX({-currentIndex * 100}vw);">
 		<div class="slide">
 			<LandingOne {hero} />
 		</div>
@@ -90,6 +37,31 @@
 			<LandingTwo {hero} />
 		</div>
 	</div>
+
+	<!-- Navigation button -->
+	<button class="slide-button" on:click={switchSlide}>
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+			{#if currentIndex === 0}
+				<!-- Right arrow -->
+				<path
+					d="M5 12H19M19 12L12 5M19 12L12 19"
+					stroke="white"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			{:else}
+				<!-- Left arrow -->
+				<path
+					d="M19 12H5M5 12L12 5M5 12L12 19"
+					stroke="white"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			{/if}
+		</svg>
+	</button>
 </div>
 
 <!-- Banner -->
@@ -99,16 +71,11 @@
 	</div>
 </section>
 
-<style>	
+<style>
 	.slider-container {
 		overflow: hidden;
 		width: 100%;
 		position: relative;
-		cursor: grab;
-	}
-
-	.slider-container:active {
-		cursor: grabbing;
 	}
 
 	.slider-track {
@@ -123,6 +90,22 @@
 		overflow: hidden;
 		min-height: 620px;
 		max-height: 70vh;
+	}
+
+	.slide-button {
+		position: absolute;
+		bottom: 20px;
+		right: 20px;
+		display: flex;
+		align-items: center;
+		padding: 0.3rem 0.6rem;
+		background-color: var(--primary-color);
+		color: white;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+		z-index: 10;
+		transition: background-color 0.3s;
 	}
 
 	.bar-banner {
@@ -152,8 +135,14 @@
 			min-height: 500px;
 			max-height: 70vh;
 		}
-		.bar-banner{
+		.bar-banner {
 			display: none;
+		}
+		.slide-button {
+			bottom: 10px;
+			right: 10px;
+			padding: 0.2rem 0.4rem;
+			font-size: var(--font-size-12);
 		}
 	}
 

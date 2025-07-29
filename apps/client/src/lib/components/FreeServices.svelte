@@ -13,7 +13,7 @@
 
 	let data = $state(null);
 	let error = $state(null);
-	let selectScame = $state('');
+	let selectScam = $state('');
 	let { scamTypes } = $props();
 
 	onMount(async () => {
@@ -37,12 +37,11 @@
 
 	function handleSubmit(e) {
 
-		console.log(selectScame)
 		e.preventDefault();
-		if (selectScame) {
+		if (selectScam) {
 			modalStore.toggleModal();
 		} else {
-			alert('please select a scame type');
+			alert('Please select a scam type');
 		}
 	}
 
@@ -61,8 +60,8 @@
 			<div class="search-form">
 				<div>
 					<form onsubmit={handleSubmit}>
-					<Select placeholder="Please select scam type" {items} {selectScame} on:clear={() => selectScame = ''}  on:select={(e) => {
-						selectScame = e.detail.value;
+					<Select placeholder="Please select scam type" {items} {selectScam} on:clear={() => selectScam = ''}  on:select={(e) => {
+						selectScam = e.detail.value;
 					}} />
 					<button type="submit" class="btn"> Submit </button>
 				</form>

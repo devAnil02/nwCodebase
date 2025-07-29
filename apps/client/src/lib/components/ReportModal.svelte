@@ -112,16 +112,18 @@
 		role="button"
 		tabindex="0"
 		on:click={toggleModal}
-		on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleModal()}
-	>
+		on:keydown={(e) => (e.key === 'Enter') && toggleModal()}
+		>
+		<!-- on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleModal()} --> 
 		<div
 			role="button"
 			tabindex="0"
 			on:click|stopPropagation={() => {}}
 			class="modal-content"
 			key={modalKey}
-			on:keydown={(e) => e.key === 'Enter' || e.key === ' '}
-		>
+			on:keydown={(e) => e.key === 'Enter'}
+			>
+			<!-- on:keydown={(e) => e.key === 'Enter' || e.key === ' '} -->
 			<!-- <button class="modal-close" on:click={toggleModal}>×</button> -->
 
 			{#if modalState.submitSuccess}
