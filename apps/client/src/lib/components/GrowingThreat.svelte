@@ -79,7 +79,6 @@
 				</div>
 			</div>
 			<img src={data.banner_image} alt={data.heading || data.sub_heading} />
-
 		</div>
 		<div class="scam-btn">
 			<button class="btn" on:click={modalStore.toggleModal()}>Get Protected Now</button>
@@ -242,7 +241,7 @@
 		width: -webkit-fit-content;
 		width: -moz-fit-content;
 		width: fit-content;
-		
+
 		/* Additional Safari-specific fixes */
 		-webkit-background-clip: padding-box;
 		background-clip: padding-box;
@@ -330,11 +329,11 @@
 				margin-bottom: 0.5rem;
 			}
 
-			 :global(p) {
+			:global(p) {
 				font-size: 0.75rem !important;
 			}
 		}
-		
+
 		.end .inner {
 			padding: 0.5rem 0.44rem;
 			width: 46%;

@@ -148,7 +148,7 @@
 
 	.disclaimer_container.dismissed {
 		position: absolute;
-		bottom: calc(20%);
+		bottom: calc(5%);
 		left: 2dvw;
 	}
 
