@@ -3,7 +3,7 @@
 	import Phone from '$lib/components/ui/icons/Phone.svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import ReportModal from '../ReportModal.svelte';
 
 	let isOpen = $state(false);
@@ -60,11 +60,27 @@
 			window.removeEventListener('scroll', handleScroll);
 		};
 	});
+	function scrollToTop(e) {
+		e.preventDefault();
+		
+		// Optional: Update URL without reload if using SPA navigation
+		if (window.location.pathname !== '/') {
+			goto('/')
+		}else{
+			window.scrollTo({
+			top: 0,
+			behavior: 'smooth'
+		});
+
+		}
+	}
 </script>
 
 <header class:scrolled>
 	<div class="flex justify-between align-center wrapper">
-		<a href="/"><img src={logo} alt="Unscammed" class="logo" /></a>
+		<a href="/" onclick={scrollToTop}
+			><img src={logo} alt="Unscammed" class="logo" /></a
+		>
 
 		<!-- Toggle button - now fully accessible -->
 		<button

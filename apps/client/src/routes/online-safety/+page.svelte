@@ -2,7 +2,7 @@
 	import Wrapper from '$lib/components/Wrapper.svelte';
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
-	import { formatDate } from '../../utils/index.js';
+	import { formatDate, sliceText } from '../../utils/index.js';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
@@ -237,7 +237,7 @@
 							</div>
 							<div class="article-content">
 								<h3>{article.title}</h3>
-								<p>{article.description}</p>
+								<p>{sliceText(article.description)}</p>
 								<span>Published: {formatDate(article.publishedAt)} </span>
 							</div>
 						</a>
@@ -305,7 +305,7 @@
 							</div>
 							<div class="article-content">
 								<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
-								<p>{article.description}</p>
+								<p>{sliceText(article.description, 80)}</p>
 								<span>Published: {formatDate(article.publishedAt)} </span>
 							</div>
 						</div>
@@ -910,6 +910,11 @@
 			.article {
 				.article-content {
 					padding: 0.5rem 0.5rem 1rem;
+
+					small{
+						line-height: 1.4rem !important;
+						margin-top: .2rem;
+					}
 				}
 			}
 		}

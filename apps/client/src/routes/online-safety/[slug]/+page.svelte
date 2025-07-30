@@ -16,7 +16,9 @@
 			<div class="top-content">
 				<div class="left-content">
 					<h1>{blog.title}:</h1>
+					{#if blog.sub_title}
 					<h4>{blog.sub_title}</h4>
+					{/if}
 					<p>{blog.description}</p>
 
 					<!-- tags -->
@@ -95,12 +97,17 @@
 		background: white;
 		z-index: 50;
 	}
-	.left-content h1,
-	.left-content h4 {
+	.left-content h1{
 		position: sticky;
 		background: white;
 		z-index: 10;
 	}
+	/* .left-content h1,
+	.left-content h4 {
+		position: sticky;
+		background: white;
+		z-index: 10;
+	} */
 
 	.left-content h1 {
 		top: 0;

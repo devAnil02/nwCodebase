@@ -15,7 +15,6 @@
 
 	export let data;
 	const { home, scam_types } = data;
-	
 </script>
 
 <!-- Hero --> 
@@ -42,6 +41,6 @@
 <TrustOwnCustomer data={home.testimonial} />
 
 <!-- FAQ -->
-<Faq />
+<Faq serverData={home.faq} serverFaqs={home.faq.faqs} />
 <!-- Articles -->
 <Articles data={home.articles} />
