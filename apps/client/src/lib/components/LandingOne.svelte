@@ -38,7 +38,7 @@
 				style="letter-spacing: 1px;"
 				class="btn btn-arrow btn-secondary btn-lg font-500">Report a Scam for free</button
 			>
-			
+
 			<div class="trust-indicators">
 				{#each hero.ratings as rating}
 					{#if rating.platform === 'Google'}
@@ -68,11 +68,7 @@
 								</div>
 							</div>
 						</div> -->
-					<img
-						class="badge-logo-1"
-						src={hero.slide.logo}
-						alt={hero.slide.heading}
-					/>
+						<img class="badge-logo-1" src={hero.slide.logo} alt={hero.slide.heading} />
 					{:else}
 						<div class="trust-badge trustpilot">
 							<div class="badge-icon">
@@ -101,11 +97,7 @@
 				{/each}
 			</div>
 			<div>
-			<img
-				class="badge-logo-1-1"
-				src={hero.slide.logo}
-				alt={hero.slide.heading}
-			/>
+				<img class="badge-logo-1-1" src={hero.slide.logo} alt={hero.slide.heading} />
 			</div>
 		</div>
 
@@ -150,7 +142,7 @@
 			</div>
 		</div>
 	</div>
-</div>	
+</div>
 
 <style>
 	.badge-icon {
@@ -183,7 +175,6 @@
 		padding: 0;
 		margin: 0 auto;
 		position: relative;
-		
 	}
 
 	.hero-heading {
@@ -254,7 +245,6 @@
 		justify-content: center;
 		margin-right: 0.5rem;
 		font-weight: bold;
-		
 	}
 
 	/* .google .badge-icon {
@@ -296,7 +286,7 @@
 		position: relative;
 		flex: 1;
 		display: flex;
-		justify-content: center;	
+		justify-content: center;
 		min-height: 500px;
 		margin-bottom: -2rem;
 	}
@@ -398,16 +388,16 @@
 			background-color: #6fe9b4;
 		}
 	}
-	.badge-logo-1{
-			display: block;
-			margin-top: 1rem;
-			background-color: var(--primary-color);
-			border-radius: 0.9rem;
-			width: 35%;
-			/* height: 50px; */
+	.badge-logo-1 {
+		display: block;
+		margin-top: 1rem;
+		background-color: var(--primary-color);
+		border-radius: 0.9rem;
+		width: 35%;
+		/* height: 50px; */
 	}
 
-	.badge-logo-1-1{
+	.badge-logo-1-1 {
 		display: none;
 	}
 
@@ -448,7 +438,7 @@
 
 		.hero-text {
 			margin-bottom: 2rem;
-			display:  flex;
+			display: flex;
 			flex-direction: column;
 			align-items: center;
 		}
@@ -492,7 +482,7 @@
 			left: 65% !important;
 			width: 62%;
 		}
-		.badge-logo-1{
+		.badge-logo-1 {
 			height: 4rem !important;
 			margin-top: 1.25rem !important;
 			height: 3rem !important;
@@ -503,7 +493,7 @@
 			height: fit-content;
 		}
 		.hero-text {
-			margin-bottom:0rem;
+			margin-bottom: 0rem;
 		}
 		.wrapper {
 			gap: 1rem;
@@ -513,7 +503,7 @@
 		}
 		.message-bubble.federal {
 			/* right: auto !important; */
-			width:50% !important;
+			width: 50% !important;
 		}
 		.federal {
 			top: 40% !important;
@@ -522,9 +512,9 @@
 			.bubble-text {
 				width: 70%;
 			}
-			.bubble-text{
-				 font-size: 10px;
-				 font-weight: 600;
+			.bubble-text {
+				font-size: 10px;
+				font-weight: 600;
 			}
 			/* width: fit-content; */
 		}
@@ -538,8 +528,8 @@
 			font-weight: 500;
 			letter-spacing: 0.51px;
 		}
-		.badge-content{
-			gap:1px;
+		.badge-content {
+			gap: 1px;
 		}
 		.badge-rating {
 			gap: 0;
@@ -548,7 +538,7 @@
 		/* .bubble-text {
 			font-size: 2px;
 		} */
-		 .bubble-text {
+		.bubble-text {
 			font-size: 10px !important;
 			letter-spacing: -0.25px;
 		}
@@ -556,7 +546,7 @@
 			width: 16px !important;
 			height: 16px !important;
 		}
-		.stars{
+		.stars {
 			gap: 0;
 		}
 		.badge-icon {
@@ -564,11 +554,11 @@
 			margin-bottom: 0.25rem;
 		}
 		.powered {
-		top: 70%;
-		/* right: 0%; */
+			top: 70%;
+			/* right: 0%; */
 			left: -25%;
-		padding-inline: 1.5rem;
-		width:fit-content;
+			padding-inline: 1.5rem;
+			width: fit-content;
 		}
 		.police {
 			bottom: 21%;
@@ -605,7 +595,7 @@
 
 	/* @media (max-width: 991px) { */
 	@media (max-width: 1024px) {
-		.badge-logo-1-1{
+		.badge-logo-1-1 {
 			background-color: var(--primary-color);
 			border-radius: 0.5rem;
 			height: 2.5rem;
@@ -613,7 +603,7 @@
 			margin-top: 1rem;
 		}
 		.badge-logo {
-			display:  none;
+			display: none;
 		}
 		.hero-container {
 			min-height: fit-content;
@@ -630,7 +620,7 @@
 			height: 13px;
 		}
 		.trust-badge {
-			gap:0.4rem;
+			gap: 0.4rem;
 			padding: 0.4rem 0.5rem 0.4rem 0.5rem;
 			/* padding:0.4rem; */
 			text-align: start;
@@ -715,8 +705,8 @@
 			font-size: 2.19rem;
 		} */
 		/* .wrapper { */
-			/* gap: 1.38rem; */
-			
+		/* gap: 1.38rem; */
+
 		/* } */
 		/* .count-card {
 			width: 191px;

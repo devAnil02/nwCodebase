@@ -117,6 +117,16 @@
 						</a>
 					</li>
 				{/each}
+				<li class="font-lg">
+					<a
+						href="scam-sensei"
+						onclick={toggleMenu}
+						onkeydown={handleKeyDown}
+						class={$page.url.pathname === "/scam-sensei" ? 'active' : ''}
+					>
+					Scam Sensei
+					</a>
+				</li>
 			</ul>
 		</nav>
 
@@ -271,13 +281,12 @@
 				align-items: center;
 				justify-content: space-between;
 			}
-			
+
 			.logo {
 				display: block;
 				height: 1.7rem;
 				padding-left: 0;
 			}
-
 		}
 
 		.sidebar.open {
