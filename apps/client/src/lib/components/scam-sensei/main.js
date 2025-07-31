@@ -46,17 +46,26 @@ export function initTimelineSteps() {
 		
 			if (visibleSteps < steps.length) {
 				setTimeout(() => {
-					steps[visibleSteps].classList.remove('hidden');
-
-					// Update progress AFTER the step is shown
+					const step = steps[visibleSteps];
+					step.classList.remove('hidden');
+				
+					// ✅ Trigger the animation by adding a class to step-number inside the step
+					const stepNumber = step.querySelector('.step-number');
+					if (stepNumber) {
+						stepNumber.classList.add('step-animated'); // <-- animation trigger
+					}
+				
+					// ✅ Update progress AFTER the step is shown
 					let progressPercentage = ((visibleSteps + 1) / steps.length) * 100;
 					if (visibleSteps + 1 === steps.length) {
 						progressPercentage = 100; // cap for visual polish
 					}
 					timelineLine.style.width = progressPercentage + '%';
-
+				
+					// ✅ Continue showing the next step
 					animateSteps();
-				}, 800); // make this longer (800–1000ms) to slow the animation
+				}, 800);
+				
 			}
 		}
 	}

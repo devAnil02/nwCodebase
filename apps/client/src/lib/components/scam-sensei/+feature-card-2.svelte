@@ -272,6 +272,11 @@
         bottom: 0;
         right: 0;
     }
+	@media (max-width: 768px) {
+		.card-section {
+			/* border-radius: 16px; */
+		}
+	}
 	/* .card-section:hover {
 		transform: scale(1.03);
 		transition: transform 0.3s ease-in-out;
@@ -283,4 +288,10 @@
 			0px 40px 16px 0px var(--PrimaryAlphaPRA05),
 			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
 	} */
+	@media (max-width: 600px) {
+		.card-section {
+			border-radius: 16px;
+			/* width: 96%; */
+		}
+	}
 </style>

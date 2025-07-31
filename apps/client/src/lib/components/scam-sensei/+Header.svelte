@@ -339,10 +339,26 @@
 			display: block;
 		}
 	}
+	@media (max-width: 475px) {
+		.header-content {
+			padding: 30px 20px 50px 20px;
+		}
+		.stats-container {
+			gap: 10px;
+		}
+		.label {
+			font-size: 10px !important;
+		}
+		.number , .rating-number{
+			font-size: 16px !important;
+		}
+		.stat-item{
+			gap: 6px;
+		}
+	}
 
 	@media (max-width: 375px) {
 		.header-content {
-			
 			padding: 10px 20px 20px 20px;
 		}
 		.header h1 {
