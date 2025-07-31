@@ -6,185 +6,184 @@
 	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
-  
+
 	// Props from server load function
-	const {data} = $props()
-	
+	const { data } = $props();
+
 	// Client-side state
-	let blog = $state(data.blog);
+	let blog = $state(data.blog || {});
 	let loading = $state(false);
 	let error = $state(null);
 	let currentUrl = $state(PUBLIC_SERVER_URL);
-  
+
 	// Fetch only blog content when slug changes
 	$effect(() => {
-	  const slug = $page.params.slug;
-	  if (slug !== blog?.slug) {
-		fetchBlogContent(slug);
-	  }
-	});
-  
-	async function fetchBlogContent(slug) {
-	  loading = true;
-	  try {
-		currentUrl = `${PUBLIC_SERVER_URL}/online-safety/${slug}`;
-		const response = await fetch(`${PUBLIC_SERVER_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=*`);
-		
-		if (!response.ok) throw new Error('Failed to fetch blog content');
-		
-		const { data } = await response.json();
-		
-		if (!data?.length || data[0].slug !== slug) {
-		  throw error(404, 'Blog post not found');
+		const slug = $page.params.slug;
+		if (slug !== blog?.slug) {
+			fetchBlogContent(slug);
 		}
-  
-		blog = {
-		  ...data[0],
-		  thumbnail: data[0].thumbnail?.url 
-			? `${PUBLIC_SERVER_URL}${data[0].thumbnail.url}`
-			: null
-		};
-	  } catch (err) {
-		error = err;
-		console.error('Error loading blog content:', err);
-	  } finally {
-		loading = false;
-	  }
+	});
+
+	async function fetchBlogContent(slug) {
+		loading = true;
+		try {
+			currentUrl = `${PUBLIC_SERVER_URL}/online-safety/${slug}`;
+			const response = await fetch(
+				`${PUBLIC_SERVER_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=*`
+			);
+
+			if (!response.ok) throw new Error('Failed to fetch blog content');
+
+			const { data } = await response.json();
+
+			if (!data?.length || data[0].slug !== slug) {
+				throw error(404, 'Blog post not found');
+			}
+
+			blog = {
+				...data[0],
+				thumbnail: data[0].thumbnail?.url ? `${PUBLIC_SERVER_URL}${data[0].thumbnail.url}` : null
+			};
+		} catch (err) {
+			error = err;
+			console.error('Error loading blog content:', err);
+		} finally {
+			loading = false;
+		}
 	}
-  
+
 	// Navigation handling
 	beforeNavigate(({ from, to }) => {
-	  if (from?.url.pathname !== to?.url.pathname) {
-		loading = true;
-	  }
+		if (from?.url.pathname !== to?.url.pathname) {
+			loading = true;
+		}
 	});
-  
-	// SEO variables
-	const title = blog ? encodeURIComponent(blog.title) : '';
-	const description = blog ? encodeURIComponent(blog.description || 'Check out this article!') : '';
-	const url = encodeURIComponent(currentUrl);
-  </script>
-  
-  
 
-  {#if loading && !blog}
+	// SEO variables
+	let title = $derived(blog ? encodeURIComponent(blog.title) : '');
+	let description = $derived(
+		blog ? encodeURIComponent(blog.description || 'Check out this article!') : ''
+	);
+	let url = $derived(encodeURIComponent(currentUrl));
+</script>
+
+{#if loading && !blog}
 	<div class="loading-indicator">Loading...</div>
-  {:else if error}
+{:else if error}
 	<div class="error-message">Error loading content: {error.message}</div>
-  {:else if blog}
+{:else if blog}
 	<Wrapper>
-	  <article key={blog.slug}>
-		<div class="scroll-container no-scrollbar">
-		  <div class="top-content">
-			<div class="left-content">
-			  <h1>{blog.title}:</h1>
-			  {#if blog.sub_title}
-				<h4>{blog.sub_title}</h4>
-			  {/if}
-			  <p>{blog.description}</p>
-  
-			  <!-- tags -->
-			  <div class="chips">
-				{#if blog.tags?.length}
-				  <span class="chip chip-black">Tags</span>
-				{/if}
-  
-				{#each blog.tags as tag}
-				  <a href={'/online-safety/tag/' + tag.slug} class="chip">{tag.name}</a>
-				{/each}
-			  </div>
-			  <div class="chips">
-				{#if blog.categories?.length}
-				  <span class="chip chip-black">Categories</span>
-				{/if}
-  
-				{#each blog.categories as tag}
-				  <a href={'/online-safety/category/' + tag.slug} class="chip">{tag.name}</a>
-				{/each}
-			  </div>
-  
-			  <div class="share">
-				<img src="/Share.svg" alt="share" /> Share:
-				<span>
-				  <a
-					href={`https://www.instagram.com/share?url=${url}`}
-					target="_blank"
-					rel="noopener noreferrer"
-				  >
-					<img src="/instagram.svg" alt="insta" />
-				  </a>
-				  <a
-					href={`https://twitter.com/intent/tweet?text=${title}&url=${url}`}
-					target="_blank"
-					rel="noopener noreferrer"
-				  >
-					<img src="/twitter1.svg" alt="twitter" />
-				  </a>
-				  <a
-					href={`https://api.whatsapp.com/send?text=${title} ${currentUrl}`}
-					target="_blank"
-					rel="noopener noreferrer"
-				  >
-					<img src="/whatsapp.svg" alt="whatsapp" />
-				  </a>
-				  <a
-					href={`https://t.me/share/url?url=${url}&text=${title}`}
-					target="_blank"
-					rel="noopener noreferrer"
-				  >
-					<img src="/telegram.svg" alt="telegram" />
-				  </a>
-				  <a
-					href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
-					target="_blank"
-					rel="noopener noreferrer"
-				  >
-					<img src="/linkdin.svg" alt="linkedin" />
-				  </a>
-				</span>
-			  </div>
-  
-			  <div class="article-img">
-				<img src={blog.thumbnail} alt={data.page.title} width="100%" />
-			  </div>
-  
-			  <div contenteditable="false" class="inner">
-				{@html blog.content}
-			  </div>
+		<article key={blog.slug}>
+			<div class="scroll-container no-scrollbar">
+				<div class="top-content">
+					<div class="left-content">
+						<h1>{blog.title}:</h1>
+						{#if blog.sub_title}
+							<h4>{blog.sub_title}</h4>
+						{/if}
+						<p>{blog.description}</p>
+
+						<!-- tags -->
+						<div class="chips">
+							{#if blog.tags?.length}
+								<span class="chip chip-black">Tags</span>
+							{/if}
+
+							{#each blog.tags as tag}
+								<a href={'/online-safety/tag/' + tag.slug} class="chip">{tag.name}</a>
+							{/each}
+						</div>
+						<div class="chips">
+							{#if blog.categories?.length}
+								<span class="chip chip-black">Categories</span>
+							{/if}
+
+							{#each blog.categories as tag}
+								<a href={'/online-safety/category/' + tag.slug} class="chip">{tag.name}</a>
+							{/each}
+						</div>
+
+						<div class="share">
+							<img src="/Share.svg" alt="share" /> Share:
+							<span>
+								<a
+									href={`https://www.instagram.com/share?url=${url}`}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<img src="/instagram.svg" alt="insta" />
+								</a>
+								<a
+									href={`https://twitter.com/intent/tweet?text=${title}&url=${url}`}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<img src="/twitter1.svg" alt="twitter" />
+								</a>
+								<a
+									href={`https://api.whatsapp.com/send?text=${title} ${currentUrl}`}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<img src="/whatsapp.svg" alt="whatsapp" />
+								</a>
+								<a
+									href={`https://t.me/share/url?url=${url}&text=${title}`}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<img src="/telegram.svg" alt="telegram" />
+								</a>
+								<a
+									href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<img src="/linkdin.svg" alt="linkedin" />
+								</a>
+							</span>
+						</div>
+
+						<div class="article-img">
+							<img src={blog.thumbnail} alt={data.page.title} width="100%" />
+						</div>
+
+						<div contenteditable="false" class="inner">
+							{@html blog.content}
+						</div>
+					</div>
+
+					<div class="sidebar">
+						<h2>In this Article</h2>
+						<ul>
+							<li><a href="#1">Romance Scam</a></li>
+							<li><a href="#2">Red Flags</a></li>
+							<li><a href="#3">Emotional Side</a></li>
+							<li><a href="#4">Protect Yourself</a></li>
+						</ul>
+					</div>
+				</div>
 			</div>
-  
-			<div class="sidebar">
-			  <h2>In this Article</h2>
-			  <ul>
-				<li><a href="#1">Romance Scam</a></li>
-				<li><a href="#2">Red Flags</a></li>
-				<li><a href="#3">Emotional Side</a></li>
-				<li><a href="#4">Protect Yourself</a></li>
-			  </ul>
-			</div>
-		  </div>
-		</div>
-  
-		<section class="featured_articles">
-		  <h2>Featured Articles</h2>
-		  <div class="articles">
-			{#each data.featuredBlogs as article}
-			  <div>
-				<BlogCard {article} />
-			  </div>
-			{/each}
-		  </div>
-		</section>
-	  </article>
+
+			<section class="featured_articles">
+				<h2>Featured Articles</h2>
+				<div class="articles">
+					{#each data.featuredBlogs as article}
+						<div>
+							<BlogCard {article} />
+						</div>
+					{/each}
+				</div>
+			</section>
+		</article>
 	</Wrapper>
-  {/if}
-  
-  {#if data.scam_types.length > 0}
+{/if}
+
+{#if data.scam_types.length > 0}
 	<FreeServices scamTypes={data.scam_types} />
-  {/if}
-  
-  <ScamTypes />
-  
+{/if}
+
+<ScamTypes />
 
 <style>
 	.scroll-container {
