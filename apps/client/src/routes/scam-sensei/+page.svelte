@@ -3,9 +3,13 @@
     import Header from "$lib/components/scam-sensei/+Header.svelte";
     import Main from "$lib/components/scam-sensei/+Main.svelte";
     import '$lib/styles/home.css';
+
+
+   export let data;
+
     </script>
     <Header/>
-    <Main/>
+    <Main data={data} />
 
     
     

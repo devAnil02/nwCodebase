@@ -12,7 +12,12 @@
 	// import { Carousel, Slide } from 'svelte-carousel';
 
 	// import mainjs from './main.js';
-
+	export let data;
+	console.log('data', data);
+	const {testimonials}=data;
+	console.log('testimonials', testimonials);
+	
+ 
 	const triggerFunction = () => {
 		console.log('Button clicked!');
 		document.querySelectorAll('.accordion-header').forEach((header) => {
@@ -971,7 +976,7 @@ container.addEventListener('scroll', handleScroll);
 			<FeedbackCard /> -->
 
 			<div class="carousel carousel-wrapper" bind:this={container}>
-				{#each cards as testimonial, index}
+				{#each testimonials as testimonial, index}
 					<div class="feedback-card {index === activeIndex ? 'active' : 'not-active'}">
 						<div class="testimonial-card" key={index}>
 							<div class="testimonial-header">
@@ -982,15 +987,13 @@ container.addEventListener('scroll', handleScroll);
 								</div>
 							</div>
 							<p class="testimonial-text">
-								Lorem ipsum dolor sit amet consectetur. Neque ultrices cursus dignissim aliquet
-								luctus libero dignissim. In morbi eget amet pellentesque gravida lobortis porta.
-								Aliquet at risus eget non lobortis.
+								{testimonial.description}
 							</p>
 							<div class="testimonial-footer">
-								<img src={testimonial.svg} alt="user" width="40" height="40" />
+								<img src= "/scam-sensei/mike.svg" alt="user" width="40" height="40" />
 								<div class="user-info">
-									<span class="user-name">{testimonial.name}</span>
-									<span class="user-role">{testimonial.role}</span>
+									<span class="user-name">{testimonial.writer}</span>
+									<span class="user-role">Marketing Manager of Upnow</span>
 								</div>
 							</div>
 						</div>
@@ -1572,6 +1575,7 @@ container.addEventListener('scroll', handleScroll);
 		.testimonial-card {
 			width: 330px !important;
 			padding: 40px 16px 40px 16px !important;
+			
 		}
 		.card-content p {
 			text-align: left;
@@ -2173,6 +2177,13 @@ container.addEventListener('scroll', handleScroll);
 		display: flex;
 		flex-direction: column;
 		gap: 30px;
+		height: 355px;
+	}
+	.testimonial-text{
+		overflow-y: auto;
+	}
+	.testimonial-text::-webkit-scrollbar {
+		display: none; /* Chrome, Safari */
 	}
 
 	.testimonial-card:hover {
