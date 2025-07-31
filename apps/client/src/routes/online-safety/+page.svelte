@@ -85,32 +85,39 @@
 			const blogsEndpoint = `blogs?${queryParams.join('&')}`;
 
 			// Fetch all data in parallel
-			const [pageRes, blogsRes, featuredRes, categoriesRes, tagsRes, scamTypes] = await Promise.all([
-				fetch(`${PUBLIC_SERVER_URL}/api/blogs-page?populate[banner_image][populate]=*`),
-				fetch(`${PUBLIC_SERVER_URL}/api/${blogsEndpoint}`),
-				fetch(
-					`${PUBLIC_SERVER_URL}/api/blogs?filters[featured][$eq]=true&populate=*&pagination[limit]=2&pagination[start]=0`
-				),
-				fetch(`${PUBLIC_SERVER_URL}/api/categories?populate=*`),
-				fetch(`${PUBLIC_SERVER_URL}/api/tags?populate=*`),
-				fetch(`${PUBLIC_SERVER_URL}/api/global-setting?populate[scam_types]populate=*`)
-			]);
+			const [pageRes, blogsRes, featuredRes, categoriesRes, tagsRes, scamTypes] = await Promise.all(
+				[
+					fetch(`${PUBLIC_SERVER_URL}/api/blogs-page?populate[banner_image][populate]=*`),
+					fetch(`${PUBLIC_SERVER_URL}/api/${blogsEndpoint}`),
+					fetch(
+						`${PUBLIC_SERVER_URL}/api/blogs?filters[featured][$eq]=true&populate=*&pagination[limit]=2&pagination[start]=0`
+					),
+					fetch(`${PUBLIC_SERVER_URL}/api/categories?populate=*`),
+					fetch(`${PUBLIC_SERVER_URL}/api/tags?populate=*`),
+					fetch(`${PUBLIC_SERVER_URL}/api/global-setting?populate[scam_types]populate=*`)
+				]
+			);
 
-
-
-			if (!pageRes.ok || !blogsRes.ok || !featuredRes.ok || !categoriesRes.ok || !tagsRes.ok || !scamTypes.ok) {
+			if (
+				!pageRes.ok ||
+				!blogsRes.ok ||
+				!featuredRes.ok ||
+				!categoriesRes.ok ||
+				!tagsRes.ok ||
+				!scamTypes.ok
+			) {
 				throw new Error('Failed to fetch data');
 			}
 
-			const [pageJson, blogsJson, featuredJson, categoriesJson, tagsJson, scamTypesJson] = await Promise.all([
-				pageRes.json(),
-				blogsRes.json(),
-				featuredRes.json(),
-				categoriesRes.json(),
-				tagsRes.json(),
-				scamTypes.json()
-			]);
-
+			const [pageJson, blogsJson, featuredJson, categoriesJson, tagsJson, scamTypesJson] =
+				await Promise.all([
+					pageRes.json(),
+					blogsRes.json(),
+					featuredRes.json(),
+					categoriesRes.json(),
+					tagsRes.json(),
+					scamTypes.json()
+				]);
 
 			// Process data
 			pageData = {
@@ -134,7 +141,6 @@
 			categories = categoriesJson.data || [];
 			tags = tagsJson.data || [];
 			scam_types = scamTypesJson.data.scam_types || [];
-
 		} catch (err) {
 			error = err;
 			console.error('Error loading data:', err);
@@ -202,7 +208,6 @@
 			noScroll: true
 		});
 	}
-
 </script>
 
 {#if pageData}
@@ -220,140 +225,141 @@
 			</div>
 		</section>
 		<!-- featured articles -->
-
-		<section class="featured_articles">
-			<div>
-				<h2>Featured Articles</h2>
-				<div class="articles">
-					{#each featuredBlogs as article (article.id)}
-						<a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
-							<div class="img_container">
-								<img
-									src={article.thumbnail}
-									alt={article.title}
-									width="100%"
-									class="featured_img"
-								/>
-							</div>
-							<div class="article-content">
-								<h3>{article.title}</h3>
-								<p>{sliceText(article.description)}</p>
-								<span>Published: {formatDate(article.publishedAt)} </span>
-							</div>
-						</a>
-					{/each}
+		<div class="main-container">
+			<section class="featured_articles">
+				<div class="featured">
+					<h2>Featured Articles</h2>
+					<div class="articles">
+						{#each featuredBlogs as article (article.id)}
+							<a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
+								<div class="img_container">
+									<img
+										src={article.thumbnail}
+										alt={article.title}
+										width="100%"
+										class="featured_img"
+									/>
+								</div>
+								<div class="article-content">
+									<h3>{article.title}</h3>
+									<p>{sliceText(article.description)}</p>
+									<span>Published: {formatDate(article.publishedAt)} </span>
+								</div>
+							</a>
+						{/each}
+					</div>
 				</div>
-			</div>
-			<div class="sidebar">
-				<section class="search-bar">
-					<input
-						type="text"
-						placeholder="Search Blog"
-						value={searchQuery}
-						onchange={(e) => {
-							searchQuery = e.target?.value || '';
-							// handleSearch()
-						}}
-						onkeydown={(e) => e.key === 'Enter' && handleSearch()}
-					/>
-					<button class="dfc search-btn" onclick={handleSearch}>
-						<img src="/images/search.svg" alt="Search Icon" />
-					</button>
-				</section>
-
-				<section class="filters">
-					<h4>Categories</h4>
-					<div class="chips">
-						{#each categories as category}
-							<button
-								class="chip"
-								class:active={selectedCategory === category.slug}
-								onclick={() => filterByCategory(category.slug)}
-							>
-								{category.name}
-							</button>
+				<section class="left_section">
+					<h2>Latest Articles</h2>
+					<div class="articles">
+						{#each blogs as article (article.id)}
+							<div class="article" key={article.id}>
+								<div class="latestimg">
+									<img src={article.thumbnail} alt={article.title} />
+								</div>
+								<div class="article-content">
+									<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
+									<p>{sliceText(article.description, 80)}</p>
+									<span>Published: {formatDate(article.publishedAt)} </span>
+								</div>
+							</div>
 						{/each}
 					</div>
-					<br /><br />
-					<h4>Tags</h4>
-					<div class="chips">
-						{#each tags as tag}
-							<button
-								class="chip"
-								class:active={selectedTag === tag.slug}
-								onclick={() => filterByTag(tag.slug)}
-							>
-								{tag.name}
-							</button>
-						{/each}
-					</div>
-					{#if selectedCategory || selectedTag || searchQuery}
-						<button onclick={clearFilters} class="clear-filters"> Clear all filters </button>
-					{/if}
-				</section>
-			</div>
-		</section>
 
-		<div class="latest_articles">
-			<section class="left_section">
-				<h2>Latest Articles</h2>
-				<div class="articles">
-					{#each blogs as article (article.id)}
-						<div class="article" key={article.id}>
-							<div class="latestimg">
-								<img src={article.thumbnail} alt={article.title} />
-							</div>
-							<div class="article-content">
-								<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
-								<p>{sliceText(article.description, 80)}</p>
-								<span>Published: {formatDate(article.publishedAt)} </span>
-							</div>
+					<div class="pagination">
+						<!-- svelte-ignore a11y_consider_explicit_label -->
+						<button onclick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}
+							><img src="paginationleft.svg" alt="left" /></button
+						>
+						<div>
+							{#each Array(totalPages) as _, i}
+								<button class:active={currentPage === i + 1} onclick={() => goToPage(i + 1)}>
+									{i + 1}
+								</button>
+							{/each}
 						</div>
-					{/each}
-				</div>
-
-				<div class="pagination">
-					<!-- svelte-ignore a11y_consider_explicit_label -->
-					<button onclick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}
-						><img src="paginationleft.svg" alt="left" /></button
-					>
-					<div>
-						{#each Array(totalPages) as _, i}
-							<button class:active={currentPage === i + 1} onclick={() => goToPage(i + 1)}>
-								{i + 1}
-							</button>
-						{/each}
+						<!-- svelte-ignore a11y_consider_explicit_label -->
+						<button
+							class="next"
+							onclick={() => goToPage(currentPage + 1)}
+							disabled={currentPage === totalPages}
+							><img src="paginationleft.svg" alt="right" /></button
+						>
 					</div>
-					<!-- svelte-ignore a11y_consider_explicit_label -->
-					<button
-						class="next"
-						onclick={() => goToPage(currentPage + 1)}
-						disabled={currentPage === totalPages}
-						><img src="paginationleft.svg" alt="right" /></button
-					>
-				</div>
+				</section>
 			</section>
 
-			<section class="right_section">
-				<h4>Popular Blogs</h4>
-				<div class="articles">
-					{#each blogs as article (article.id)}
-						<div class="article" key={article.id}>
-							<div>
-								<img src={article.thumbnail} alt={article.title} />
-							</div>
-							<div class="article-content">
-								<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
-								<small>{article.description}</small>
-							</div>
+			<div class="latest_articles">
+				<div class="sidebar">
+					<section class="search-bar">
+						<input
+							type="text"
+							placeholder="Search Blog"
+							value={searchQuery}
+							onchange={(e) => {
+								searchQuery = e.target?.value || '';
+								// handleSearch()
+							}}
+							onkeydown={(e) => e.key === 'Enter' && handleSearch()}
+						/>
+						<button class="dfc search-btn" onclick={handleSearch}>
+							<img src="/images/search.svg" alt="Search Icon" />
+						</button>
+					</section>
+
+					<section class="filters">
+						<h4>Categories</h4>
+						<div class="chips">
+							{#each categories as category}
+								<button
+									class="chip"
+									class:active={selectedCategory === category.slug}
+									onclick={() => filterByCategory(category.slug)}
+								>
+									{category.name}
+								</button>
+							{/each}
 						</div>
-					{/each}
+						<br /><br />
+						<h4>Tags</h4>
+						<div class="chips">
+							{#each tags as tag}
+								<button
+									class="chip"
+									class:active={selectedTag === tag.slug}
+									onclick={() => filterByTag(tag.slug)}
+								>
+									{tag.name}
+								</button>
+							{/each}
+						</div>
+						{#if selectedCategory || selectedTag || searchQuery}
+							<button onclick={clearFilters} class="clear-filters"> Clear all filters </button>
+						{/if}
+					</section>
 				</div>
-			</section>
+
+				<section class="right_section">
+					<h4>Popular Blogs</h4>
+					<div class="articles">
+						{#each blogs as article (article.id)}
+							<div class="article" key={article.id}>
+								<div>
+									<img src={article.thumbnail} alt={article.title} />
+								</div>
+								<div class="article-content">
+									<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
+									<small>{article.description}</small>
+								</div>
+							</div>
+						{/each}
+					</div>
+				</section>
+			</div>
 		</div>
 	</Wrapper>
 {/if}
-{#if scam_types.length > 0} 
+{#if scam_types.length > 0}
 	<FreeServices scamTypes={scam_types} />
 {/if}
 <ScamTypes />
@@ -410,21 +416,28 @@
 			}
 		}
 	}
-
-	.featured_articles {
+	.main-container {
 		display: grid;
+		gap: 1rem;
 		grid-template-columns: 1fr 33%;
-		gap: 1.7rem;
 		padding-top: 2rem;
+	}
+	.featured_articles {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		width: 100%;
 		/* border: 1px solid red; */
 		/* border:1px solid green; */
-		.article {
-			max-width: 450px;
-			/* border:1px solid black; */
-			min-height: 38.5rem;
-			.article-content {
-				min-height: 15.3125rem;
-				height: 100%;
+		.featured {
+			.article {
+				max-width: 450px;
+				/* border:1px solid black; */
+				min-height: 38.5rem;
+				.article-content {
+					min-height: 15.3125rem;
+					height: 100%;
+				}
 			}
 		}
 		h2 {
@@ -432,6 +445,43 @@
 			font-weight: 500;
 			font-size: var(--font-size-40);
 			margin-bottom: 1.5rem;
+		}
+		.left_section {
+			/* border: 1px solid red; */
+			width: 100%;
+			h2 {
+				color: var(--blue-color);
+				font-weight: 500;
+				/* font-size: clamp(1.5rem, 2vw, 2rem); */
+				font-size: var(--font-size-40);
+				margin-bottom: 1rem;
+			}
+			.articles {
+				grid-template-columns: 1fr;
+				width: 100%;
+				overflow: hidden;
+				.article {
+					display: grid;
+					width: 100%;
+					border-radius: 2rem;
+					grid-template-columns: 1fr 1fr;
+					.latestimg {
+						height: 280px;
+						overflow: hidden;
+						border-radius: 2rem;
+						position: relative;
+
+						img {
+							width: 100%;
+							object-fit: cover;
+							height: 100%;
+						}
+					}
+					/* .article-content{
+						border:1px solid transparent;
+					} */
+				}
+			}
 		}
 	}
 
@@ -496,7 +546,7 @@
 		.filters {
 			border: 1px solid #e6e6e6;
 			background-color: rgba(243, 251, 255, 0.5); /* 50% transparent */
-			height: 610px;
+			/* height: 610px; */
 			padding: clamp(0.8rem, 3vw, 1.8rem);
 			border-radius: 2.5rem;
 			h4 {
@@ -545,45 +595,11 @@
 	}
 
 	.latest_articles {
-		display: grid;
-		/* border: 1px solid green; */
-		grid-template-columns: 1fr 33%;
-		gap: 1rem;
-		margin-block: 2rem;
-		.left_section {
-			/* border: 1px solid red; */
-			h2 {
-				color: var(--blue-color);
-				font-weight: 500;
-				/* font-size: clamp(1.5rem, 2vw, 2rem); */
-				font-size: var(--font-size-40);
-				margin-bottom: 1rem;
-			}
-			.articles {
-				grid-template-columns: 1fr;
-				overflow: hidden;
-				.article {
-					display: grid;
-					border-radius: 2rem;
-					grid-template-columns: 1fr 1fr;
-					.latestimg {
-						height: 280px;
-						overflow: hidden;
-						border-radius: 2rem;
-						position: relative;
-
-						img {
-							width: 100%;
-							object-fit: cover;
-							height: 100%;
-						}
-					}
-					/* .article-content{
-						border:1px solid transparent;
-					} */
-				}
-			}
-		}
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		padding-left: 0rem !important;
+		/* margin-block: 2rem; */
 
 		.right_section {
 			/* border: 1px solid violet; */
@@ -664,6 +680,9 @@
 	}
 
 	@media only screen and (max-width: 1500px) {
+		.main-container {
+			gap: 0 !important;
+		}
 		.banner,
 		.featured_articles,
 		.latest_articles {
@@ -698,10 +717,12 @@
 		}
 	}
 	@media only screen and (max-width: 1100px) {
-		.featured_articles {
-			grid-template-columns: 1fr;
+		.main-container {
+			display: flex;
+			flex-direction: column-reverse;
 		}
-		.latest_articles {
+		.featured_articles {
+			margin-top: 2rem;
 			grid-template-columns: 1fr;
 			.left_section {
 				.articles {
@@ -713,6 +734,10 @@
 					}
 				}
 			}
+		}
+		.latest_articles {
+			display: flex;
+			padding-inline: 1.7rem !important;
 			.right_section {
 				h4 {
 					font-size: 2rem !important;
@@ -759,8 +784,6 @@
 			.articles {
 				/* grid-template-columns: 1fr 1fr !important; */
 			}
-		}
-		.latest_articles {
 			.left_section {
 				.article {
 					grid-template-columns: auto auto;
@@ -772,6 +795,8 @@
 					}
 				}
 			}
+		}
+		.latest_articles {
 		}
 		.b_img {
 			width: 350px !important;
@@ -819,13 +844,6 @@
 					}
 				}
 			}
-		}
-		.sidebar {
-			.filters {
-				border-radius: 1.5rem;
-			}
-		}
-		.latest_articles {
 			.left_section {
 				.articles {
 					.article {
@@ -836,6 +854,13 @@
 					}
 				}
 			}
+		}
+		.sidebar {
+			.filters {
+				border-radius: 1.5rem;
+			}
+		}
+		.latest_articles {
 		}
 
 		/* .latest_articles {
@@ -883,17 +908,25 @@
 		}
 	}
 	@media only screen and (max-width: 600px) {
-		.latest_articles {
-			margin-block: 0.5rem;
+		.featured_articles {
 			.left_section {
 				.articles {
 					.article {
 						.latestimg {
 							max-height: 220px;
 						}
+						.article-content {
+							p {
+								margin-bottom: 0.2rem;
+							}
+						}
 					}
 				}
 			}
+		}
+		.latest_articles {
+			margin-block: 0.5rem;
+
 			.right_section {
 				border: none;
 				padding: 1.2rem 0rem;
@@ -911,21 +944,30 @@
 				.article-content {
 					padding: 0.5rem 0.5rem 1rem;
 
-					small{
+					small {
 						line-height: 1.4rem !important;
-						margin-top: .2rem;
+						margin-top: 0.2rem;
 					}
 				}
 			}
+		}
+		small {
+			line-height: 1.4rem !important;
+			margin-top: 0.2rem;
 		}
 	}
 	@media only screen and (max-width: 480px) {
 		.banner,
 		.featured_articles,
 		.latest_articles {
-			padding-inline: 0.5rem;
+			padding-inline: 0.5rem !important;
+		}
+		.featured_articles {
+			margin-top: 0rem;
 		}
 		.latest_articles {
+		}
+		.featured_articles {
 			.left_section {
 				.articles {
 					.article {

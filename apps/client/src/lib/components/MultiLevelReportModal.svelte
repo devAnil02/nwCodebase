@@ -86,9 +86,6 @@
             // Simulate API call (replace with your actual API call)
             await new Promise(resolve => setTimeout(resolve, 2000));
             
-            // Your actual API call would go here
-            console.log('Form submitted:', modalState.formData);
-            
             // Set success state
             modalStore.setSubmitSuccess(true);
             

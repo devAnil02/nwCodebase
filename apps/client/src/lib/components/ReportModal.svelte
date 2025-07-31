@@ -56,7 +56,6 @@
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		console.log(formData, 'formdata', modalState.formData);
 		if (!validateForm()) {
 			return;
 		}
@@ -64,12 +63,10 @@
 		modalStore.setSubmitting(true);
 
 		try {
-			console.log('called');
 			const result = await fetchData('report-forms', {
 				method: 'POST',
 				body: JSON.stringify({ data: formData })
 			});
-			console.log(result, 'result');
 
 			if (result.error) {
 				throw new Error(result.error);
