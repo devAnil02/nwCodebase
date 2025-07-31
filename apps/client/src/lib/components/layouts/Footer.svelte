@@ -7,7 +7,7 @@
 		Facebook: '/fb.svg',
 		Instagram: '/insta.svg',
 		Tiktok: '/tiktok.svg',
-		Twitter: './twitter.svg'
+		Twitter: '/twitter.svg'
 	};
 
 	let {
@@ -56,9 +56,15 @@
 		<div class="middle">
 			<section class="contact-details">
 				<h5>Email ID</h5>
-				<p>{email}</p>
+				<p>
+
+					<a href={`mailto:${email}`}>{email}</a>
+				</p>
 				<h5>Phone No.</h5>
-				<p>{phone_no}</p>
+				<p>
+
+					<a href={`tel:${phone_no}`}>{phone_no}</a>
+				</p>
 				<div class="social-icons_phone">
 					{#each social_links || [] as item}
 						<a target="_blank" href={item.url}>
@@ -235,6 +241,13 @@
 	.social-icons_phone {
 		display: none;
 	}
+	.contact-details a {
+		font-size: clamp(0.875rem, 2vw, 1rem);
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--dark-gray);
+		margin-bottom: var(--padding-15);
+	}
 
 	@media only screen and (max-width: 767px) {
 		.disclaimer_container {
@@ -279,7 +292,7 @@
 		.contact-details {
 			min-width: 100%;
 		}
-		.contact-details p {
+		.contact-details a {
 			font-size: var(--font-size-16);
 			font-weight: 400;
 			color: var(--dark-gray);

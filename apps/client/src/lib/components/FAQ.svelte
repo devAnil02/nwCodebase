@@ -55,6 +55,7 @@
 </script>
 
 {#if serverData}
+
 <section id="faqs" class="faq-container">
 	<Wrapper>
 			<section class=" top">

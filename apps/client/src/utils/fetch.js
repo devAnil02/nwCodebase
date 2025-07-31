@@ -16,6 +16,11 @@ export const fetchData = async (endpoint, options) => {
 		});
 
 		if (!response.ok) {
+			if (response.status === 400) {
+				return {
+					data: null
+				};
+			}
 			throw new Error(`HTTP error! status: ${response.status}`);
 		}
 

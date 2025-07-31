@@ -1,78 +1,190 @@
 <script>
 	import Wrapper from '$lib/components/Wrapper.svelte';
-	import '$lib/styles/home.css';
 	import FreeServices from '$lib/components/FreeServices.svelte';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	import BlogCard from '$lib/components/BlogCard.svelte';
+	import { beforeNavigate } from '$app/navigation';
+	import { page } from '$app/stores';
+	import { PUBLIC_SERVER_URL } from '$env/static/public';
+  
+	// Props from server load function
+	const {data} = $props()
+	
+	// Client-side state
+	let blog = $state(data.blog);
+	let loading = $state(false);
+	let error = $state(null);
+	let currentUrl = $state(PUBLIC_SERVER_URL);
+  
+	// Fetch only blog content when slug changes
+	$effect(() => {
+	  const slug = $page.params.slug;
+	  if (slug !== blog?.slug) {
+		fetchBlogContent(slug);
+	  }
+	});
+  
+	async function fetchBlogContent(slug) {
+	  loading = true;
+	  try {
+		currentUrl = `${PUBLIC_SERVER_URL}/online-safety/${slug}`;
+		const response = await fetch(`${PUBLIC_SERVER_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=*`);
+		
+		if (!response.ok) throw new Error('Failed to fetch blog content');
+		
+		const { data } = await response.json();
+		
+		if (!data?.length || data[0].slug !== slug) {
+		  throw error(404, 'Blog post not found');
+		}
+  
+		blog = {
+		  ...data[0],
+		  thumbnail: data[0].thumbnail?.url 
+			? `${PUBLIC_SERVER_URL}${data[0].thumbnail.url}`
+			: null
+		};
+	  } catch (err) {
+		error = err;
+		console.error('Error loading blog content:', err);
+	  } finally {
+		loading = false;
+	  }
+	}
+  
+	// Navigation handling
+	beforeNavigate(({ from, to }) => {
+	  if (from?.url.pathname !== to?.url.pathname) {
+		loading = true;
+	  }
+	});
+  
+	// SEO variables
+	const title = blog ? encodeURIComponent(blog.title) : '';
+	const description = blog ? encodeURIComponent(blog.description || 'Check out this article!') : '';
+	const url = encodeURIComponent(currentUrl);
+  </script>
+  
+  
 
-	export let data;
-	// console.log("data",data.blog)
-	const { page, blog, featuredBlogs } = data;
-</script>
-
-<Wrapper>
-	<article>
+  {#if loading && !blog}
+	<div class="loading-indicator">Loading...</div>
+  {:else if error}
+	<div class="error-message">Error loading content: {error.message}</div>
+  {:else if blog}
+	<Wrapper>
+	  <article key={blog.slug}>
 		<div class="scroll-container no-scrollbar">
-			<div class="top-content">
-				<div class="left-content">
-					<h1>{blog.title}:</h1>
-					<h4>{blog.sub_title}</h4>
-					<p>{blog.description}</p>
-
-					<!-- tags -->
-					<div class="chips">
-						{#each blog.tags as tag}
-							<a href={'/tags/' + tag.slug} class="chip">{tag.name}</a>
-						{/each}
-					</div>
-
-					<div class="share">
-						<img src="/Share.svg" alt="share" /> Share:
-						<span>
-							<a href="/" target="_blank"> <img src="/instagram.svg" alt="insta" /></a>
-							<a href="/" target="_blank"> <img src="/twitter1.svg" alt="twitter" /></a>
-							<a href="/" target="_blank"> <img src="/whatsapp.svg" alt="whatsapp" /></a>
-							<a href="/" target="_blank"> <img src="/telegram.svg" alt="telegram" /></a>
-							<a href="/" target="_blank"> <img src="/linkdin.svg" alt="linkdin" /></a>
-						</span>
-					</div>
-
-					<div class="article-img">
-						<img src={blog.thumbnail} alt={page.title} width="100%" />
-					</div>
-
-					<div contenteditable="false" class="inner">
-						{@html blog.content}
-					</div>
-				</div>
-
-				<div class="sidebar">
-					<h2>In this Article</h2>
-					<ul>
-						<li><a href="#1">Romance Scam</a></li>
-						<li><a href="#2">Red Flags</a></li>
-						<li><a href="#3">Emotional Side</a></li>
-						<li><a href="#4">Protect Yourself</a></li>
-					</ul>
-				</div>
-			</div>
-		</div>
-
-		<section class="featured_articles">
-			<h2>Featured Articles</h2>
-			<div class="articles">
-				{#each featuredBlogs as article}
-				<div>  
-					<BlogCard {article} />
-				</div>
+		  <div class="top-content">
+			<div class="left-content">
+			  <h1>{blog.title}:</h1>
+			  {#if blog.sub_title}
+				<h4>{blog.sub_title}</h4>
+			  {/if}
+			  <p>{blog.description}</p>
+  
+			  <!-- tags -->
+			  <div class="chips">
+				{#if blog.tags?.length}
+				  <span class="chip chip-black">Tags</span>
+				{/if}
+  
+				{#each blog.tags as tag}
+				  <a href={'/online-safety/tag/' + tag.slug} class="chip">{tag.name}</a>
 				{/each}
+			  </div>
+			  <div class="chips">
+				{#if blog.categories?.length}
+				  <span class="chip chip-black">Categories</span>
+				{/if}
+  
+				{#each blog.categories as tag}
+				  <a href={'/online-safety/category/' + tag.slug} class="chip">{tag.name}</a>
+				{/each}
+			  </div>
+  
+			  <div class="share">
+				<img src="/Share.svg" alt="share" /> Share:
+				<span>
+				  <a
+					href={`https://www.instagram.com/share?url=${url}`}
+					target="_blank"
+					rel="noopener noreferrer"
+				  >
+					<img src="/instagram.svg" alt="insta" />
+				  </a>
+				  <a
+					href={`https://twitter.com/intent/tweet?text=${title}&url=${url}`}
+					target="_blank"
+					rel="noopener noreferrer"
+				  >
+					<img src="/twitter1.svg" alt="twitter" />
+				  </a>
+				  <a
+					href={`https://api.whatsapp.com/send?text=${title} ${currentUrl}`}
+					target="_blank"
+					rel="noopener noreferrer"
+				  >
+					<img src="/whatsapp.svg" alt="whatsapp" />
+				  </a>
+				  <a
+					href={`https://t.me/share/url?url=${url}&text=${title}`}
+					target="_blank"
+					rel="noopener noreferrer"
+				  >
+					<img src="/telegram.svg" alt="telegram" />
+				  </a>
+				  <a
+					href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
+					target="_blank"
+					rel="noopener noreferrer"
+				  >
+					<img src="/linkdin.svg" alt="linkedin" />
+				  </a>
+				</span>
+			  </div>
+  
+			  <div class="article-img">
+				<img src={blog.thumbnail} alt={data.page.title} width="100%" />
+			  </div>
+  
+			  <div contenteditable="false" class="inner">
+				{@html blog.content}
+			  </div>
 			</div>
+  
+			<div class="sidebar">
+			  <h2>In this Article</h2>
+			  <ul>
+				<li><a href="#1">Romance Scam</a></li>
+				<li><a href="#2">Red Flags</a></li>
+				<li><a href="#3">Emotional Side</a></li>
+				<li><a href="#4">Protect Yourself</a></li>
+			  </ul>
+			</div>
+		  </div>
+		</div>
+  
+		<section class="featured_articles">
+		  <h2>Featured Articles</h2>
+		  <div class="articles">
+			{#each data.featuredBlogs as article}
+			  <div>
+				<BlogCard {article} />
+			  </div>
+			{/each}
+		  </div>
 		</section>
-	</article>
-</Wrapper>	
-
-<FreeServices />
-<ScamTypes />
+	  </article>
+	</Wrapper>
+  {/if}
+  
+  {#if data.scam_types.length > 0}
+	<FreeServices scamTypes={data.scam_types} />
+  {/if}
+  
+  <ScamTypes />
+  
 
 <style>
 	.scroll-container {
@@ -91,23 +203,27 @@
 		/* border: 4px solid black !important; */
 	}
 
-	.left-content{
+	.left-content {
 		background: white;
 		z-index: 50;
 	}
-	.left-content h1,
-	.left-content h4 {
+	.left-content h1 {
 		position: sticky;
 		background: white;
 		z-index: 10;
 	}
+	/* .left-content h1,
+	.left-content h4 {
+		position: sticky;
+		background: white;
+		z-index: 10;
+	} */
 
 	.left-content h1 {
 		top: 0;
 		font-size: clamp(1.8rem, 4vw, 2.25rem);
 		color: var(--blue-color);
 		z-index: 10;
-
 	}
 
 	.left-content h4 {
@@ -117,7 +233,6 @@
 		font-weight: 500;
 		padding-block: 0.5rem;
 		z-index: 10;
-
 	}
 
 	.left-content p {
@@ -145,6 +260,11 @@
 		transition: all 0.3s ease-in-out;
 		box-sizing: border-box;
 	}
+	.chip-black {
+		background-color: var(--black-color);
+		color: var(--white-color);
+		border-color: black;
+	}
 
 	.share {
 		font-size: clamp(0.9rem, 2vw, 1rem);
@@ -166,7 +286,6 @@
 		object-fit: cover;
 		aspect-ratio: 16/9;
 		z-index: 40;
-
 	}
 
 	.inner {
@@ -175,7 +294,6 @@
 		gap: 1rem;
 		z-index: 100;
 	}
-	
 
 	.sidebar {
 		position: sticky;
@@ -188,21 +306,19 @@
 		border-radius: 1.5rem;
 		/* background-color: var(--blue-color1); */
 		/* background: #DFF3FF 30%; */
-		background: #DFF3FF4D;
+		background: #dff3ff4d;
 		/* opacity: 80%; */
 		font-family: var(--font-name);
-		 z-index: 10; 
-		
+		z-index: 10;
 	}
 
 	.sidebar h2 {
 		/* font-size: clamp(1.1rem, 2.5vw, 1.5rem); */
 		font-size: var(--font-size-28);
 		font-weight: 500;
-		color:var(--blue-color);
+		color: var(--blue-color);
 		line-height: var(--font-size-45);
 		z-index: 100;
-
 	}
 
 	.sidebar ul {
@@ -210,7 +326,7 @@
 		z-index: 100;
 	}
 
-	.sidebar  li {
+	.sidebar li {
 		font-weight: 600;
 		margin-bottom: 0.85rem;
 		font-size: clamp(0.9rem, 2vw, 1rem);
@@ -223,12 +339,11 @@
 
 	.sidebar ul li:hover {
 		color: var(--blue-color);
-		
 	}
-	
+
 	.sidebar li:hover::before {
-		content: "";
-		position: absolute; 
+		content: '';
+		position: absolute;
 		margin-top: 4px;
 		left: 2rem;
 		width: 1rem;
@@ -249,13 +364,11 @@
 	.articles {
 		margin-block: 1rem;
 		display: grid;
- 		/* flex-wrap: wrap; */
-		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)) ;
+		/* flex-wrap: wrap; */
+		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 		/* grid-template-columns: repeat(4, 1fr); */
-		gap: 1rem;		
+		gap: 1rem;
 	}
-	
-	
 
 	@media only screen and (max-width: 1500px) {
 		article {
@@ -275,9 +388,9 @@
 			top: 0rem;
 		}
 		.sidebar ul {
-		padding: 0.25rem;
-		z-index: 100;
-	}
+			padding: 0.25rem;
+			z-index: 100;
+		}
 		.left-content h4 {
 			/* top: 2.7rem; */
 			top: 4rem;
