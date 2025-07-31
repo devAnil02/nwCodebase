@@ -1,49 +1,44 @@
 <script>
-	import Wrapper from '../Wrapper.svelte';
-	import { fly } from 'svelte/transition';
-	import { onMount } from 'svelte';
+    import Wrapper from '../Wrapper.svelte';
+    import { fly } from 'svelte/transition';
+    import { onMount } from 'svelte';
 
-	const IconMap = {
-		Facebook: '/fb.svg',
-		Instagram: '/insta.svg',
-		Tiktok: '/tiktok.svg',
-		Twitter: '/twitter.svg'
-	};
+    const IconMap = {
+        Facebook: '/fb.svg',
+        Instagram: '/insta.svg',
+        Tiktok: '/tiktok.svg',
+        Twitter: '/twitter.svg'
+    };
 
-	let {
-		logo,
-		email,
-		phone_no,
-		footer_description,
-		company_links,
-		quick_links,
-		social_links,
-		copy_right_text,
-		disclaimer_description
-	} = $props();
+    let {
+        logo,
+        email,
+        phone_no,
+        footer_description,
+        company_links,
+        quick_links,
+        social_links,
+        copy_right_text,
+        disclaimer_description
+    } = $props();
 
-	let showDisclaimer = $state(false);
-	let hasBeenDismissed = $state(false);
-	let initialized = $state(false);
+    let showDisclaimer = $state(false);
+    let initialized = $state(false);
 
-	onMount(() => {
-		if (localStorage.getItem('disclaimerDismissed') === 'true') {
-			hasBeenDismissed = true;
-			showDisclaimer = false;
-		} else {
-			showDisclaimer = true;
-		}
+    onMount(() => {
+        // Only show disclaimer if not previously dismissed
+        showDisclaimer = localStorage.getItem('disclaimerDismissed') !== 'true';
+        initialized = true;
+    });
 
-		initialized = true;
-	});
+    function toggleDisclaimer() {
+        showDisclaimer = !showDisclaimer;
+    }
 
-	function handleClose() {
-		showDisclaimer = false;
-		setTimeout(() => {
-			hasBeenDismissed = true;
-		}, 500);
-		localStorage.setItem('disclaimerDismissed', 'true');
-	}
+    function handleClose() {
+        showDisclaimer = false;
+        localStorage.setItem('disclaimerDismissed', 'true');
+    }
 </script>
 
 <footer>
@@ -108,29 +103,29 @@
 	</Wrapper>
 
 	{#if initialized}
-		<div class="disclaimer_container" class:dismissed={hasBeenDismissed}>
-			<div class="second-wrapper">
-				<button class="disclaimer_icon" onclick={handleClose}>
-					<img src="/disclaimer.svg" alt="Disclaimer Icon" />
-				</button>
+    <div class="disclaimer_container" class:dismissed={!showDisclaimer}>
+        <div class="second-wrapper">
+            <button class="disclaimer_icon" onclick={toggleDisclaimer}>
+                <img src="/disclaimer.svg" alt="Disclaimer Icon" />
+            </button>
 
-				{#if showDisclaimer}
-					<div class="disclaimer" transition:fly={{ y: 20, duration: 300 }}>
-						<div class="header">
-							<img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
-							<h4>Disclaimer</h4>
-							<button class="close-btn" onclick={handleClose}>&times;</button>
-						</div>
-						<p>
-							The information provided on this unscammed is for general informational purposes only.
-							All content is provided in good faith; however, we make no representations or
-							warranties, express or completeness of any information.
-						</p>
-					</div>
-				{/if}
-			</div>
-		</div>
-	{/if}
+            {#if showDisclaimer}
+                <div class="disclaimer" transition:fly={{ y: 20, duration: 300 }}>
+                    <div class="header">
+                        <img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
+                        <h4>Disclaimer</h4>
+                        <button class="close-btn" onclick={handleClose}>&times;</button>
+                    </div>
+                    <p>
+                        The information provided on this unscammed is for general informational purposes only.
+                        All content is provided in good faith; however, we make no representations or
+                        warranties, express or completeness of any information.
+                    </p>
+                </div>
+            {/if}
+        </div>
+    </div>
+{/if}
 
 	<small class="bottom-para">{copy_right_text}</small>
 
@@ -209,14 +204,23 @@
 		line-height: 20px;
 	}
 	.disclaimer_icon {
-		position: sticky;
-		left: 2%;
-		padding: 0;
-		background: none;
-		border: none;
-		cursor: pointer;
-		z-index: 100;
-	}
+    position: sticky;
+    left: 2%;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s ease;
+}
+
+.disclaimer_icon:hover {
+    transform: scale(1.1);
+}
+
+.disclaimer_icon:active {
+    transform: scale(0.98);
+}
 	.disclaimer_icon img {
 		width: 60px;
 		height: 60px;
