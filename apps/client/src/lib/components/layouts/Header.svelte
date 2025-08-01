@@ -133,6 +133,16 @@
 						</a>
 					</li>
 				{/each}
+				<li class="font-lg">
+					<a
+						href="scam-sensei"
+						onclick={toggleMenu}
+						onkeydown={handleKeyDown}
+						class={$page.url.pathname === "/scam-sensei" ? 'active' : ''}
+					>
+					Scam Sensei
+					</a>
+				</li>
 			</ul>
 			<button class="btn" onclick={modalStore.toggleModal}>Get Protected Now</button>
 		</nav>

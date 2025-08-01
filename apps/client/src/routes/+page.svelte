@@ -12,6 +12,7 @@
 	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
 	import Counter from '$lib/components/Counter.svelte';
 	import Timeline from '$lib/components/Timeline.svelte';
+	import Main from '$lib/components/scam-sensei/+Main.svelte'
 
 	export let data;
 	const { home, scam_types } = data;
@@ -44,3 +45,6 @@
 <Faq serverData={home.faq} serverFaqs={home.faq.faqs} />
 <!-- Articles -->
 <Articles data={home.articles} />
+
+
+
