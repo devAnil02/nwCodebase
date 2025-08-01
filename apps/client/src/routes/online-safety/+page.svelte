@@ -295,13 +295,14 @@
 						<input
 							type="text"
 							placeholder="Search Blog"
-							value={searchQuery}
-							onchange={(e) => {
-								searchQuery = e.target?.value || '';
-								// handleSearch()
-							}}
+							bind:value={searchQuery}
+							
 							onkeydown={(e) => e.key === 'Enter' && handleSearch()}
 						/>
+						<!-- onchange={(e) => {
+								searchQuery = e.target?.value || '';
+								// handleSearch()
+							}} -->
 						<button class="dfc search-btn" onclick={handleSearch}>
 							<img src="/images/search.svg" alt="Search Icon" />
 						</button>

@@ -162,27 +162,23 @@
 		</button> -->
 		<!-- Contact + Button -->
 		<div class="flex align-center contact-container">
-			
-			
 			<a href="tel:+18008672269" class="flex align-center font-500 font-lg contact-link">
-
-				<Phone size="20" aria-hidden="true" />
+				<Phone size="20"/>
 				<span>{phone_no}</span>
 			</a>
 			<button
 			class="menu-btn"
-				style={isOpen && 'position:fixed;'}
 				onclick={toggleMenu}
 				onkeydown={handleKeyDown}
 				aria-label="Toggle menu"
 				aria-expanded={isOpen}
 				aria-controls="mobile-navigation"
 			>
-				{#if !isOpen}
+				<!-- {#if !isOpen} -->
 					<img src="/menu.svg" alt="" aria-hidden="true" />
 					<!-- {:else} -->
 					<!-- <span aria-hidden="true">x</span> -->
-				{/if}
+				<!-- {/if} -->
 			</button>
 			
 			<ReportModal data={{ scam_types, currency_types }} />
@@ -224,6 +220,9 @@
 		padding: 10px;
 
 		.logo {
+			display: none;
+		}
+		.btn{
 			display: none;
 		}
 	}
@@ -318,10 +317,10 @@
 			left: 0;
 			width: 100%;
 			max-width: 250px;
-			height: 300px;
+			height: 340px;
 			background: white;
 			color: black;
-			padding: 20px;
+			padding: 20px 0;
 			text-align: center;
 			z-index: 1000;
 			transform: translateX(-100%);
@@ -332,6 +331,10 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
+				padding-bottom: 1rem;
+				padding: 0 20px;
+				padding-bottom: 10px;
+				border-bottom: 1px solid var(--bg-model);
 			}
 
 			.logo {
@@ -342,11 +345,15 @@
 
 			.btn {
 				display: flex;
+				position: absolute;
+				bottom: 2%;
 				font-size: var(--font-size-16);
 				font-weight: 400;
 				padding: var(--padding-10) var(--padding-20);
 				background-color: var(--blue-color);
 				color: white;
+				margin-inline: 20px;
+				margin-top: 2rem;
 				border: none;
 			}
 		}
@@ -365,17 +372,22 @@
 			margin-top: 2rem;
 			align-items: flex-start;
 			gap: 0;
+
 		}
 
 		.sidebar ul li {
+			padding-inline: 20px;
 			font-size: var(--font-size-16);
-			margin: 0 0 22px;
+			/* border-bottom: 1px solid var(--border-color); */
+			margin: 0 0 17px;
+			padding-bottom: 5px; 
+			width: 100%;
 		}
 
-		.sidebar ul li a {
+		/* .sidebar ul li a {
 			color: inherit;
 			text-decoration: none;
-		}
+		} */
 
 		.sidebar ul li a.active {
 			color: #0864e4;

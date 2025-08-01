@@ -2,6 +2,7 @@
     export let size = 24; // Default size
     export let fill = "#929292"; // Default fill color
     export let className = ""; // Additional classes (renamed from 'class')
+    export let onClick; 
   </script>
   
   <svg
@@ -9,8 +10,10 @@
     height={size}
     viewBox="0 0 24 24"
     fill="none"
+    role="button"
     xmlns="http://www.w3.org/2000/svg"
     class={className}
+    onclick={onClick}
   >
     <path
       fill-rule="evenodd"
