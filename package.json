@@ -12,9 +12,7 @@
   },
   "private": true,
   "dependencies": {
-    "keen-slider": "^6.8.6",
-    "react-awesome-slider": "^4.1.0",
-    "svelte-carousel": "^1.0.25"
+   
   },
   "devDependencies": {
     "@swc-node/register": "~1.9.1",

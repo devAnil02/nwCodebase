@@ -1,4 +1,7 @@
+
+
 <script>
+
 	import '$lib/styles/home.css';
 	import Card from './+card.svelte';
 	import PriceCard from './+price-card.svelte';
@@ -9,15 +12,16 @@
 	import Carousel from './Carousel.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
+
+
 	// import { Carousel, Slide } from 'svelte-carousel';
 
 	// import mainjs from './main.js';
 	export let data;
 	console.log('data', data);
-	const {testimonials}=data;
+	const { testimonials } = data;
 	console.log('testimonials', testimonials);
-	
- 
+
 	const triggerFunction = () => {
 		console.log('Button clicked!');
 		document.querySelectorAll('.accordion-header').forEach((header) => {
@@ -61,7 +65,7 @@
 
 	let container;
 	let cardWidth = 0;
-	let activeIndex = 0;
+	let activeIndex = 1;
 	let leftClicked = false;
 	let rightClicked = false;
 
@@ -93,8 +97,6 @@
 		leftClicked = false;
 		scrollToIndex(activeIndex + 1);
 		console.log('rightClicked', rightClicked);
-
-	
 	};
 
 	// Scroll to the previous card
@@ -104,7 +106,6 @@
 		rightClicked = false;
 
 		scrollToIndex(activeIndex - 1);
-		
 	};
 
 	// Update active index based on scroll position
@@ -147,15 +148,14 @@
 		// };
 		// let scrollTimeout;
 
-const handleScroll = () => {
-	clearTimeout(scrollTimeout);
-	scrollTimeout = setTimeout(() => {
-		updateActiveIndex();
-	}, 100); // adjust timing to your needs
-};
+		const handleScroll = () => {
+			clearTimeout(scrollTimeout);
+			scrollTimeout = setTimeout(() => {
+				updateActiveIndex();
+			}, 100); // adjust timing to your needs
+		};
 
-container.addEventListener('scroll', handleScroll);
-
+		container.addEventListener('scroll', handleScroll);
 
 		// Resize listener to update card width on window resize
 		const handleResize = () => {
@@ -173,6 +173,28 @@ container.addEventListener('scroll', handleScroll);
 			window.removeEventListener('resize', handleResize);
 		};
 	});
+	let expanded = []; // same length as testimonials
+
+	// Initialize expanded flags as false
+	$: expanded = testimonials.map(() => false);
+
+	const MAX_LENGTH = 130;
+
+	function toggleExpand(index) {
+		expanded[index] = !expanded[index];
+	}
+
+	function getStars(rating) {
+		const fullStars = Math.floor(rating);
+		const hasHalfStar = rating % 1 >= 0.5;
+		const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+		return [
+			...Array(fullStars).fill('full'),
+			...(hasHalfStar ? ['half'] : []),
+			...Array(emptyStars).fill('empty')
+		];
+	}
 </script>
 
 <section class="main-section">
@@ -982,15 +1004,54 @@ container.addEventListener('scroll', handleScroll);
 							<div class="testimonial-header">
 								<img src="/scam-sensei/quote.svg" alt="" />
 								<div class="google">
-									<img src="/scam-sensei/ratings.svg" alt="ratings" />
+									<div>
+										{#if testimonial.rating?.rating_count != null}
+											<div class="stars">
+												{#each getStars(testimonial.rating.rating_count) as star}
+													{#if star === 'full'}
+														<img
+															width="24"
+															height="24"
+															src="https://img.icons8.com/fluency/24/star--v1.png"
+															alt="star--v1"
+														/>
+													{:else if star === 'half'}
+														<img
+															width="24"
+															height="24"
+															src="https://img.icons8.com/fluency/24/undefined.png"
+															alt="undefined"
+														/>
+													{:else}
+													{""}
+
+													{/if}
+
+													
+												{/each}
+											</div>
+										{:else}
+											<span>No rating</span>
+										{/if}
+									</div>
 									<img src="/scam-sensei/google.svg" alt="" />
 								</div>
 							</div>
 							<p class="testimonial-text">
-								{testimonial.description}
+								{#if testimonial.description.length > MAX_LENGTH}
+									{#if expanded[index]}
+										{testimonial.description}
+										<a class="see-less" onclick={() => toggleExpand(index)}> see less</a>
+									{:else}
+										{testimonial.description.slice(0, MAX_LENGTH)}...
+										<a class="see-more" onclick={() => toggleExpand(index)}> see more</a>
+									{/if}
+								{:else}
+									{testimonial.description}
+								{/if}
 							</p>
 							<div class="testimonial-footer">
-								<img src= "/scam-sensei/mike.svg" alt="user" width="40" height="40" />
+								<img width="24" height="24" src="/images/user.png	" />
 								<div class="user-info">
 									<span class="user-name">{testimonial.writer}</span>
 									<span class="user-role">Marketing Manager of Upnow</span>
@@ -1133,6 +1194,7 @@ container.addEventListener('scroll', handleScroll);
 		</div>
 	</div>
 </section>
+
 
 <style>
 	.container {
@@ -1516,19 +1578,21 @@ container.addEventListener('scroll', handleScroll);
 			object-fit: cover;
 			display: block;
 		}
-		.protection-content {
+		/* .protection-content {
 			display: flex;
 			flex-direction: column;
+			justify-content: flex-end;
+			
 			gap: 80px;
-		}
+		} */
 		#br {
 			display: none;
 		}
-		.protection-content {
+		/* .protection-content {
 			display: flex;
 			flex-direction: column;
 			gap: 80px;
-		}
+		} */
 		.protection-left {
 			width: 100%;
 			margin-top: 40px;
@@ -1542,6 +1606,9 @@ container.addEventListener('scroll', handleScroll);
 			flex-direction: column;
 
 			justify-content: center;
+		}
+		.protection-section-2 {
+			background-image: url('');
 		}
 		.family {
 			right: -4.5%;
@@ -1564,7 +1631,7 @@ container.addEventListener('scroll', handleScroll);
 
 	@media (max-width: 475px) {
 		.accordion-section .container {
-			padding: 0rem 2rem 2rem 2rem;
+			padding: 0rem 1rem 2rem 1rem !important;
 		}
 
 		.protection-left img {
@@ -1575,7 +1642,6 @@ container.addEventListener('scroll', handleScroll);
 		.testimonial-card {
 			width: 330px !important;
 			padding: 40px 16px 40px 16px !important;
-			
 		}
 		.card-content p {
 			text-align: left;
@@ -1614,9 +1680,9 @@ container.addEventListener('scroll', handleScroll);
 	}
 
 	@media (max-width: 375px) {
-		.accordion-section,
+		.accordion-section
 		.container {
-			padding: 1rem !important;
+			padding: 1rem 2rem !important;
 		}
 		h2 {
 			text-align: center;
@@ -2047,6 +2113,11 @@ container.addEventListener('scroll', handleScroll);
 	}
 
 	@media (max-width: 768px) {
+		.protection-content{
+			display: flex;
+			flex-direction: column;
+			gap: 6rem;
+		}
 		.price-card {
 			padding: 0 2rem;
 			grid-template-columns: repeat(2, 1fr);
@@ -2179,7 +2250,7 @@ container.addEventListener('scroll', handleScroll);
 		gap: 30px;
 		height: 355px;
 	}
-	.testimonial-text{
+	.testimonial-text {
 		overflow-y: auto;
 	}
 	.testimonial-text::-webkit-scrollbar {
@@ -2206,6 +2277,7 @@ container.addEventListener('scroll', handleScroll);
 	.google {
 		display: flex;
 		gap: 16px;
+		align-items: center;
 	}
 
 	.testimonial-footer {
@@ -2262,13 +2334,21 @@ container.addEventListener('scroll', handleScroll);
 	}
 
 	@media screen and (width: 540px) and (height: 720px) {
+		.protection-content{
+			display: flex;
+			flex-direction: column;
+			gap: 10rem;
+		}
 		.unscam {
+			
 			width: 85%;
 		}
 		.robo {
 			height: 70% !important;
+		
 		}
 		.family {
+			top:80%;
 			height: 70% !important;
 			right: 1%;
 		}
@@ -2283,5 +2363,33 @@ container.addEventListener('scroll', handleScroll);
 			top: 50%;
 		}
 	}
-	
+
+	@media screen and (width: 768px) and (height: 1024px) {
+		.family {
+			top: 50%;
+		}
+	}
+	@media screen and (width: 820px) and (height: 1180px) {
+		.family {
+			top: 50%;
+		}
+	}
+
+	.see-less,
+	.see-more {
+		color: #cfb832;
+		font-weight: 600;
+		font-size: 16px;
+		cursor: pointer;
+	}
+	.see-less {
+		color: #e0535a;
+		margin-left: 10px;
+	}
+	.active .see-less {
+		color: #ffffff;
+	}
+	.accordion-section .container {
+		padding: 0 2rem 8rem 2rem;
+	}
 </style>
