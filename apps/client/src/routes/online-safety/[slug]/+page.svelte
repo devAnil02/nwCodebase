@@ -72,6 +72,7 @@
 {:else if error}
 	<div class="error-message">Error loading content: {error.message}</div>
 {:else if blog}
+
 	<Wrapper>
 		<article key={blog.slug}>
 			<div class="scroll-container no-scrollbar">

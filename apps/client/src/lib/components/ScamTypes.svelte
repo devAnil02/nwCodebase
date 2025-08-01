@@ -115,10 +115,14 @@
 						<div
 							class="scam-item slide"
 							style="flex: 0 0 100%;"
-							role="button"
-							tabindex="0"
 							on:mouseenter={() => handleMouseEnter(index)}
 							on:mouseleave={handleMouseLeave}
+							on:click={()=>{
+								if(service.label==='Others'){
+									console.log('caled')
+									modalStore.toggleModal()
+								}
+							}}
 						>
 							{@html hoveredItem === index ? service.hover_svg : service.svg}
 							<span>{service.label}</span>

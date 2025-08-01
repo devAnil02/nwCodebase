@@ -63,7 +63,7 @@
 					<Select placeholder="Please select scam type" {items} {selectScam} on:clear={() => selectScam = ''}  on:select={(e) => {
 						selectScam = e.detail.value;
 					}} />
-					<button type="submit" class="btn"> Submit </button>
+					<button type="submit" class="btn btn-scam"> Submit </button>
 				</form>
 				</div>
 			</div>

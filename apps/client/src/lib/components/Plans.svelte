@@ -178,9 +178,6 @@
 			<h4 class="plan-para center font-weight-normal">{data.sub_heading}</h4>
 
 			<div class="plans">
-				<div class="images-illustration">
-					<img src={data.showcase_image} alt="our plans" class="men" />
-				</div>
 				<div class="mobile-slider-wrapper">
 					<div
 						class="pricing-slider"
@@ -268,6 +265,17 @@
 								</div>
 							{/if}
 							<!-- </div> -->
+						{/each}
+					</div>
+
+					<!-- Add this new dots navigation -->
+					<div class="slider-dots">
+						{#each slides as _, index}
+							<button
+								class="dot {currentIndex === index ? 'active' : ''}"
+								on:click={() => goToSlide(index)}
+								aria-label={`Go to slide ${index + 1}`}
+							></button>
 						{/each}
 					</div>
 
@@ -627,6 +635,33 @@
 	.nav-arrow.disabled {
 		opacity: 0.3;
 		cursor: not-allowed;
+	}
+	.slider-dots {
+		display: flex;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 10px;
+		padding-bottom: 10px;
+	}
+
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background-color: #ccc;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+
+	.dot.active {
+		background-color: var(--primary-color, #0864e4);
+		transform: scale(1.2);
+	}
+
+	.dot:hover:not(.active) {
+		background-color: #999;
 	}
 
 	/* Mobile Responsive Styles */

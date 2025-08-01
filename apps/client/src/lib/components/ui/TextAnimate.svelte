@@ -5,7 +5,6 @@
 	function nextText() {
 		currentIndex = (currentIndex + 1) % texts.length;
 	}
-
 	// Automatically cycle through texts every 3 seconds
 	import { onMount } from 'svelte';
 	onMount(() => {
