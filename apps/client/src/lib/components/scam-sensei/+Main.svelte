@@ -1340,6 +1340,7 @@
 
 	.subscription-section {
 		padding-bottom: 100px;
+		
 	}
 	.sub-top {
 		display: flex;
@@ -1777,7 +1778,7 @@
 		position: relative;
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
-		padding: 6rem 2rem; /* adds horizontal spacing */
+		padding: 6rem 2rem 0rem 2rem;
 		width: 100%; /* full width up to max */
 	}
 
