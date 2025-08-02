@@ -81,7 +81,7 @@
 			<img src={data.banner_image} alt={data.heading || data.sub_heading} />
 		</div>
 		<div class="scam-btn">
-			<button class="btn" on:click={modalStore.toggleModal()}>Get Protected Now</button>
+			<button class="btn" onclick={modalStore.toggleModal}>Get Protected Now</button>
 		</div>
 	</Wrapper>
 </section>
@@ -253,7 +253,8 @@
 		-webkit-background-clip: padding-box;
 		-moz-background-clip: padding-box;
 		background-clip: padding-box;
-		display: inline-block;
+		display: block !important;
+
 	}
 
 	@media only screen and (max-width: 767px) {

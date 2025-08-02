@@ -1,4 +1,5 @@
 <script>
+	import Select from 'svelte-select';
 	import { fetchData } from '../../utils/fetch';
 
 	let formData = {
@@ -6,7 +7,7 @@
 		last_name: '',
 		email: '',
 		phone: '',
-		scam_type: 'type1',
+		scam_type: '',
 		message: ''
 	};
 
@@ -52,7 +53,7 @@
 		}
 
 		// Scam Type validation
-		if (formData.scam_type === 'type1') {
+		if (formData.scam_type === '') {
 			errors.scam_type = 'Please select a scam type';
 			isValid = false;
 		}
@@ -93,7 +94,7 @@
 				last_name: '',
 				email: '',
 				phone: '',
-				scam_type: 'type1',
+				scam_type: '',
 				message: ''
 			};
 
@@ -111,6 +112,7 @@
 		{ label: 'Tech Support Scams' },
 		{ label: 'Online Shopping Scams' }
 	];
+	let items = scamTypes?.map((s) => ({ value: s.label, label: s.label }));
 </script>
 
 <div class="contact-form">
@@ -164,6 +166,23 @@
 			{/if}
 		</div>
 		<div class="form-group">
+			<Select
+				showChevron
+				hasError={errors.scam_type}
+				class="form-control {errors.scam_type ? 'error' : 'test'}"
+				placeholder="Choose a Scam Type"
+				{items}
+				value={formData.scam_type}
+				on:clear={() => (formData.scam_type = '')}
+				on:select={(e) => {
+					formData.scam_type = e.detail.value;
+				}}
+			/>
+			{#if errors.scam_type}
+				<span class="error-message">{errors.scam_type}</span>
+			{/if}
+		</div>
+		<!-- <div class="form-group">
 			<select
 				class="form-control {errors.scam_type ? 'error' : ''}"
 				bind:value={formData.scam_type}
@@ -176,7 +195,7 @@
 			{#if errors.scam_type}
 				<span class="error-message">{errors.scam_type}</span>
 			{/if}
-		</div>
+		</div> -->
 		<div class="form-group">
 			<textarea
 				placeholder="Message"
@@ -215,6 +234,40 @@
 		font-weight: 300;
 		font-family: var(--font-name) !important;
 	}
+
+	.form-group :global(.svelte-select) {
+		border: 0.06rem solid #c1c1c1 !important;
+		border-radius: 6.25rem !important;
+		height: 50.63px !important;
+		max-height: 50.63px !important;
+		min-height: 50.63px !important;
+		color: #8b8989 !important;
+		width: -moz-available !important;
+		width: -webkit-fill-available !important;
+		width: stretch !important;
+		background-color: #fff !important;
+		font-weight: 300 !important;
+		font-family: var(--font-name) !important;
+		/* input{
+padding: 0.94rem 1.13rem !important;
+		font-size: var(--font-size-16) !important;
+		} */
+		:global(.selected-item) {
+			font-size: var(--font-size-16) !important;
+		}
+		:global(input){
+			font-weight: 250 !important;
+			font-size: var(--font-size-16) !important;
+		}
+		/* :global(.indicators){
+			height: 37.5px !important;
+		max-height: 37.5px !important;
+		
+		}  */
+	}
+	.form-group :global(.svelte-select.error) {
+		border-color: red !important;
+	}
 	.error {
 		border-color: red;
 	}
@@ -229,7 +282,7 @@
 		margin-bottom: 1rem;
 		font-weight: bold;
 	}
-	textarea{
+	textarea {
 		resize: vertical;
 	}
 	select,
@@ -277,14 +330,31 @@
 
 	@media only screen and (max-width: 767px) {
 		form {
-			gap: 0.71rem 0.5rem;	
+			gap: 0.71rem 0.5rem;
 			margin-top: 1.26rem;
 		}
 		.form-control {
 			padding: 0.75rem 0.81rem;
 			font-size: 0.63rem;
 		}
-
+		.form-group :global(.svelte-select) {
+			height: 37.5px !important;
+			max-height: 37.5px !important;
+			min-height: 35px !important;
+			:global(.selected-item) {
+				font-size: 0.63rem !important;
+			}
+			:global(input){
+				font-size: 0.63rem !important;
+				font-weight: 250 !important;
+			}
+			:global(.indicators ){
+				:global(svg){
+					width:15px !important;
+					height: 15px !important;
+				}
+			}
+		}
 		button {
 			padding: 0.75rem 1.5rem;
 			font-size: var(--font-size-10);
@@ -295,6 +365,17 @@
 		.form-control {
 			padding: 0.54rem 1.13rem;
 			font-size: var(--font-size-14);
+		}
+		.form-group :global(.svelte-select) {
+			height: 35.27px !important;
+			max-height: 35.27px !important;
+			min-height: 35.27px !important;
+			:global(.selected-item) {
+				font-size: var(--font-size-14) !important;
+			}
+			:global(input) {
+				font-size: var(--font-size-14) !important;
+			}
 		}
 		.form-group:first-child,
 		.form-group:nth-child(2) {
@@ -308,6 +389,11 @@
 		}
 		.form-control {
 			padding: 0.64rem 1.13rem;
+		}
+		.form-group :global(.svelte-select) {
+			height: 40.97px !important;
+			max-height: 40.97px !important;
+			min-height: 40.97px !important;
 		}
 	}
 </style>

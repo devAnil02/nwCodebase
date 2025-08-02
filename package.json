@@ -11,7 +11,9 @@
     "backend:start": "pnpm --filter backend start"
   },
   "private": true,
-  "dependencies": {},
+  "dependencies": {
+   
+  },
   "devDependencies": {
     "@swc-node/register": "~1.9.1",
     "@swc/core": "~1.5.7",

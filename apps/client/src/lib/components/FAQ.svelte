@@ -65,7 +65,7 @@
 					{serverData.description}
 				</p>
 
-				<button class="btn" onclick={modalStore.toggleModal()}>Get Protected Now</button>
+				<button class="btn" onclick={modalStore.toggleModal}>Get Protected Now</button>
 			</section>
 
 			<section class="bottom">
@@ -223,7 +223,7 @@
 			cursor: pointer;
 		}
 		.faq-answer {
-			font-size: var(--font-size-12);
+			font-size: var(--font-size-14);
 			font-weight: 400;
 			line-height: 1.83;
 			padding: 0.5rem 0 0 !important;

@@ -6,9 +6,10 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
+
 	// State management
 	let currentPage = $state(1);
-	const perPage = 4;
+	const perPage = 10;
 
 	let pageData = $state(null);
 	let featuredBlogs = $state([]);
@@ -22,18 +23,25 @@
 	let searchQuery = $state('');
 	let selectedCategory = $state('');
 	let selectedTag = $state('');
+	let filteredBlogs = $state([]);
+
+	// Derived properties
+	let totalPages = $derived(Math.ceil(filteredBlogs.length / perPage));
+	let paginatedArticles = $derived(
+		filteredBlogs.slice((currentPage - 1) * perPage, currentPage * perPage)
+	);
 
 	// Initialize with URL params
 	$effect(() => {
-		// searchQuery = $page.url.searchParams.get('q') || searchQuery;
+		searchQuery = $page.url.searchParams.get('q') || '';
 		selectedCategory = $page.url.searchParams.get('category') || '';
 		selectedTag = $page.url.searchParams.get('tag') || '';
 		loadData();
 	});
 
-	// Computed properties
-	let filteredBlogs = $derived(
-		blogs.filter((blog) => {
+	// Apply all filters
+	function applyFilters() {
+		filteredBlogs = blogs.filter((blog) => {
 			const matchesSearch =
 				!searchQuery ||
 				blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -45,32 +53,19 @@
 			const matchesTag = !selectedTag || blog.tags.some((tag) => tag.slug === selectedTag);
 
 			return matchesSearch && matchesCategory && matchesTag;
-		})
-	);
-
-	let totalPages = $derived(Math.ceil(filteredBlogs.length / perPage));
-	let paginatedArticles = $derived(
-		filteredBlogs.slice((currentPage - 1) * perPage, currentPage * perPage)
-	);
+		});
+		currentPage = 1; // Reset to first page when filters change
+	}
 
 	async function loadData() {
 		loading = true;
 		try {
 			// Build query parameters
-			let queryParams = [];
-
-			// Always populate necessary relations
-			queryParams.push('populate[0]=thumbnail');
-			queryParams.push('populate[1]=categories');
-			queryParams.push('populate[2]=tags');
-
-			// Search filter
-			if (searchQuery) {
-				queryParams.push(`filters[$or][0][title][$contains]=${encodeURIComponent(searchQuery)}`);
-				queryParams.push(
-					`filters[$or][1][description][$contains]=${encodeURIComponent(searchQuery)}`
-				);
-			}
+			let queryParams = [
+				'populate[0]=thumbnail',
+				'populate[1]=categories',
+				'populate[2]=tags'
+			];
 
 			// Category filter
 			if (selectedCategory) {
@@ -85,18 +80,16 @@
 			const blogsEndpoint = `blogs?${queryParams.join('&')}`;
 
 			// Fetch all data in parallel
-			const [pageRes, blogsRes, featuredRes, categoriesRes, tagsRes, scamTypes] = await Promise.all(
-				[
-					fetch(`${PUBLIC_SERVER_URL}/api/blogs-page?populate[banner_image][populate]=*`),
-					fetch(`${PUBLIC_SERVER_URL}/api/${blogsEndpoint}`),
-					fetch(
-						`${PUBLIC_SERVER_URL}/api/blogs?filters[featured][$eq]=true&populate=*&pagination[limit]=2&pagination[start]=0`
-					),
-					fetch(`${PUBLIC_SERVER_URL}/api/categories?populate=*`),
-					fetch(`${PUBLIC_SERVER_URL}/api/tags?populate=*`),
-					fetch(`${PUBLIC_SERVER_URL}/api/global-setting?populate[scam_types]populate=*`)
-				]
-			);
+			const [pageRes, blogsRes, featuredRes, categoriesRes, tagsRes, scamTypes] = await Promise.all([
+				fetch(`${PUBLIC_SERVER_URL}/api/blogs-page?populate[banner_image][populate]=*`),
+				fetch(`${PUBLIC_SERVER_URL}/api/${blogsEndpoint}`),
+				fetch(
+					`${PUBLIC_SERVER_URL}/api/blogs?filters[featured][$eq]=true&populate=*&pagination[limit]=2&pagination[start]=0`
+				),
+				fetch(`${PUBLIC_SERVER_URL}/api/categories?populate=*`),
+				fetch(`${PUBLIC_SERVER_URL}/api/tags?populate=*`),
+				fetch(`${PUBLIC_SERVER_URL}/api/global-setting?populate[scam_types]populate=*`)
+			]);
 
 			if (
 				!pageRes.ok ||
@@ -141,6 +134,8 @@
 			categories = categoriesJson.data || [];
 			tags = tagsJson.data || [];
 			scam_types = scamTypesJson.data.scam_types || [];
+			// Apply filters after loading data
+			applyFilters();
 		} catch (err) {
 			error = err;
 			console.error('Error loading data:', err);
@@ -156,7 +151,7 @@
 	}
 
 	async function handleSearch() {
-		currentPage = 1;
+		applyFilters();
 		const params = new URLSearchParams();
 		if (searchQuery) params.set('q', searchQuery);
 		if (selectedCategory) params.set('category', selectedCategory);
@@ -166,12 +161,11 @@
 			keepFocus: true,
 			noScroll: true
 		});
-		// No need to reload since we're using client-side data
 	}
 
 	async function filterByCategory(categorySlug) {
-		currentPage = 1;
 		selectedCategory = categorySlug === selectedCategory ? '' : categorySlug;
+		applyFilters();
 		const params = new URLSearchParams();
 		if (searchQuery) params.set('q', searchQuery);
 		if (selectedCategory) params.set('category', selectedCategory);
@@ -184,8 +178,8 @@
 	}
 
 	async function filterByTag(tagSlug) {
-		currentPage = 1;
 		selectedTag = tagSlug === selectedTag ? '' : tagSlug;
+		applyFilters();
 		const params = new URLSearchParams();
 		if (searchQuery) params.set('q', searchQuery);
 		if (selectedCategory) params.set('category', selectedCategory);
@@ -198,16 +192,16 @@
 	}
 
 	async function clearFilters() {
-		currentPage = 1;
 		searchQuery = '';
 		selectedCategory = '';
 		selectedTag = '';
+		applyFilters();
 		await goto('/online-safety', {
 			replaceState: true,
-			noScroll: true,
 			noScroll: true
 		});
 	}
+	
 </script>
 
 {#if pageData}
@@ -227,6 +221,53 @@
 		<!-- featured articles -->
 		<div class="main-container">
 			<section class="featured_articles">
+				<section class="left_section">
+					<h2>Latest Articles</h2>
+					<div class="articles">
+						{#each paginatedArticles as article (article.id)}
+							<div class="article" key={article.id}>
+								<div class="latestimg">
+									<img src={article.thumbnail} alt={article.title} />
+								</div>
+								<div class="article-content">
+									<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
+									<p>{sliceText(article.description, 80)}</p>
+									<span>Published: {formatDate(article.publishedAt)} </span>
+								</div>
+							</div>
+						{/each}
+					</div>
+
+					<div class="pagination">
+						<button
+							onclick={() => goToPage(currentPage - 1)}
+							disabled={currentPage === 1}
+							aria-label="Previous page"
+						>
+							<img src="/paginationleft.svg" alt="Previous" />
+						</button>
+						<div class="page-numbers">
+							{#each Array(totalPages) as _, i}
+								<button
+									class:active={currentPage === i + 1}
+									onclick={() => goToPage(i + 1)}
+									aria-label={`Go to page ${i + 1}`}
+									aria-current={currentPage === i + 1 ? 'page' : undefined}
+								>
+									{i + 1}
+								</button>
+							{/each}
+						</div>
+						<button
+							class="next"
+							onclick={() => goToPage(currentPage + 1)}
+							disabled={currentPage === totalPages}
+							aria-label="Next page"
+						>
+							<img src="/paginationleft.svg" alt="Next" />
+						</button>
+					</div>
+				</section>
 				<div class="featured">
 					<h2>Featured Articles</h2>
 					<div class="articles">
@@ -249,44 +290,6 @@
 						{/each}
 					</div>
 				</div>
-				<section class="left_section">
-					<h2>Latest Articles</h2>
-					<div class="articles">
-						{#each blogs as article (article.id)}
-							<div class="article" key={article.id}>
-								<div class="latestimg">
-									<img src={article.thumbnail} alt={article.title} />
-								</div>
-								<div class="article-content">
-									<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
-									<p>{sliceText(article.description, 80)}</p>
-									<span>Published: {formatDate(article.publishedAt)} </span>
-								</div>
-							</div>
-						{/each}
-					</div>
-
-					<div class="pagination">
-						<!-- svelte-ignore a11y_consider_explicit_label -->
-						<button onclick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}
-							><img src="paginationleft.svg" alt="left" /></button
-						>
-						<div>
-							{#each Array(totalPages) as _, i}
-								<button class:active={currentPage === i + 1} onclick={() => goToPage(i + 1)}>
-									{i + 1}
-								</button>
-							{/each}
-						</div>
-						<!-- svelte-ignore a11y_consider_explicit_label -->
-						<button
-							class="next"
-							onclick={() => goToPage(currentPage + 1)}
-							disabled={currentPage === totalPages}
-							><img src="paginationleft.svg" alt="right" /></button
-						>
-					</div>
-				</section>
 			</section>
 
 			<div class="latest_articles">
@@ -295,11 +298,7 @@
 						<input
 							type="text"
 							placeholder="Search Blog"
-							value={searchQuery}
-							onchange={(e) => {
-								searchQuery = e.target?.value || '';
-								// handleSearch()
-							}}
+							bind:value={searchQuery}
 							onkeydown={(e) => e.key === 'Enter' && handleSearch()}
 						/>
 						<button class="dfc search-btn" onclick={handleSearch}>
@@ -367,7 +366,6 @@
 <style>
 	.banner {
 		padding: clamp(1rem, 5vw, 3rem) 0 0 0;
-		/* border:1px solid green; */
 		div {
 			display: grid;
 			grid-template-columns: repeat(2, 1fr);
@@ -427,12 +425,9 @@
 		flex-direction: column;
 		gap: 2rem;
 		width: 100%;
-		/* border: 1px solid red; */
-		/* border:1px solid green; */
 		.featured {
 			.article {
 				max-width: 450px;
-				/* border:1px solid black; */
 				min-height: 38.5rem;
 				.article-content {
 					min-height: 15.3125rem;
@@ -447,12 +442,10 @@
 			margin-bottom: 1.5rem;
 		}
 		.left_section {
-			/* border: 1px solid red; */
 			width: 100%;
 			h2 {
 				color: var(--blue-color);
 				font-weight: 500;
-				/* font-size: clamp(1.5rem, 2vw, 2rem); */
 				font-size: var(--font-size-40);
 				margin-bottom: 1rem;
 			}
@@ -477,9 +470,6 @@
 							height: 100%;
 						}
 					}
-					/* .article-content{
-						border:1px solid transparent;
-					} */
 				}
 			}
 		}
@@ -505,7 +495,6 @@
 	}
 
 	.sidebar {
-		/* border: 1px solid green; */
 		.search-bar {
 			margin-bottom: 1rem;
 			position: relative;
@@ -518,7 +507,6 @@
 				border: 1px solid #e6e6e6;
 				outline: none;
 				border-radius: 4rem;
-				/* box-shadow: 0 0 0 1px #dadada; */
 				transition: all 0.3s ease-in-out;
 				box-sizing: border-box;
 				&::placeholder {
@@ -526,7 +514,6 @@
 				}
 			}
 
-			/* Search svg icon */
 			button {
 				cursor: pointer;
 				outline: none;
@@ -545,8 +532,7 @@
 
 		.filters {
 			border: 1px solid #e6e6e6;
-			background-color: rgba(243, 251, 255, 0.5); /* 50% transparent */
-			/* height: 610px; */
+			background-color: rgba(243, 251, 255, 0.5);
 			padding: clamp(0.8rem, 3vw, 1.8rem);
 			border-radius: 2.5rem;
 			h4 {
@@ -573,6 +559,11 @@
 					box-shadow: 0 0 0 1px #dadada;
 					transition: all 0.3s ease-in-out;
 					box-sizing: border-box;
+					
+					&.active {
+						background-color: var(--blue-color);
+						color: white;
+					}
 				}
 			}
 		}
@@ -598,11 +589,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 2rem;
-		padding-left: 0rem !important;
-		/* margin-block: 2rem; */
 
 		.right_section {
-			/* border: 1px solid violet; */
 			border: 1px solid #e6e6e6;
 			border-radius: 2rem;
 			padding: 1.2rem 1rem;
@@ -664,6 +652,12 @@
 					background-color: #0864e4;
 					color: #fff;
 				}
+
+				&.active {
+					background-color: var(--blue-color);
+					color: #fff;
+					font-weight: bold;
+				}
 			}
 		}
 		button {
@@ -673,6 +667,11 @@
 			background: transparent;
 			border-radius: 8px;
 			font-size: 1rem;
+			cursor: pointer;
+			&:disabled {
+				opacity: 0.5;
+				cursor: not-allowed;
+			}
 			&.next {
 				transform: scaleX(-1);
 			}
@@ -697,11 +696,6 @@
 			align-items: center;
 			justify-content: center;
 		}
-		/* .b_img{
-				width:500px !important;
-				height: 300px !important;
-				margin-left: 3rem;
-			} */
 	}
 	@media only screen and (max-width: 1300px) {
 		.img_container {
@@ -781,22 +775,15 @@
 	}
 	@media only screen and (max-width: 1015px) {
 		.featured_articles {
-			.articles {
-				/* grid-template-columns: 1fr 1fr !important; */
-			}
 			.left_section {
 				.article {
 					grid-template-columns: auto auto;
-					/* grid-template-columns: 1fr 1fr !important; */
-
 					gap: 1rem;
 					.article-content {
 						padding-inline: 0 !important;
 					}
 				}
 			}
-		}
-		.latest_articles {
 		}
 		.b_img {
 			width: 350px !important;
@@ -811,18 +798,12 @@
 				grid-template-columns: 1fr !important;
 				.article {
 					max-width: 100%;
-					/* height: fit-content; */
 					min-height: fit-content !important;
 					display: flex;
 					border-radius: 1rem;
 					.featured_img {
-						height: 100%;
-						width: 100%;
-						object-fit: cover;
-						object-position: center;
-						display: block;
-						transform: scale(0.9); /* Zoom out to 80% */
-						transform-origin: center center; /* Keep it centered */
+						transform: scale(0.9);
+						transform-origin: center center;
 					}
 					.img_container {
 						max-height: 25.1875rem;
@@ -837,7 +818,7 @@
 					}
 					.article-content {
 						min-height: 5rem;
-						height: 100%;
+						/* height: 100%; */
 						p {
 							margin-block: 0.5rem;
 						}
@@ -860,15 +841,8 @@
 				border-radius: 1.5rem;
 			}
 		}
-		.latest_articles {
-		}
-
-		/* .latest_articles {
-			grid-template-columns: 1fr;
-		} */
 	}
 	@media only screen and (max-width: 800px) {
-		/* .featured_articles, */
 		.img_container {
 			max-height: 23.1875rem;
 			height: 100% !important;
@@ -891,7 +865,6 @@
 		}
 		.b_img {
 			width: 550px !important;
-			/* height: 300px !important; */
 			margin-left: 0rem !important;
 		}
 	}
@@ -902,7 +875,6 @@
 				img {
 					width: 100% !important;
 					margin: 0 auto;
-					/* display: none; */
 				}
 			}
 		}
@@ -965,8 +937,6 @@
 		.featured_articles {
 			margin-top: 0rem;
 		}
-		.latest_articles {
-		}
 		.featured_articles {
 			.left_section {
 				.articles {
@@ -978,8 +948,9 @@
 							border-radius: 1rem 1rem 0rem 0rem !important;
 						}
 						.article-content {
+							margin-bottom: .5rem;
 							text-align: center;
-							padding: 0rem 0.1rem 0.5rem 0.1rem !important;
+							padding: 0rem 0.5rem 0.5rem 0.5rem !important;
 							p {
 								margin-block: 0.25rem !important;
 							}

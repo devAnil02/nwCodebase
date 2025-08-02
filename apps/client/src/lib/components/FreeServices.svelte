@@ -6,10 +6,11 @@
 	import { fetchData } from '../../utils/fetch';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
 	import MultiLevelReportModal from './MultiLevelReportModal.svelte';
+	import Chevron from './ui/icons/Chevron.svelte';
 	import '$lib/styles/home.css';
 	import Select from 'svelte-select';
 
-	import "$lib/styles/select.css";
+	import '$lib/styles/select.css';
 
 	let data = $state(null);
 	let error = $state(null);
@@ -36,7 +37,6 @@
 	});
 
 	function handleSubmit(e) {
-
 		e.preventDefault();
 		if (selectScam) {
 			modalStore.toggleModal();
@@ -45,8 +45,7 @@
 		}
 	}
 
-	let items = scamTypes?.map((s) => ({ value: s.label, label: s.label}));
-
+	let items = scamTypes?.map((s) => ({ value: s.label, label: s.label }));
 </script>
 
 <section class="free-services">
@@ -60,11 +59,18 @@
 			<div class="search-form">
 				<div>
 					<form onsubmit={handleSubmit}>
-					<Select placeholder="Please select scam type" {items} {selectScam} on:clear={() => selectScam = ''}  on:select={(e) => {
-						selectScam = e.detail.value;
-					}} />
-					<button type="submit" class="btn"> Submit </button>
-				</form>
+						<Select
+							showChevron
+							placeholder="Please select scam type"
+							{items}
+							{selectScam}
+							on:clear={() => (selectScam = '')}
+							on:select={(e) => {
+								selectScam = e.detail.value;
+							}}
+						/>
+						<button type="submit" class="btn btn-scam"> Submit </button>
+					</form>
 				</div>
 			</div>
 
@@ -94,9 +100,9 @@
 	.free-services {
 		padding-block: 2.625rem;
 	}
-	
+
 	.btn {
-		padding: 1.033rem 5.63rem !important;
+		padding: 1rem 5.63rem !important;
 		margin-left: 5px;
 	}
 	.features {
@@ -119,7 +125,7 @@
 	.search-form {
 		display: flex;
 		justify-content: center;
-		
+
 		border: 0px solid white;
 
 		> div {
@@ -129,23 +135,37 @@
 		form {
 			display: flex;
 			gap: 0.5rem;
+			align-items: stretch;
+		}
+
+		:global(.svelte-select){
+			:global(.indicators){
+				:global(svg){
+					color:var(--light-gray) !important;
+				}
+
+			}
 		}
 	}
+
 	@media only screen and (max-width: 767px) {
 		.free-services {
 			padding: 0 1.31rem 1rem;
 			.search-form {
 				.btn {
-					width: 100%;
-					padding: 0.9rem 0 !important;
-					font-size: var(--font-size-20) !important;
+					width: 60%;
+					max-width: 220px;
+					padding: 0.75rem 0 !important;
+					font-size: var(--font-size-18) !important;
 					font-weight: 600;
-					margin-left: 0px !important;
+					margin: 0 auto;
+					/* margin-left: 0px !important; */
 				}
 				padding: var(--padding-10) 0 !important;
 			}
 		}
 		.features {
+			margin-top: 0.6rem;
 			text-align: left;
 			justify-content: start !important;
 			gap: 0.25rem;
@@ -169,17 +189,15 @@
 		}
 
 		.search-form {
-		
+			> div {
+				width: 100%;
+			}
 
-		> div {
-			width: 100%;
+			form {
+				flex-direction: column;
+			}
 		}
 
-		form {
-			flex-direction: column;
-		}
-	}
-		
 		.features img {
 			/* padding-right: 0.25rem; */
 			padding-left: 0.25rem;
