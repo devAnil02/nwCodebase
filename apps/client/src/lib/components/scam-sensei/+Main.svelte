@@ -1939,27 +1939,27 @@
 		animation: colorShift 2s ease-in-out forwards; */
 	}
 	.step-number,
-	.step-animated {
+	/* .step-animated {
 		animation:
 			bgColorShift 2s ease-in-out forwards,
 			colorShift 2s ease-in-out forwards;
-	}
+	} */
 
-	@keyframes bgColorShift {
+	/* @keyframes bgColorShift {
 		0% {
-			background-color: #a2a5a833; /* translucent gray */
+			background-color: #a2a5a833; 
 		}
 		25% {
-			background-color: #7c8db899; /* mid-grayish blue, semi-transparent */
+			background-color: #7c8db899; 
 		}
 		50% {
-			background-color: #4c7fd2cc; /* stronger blue tint, more opaque */
+			background-color: #4c7fd2cc; 
 		}
 		75% {
-			background-color: #266ee8ee; /* close to final blue, almost fully opaque */
+			background-color: #266ee8ee; 
 		}
 		100% {
-			background-color: #085edb; /* final blue */
+			background-color: #085edb; 
 		}
 	}
 	@keyframes colorShift {
@@ -1978,7 +1978,7 @@
 		100% {
 			color: #ffffff;
 		}
-	}
+	} */
 
 	/* .protection-section-2 .container{
 		padding: 2rem 2rem 0rem 2rem;
@@ -1990,10 +1990,10 @@
 		transform: scale(1);
 	}
 
-	.step:not(.hidden) ~ .step-number-2 {
+	/* .step:not(.hidden) ~ .step-number-2 {
 		opacity: 0;
 		transform: scale(0.8);
-	}
+	} */
 
 	/* Responsive behavior */
 	@media (max-width: 1024px) {
@@ -2223,7 +2223,7 @@
 	.carousel::-webkit-scrollbar {
 		display: none; /* Chrome, Safari */
 	}
-	.card {
+	/* .card {
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
@@ -2234,7 +2234,7 @@
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
-	}
+	} */
 
 	.feedback-card {
 		scroll-snap-align: center;
