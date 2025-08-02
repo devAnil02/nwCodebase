@@ -59,18 +59,16 @@
 			<div class="search-form">
 				<div>
 					<form onsubmit={handleSubmit}>
-						<div class="form-group">
-							<Select
-								placeholder="Please select scam type"
-								{items}
-								{selectScam}
-								on:clear={() => (selectScam = '')}
-								on:select={(e) => {
-									selectScam = e.detail.value;
-								}}
-							/>
-							<Chevron size={20} className="chevron-icon" />
-						</div>
+						<Select
+							showChevron
+							placeholder="Please select scam type"
+							{items}
+							{selectScam}
+							on:clear={() => (selectScam = '')}
+							on:select={(e) => {
+								selectScam = e.detail.value;
+							}}
+						/>
 						<button type="submit" class="btn btn-scam"> Submit </button>
 					</form>
 				</div>
@@ -138,39 +136,18 @@
 			display: flex;
 			gap: 0.5rem;
 			align-items: stretch;
+		}
 
-			.form-group {
-				width: 100%;
-				position: relative;
-				height: 100%;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-			}
-			:global(.chevron-icon) {
-				position: absolute;
-				right: 4%;
-				 cursor: pointer;
+		:global(.svelte-select){
+			:global(.indicators){
+				:global(svg){
+					color:var(--light-gray) !important;
+				}
+
 			}
 		}
 	}
-	.custom-chevron {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 24px;
-		height: 24px;
-		color: #666; /* Default color */
-		transition: transform 0.2s ease;
-	}
 
-	/* When dropdown is open */
-
-	/* Make sure the SVG inherits colors properly */
-	.custom-chevron svg {
-		width: 100%;
-		height: 100%;
-	}
 	@media only screen and (max-width: 767px) {
 		.free-services {
 			padding: 0 1.31rem 1rem;
@@ -178,8 +155,8 @@
 				.btn {
 					width: 60%;
 					max-width: 220px;
-					padding: 0.9rem 0 !important;
-					font-size: var(--font-size-20) !important;
+					padding: 0.75rem 0 !important;
+					font-size: var(--font-size-18) !important;
 					font-weight: 600;
 					margin: 0 auto;
 					/* margin-left: 0px !important; */

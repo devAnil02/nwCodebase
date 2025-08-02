@@ -65,6 +65,65 @@
 		blog ? encodeURIComponent(blog.description || 'Check out this article!') : ''
 	);
 	let url = $derived(encodeURIComponent(currentUrl));
+
+	function scrollToSection(sectionId) {
+		const cleanId = sectionId.startsWith('#') ? sectionId.slice(1) : sectionId;
+		const section = document.getElementById(cleanId);
+
+		if (!section) {
+			console.error(`Section with ID "${cleanId}" not found`);
+			return;
+		}
+		// 1. Get the section element
+		if (!section) {
+			console.error(`Section with ID "${sectionId}" not found`);
+			return;
+		}
+
+		// 2. Find the nearest scrollable parent (or use document.documentElement)
+		let scrollContainer = document.querySelector('.scroll-container');
+		if (!scrollContainer) {
+			scrollContainer = document.documentElement; // Fallback to entire page
+		}
+
+		// 3. Calculate position with header offset
+		const header = document.querySelector('.left-content h1');
+		const headerHeight = header ? header.offsetHeight : 0;
+		const sectionTop = section.getBoundingClientRect().top;
+		const containerTop = scrollContainer.getBoundingClientRect().top;
+
+		// 4. Calculate final scroll position
+		const offsetPosition = sectionTop - containerTop - headerHeight + scrollContainer.scrollTop;
+
+		// 5. Scroll smoothly
+		scrollContainer.scrollTo({
+			top: offsetPosition,
+			behavior: 'smooth'
+		});
+
+		// For debugging:
+		console.log('Scrolling to:', {
+			sectionId,
+			sectionTop,
+			containerTop,
+			headerHeight,
+			offsetPosition,
+			scrollContainer
+		});
+	}
+	function scrollTo(node, { sectionId }) {
+		const handleClick = () => {
+			// scroll logic here
+		};
+
+		node.addEventListener('click', handleClick);
+
+		return {
+			destroy() {
+				node.removeEventListener('click', handleClick);
+			}
+		};
+	}
 </script>
 
 {#if loading && !blog}
@@ -72,7 +131,6 @@
 {:else if error}
 	<div class="error-message">Error loading content: {error.message}</div>
 {:else if blog}
-
 	<Wrapper>
 		<article key={blog.slug}>
 			<div class="scroll-container no-scrollbar">
@@ -153,16 +211,21 @@
 							{@html blog.content}
 						</div>
 					</div>
-
-					<div class="sidebar">
-						<h2>In this Article</h2>
-						<ul>
-							<li><a href="#1">Romance Scam</a></li>
-							<li><a href="#2">Red Flags</a></li>
-							<li><a href="#3">Emotional Side</a></li>
-							<li><a href="#4">Protect Yourself</a></li>
-						</ul>
-					</div>
+					{#if blog.table_content.length}
+						<div class="sidebar">
+							<h2>In this Article</h2>
+							<ul>
+								{#each blog.table_content as content}
+									<!-- <li><a href={content.sectionId}>{content.label}</a></li> -->
+									<li>
+										<button onclick={() => scrollToSection(content.sectionId)}>
+											{content.label}
+										</button>
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/if}
 				</div>
 			</div>
 
@@ -335,6 +398,16 @@
 		font-weight: 500;
 		font-size: var(--font-size-16);
 		line-height: var(--font-size-25);
+		button{
+			color: var(--light-gray1);
+			font-weight: 500;
+			font-size: var(--font-size-16);
+			line-height: var(--font-size-25);
+			outline: none;
+			cursor: pointer;
+			background-color: transparent;
+			border: none;
+		}
 	}
 
 	.sidebar ul li:hover {

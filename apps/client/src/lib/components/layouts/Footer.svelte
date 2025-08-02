@@ -259,7 +259,7 @@
 		}
 		.small_screen_disclaimer {
 			display: block;
-			font-size: 8px;
+			font-size: 10px;
 			line-height: 1.67;
 		}
 		.social-icons {

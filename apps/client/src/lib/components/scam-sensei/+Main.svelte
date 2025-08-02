@@ -146,7 +146,7 @@
 		// const handleScroll = () => {
 		// 	window.requestAnimationFrame(updateActiveIndex);
 		// };
-		// let scrollTimeout;
+		let scrollTimeout;
 
 		const handleScroll = () => {
 			clearTimeout(scrollTimeout);

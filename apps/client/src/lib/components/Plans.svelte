@@ -1,7 +1,13 @@
 <script>
 	import { onMount } from 'svelte';
 	import Wrapper from './Wrapper.svelte';
+	import { modalStore } from '../../stores/storeModal';
 	export let data;
+
+	let modalState;
+	const unsubscribe = modalStore.subscribe((state) => {
+		modalState = state;
+	});
 
 	let currentIndex = 1;
 	let isMobile = false;
@@ -99,7 +105,7 @@
 								{data.cards[0].price}<span class="per-month">{data.cards[0].heading}</span>
 							</div>
 
-							<button class="select-button premium-select-button">
+							<button on:click={modalStore.toggleModal} class="select-button premium-select-button">
 								Select Plan <svg
 									width="24"
 									height="24"
@@ -141,7 +147,7 @@
 							{data.cards[1].heading}
 						</h2>
 
-						<button class="select-button free-select-button">
+						<button on:click={modalStore.toggleModal} class="select-button free-select-button">
 							Select Plan <svg
 								width="24"
 								height="24"
@@ -197,7 +203,7 @@
 										<div class="premium-price">
 											{slide.content.price}<span class="per-month">{slide.content.heading}</span>
 										</div>
-										<button class="select-button premium-select-button">
+										<button on:click={modalStore.toggleModal} class="select-button premium-select-button">
 											Select Plan
 											<svg
 												width="20"
@@ -234,7 +240,7 @@
 							{:else if slide.type === 'free'}
 								<div class="free-plan-card" class:visible={currentIndex === 2}>
 									<h2 class="free-plan-title">{slide.content.heading}</h2>
-									<button class="select-button free-select-button">
+									<button on:click={modalStore.toggleModal} class="select-button free-select-button">
 										Select Plan
 										<svg
 											width="20"

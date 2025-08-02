@@ -317,7 +317,7 @@
 			left: 0;
 			width: 100%;
 			max-width: 250px;
-			height: 340px;
+			height: 350px;
 			background: white;
 			color: black;
 			padding: 20px 0;
@@ -326,6 +326,7 @@
 			transform: translateX(-100%);
 			transition: transform 0.3s ease;
 			pointer-events: none;
+			border-bottom-right-radius: 1rem;
 
 			.header {
 				display: flex;
@@ -346,7 +347,7 @@
 			.btn {
 				display: flex;
 				position: absolute;
-				bottom: 2%;
+				bottom: 5%;
 				font-size: var(--font-size-16);
 				font-weight: 400;
 				padding: var(--padding-10) var(--padding-20);

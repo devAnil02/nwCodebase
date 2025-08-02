@@ -225,6 +225,15 @@ main {
 			font-weight: 500;
 		}
 	}
+	.carousel {
+		min-height: 50px !important;
+	}
+}
+@media only screen and (min-width: 991px) and (max-width: 1300px) {
+
+	.carousel {
+		min-height: 50px !important;
+	}
 }
 
 @media (max-width: 991px) {
