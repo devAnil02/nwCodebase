@@ -1820,7 +1820,7 @@
 	.step-number {
 		position: absolute;
 		top: -30%;
-		left: 50%;
+		left: 38%;
 		transform: translateX(-50%);
 		background: #085edb;
 		color: white;
@@ -1862,28 +1862,32 @@
 		font-weight: 500;
 		line-height: 22px;
 	}
-	.timeline-line-2 {
-		background-color: #b9bfc7 !important;
-		position: absolute;
-		top: -20%; /* adjust to align behind the step numbers */
-		left: 5%;
-		right: 5%;
-		height: 4px;
-		margin: 0 50px; /* this trims the ends */
-	}
 	.timeline-line {
-		position: absolute;
-		top: -20%; /* adjust to align behind the step numbers */
-		left: 5%;
-		right: 5%;
-		height: 4px;
-		background-color: #085edb;
-		z-index: 0;
-		margin: 0 50px; /* this trims the ends */
-	}
-	.timeline-line {
-		transition: width 1s ease-in-out; /* smooth fill over 1 second */
-	}
+	position: absolute;
+	top: -20%;
+	left: 11%;
+	width: 77.5%; /* fixed size to match gray line */
+	transform: scaleX(0); /* start collapsed */
+	transform-origin: left;
+	height: 4px;
+	background-color: #085edb;
+	z-index: 1;
+	transition: transform 0.8s ease-in-out;
+}
+
+.timeline-line-2 {
+	position: absolute;
+	top: -20%;
+	left: 11%;
+	width: 77.5%;
+	height: 4px;
+	background-color: #b9bfc7 !important;
+	border-radius: 2px;
+	z-index: 0;
+}
+
+
+
 	.step {
 		opacity: 0;
 		visibility: hidden;
@@ -1905,7 +1909,7 @@
 	.step-number-2 {
 		position: absolute;
 		top: -29.9%;
-		left: 62%;
+		left: 50%;
 		transform: translateX(-50%);
 		background: #a2a5a833;
 		color: #111111;
