@@ -155,8 +155,8 @@
 				.btn {
 					width: 60%;
 					max-width: 220px;
-					padding: 0.75rem 0 !important;
-					font-size: var(--font-size-18) !important;
+					padding: 0.875rem 0 !important;
+					/* font-size: var(--font-size-18) !important; */
 					font-weight: 600;
 					margin: 0 auto;
 					/* margin-left: 0px !important; */

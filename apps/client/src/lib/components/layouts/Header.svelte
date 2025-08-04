@@ -314,7 +314,7 @@
 			display: block;
 			position: fixed;
 			top: 0;
-			left: 0;
+			right: 0;
 			width: 100%;
 			max-width: 250px;
 			height: 350px;
@@ -323,10 +323,10 @@
 			padding: 20px 0;
 			text-align: center;
 			z-index: 1000;
-			transform: translateX(-100%);
+			transform: translateX(100%);
 			transition: transform 0.3s ease;
 			pointer-events: none;
-			border-bottom-right-radius: 1rem;
+			border-bottom-left-radius: 1rem;
 
 			.header {
 				display: flex;

@@ -61,11 +61,7 @@
 		loading = true;
 		try {
 			// Build query parameters
-			let queryParams = [
-				'populate[0]=thumbnail',
-				'populate[1]=categories',
-				'populate[2]=tags'
-			];
+			let queryParams = ['populate[0]=thumbnail', 'populate[1]=categories', 'populate[2]=tags'];
 
 			// Category filter
 			if (selectedCategory) {
@@ -80,16 +76,18 @@
 			const blogsEndpoint = `blogs?${queryParams.join('&')}`;
 
 			// Fetch all data in parallel
-			const [pageRes, blogsRes, featuredRes, categoriesRes, tagsRes, scamTypes] = await Promise.all([
-				fetch(`${PUBLIC_SERVER_URL}/api/blogs-page?populate[banner_image][populate]=*`),
-				fetch(`${PUBLIC_SERVER_URL}/api/${blogsEndpoint}`),
-				fetch(
-					`${PUBLIC_SERVER_URL}/api/blogs?filters[featured][$eq]=true&populate=*&pagination[limit]=2&pagination[start]=0`
-				),
-				fetch(`${PUBLIC_SERVER_URL}/api/categories?populate=*`),
-				fetch(`${PUBLIC_SERVER_URL}/api/tags?populate=*`),
-				fetch(`${PUBLIC_SERVER_URL}/api/global-setting?populate[scam_types]populate=*`)
-			]);
+			const [pageRes, blogsRes, featuredRes, categoriesRes, tagsRes, scamTypes] = await Promise.all(
+				[
+					fetch(`${PUBLIC_SERVER_URL}/api/blogs-page?populate[banner_image][populate]=*`),
+					fetch(`${PUBLIC_SERVER_URL}/api/${blogsEndpoint}`),
+					fetch(
+						`${PUBLIC_SERVER_URL}/api/blogs?filters[featured][$eq]=true&populate=*&pagination[limit]=2&pagination[start]=0`
+					),
+					fetch(`${PUBLIC_SERVER_URL}/api/categories?populate=*`),
+					fetch(`${PUBLIC_SERVER_URL}/api/tags?populate=*`),
+					fetch(`${PUBLIC_SERVER_URL}/api/global-setting?populate[scam_types]populate=*`)
+				]
+			);
 
 			if (
 				!pageRes.ok ||
@@ -201,7 +199,6 @@
 			noScroll: true
 		});
 	}
-	
 </script>
 
 {#if pageData}
@@ -238,35 +235,60 @@
 						{/each}
 					</div>
 
-					<div class="pagination">
-						<button
-							onclick={() => goToPage(currentPage - 1)}
-							disabled={currentPage === 1}
-							aria-label="Previous page"
-						>
-							<img src="/paginationleft.svg" alt="Previous" />
-						</button>
-						<div class="page-numbers">
-							{#each Array(totalPages) as _, i}
-								<button
-									class:active={currentPage === i + 1}
-									onclick={() => goToPage(i + 1)}
-									aria-label={`Go to page ${i + 1}`}
-									aria-current={currentPage === i + 1 ? 'page' : undefined}
-								>
-									{i + 1}
-								</button>
-							{/each}
+					<!-- Pagination -->
+					{#if totalPages}
+						<div class="pagination">
+							<button
+								onclick={() => goToPage(currentPage - 1)}
+								disabled={currentPage === 1}
+								aria-label="Previous page"
+							>
+								<img src="/paginationleft.svg" alt="Previous" />
+							</button>
+							<div class="page-numbers">
+								{#each Array(totalPages) as _, i}
+									<button
+										class:active={currentPage === i + 1}
+										onclick={() => goToPage(i + 1)}
+										aria-label={`Go to page ${i + 1}`}
+										aria-current={currentPage === i + 1 ? 'page' : undefined}
+									>
+										{i + 1}
+									</button>
+								{/each}
+							</div>
+							<button
+								class="next"
+								onclick={() => goToPage(currentPage + 1)}
+								disabled={currentPage === totalPages}
+								aria-label="Next page"
+							>
+								<img src="/paginationleft.svg" alt="Next" />
+							</button>
 						</div>
-						<button
-							class="next"
-							onclick={() => goToPage(currentPage + 1)}
-							disabled={currentPage === totalPages}
-							aria-label="Next page"
-						>
-							<img src="/paginationleft.svg" alt="Next" />
-						</button>
-					</div>
+						{:else if loading} 
+						<div>
+							<p>Loading...</p>
+						</div>
+
+					{:else}
+						<div>
+							<p>
+								No articles found related to
+								<span class="not-found">
+									{#if selectedCategory && selectedTag}
+										"{selectedCategory}" and "{selectedTag}"
+									{:else if selectedCategory}
+										"{selectedCategory}"
+									{:else if selectedTag}
+										"{selectedTag}"
+									{:else}
+										"{searchQuery}"
+									{/if}
+								</span>
+							</p>
+						</div>
+					{/if}
 				</section>
 				<div class="featured">
 					<h2>Featured Articles</h2>
@@ -337,23 +359,24 @@
 						{/if}
 					</section>
 				</div>
-
-				<section class="right_section">
-					<h4>Popular Blogs</h4>
-					<div class="articles">
-						{#each blogs as article (article.id)}
-							<div class="article" key={article.id}>
-								<div>
-									<img src={article.thumbnail} alt={article.title} />
+				{#if blogs.length}
+					<section class="right_section">
+						<h4>Popular Blogs</h4>
+						<div class="articles">
+							{#each blogs as article (article.id)}
+								<div class="article" key={article.id}>
+									<div>
+										<img src={article.thumbnail} alt={article.title} />
+									</div>
+									<div class="article-content">
+										<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
+										<small>{article.description}</small>
+									</div>
 								</div>
-								<div class="article-content">
-									<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
-									<small>{article.description}</small>
-								</div>
-							</div>
-						{/each}
-					</div>
-				</section>
+							{/each}
+						</div>
+					</section>
+				{/if}
 			</div>
 		</div>
 	</Wrapper>
@@ -364,6 +387,11 @@
 <ScamTypes />
 
 <style>
+	.not-found {
+		font-weight: 500;
+		font-size: 1.3rem;
+		color: var(--blue-color);
+	}
 	.banner {
 		padding: clamp(1rem, 5vw, 3rem) 0 0 0;
 		div {
@@ -559,7 +587,7 @@
 					box-shadow: 0 0 0 1px #dadada;
 					transition: all 0.3s ease-in-out;
 					box-sizing: border-box;
-					
+
 					&.active {
 						background-color: var(--blue-color);
 						color: white;
@@ -948,7 +976,7 @@
 							border-radius: 1rem 1rem 0rem 0rem !important;
 						}
 						.article-content {
-							margin-bottom: .5rem;
+							margin-bottom: 0.5rem;
 							text-align: center;
 							padding: 0rem 0.5rem 0.5rem 0.5rem !important;
 							p {

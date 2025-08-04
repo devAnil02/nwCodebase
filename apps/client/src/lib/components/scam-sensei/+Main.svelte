@@ -18,12 +18,9 @@
 
 	// import mainjs from './main.js';
 	export let data;
-	console.log('data', data);
 	const { testimonials } = data;
-	console.log('testimonials', testimonials);
 
 	const triggerFunction = () => {
-		console.log('Button clicked!');
 		document.querySelectorAll('.accordion-header').forEach((header) => {
 			header.addEventListener('click', () => {
 				const item = header.parentElement;
@@ -1041,17 +1038,18 @@
 								{#if testimonial.description.length > MAX_LENGTH}
 									{#if expanded[index]}
 										{testimonial.description}
-										<a class="see-less" onclick={() => toggleExpand(index)}> see less</a>
+										<button class="see-less" type="button" onclick={() => toggleExpand(index)}> see less</button>
 									{:else}
 										{testimonial.description.slice(0, MAX_LENGTH)}...
-										<a class="see-more" onclick={() => toggleExpand(index)}> see more</a>
+
+										<button class="see-more" onclick={() => toggleExpand(index)}> see more</button>
 									{/if}
 								{:else}
 									{testimonial.description}
 								{/if}
 							</p>
 							<div class="testimonial-footer">
-								<img width="24" height="24" src="/images/user.png	" />
+								<img width="24" height="24" src="/images/user.png" alt="testimonial" />
 								<div class="user-info">
 									<span class="user-name">{testimonial.writer}</span>
 									<span class="user-role">Marketing Manager of Upnow</span>
@@ -1063,7 +1061,8 @@
 			</div>
 		</div>
 		<div class="arrows">
-			<div onclick={scrollPrev}>
+			<div onclick={scrollPrev}  role="button" 
+			tabindex="0"  onkeydown={(e) => null}>
 				{#key leftClicked}
 					{#if leftClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="Left arrow" class="left-arrow" />
@@ -1073,7 +1072,8 @@
 				{/key}
 			</div>
 
-			<div onclick={scrollNext}>
+			<div onclick={scrollNext} role="button" 
+			tabindex="0"  onkeydown={(e) => null}>
 				{#key rightClicked}
 					{#if rightClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="right arrow" />
@@ -1120,7 +1120,8 @@
 				</div>
 
 				<div class="accordion-item">
-					<div class="accordion-header" onclick={triggerFunction()}>
+					<div class="accordion-header" onclick={triggerFunction()} role="button" 
+					tabindex="0"  onkeydown={(e) => null}>
 						How we work?
 						<span class="arrow"
 							><img
