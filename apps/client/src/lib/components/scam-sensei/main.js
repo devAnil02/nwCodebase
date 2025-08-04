@@ -11,8 +11,16 @@ export function initTimelineSteps() {
 	const timelineLine = document.querySelector('.timeline-line');
 
 	if (!stepsContainer || steps.length === 0 || !timelineLine ) return;
+	if (window.innerWidth < 1024) {
+		steps.forEach((step) => {
+			step.classList.remove('hidden');
+			step.classList.add('no-transition'); // 👈 prevent animation
+		});
+		timelineLine.style.width = '100%';
+		return;
+	}
 
-    	// ⛔ Skip animation on small screens
+
 
 
 	steps.forEach((step, index) => {
@@ -29,52 +37,46 @@ export function initTimelineSteps() {
 		);
 	}
 
+	let animationStarted = false; // ✅ NEW: ensure animation runs once
+
 	function animateSteps() {
-		if (isInViewport(stepsContainer)) {
+		if (animationStarted) return; // avoid re-trigger
+		animationStarted = true; // ✅ mark it as started
+	
+		const showNextStep = () => {
 			const visibleSteps = Array.from(steps).filter(
 				(step) => !step.classList.contains('hidden')
 			).length;
-			let progressPercentage = (visibleSteps / steps.length) * 100;
-
-			// Cap it just before 100% so it doesn't overshoot
-			if (visibleSteps === steps.length) {
-				progressPercentage = 82; // Or whatever value visually looks right
-			}
-
-			timelineLine.style.width = progressPercentage + '%';
-			// When starting the animation
-		
+	
 			if (visibleSteps < steps.length) {
-				setTimeout(() => {
-					const step = steps[visibleSteps];
-					step.classList.remove('hidden');
-				
-					// ✅ Trigger the animation by adding a class to step-number inside the step
-					const stepNumber = step.querySelector('.step-number');
-					if (stepNumber) {
-						stepNumber.classList.add('step-animated'); // <-- animation trigger
-					}
-				
-					// ✅ Update progress AFTER the step is shown
-					let progressPercentage = ((visibleSteps + 1) / steps.length) * 100;
-					if (visibleSteps + 1 === steps.length) {
-						progressPercentage = 100; // cap for visual polish
-					}
-					timelineLine.style.width = progressPercentage + '%';
-				
-					// ✅ Continue showing the next step
-					animateSteps();
-				}, 800);
-				
+				const step = steps[visibleSteps];
+				step.classList.remove('hidden');
+	
+				const stepNumber = step.querySelector('.step-number');
+				if (stepNumber) {
+					stepNumber.classList.add('step-animated');
+				}
+	
+				let progressPercentage = ((visibleSteps + 1) / steps.length) * 100;
+				if (visibleSteps + 1 === steps.length) {
+					progressPercentage = 82;
+				}
+				timelineLine.style.width = progressPercentage + '%';
+	
+				// ⏱️ Continue animating next step
+				setTimeout(showNextStep, 800);
 			}
-		}
+		};
+	
+		showNextStep(); // ✅ Start chain
 	}
-
+	
 	function onScroll() {
-		if (isInViewport(stepsContainer) && timelineLine.style.width === '0%') {
-			animateSteps();
+		if (!animationStarted && isInViewport(stepsContainer)) {
+			animateSteps(); // ✅ Start only once
 		}
 	}
+	
 
 	window.addEventListener('scroll', onScroll);
 	if (isInViewport(stepsContainer)) animateSteps();

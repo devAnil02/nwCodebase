@@ -1,7 +1,4 @@
-
-
 <script>
-
 	import '$lib/styles/home.css';
 	import Card from './+card.svelte';
 	import PriceCard from './+price-card.svelte';
@@ -12,7 +9,6 @@
 	import Carousel from './Carousel.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
-
 
 	// import { Carousel, Slide } from 'svelte-carousel';
 
@@ -142,37 +138,35 @@
 				firstCard.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 		}
 
-		// Scroll listener to track active index
-		// const handleScroll = () => {
-		// 	window.requestAnimationFrame(updateActiveIndex);
-		// };
-		// let scrollTimeout;
-
+		// Scroll listener
 		const handleScroll = () => {
 			clearTimeout(scrollTimeout);
 			scrollTimeout = setTimeout(() => {
 				updateActiveIndex();
-			}, 100); // adjust timing to your needs
+			}, 100);
 		};
-
 		container.addEventListener('scroll', handleScroll);
 
-		// Resize listener to update card width on window resize
+		// Resize listener
 		const handleResize = () => {
 			const card = container.querySelector('.feedback-card');
 			if (card) {
 				const style = getComputedStyle(card);
 				cardWidth = card.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 			}
+			updateActiveIndex(); // Optional: update on resize too
 		};
 		window.addEventListener('resize', handleResize);
 
-		// Clean up listeners on unmount
+		// ✅ Call this once after everything is ready
+		updateActiveIndex();
+
 		return () => {
 			container.removeEventListener('scroll', handleScroll);
 			window.removeEventListener('resize', handleResize);
 		};
 	});
+
 	let expanded = []; // same length as testimonials
 
 	// Initialize expanded flags as false
@@ -1023,11 +1017,8 @@
 															alt="undefined"
 														/>
 													{:else}
-													{""}
-
+														{''}
 													{/if}
-
-													
 												{/each}
 											</div>
 										{:else}
@@ -1195,7 +1186,6 @@
 	</div>
 </section>
 
-
 <style>
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
@@ -1286,7 +1276,7 @@
 	}
 	.robo {
 		position: absolute;
-		bottom: 45%;
+		top: -10%;
 		left: -5.5%;
 	}
 	.family {
@@ -1335,12 +1325,11 @@
 		background-position: center;
 
 		margin-top: 0;
-		padding: 100px 70px 60px 100px;
+		padding: 100px 70px 60px 70px;
 	}
 
 	.subscription-section {
 		padding-bottom: 100px;
-		
 	}
 	.sub-top {
 		display: flex;
@@ -1458,6 +1447,11 @@
 	.arrows img {
 		cursor: pointer;
 		pointer-events: auto;
+	}
+	.step.no-transition {
+		transition: none !important;
+		opacity: 1 !important;
+		visibility: visible !important;
 	}
 
 	@media (max-width: 1200px) {
@@ -1650,8 +1644,8 @@
 
 		.robo {
 			position: absolute;
-			bottom: 45%;
-			left: -7%;
+			top: -14% !important;
+			left: -1.5% !important;
 			width: 70%;
 			height: auto;
 		}
@@ -1681,8 +1675,7 @@
 	}
 
 	@media (max-width: 375px) {
-		.accordion-section
-		.container {
+		.accordion-section .container {
 			padding: 1rem 2rem !important;
 		}
 		h2 {
@@ -2014,6 +2007,8 @@
 			width: 90%;
 		}
 		.robo {
+			top: 16%;
+			left: -1.5%;
 			width: 60%;
 		}
 		.family {
@@ -2114,7 +2109,7 @@
 	}
 
 	@media (max-width: 768px) {
-		.protection-content{
+		.protection-content {
 			display: flex;
 			flex-direction: column;
 			gap: 6rem;
@@ -2335,21 +2330,21 @@
 	}
 
 	@media screen and (width: 540px) and (height: 720px) {
-		.protection-content{
+		.protection-content {
 			display: flex;
 			flex-direction: column;
 			gap: 10rem;
 		}
 		.unscam {
-			
 			width: 85%;
 		}
 		.robo {
+			top: -13%;
+			left: -0.5%;
 			height: 70% !important;
-		
 		}
 		.family {
-			top:80%;
+			top: 80%;
 			height: 70% !important;
 			right: 1%;
 		}
@@ -2366,11 +2361,20 @@
 	}
 
 	@media screen and (width: 768px) and (height: 1024px) {
+		.robo {
+			top: -10%;
+			left: -8%;
+		}
 		.family {
-			top: 50%;
+			top: 71%;
+			right: -7%;
 		}
 	}
 	@media screen and (width: 820px) and (height: 1180px) {
+		.robo {
+			top: 13%;
+			left: -1.5%;
+		}
 		.family {
 			top: 50%;
 		}
