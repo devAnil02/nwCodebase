@@ -101,15 +101,6 @@
 			behavior: 'smooth'
 		});
 
-		// For debugging:
-		console.log('Scrolling to:', {
-			sectionId,
-			sectionTop,
-			containerTop,
-			headerHeight,
-			offsetPosition,
-			scrollContainer
-		});
 	}
 	function scrollTo(node, { sectionId }) {
 		const handleClick = () => {
@@ -218,7 +209,7 @@
 								{#each blog.table_content as content}
 									<!-- <li><a href={content.sectionId}>{content.label}</a></li> -->
 									<li>
-										<button onclick={() => scrollToSection(content.sectionId)}>
+										<button onclick={() => scrollToSection(content?.sectionId?.trim())}>
 											{content.label}
 										</button>
 									</li>

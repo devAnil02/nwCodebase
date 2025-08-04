@@ -17,9 +17,9 @@
 		return () => clearInterval(interval);
 	});
 
-	function switchSlide() {
+	function goToSlide(index) {
 		clearInterval(interval);
-		currentIndex = (currentIndex + 1) % slides.length;
+		currentIndex = index;
 		// Restart auto-sliding
 		interval = setInterval(() => {
 			currentIndex = (currentIndex + 1) % slides.length;
@@ -38,30 +38,18 @@
 		</div>
 	</div>
 
-	<!-- Navigation button -->
-	<button class="slide-button" on:click={switchSlide}>
-		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-			{#if currentIndex === 0}
-				<!-- Right arrow -->
-				<path
-					d="M5 12H19M19 12L12 5M19 12L12 19"
-					stroke="white"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-			{:else}
-				<!-- Left arrow -->
-				<path
-					d="M19 12H5M5 12L12 5M5 12L12 19"
-					stroke="white"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-			{/if}
-		</svg>
-	</button>
+	<!-- Dot indicators -->
+	<div class="dots-container">
+		{#each slides as _, index}
+			<button 
+				class="dot {currentIndex === index ? 'active' : ''}" 
+				on:click={() => goToSlide(index)}
+				aria-label={`Go to slide ${index + 1}`}
+			>
+			</button>
+
+		{/each}
+	</div>
 </div>
 
 <!-- Banner -->
@@ -92,20 +80,29 @@
 		max-height: 70vh;
 	}
 
-	.slide-button {
+	.dots-container {
 		position: absolute;
 		bottom: 20px;
-		right: 20px;
+		left: 50%;
+		transform: translateX(-50%);
 		display: flex;
-		align-items: center;
-		padding: 0.3rem 0.6rem;
-		background-color: var(--primary-color);
-		color: white;
-		border: none;
-		border-radius: 4px;
-		cursor: pointer;
+		gap: 10px;
 		z-index: 10;
+	}
+
+	.dot {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background-color: rgba(255, 255, 255, 0.5);
+		border: none;
+		cursor: pointer;
+		padding: 0;
 		transition: background-color 0.3s;
+	}
+
+	.dot.active {
+		background-color: white;
 	}
 
 	.bar-banner {
@@ -135,19 +132,21 @@
 			min-height: 500px;
 			max-height: 70vh;
 		}
-		.bar-banner {
-			display: none;
+		.bar-banner  p{
+			font-size: var(--font-size-14) !important;
 		}
-		.slide-button {
+		.dots-container {
 			bottom: 10px;
-			right: 10px;
-			padding: 0.2rem 0.4rem;
-			font-size: var(--font-size-12);
+		}
+		.dot {
+			width: 8px;
+			height: 8px;
 		}
 	}
 
 	.wrapper {
 		gap: 1.38rem;
 		padding-left: 1.38rem;
+		padding: 1rem !important;
 	}
 </style>

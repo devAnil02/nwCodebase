@@ -255,7 +255,7 @@ padding: 0.94rem 1.13rem !important;
 		:global(.selected-item) {
 			font-size: var(--font-size-16) !important;
 		}
-		:global(input){
+		:global(input) {
 			font-weight: 250 !important;
 			font-size: var(--font-size-16) !important;
 		}
@@ -267,6 +267,10 @@ padding: 0.94rem 1.13rem !important;
 	}
 	.form-group :global(.svelte-select.error) {
 		border-color: red !important;
+	}
+	.form-group :global(.svelte-select.focused) {
+		border-color: var(--blue-color) !important;
+		outline: 1px solid var(--blue-color);
 	}
 	.error {
 		border-color: red;
@@ -285,20 +289,20 @@ padding: 0.94rem 1.13rem !important;
 	textarea {
 		resize: vertical;
 	}
-	select,
+	/* select, */
 	.form-control::placeholder {
 		color: #8b8989 !important;
 		appearance: none;
 	}
-	select {
+	/* select {
 		background-image: url('/selectarrow.svg');
 		background-position: 95%;
 		background-repeat: no-repeat;
-	}
+	} */
 
-	option {
+	/* option {
 		color: #8b8989;
-	}
+	} */
 	.form-group {
 		width: 100%;
 	}
@@ -344,13 +348,13 @@ padding: 0.94rem 1.13rem !important;
 			:global(.selected-item) {
 				font-size: 0.63rem !important;
 			}
-			:global(input){
+			:global(input) {
 				font-size: 0.63rem !important;
 				font-weight: 250 !important;
 			}
-			:global(.indicators ){
-				:global(svg){
-					width:15px !important;
+			:global(.indicators) {
+				:global(svg) {
+					width: 15px !important;
 					height: 15px !important;
 				}
 			}

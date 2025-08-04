@@ -3,7 +3,7 @@
 	export let stats;
 </script>
 
-<Wrapper className="dm-none">
+<Wrapper className="p-none">
 	<section class="counter">
 		{#each stats as stat}
 			<div>
@@ -11,22 +11,6 @@
 				<h4>{stat.count} <span>{stat.text}</span></h4>
 			</div>
 		{/each}
-		<!-- <div>
-           <img src="badge1.svg" alt="badge">
-            <h4>15 <span>years</span></h4>
-        </div>
-        <div>
-            <img src="badge1.svg" alt="badge">
-             <h4>15 <span>years</span></h4>
-         </div>
-         <div>
-            <img src="badge2.svg" alt="badge">
-             <h4><span>world's</span>#1 </h4>
-         </div>
-         <div>
-            <img src="badge2.svg" alt="badge">
-            <h4><span>world's</span>#1 </h4>
-         </div> -->
 	</section>
 </Wrapper>
 
@@ -77,7 +61,11 @@
 	}
 	@media only screen and (min-width: 1100px) and (max-width: 1300px) {
 		.counter {
+			/* display: flex;
+			justify-content: space-between;
+			align-items: center; */
 			gap: 2rem;
+			width: 100%;
 			div {
 				width: 200px;
 				height: 200px;
@@ -93,7 +81,12 @@
 
 	@media only screen and (min-width: 900px) and (max-width: 1099px) {
 		.counter {
-			gap: 2rem;
+			/* display: flex;
+			justify-content: space-between;
+			align-items: center; */
+			/* width:100% !important;
+			gap: 2rem; */
+			gap:2rem;
 			div {
 				width: 170px;
 				height: 170px;
@@ -117,6 +110,7 @@
 	}
 	@media only screen and (min-width: 700px) and (max-width: 899px) {
 		.counter {
+			width:100% !important;
 			gap: 1rem;
 			div {
 				width: 140px;
@@ -138,25 +132,60 @@
 				}
 			}
 		}
+		/* .wrapper{
+			padding: 0 !important;
+		} */
 	}
 	@media only screen and (max-width: 767px) {
+	
 		.counter {
-			display: none;
+			width:100% !important;
+			/* display: none; */
+			display: grid;
+			/* display: flex; */
+			overflow-x: auto;
 			gap: 1rem;
-			grid-template-columns: repeat(2, 1fr);
+			padding-bottom: 1rem; /* Space for scroll */
+			scroll-snap-type: x mandatory;
+			-webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+
+			/* Hide scrollbar */
+			scrollbar-width: none; /* Firefox */
+			&::-webkit-scrollbar {
+				display: none; /* Chrome/Safari */
+			}
+
 			div {
+				flex: 0 0 auto;
+				scroll-snap-align: start;
+				width: 140px;
+				height: 140px;
+				
 				img {
 					width: 100%;
 					height: 100%;
 					object-fit: contain;
 				}
+				h4 {
+					height: 70px;
+					width: 70px;
+					top: 0;
+					left: 0;
+					font-size: 1.4rem;
+					span {
+						font-size: 0.8rem;
+					}
+				
+			}
 			}
 		}
 	}
 	@media only screen and (max-width: 550px) {
+			:global(.p-none){
+			padding-inline: 0 !important;
+		}
 		.counter {
-			gap: 1rem;
-			grid-template-columns: repeat(2, 1fr);
+			
 			div {
 				width: 140px;
 				height: 140px;
@@ -176,6 +205,11 @@
 					}
 				}
 			}
+		}
+	}
+	@media only screen and (max-width: 650px) {
+		:global(.p-none){
+			padding-inline: 0 !important;
 		}
 	}
 </style>
