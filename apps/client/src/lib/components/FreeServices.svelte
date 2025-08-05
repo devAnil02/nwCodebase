@@ -16,6 +16,7 @@
 	let error = $state(null);
 	let selectScam = $state('');
 	let { scamTypes } = $props();
+	let chevronBtn = null;
 
 	onMount(async () => {
 		try {
@@ -29,6 +30,13 @@
 					icon: feature.icon?.url ? `${PUBLIC_SERVER_URL}${feature.icon?.url}` : null
 				}))
 			};
+			chevronBtn = document.querySelector('.chevron');
+            if (chevronBtn) {
+                chevronBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                });
+            }
 		} catch (err) {
 			error = err;
 			console.error('Failed to fetch data:', err);
@@ -58,6 +66,11 @@
 
 			<div class="search-form">
 				<div>
+					<!-- on:pointerup={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:hoverItem={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:keydown={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:focus={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:blur={(e)=>{e.preventDefault(); e.stopPropagation()}} -->
 					<form onsubmit={handleSubmit}>
 						<Select
 							showChevron
@@ -140,7 +153,11 @@
 
 		:global(.svelte-select){
 			:global(.indicators){
+				pointer-events: none;
+
 				:global(svg){
+				pointer-events: none;
+
 					color:var(--light-gray) !important;
 				}
 

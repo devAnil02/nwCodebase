@@ -6,6 +6,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { PUBLIC_SERVER_URL } from '$env/static/public';
+	import Spinner from '$lib/components/ui/Spinner.svelte';
 
 	// State management
 	let currentPage = $state(1);
@@ -30,38 +31,55 @@
 	let paginatedArticles = $derived(
 		filteredBlogs.slice((currentPage - 1) * perPage, currentPage * perPage)
 	);
+	searchQuery = $page.url.searchParams.get('q') || '';
+	selectedCategory = $page.url.searchParams.get('category') || '';
+	selectedTag = $page.url.searchParams.get('tag') || '';
 
 	// Initialize with URL params
 	$effect(() => {
-		searchQuery = $page.url.searchParams.get('q') || '';
-		selectedCategory = $page.url.searchParams.get('category') || '';
-		selectedTag = $page.url.searchParams.get('tag') || '';
 		loadData();
+		// console.log('testing')
 	});
 
 	// Apply all filters
 	function applyFilters() {
-		filteredBlogs = blogs.filter((blog) => {
-			const matchesSearch =
-				!searchQuery ||
-				blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-				blog.description.toLowerCase().includes(searchQuery.toLowerCase());
+		setTimeout(() => {
+			const newFiltered = blogs.filter((blog) => {
+				const matchesSearch =
+					!searchQuery ||
+					blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+					blog.description.toLowerCase().includes(searchQuery.toLowerCase());
 
-			const matchesCategory =
-				!selectedCategory || blog.categories.some((cat) => cat.slug === selectedCategory);
+				const matchesCategory =
+					!selectedCategory || blog.categories.some((cat) => cat.slug === selectedCategory);
 
-			const matchesTag = !selectedTag || blog.tags.some((tag) => tag.slug === selectedTag);
+				const matchesTag = !selectedTag || blog.tags.some((tag) => tag.slug === selectedTag);
 
-			return matchesSearch && matchesCategory && matchesTag;
-		});
-		currentPage = 1; // Reset to first page when filters change
+				return matchesSearch && matchesCategory && matchesTag;
+			});
+
+			filteredBlogs = newFiltered;
+
+			currentPage = 1;
+		}, 0); // push filtering to next event loop
 	}
 
 	async function loadData() {
 		loading = true;
 		try {
 			// Build query parameters
-			let queryParams = ['populate[0]=thumbnail', 'populate[1]=categories', 'populate[2]=tags'];
+			let queryParams = [
+				'fields[0]=title',
+				'fields[1]=slug',
+				'fields[2]=description',
+				'fields[3]=publishedAt',
+				'fields[4]=featured',
+				'populate[thumbnail][fields][0]=url',
+				'populate[categories][fields][0]=slug',
+				'populate[categories][fields][1]=name',
+				'populate[tags][fields][0]=slug',
+				'populate[tags][fields][1]=name'
+			];
 
 			// Category filter
 			if (selectedCategory) {
@@ -168,7 +186,7 @@
 		if (searchQuery) params.set('q', searchQuery);
 		if (selectedCategory) params.set('category', selectedCategory);
 		if (selectedTag) params.set('tag', selectedTag);
-
+		loading;
 		await goto(`/online-safety?${params.toString()}`, {
 			keepFocus: true,
 			noScroll: true
@@ -220,6 +238,92 @@
 			<section class="featured_articles">
 				<section class="left_section">
 					<h2>Latest Articles</h2>
+					{#if loading}
+						<!-- Show spinner during initial load or filter changes -->
+						<div class="blog-loader">
+							<Spinner />
+						</div>
+					{:else if paginatedArticles.length > 0}
+						<!-- Show articles only when filtering produced results -->
+						<div class="articles">
+							{#each paginatedArticles as article (article.id)}
+								<div class="article" key={article.id}>
+									<div class="latestimg">
+										<img src={article.thumbnail} alt={article.title} />
+									</div>
+									<div class="article-content">
+										<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
+										<p>{sliceText(article.description, 80)}</p>
+										<span>Published: {formatDate(article.publishedAt)}</span>
+									</div>
+								</div>
+							{/each}
+						</div>
+
+						<!-- Pagination -->
+						{#if totalPages > 1}
+							<div class="pagination">
+								<button
+									onclick={() => goToPage(currentPage - 1)}
+									disabled={currentPage === 1}
+									aria-label="Previous page"
+								>
+									<img src="/paginationleft.svg" alt="Previous" />
+								</button>
+								<div class="page-numbers">
+									{#each Array(totalPages) as _, i}
+										<button
+											class:active={currentPage === i + 1}
+											onclick={() => goToPage(i + 1)}
+											aria-label={`Go to page ${i + 1}`}
+											aria-current={currentPage === i + 1 ? 'page' : undefined}
+										>
+											{i + 1}
+										</button>
+									{/each}
+								</div>
+								<button
+									class="next"
+									onclick={() => goToPage(currentPage + 1)}
+									disabled={currentPage === totalPages}
+									aria-label="Next page"
+								>
+									<img src="/paginationleft.svg" alt="Next" />
+								</button>
+							</div>
+						{/if}
+					{:else if !loading && paginatedArticles.length === 0}
+						<!-- Only show "no results" when loading is done AND no matches -->
+						<div class="no-results">
+							<p>
+								No articles found related to
+								<span class="not-found">
+									{#if selectedCategory && selectedTag && searchQuery}
+										"{selectedCategory}", "{selectedTag}", and "{searchQuery}"
+									{:else if selectedCategory && selectedTag}
+										"{selectedCategory}" and "{selectedTag}"
+									{:else if selectedCategory && searchQuery}
+										"{selectedCategory}" and "{searchQuery}"
+									{:else if selectedTag && searchQuery}
+										"{selectedCategory}" and "{searchQuery}"
+									{:else if selectedCategory}
+										"{selectedCategory}"
+									{:else if selectedTag}
+										"{selectedTag}"
+									{:else if searchQuery}
+										"{searchQuery}"
+									{:else}
+										"your criteria"
+									{/if}
+								</span>
+							</p>
+							{#if selectedCategory || selectedTag || searchQuery}
+								<button onclick={clearFilters} class="clear-filters">Clear all filters</button>
+							{/if}
+						</div>
+					{/if}
+					<!-- {#if !loading && paginatedArticles.length}
+						
 					<div class="articles">
 						{#each paginatedArticles as article (article.id)}
 							<div class="article" key={article.id}>
@@ -234,9 +338,11 @@
 							</div>
 						{/each}
 					</div>
+					
+				{/if} -->
 
 					<!-- Pagination -->
-					{#if totalPages}
+					<!-- {#if totalPages > 1 && !loading}
 						<div class="pagination">
 							<button
 								onclick={() => goToPage(currentPage - 1)}
@@ -266,12 +372,11 @@
 								<img src="/paginationleft.svg" alt="Next" />
 							</button>
 						</div>
-						{:else if loading} 
-						<div>
-							<p>Loading...</p>
+					{:else if loading && !totalPages}
+						<div class="blog-loader">
+							<Spinner />
 						</div>
-
-					{:else}
+					{:else if !loading && !totalPages}
 						<div>
 							<p>
 								No articles found related to
@@ -288,7 +393,7 @@
 								</span>
 							</p>
 						</div>
-					{/if}
+					{/if} -->
 				</section>
 				<div class="featured">
 					<h2>Featured Articles</h2>
@@ -380,6 +485,10 @@
 			</div>
 		</div>
 	</Wrapper>
+{:else}
+	<Wrapper className="loader-container">
+		<Spinner />
+	</Wrapper>
 {/if}
 {#if scam_types.length > 0}
 	<FreeServices scamTypes={scam_types} />
@@ -391,6 +500,18 @@
 		font-weight: 500;
 		font-size: 1.3rem;
 		color: var(--blue-color);
+	}
+	:global(.loader-container) {
+		min-height: 70vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	:global(.blog-loader) {
+		min-height: 200px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 	.banner {
 		padding: clamp(1rem, 5vw, 3rem) 0 0 0;
