@@ -35,6 +35,34 @@
 	selectedCategory = $page.url.searchParams.get('category') || '';
 	selectedTag = $page.url.searchParams.get('tag') || '';
 
+	const isMobileViewport = () => {
+		return window.innerWidth <= 768;
+	};
+
+	const scrollToLatestArticlesMobile = (
+		delayMs = 100,
+		targetId = 'latest-articles',
+	) => {
+		if (!isMobileViewport()) return;
+
+		setTimeout(() => {
+			const element = document.getElementById(targetId);
+			if (element) {
+				// Apply scroll margin temporarily
+				// element.style.scrollMarginTop = `${scrollOffset}px`;
+				element.scrollIntoView({
+					behavior: 'smooth',
+					block: 'start'
+				});
+
+				// Reset scroll margin after scroll completes
+				// setTimeout(() => {
+				// 	element.style.scrollMarginTop = '';
+				// }, 1000);
+			}
+		}, delayMs);
+	};
+
 	// Initialize with URL params
 	$effect(() => {
 		loadData();
@@ -177,6 +205,7 @@
 			keepFocus: true,
 			noScroll: true
 		});
+		scrollToLatestArticlesMobile();
 	}
 
 	async function filterByCategory(categorySlug) {
@@ -191,6 +220,7 @@
 			keepFocus: true,
 			noScroll: true
 		});
+		scrollToLatestArticlesMobile();
 	}
 
 	async function filterByTag(tagSlug) {
@@ -205,6 +235,7 @@
 			keepFocus: true,
 			noScroll: true
 		});
+		scrollToLatestArticlesMobile();
 	}
 
 	async function clearFilters() {
@@ -216,6 +247,7 @@
 			replaceState: true,
 			noScroll: true
 		});
+		scrollToLatestArticlesMobile();
 	}
 </script>
 
@@ -235,7 +267,7 @@
 		</section>
 		<!-- featured articles -->
 		<div class="main-container">
-			<section class="featured_articles">
+			<section class="featured_articles" id="latest-articles">
 				<section class="left_section">
 					<h2>Latest Articles</h2>
 					{#if loading}
@@ -1046,6 +1078,7 @@
 			}
 		}
 		.latest_articles {
+			gap: 0 !important;
 			margin-block: 0.5rem;
 
 			.right_section {
