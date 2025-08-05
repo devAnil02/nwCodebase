@@ -58,9 +58,15 @@
 
 			<div class="search-form">
 				<div>
+					<!-- on:pointerup={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:hoverItem={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:keydown={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:focus={(e)=>{e.preventDefault(); e.stopPropagation()}}
+							on:blur={(e)=>{e.preventDefault(); e.stopPropagation()}} -->
 					<form onsubmit={handleSubmit}>
 						<Select
 							showChevron
+							
 							placeholder="Please select scam type"
 							{items}
 							{selectScam}

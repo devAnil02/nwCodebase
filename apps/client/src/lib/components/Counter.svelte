@@ -1,214 +1,272 @@
 <script>
 	import Wrapper from './Wrapper.svelte';
+	import { onMount } from 'svelte';
+	
 	export let stats;
+	
+	let currentSlide = 0;
+	let slides = [];
+	let sliderContainer;
+	let dotContainer;
+	
+	// Calculate how many slides we need (2 cards per slide)
+	$: totalSlides = Math.ceil(stats.length / 2);
+	
+	// Group stats into slides (2 per slide)
+	$: slides = [];
+	$: {
+		for (let i = 0; i < stats.length; i += 2) {
+			slides.push(stats.slice(i, i + 2));
+		}
+	}
+	
+	function goToSlide(index) {
+		if (index >= 0 && index < totalSlides) {
+			currentSlide = index;
+			if (sliderContainer) {
+				sliderContainer.style.transform = `translateX(-${index * 100}%)`;
+			}
+			updateDots();
+		}
+	}
+	
+	function updateDots() {
+		if (dotContainer) {
+			const dots = dotContainer.children;
+			for (let i = 0; i < dots.length; i++) {
+				dots[i].classList.toggle('active', i === currentSlide);
+			}
+		}
+	}
+	
+	onMount(() => {
+		updateDots();
+	});
 </script>
 
 <Wrapper className="p-none">
-	<section class="counter">
-		{#each stats as stat}
-			<div>
-				<img src={stat.icon} alt="badge" />
-				<h4>{stat.count} <span>{stat.text}</span></h4>
+	<section class="counter-container">
+		<div class="slider-wrapper">
+			<div class="slider" bind:this={sliderContainer}>
+				{#each slides as slide, i}
+					<div class="slide">
+						{#each slide as stat}
+							<div class="stat-card">
+								<img src={stat.icon} alt="badge" />
+								<h4>{stat.count} <span>{stat.text}</span></h4>
+							</div>
+						{/each}
+					</div>
+				{/each}
 			</div>
-		{/each}
+		</div>
+		
+		<!-- Dots navigation -->
+		<div class="dots" bind:this={dotContainer}>
+			{#each { length: totalSlides } as _, i}
+				<button
+				tabindex="0"
+					class="dot {i === currentSlide ? 'active' : ''}"
+					on:click={() => goToSlide(i)}
+					aria-label={`Go to slide ${i + 1}`}
+				></button>
+			{/each}
+		</div>
 	</section>
 </Wrapper>
 
 <style>
-	.counter {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 4.38rem;
-		width: 85%;
-		margin: 0 auto;
+	.counter-container {
+		position: relative;
+		width: 100%;
 		padding-block: 2rem;
-		div {
-			/* border: 10px solid #112152;        
-        background-color: #0864e4; */
+	}
+	
+	.slider-wrapper {
+		width: 100%;
+		overflow: hidden;
+	}
+	
+	.slider {
+		display: flex;
+		transition: transform 0.3s ease;
+		width: 100%;
+	}
+	
+	.slide {
+		flex: 0 0 100%;
+		display: flex;
+		justify-content: space-around;
+		gap: 1rem;
+		padding: 0 1rem;
+		box-sizing: border-box;
+	}
+	
+	.stat-card {
+		width: 140px;
+		height: 140px;
+		position: relative;
+		flex-shrink: 0;
+		
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+		
+		h4 {
+			position: absolute;
+			height: 70px;
+			width: 70px;
+			background: #102051;
+			border-radius: 50%;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			font-size: 1.4rem;
+			line-height: 0.7;
+			text-align: center;
+			font-weight: 700;
+			color: #fff;
+			display: flex;
+			align-items: center;
+			flex-direction: column;
+			justify-content: center;
+			gap: 15px;
+			
+			span {
+				font-size: 0.8rem;
+				text-transform: uppercase;
+			}
+		}
+	}
+	
+	.dots {
+		display: flex;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-top: 1rem;
+	}
+	
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #ccc;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		transition: background 0.3s ease;
+		
+		&.active {
+			background: #102051;
+		}
+	}
+	
+	/* Desktop styles - keep original grid layout */
+	@media only screen and (min-width: 768px) {
+		.counter-container {
+			width: 85%;
+			margin: 0 auto;
+		}
+		
+		.slider-wrapper {
+			overflow: visible;
+		}
+		
+		.slider {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 4.38rem;
+			transform: none !important;
+		}
+		
+		.slide {
+			display: contents; /* Remove slide wrapper in desktop */
+		}
+		
+		.stat-card {
 			width: 226px;
 			height: 226px;
-			/* border-radius: 50%; */
-			position: relative;
-
+			
 			h4 {
-				position: absolute;
 				height: 128px;
 				width: 128px;
-				background: #102051;
-				border-radius: 50%;
-				top: 1px;
-				bottom: 0;
-				margin: auto;
-				left: 1px;
-				right: 0;
 				font-size: 50px;
-				line-height: 0.7;
-				text-align: center;
-				font-weight: 700;
-				color: #fff;
-				text-align: center;
-				display: flex;
-				align-items: center;
-				flex-direction: column;
-				justify-content: center;
-				gap: 15px;
+				
 				span {
 					font-size: 1.2rem;
-					text-transform: uppercase;
 				}
 			}
 		}
-	}
-	@media only screen and (min-width: 1100px) and (max-width: 1300px) {
-		.counter {
-			/* display: flex;
-			justify-content: space-between;
-			align-items: center; */
-			gap: 2rem;
-			width: 100%;
-			div {
-				width: 200px;
-				height: 200px;
-				h4 {
-					height: 128px;
-					width: 128px;
-					top: 27px;
-					left: 28px;
-				}
-			}
+		
+		.dots {
+			display: none;
 		}
 	}
-
-	@media only screen and (min-width: 900px) and (max-width: 1099px) {
-		.counter {
-			/* display: flex;
-			justify-content: space-between;
-			align-items: center; */
-			/* width:100% !important;
-			gap: 2rem; */
-			gap:2rem;
-			div {
-				width: 170px;
-				height: 170px;
-				img {
-					width: 100%;
-					height: 100%;
-					object-fit: contain;
-				}
-				h4 {
-					height: 96px;
-					width: 97px;
-					top: 0;
-					left: 0;
-					font-size: 1.7rem;
-					span {
-						font-size: 1rem;
-					}
-				}
-			}
-		}
-	}
-	@media only screen and (min-width: 700px) and (max-width: 899px) {
-		.counter {
-			width:100% !important;
-			gap: 1rem;
-			div {
-				width: 140px;
-				height: 140px;
-				img {
-					width: 100%;
-					height: 100%;
-					object-fit: contain;
-				}
-				h4 {
-					height: 70px;
-					width: 70px;
-					top: 0;
-					left: 0;
-					font-size: 1.4rem;
-					span {
-						font-size: 0.8rem;
-					}
-				}
-			}
-		}
-		/* .wrapper{
-			padding: 0 !important;
-		} */
-	}
-	@media only screen and (max-width: 767px) {
 	
-		.counter {
-			width:100% !important;
-			/* display: none; */
-			display: grid;
-			/* display: flex; */
-			overflow-x: auto;
-			gap: 1rem;
-			padding-bottom: 1rem; /* Space for scroll */
-			scroll-snap-type: x mandatory;
-			-webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-
-			/* Hide scrollbar */
-			scrollbar-width: none; /* Firefox */
-			&::-webkit-scrollbar {
-				display: none; /* Chrome/Safari */
-			}
-
-			div {
-				flex: 0 0 auto;
-				scroll-snap-align: start;
-				width: 140px;
-				height: 140px;
-				
-				img {
-					width: 100%;
-					height: 100%;
-					object-fit: contain;
-				}
-				h4 {
-					height: 70px;
-					width: 70px;
-					top: 0;
-					left: 0;
-					font-size: 1.4rem;
-					span {
-						font-size: 0.8rem;
-					}
-				
-			}
-			}
+	/* Responsive adjustments */
+	@media only screen and (min-width: 1100px) and (max-width: 1300px) {
+		.slider {
+			gap: 2rem;
 		}
-	}
-	@media only screen and (max-width: 550px) {
-			:global(.p-none){
-			padding-inline: 0 !important;
-		}
-		.counter {
+		
+		.stat-card {
+			width: 200px;
+			height: 200px;
 			
-			div {
-				width: 140px;
-				height: 140px;
-				img {
-					width: 100%;
-					height: 100%;
-					object-fit: contain;
-				}
-				h4 {
-					height: 70px;
-					width: 70px;
-					top: 0;
-					left: 0;
-					font-size: 1.4rem;
-					span {
-						font-size: 0.8rem;
-					}
+			h4 {
+				height: 128px;
+				width: 128px;
+			}
+		}
+	}
+	
+	@media only screen and (min-width: 900px) and (max-width: 1099px) {
+		.slider {
+			gap: 2rem;
+		}
+		
+		.stat-card {
+			width: 170px;
+			height: 170px;
+			
+			h4 {
+				height: 96px;
+				width: 97px;
+				font-size: 1.7rem;
+				
+				span {
+					font-size: 1rem;
 				}
 			}
 		}
 	}
-	@media only screen and (max-width: 650px) {
-		:global(.p-none){
+	
+	@media only screen and (min-width: 700px) and (max-width: 899px) {
+		.slider {
+			width: 100%;
+			gap: 1rem;
+		}
+		
+		.stat-card {
+			width: 140px;
+			height: 140px;
+			
+			h4 {
+				height: 70px;
+				width: 70px;
+				font-size: 1.4rem;
+				
+				span {
+					font-size: 0.8rem;
+				}
+			}
+		}
+	}
+	
+	@media only screen and (max-width: 550px) {
+		:global(.p-none) {
 			padding-inline: 0 !important;
 		}
 	}
