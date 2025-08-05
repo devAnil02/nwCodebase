@@ -117,9 +117,7 @@
                         <button class="close-btn" onclick={handleClose}>&times;</button>
                     </div>
                     <p>
-                        The information provided on this unscammed is for general informational purposes only.
-                        All content is provided in good faith; however, we make no representations or
-                        warranties, express or completeness of any information.
+                        {disclaimer_description}
                     </p>
                 </div>
             {/if}
