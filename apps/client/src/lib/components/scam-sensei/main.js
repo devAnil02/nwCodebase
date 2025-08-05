@@ -97,3 +97,4 @@ export function initTimelineSteps() {
 		window.removeEventListener('scroll', onScroll);
 	};
 }
+
