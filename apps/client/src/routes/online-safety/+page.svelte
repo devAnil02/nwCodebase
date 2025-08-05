@@ -40,26 +40,64 @@
 	};
 
 	const scrollToLatestArticlesMobile = (
-		delayMs = 100,
 		targetId = 'latest-articles',
+		delayMs = 400, // Reduced initial delay
+		maxAttempts = 2,
+		attempt = 1
 	) => {
 		if (!isMobileViewport()) return;
 
 		setTimeout(() => {
-			const element = document.getElementById(targetId);
-			if (element) {
-				// Apply scroll margin temporarily
-				// element.style.scrollMarginTop = `${scrollOffset}px`;
-				element.scrollIntoView({
-					behavior: 'smooth',
-					block: 'start'
-				});
+			// Check if we have data to scroll to
+			// if (paginatedArticles.length === 0) {
+			// 	console.log('No articles to scroll to');
+			// 	return;
+			// }
 
-				// Reset scroll margin after scroll completes
-				// setTimeout(() => {
-				// 	element.style.scrollMarginTop = '';
-				// }, 1000);
+			const section = document.getElementById(targetId);
+			if (!section) {
+				console.error(`Section "${targetId}" not found`);
+				return;
 			}
+
+			// Get relevant DOM elements
+			const scrollContainer = document.scrollingElement || document.documentElement;
+			const header = document.querySelector('header');
+			const footer = document.querySelector('footer');
+
+			// Calculate positions
+			const headerHeight = header?.offsetHeight || 0;
+			const footerHeight = footer?.offsetHeight || 0;
+			const viewportHeight = window.innerHeight;
+			const sectionRect = section.getBoundingClientRect();
+
+			// Calculate safe scroll position
+			const scrollPosition = Math.min(
+				sectionRect.top + window.scrollY - headerHeight - 20, // 20px buffer
+				document.body.scrollHeight - viewportHeight - footerHeight
+			);
+
+			// Validate scroll position isn't beyond document bounds
+			if (scrollPosition < 0 || scrollPosition > document.body.scrollHeight - viewportHeight) {
+				console.log('Calculated scroll position out of bounds');
+				return;
+			}
+
+			// Perform scroll
+			window.scrollTo({
+				top: scrollPosition,
+				behavior: 'smooth'
+			});
+
+			// Verify scroll after completion
+			setTimeout(() => {
+				const currentPos = window.scrollY;
+				const positionDiff = Math.abs(currentPos - scrollPosition);
+
+				if (positionDiff > 50 && attempt < maxAttempts) {
+					scrollToLatestArticlesMobile(targetId, delayMs, maxAttempts, attempt + 1);
+				}
+			}, 500);
 		}, delayMs);
 	};
 
@@ -267,7 +305,7 @@
 		</section>
 		<!-- featured articles -->
 		<div class="main-container">
-			<section class="featured_articles" id="latest-articles">
+			<section class="featured_articles">
 				<section class="left_section">
 					<h2>Latest Articles</h2>
 					{#if loading}
@@ -496,6 +534,7 @@
 						{/if}
 					</section>
 				</div>
+				<span id="latest-articles"> </span>
 				{#if blogs.length}
 					<section class="right_section">
 						<h4>Popular Blogs</h4>
