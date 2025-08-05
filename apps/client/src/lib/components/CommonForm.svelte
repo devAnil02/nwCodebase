@@ -353,7 +353,10 @@ padding: 0.94rem 1.13rem !important;
 				font-weight: 250 !important;
 			}
 			:global(.indicators) {
+				pointer-events: none;
 				:global(svg) {
+				pointer-events: none;
+
 					width: 15px !important;
 					height: 15px !important;
 				}
