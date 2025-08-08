@@ -198,13 +198,16 @@
 		currentIndex = index;
 	};
 
-	const next = () => {
-		currentIndex = (currentIndex + 1) % images.length;
-	};
+	// const next = () => {
+	// 	currentIndex = (currentIndex + 1) % images.length;
+	// };
 
-	const prev = () => {
-		currentIndex = (currentIndex - 1 + images.length) % images.length;
-	};
+	// const prev = () => {
+	// 	currentIndex = (currentIndex - 1 + images.length) % images.length;
+	// };
+
+
+
 </script>
 
 <section class="main-section">
@@ -402,7 +405,7 @@
 </section>
 
 <section class="protection-section-3">
-	<div class="container content-3 ">
+	<div class="container content-3">
 		<div class="step-header">
 			<h2>We Remove Your Data from Broker Sites</h2>
 			<p class="step-p">
@@ -821,7 +824,6 @@
 	</div>
 </section>
 
-
 <section class="subscription-section">
 	<div class="sub-container container">
 		<div class="sub-top">
@@ -865,15 +867,11 @@
 
 		<div class="nav-buttons">
 			{#each images as _, i}
-		<button 
-			class:selected={i === currentIndex} 
-			onclick={() => goToSlide(i)}
-		></button>
-	{/each}
+				<button class:selected={i === currentIndex} onclick={() => goToSlide(i)}></button>
+			{/each}
 		</div>
 	</div>
 </section>
-
 
 <section class="scam-cover">
 	<div class="container cover-content">
@@ -1709,23 +1707,18 @@
 		position: relative;
 		width: 100%;
 		display: flex;
-		gap:10rem;
+		gap: 10rem;
 	}
 
 	.images {
 		display: flex;
 		transition: transform 0.5s ease-in-out;
 
-
 		width: 100%;
-
 	}
-
 
 	.images img {
 		width: 100%;
-	
-
 	}
 
 	.nav-buttons {
@@ -1736,39 +1729,35 @@
 	}
 	.nav-buttons button {
 		width: 60px;
-  height: 12px;
-  border-radius: 9999px; 
-  border: none;
-  background: rgba(234, 241, 250, 1);
-  cursor: pointer;
-
-
-
+		height: 12px;
+		border-radius: 9999px;
+		border: none;
+		background: rgba(234, 241, 250, 1);
+		cursor: pointer;
 	}
 	.nav-buttons button.selected {
-  background: linear-gradient(to right, #1da1f2, #0d8ddf); /* active */
-}
-.alert-section .container{
-	padding: 0rem 2rem 4rem 2rem;
-	
-}
-.alert-section {
-	background-image: url('/scam-sensei/alert-bg.svg');
-	background-size: cover;
-	background-repeat: no-repeat;
-	background-position: center;
-	height: 100%;
-	width: 100%;
-}
+		background: linear-gradient(to right, #1da1f2, #0d8ddf); /* active */
+	}
+	.alert-section .container {
+		padding: 0rem 2rem 4rem 2rem;
+	}
+	.alert-section {
+		background-image: url('/scam-sensei/alert-bg.svg');
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center;
+		height: 100%;
+		width: 100%;
+	}
 
-	@media (min-width:1200px){
-		.images{
+	@media (min-width: 1200px) {
+		.images {
 			width: 104%;
 			height: 650px;
-			gap:5rem;
+			gap: 5rem;
 		}
-		.alert-content .step-header p , 
-		.content-3 .step-header p{
+		.alert-content .step-header p,
+		.content-3 .step-header p {
 			width: 53%;
 		}
 	}
