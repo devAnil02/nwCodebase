@@ -135,16 +135,7 @@
 				firstCard.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 		}
 
-<<<<<<< HEAD
-		// Scroll listener to track active index
-		// const handleScroll = () => {
-		// 	window.requestAnimationFrame(updateActiveIndex);
-		// };
-		let scrollTimeout;
-
-=======
 		// Scroll listener
->>>>>>> 15f9802836c4e75e4f9f7959fd2eef432f33dd81
 		const handleScroll = () => {
 			clearTimeout(scrollTimeout);
 			scrollTimeout = setTimeout(() => {
