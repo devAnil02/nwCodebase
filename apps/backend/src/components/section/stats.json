@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_section_stats",
+  "info": {
+    "displayName": "stats"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "count": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    }
+  }
+}

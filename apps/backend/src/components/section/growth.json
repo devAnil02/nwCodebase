@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_section_growths",
+  "info": {
+    "displayName": "growth"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "sub_heading": {
+      "type": "string"
+    },
+    "banner_image": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "cards": {
+      "displayName": "growth_card",
+      "type": "component",
+      "repeatable": true,
+      "component": "global.growth-card"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "report_forms",
+  "info": {
+    "singularName": "report-form",
+    "pluralName": "report-forms",
+    "displayName": "Report Form",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone_no": {
+      "type": "biginteger"
+    },
+    "details": {
+      "type": "text"
+    },
+    "amount_lost": {
+      "type": "biginteger"
+    }
+  }
+}

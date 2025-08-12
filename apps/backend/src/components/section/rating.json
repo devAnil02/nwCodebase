@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_section_ratings",
+  "info": {
+    "displayName": "rating"
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": [
+        "Google",
+        "Trustpilot"
+      ]
+    },
+    "reviews_count": {
+      "type": "string"
+    },
+    "rating_count": {
+      "type": "decimal"
+    }
+  }
+}

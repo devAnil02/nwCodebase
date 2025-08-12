@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_global_intro_cards",
+  "info": {
+    "displayName": "intro_card"
+  },
+  "options": {},
+  "attributes": {
+    "banner_image": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "heading": {
+      "type": "string"
+    },
+    "sub_heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "bottom_description": {
+      "type": "string"
+    }
+  }
+}

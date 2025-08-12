@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_section_blacklists",
+  "info": {
+    "displayName": "blacklist",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "companies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::company.company"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_global_company_links",
+  "info": {
+    "displayName": "company_links"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "menus": {
+      "type": "component",
+      "repeatable": true,
+      "component": "global.menus"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "collectionName": "components_section_heroes",
+  "info": {
+    "displayName": "hero",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "sub_heading": {
+      "type": "string"
+    },
+    "animation_words": {
+      "type": "string"
+    },
+    "banner_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "features": {
+      "displayName": "features",
+      "type": "component",
+      "repeatable": true,
+      "component": "section.features"
+    },
+    "bottom_description": {
+      "type": "text"
+    },
+    "ratings": {
+      "displayName": "rating",
+      "type": "component",
+      "repeatable": true,
+      "component": "section.rating"
+    },
+    "banner_labels": {
+      "displayName": "banner_labels",
+      "type": "component",
+      "repeatable": true,
+      "component": "section.banner-labels"
+    },
+    "slide": {
+      "displayName": "slide",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.slide"
+    }
+  }
+}

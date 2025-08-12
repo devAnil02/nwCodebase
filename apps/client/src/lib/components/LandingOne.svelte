@@ -5,12 +5,26 @@
 	import ReportModal from './ReportModal.svelte';
 	import TextAnimate from './ui/TextAnimate.svelte';
 	import Wrapper from './Wrapper.svelte';
+	import {onMount} from 'svelte';
 	// You can replace these with your actual data
 	const { hero } = $props();
 	const isOpen = $state(false);
 	const toggle = () => {
 		modalStore.toggleModal();
 	};
+	onMount(async () => {
+  try {
+    const res = await fetch('https://ipwho.is/');
+    const data = await res.json();
+
+    if (!data.success) throw new Error('Geolocation failed');
+
+    console.log(`IP: ${data.ip}`);
+    console.log(`Country: ${data.country}`);
+  } catch (err) {
+    console.error('Geolocation fetch error:', err);
+  }
+});
 </script>
 
 <div class="hero-container">

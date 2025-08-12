@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_global_company_cards",
+  "info": {
+    "displayName": "company_card"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "reported": {
+      "type": "string"
+    },
+    "loses": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "logo": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "tags": {
+      "displayName": "tags",
+      "type": "component",
+      "repeatable": true,
+      "component": "global.tags"
+    }
+  }
+}

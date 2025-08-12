@@ -1,0 +1,75 @@
+{
+  "kind": "singleType",
+  "collectionName": "global_settings",
+  "info": {
+    "singularName": "global-setting",
+    "pluralName": "global-settings",
+    "displayName": "Global Setting",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "files",
+        "images"
+      ]
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone_no": {
+      "type": "biginteger"
+    },
+    "footer_description": {
+      "type": "text"
+    },
+    "copy_right_text": {
+      "type": "string"
+    },
+    "social_links": {
+      "displayName": "social_links",
+      "type": "component",
+      "repeatable": true,
+      "component": "global.social-links"
+    },
+    "menus": {
+      "displayName": "menus",
+      "type": "component",
+      "repeatable": true,
+      "component": "global.menus"
+    },
+    "disclaimer_description": {
+      "type": "text"
+    },
+    "company_links": {
+      "displayName": "company_links",
+      "type": "component",
+      "repeatable": false,
+      "component": "global.company-links"
+    },
+    "quick_links": {
+      "type": "component",
+      "repeatable": false,
+      "component": "global.company-links"
+    },
+    "fb_verification_code": {
+      "type": "string"
+    },
+    "scam_types": {
+      "type": "component",
+      "repeatable": true,
+      "component": "global.scam-type"
+    },
+    "currency_types": {
+      "type": "component",
+      "repeatable": true,
+      "component": "global.scam-type"
+    }
+  }
+}

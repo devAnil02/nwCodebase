@@ -1,0 +1,17 @@
+{
+  "kind": "collectionType",
+  "collectionName": "page_slugs",
+  "info": {
+    "singularName": "page-slug",
+    "pluralName": "page-slugs",
+    "displayName": "PageSlug"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "string"
+    }
+  }
+}

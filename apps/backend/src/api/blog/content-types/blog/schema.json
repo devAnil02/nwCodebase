@@ -14,9 +14,57 @@
     "title": {
       "type": "string"
     },
-    "hame": {
+    "sub_title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "global.seo"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "categories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::category.category"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tag.tag"
+    },
+    "content": {
       "type": "customField",
-      "customField": "global::textarea-with-counter"
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "customField": "plugin::ckeditor5.CKEditor"
+    },
+    "table_content": {
+      "type": "component",
+      "repeatable": true,
+      "component": "global.table-content"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "writer": {
+      "type": "string"
     }
   }
 }

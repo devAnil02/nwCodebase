@@ -1,0 +1,54 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About Page",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "hero": {
+      "displayName": "Common Section",
+      "type": "component",
+      "repeatable": false,
+      "component": "global.common-section"
+    },
+    "stats_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "mission": {
+      "type": "component",
+      "repeatable": false,
+      "component": "global.common-section"
+    },
+    "what_we_do": {
+      "displayName": "what_we_do",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.what-we-do"
+    },
+    "vision": {
+      "type": "component",
+      "repeatable": false,
+      "component": "global.common-section"
+    },
+    "ceo": {
+      "displayName": "ceo",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.ceo"
+    }
+  }
+}

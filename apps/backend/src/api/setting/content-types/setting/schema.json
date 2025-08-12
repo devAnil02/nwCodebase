@@ -19,6 +19,9 @@
     },
     "header_js_snippet": {
       "type": "string"
+    },
+    "fb_verification_code": {
+      "type": "string"
     }
   }
 }

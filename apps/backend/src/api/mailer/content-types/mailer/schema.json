@@ -1,0 +1,61 @@
+{
+  "kind": "singleType",
+  "collectionName": "mailers",
+  "info": {
+    "singularName": "mailer",
+    "pluralName": "mailers",
+    "displayName": "Mailer",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "smtp_host": {
+      "type": "string"
+    },
+    "smtp_port": {
+      "type": "biginteger"
+    },
+    "smtp_default_from_email": {
+      "type": "email"
+    },
+    "smtp_default_from_name": {
+      "type": "string"
+    },
+    "smtp_username": {
+      "type": "string"
+    },
+    "smtp_password": {
+      "type": "string"
+    },
+    "brevo_api_key": {
+      "type": "string"
+    },
+    "brevo_default_from_name": {
+      "type": "string"
+    },
+    "brevo_default_from_email": {
+      "type": "email"
+    },
+    "mailgun_api_key": {
+      "type": "string"
+    },
+    "mailgun_domain": {
+      "type": "string"
+    },
+    "mailgun_region": {
+      "type": "enumeration",
+      "enum": [
+        "US",
+        "EU"
+      ]
+    },
+    "email_template": {
+      "type": "blocks"
+    },
+    "admin_email": {
+      "type": "email"
+    }
+  }
+}
