@@ -56,7 +56,6 @@
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		console.log(formData, 'formdata', modalState.formData);
 		if (!validateForm()) {
 			return;
 		}
@@ -64,12 +63,10 @@
 		modalStore.setSubmitting(true);
 
 		try {
-			console.log('called');
 			const result = await fetchData('report-forms', {
 				method: 'POST',
 				body: JSON.stringify({ data: formData })
 			});
-			console.log(result, 'result');
 
 			if (result.error) {
 				throw new Error(result.error);
@@ -112,16 +109,18 @@
 		role="button"
 		tabindex="0"
 		on:click={toggleModal}
-		on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleModal()}
-	>
+		on:keydown={(e) => (e.key === 'Enter') && toggleModal()}
+		>
+		<!-- on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleModal()} --> 
 		<div
 			role="button"
 			tabindex="0"
 			on:click|stopPropagation={() => {}}
 			class="modal-content"
 			key={modalKey}
-			on:keydown={(e) => e.key === 'Enter' || e.key === ' '}
-		>
+			on:keydown={(e) => e.key === 'Enter'}
+			>
+			<!-- on:keydown={(e) => e.key === 'Enter' || e.key === ' '} -->
 			<!-- <button class="modal-close" on:click={toggleModal}>×</button> -->
 
 			{#if modalState.submitSuccess}

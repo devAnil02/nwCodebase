@@ -1,7 +1,4 @@
-
-
 <script>
-
 	import '$lib/styles/home.css';
 	import Card from './+card.svelte';
 	import PriceCard from './+price-card.svelte';
@@ -13,17 +10,13 @@
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
 
-
 	// import { Carousel, Slide } from 'svelte-carousel';
 
 	// import mainjs from './main.js';
 	export let data;
-	console.log('data', data);
 	const { testimonials } = data;
-	console.log('testimonials', testimonials);
 
 	const triggerFunction = () => {
-		console.log('Button clicked!');
 		document.querySelectorAll('.accordion-header').forEach((header) => {
 			header.addEventListener('click', () => {
 				const item = header.parentElement;
@@ -142,37 +135,44 @@
 				firstCard.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 		}
 
+<<<<<<< HEAD
 		// Scroll listener to track active index
 		// const handleScroll = () => {
 		// 	window.requestAnimationFrame(updateActiveIndex);
 		// };
-		// let scrollTimeout;
+		let scrollTimeout;
 
+=======
+		// Scroll listener
+>>>>>>> 15f9802836c4e75e4f9f7959fd2eef432f33dd81
 		const handleScroll = () => {
 			clearTimeout(scrollTimeout);
 			scrollTimeout = setTimeout(() => {
 				updateActiveIndex();
-			}, 100); // adjust timing to your needs
+			}, 100);
 		};
-
 		container.addEventListener('scroll', handleScroll);
 
-		// Resize listener to update card width on window resize
+		// Resize listener
 		const handleResize = () => {
 			const card = container.querySelector('.feedback-card');
 			if (card) {
 				const style = getComputedStyle(card);
 				cardWidth = card.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 			}
+			updateActiveIndex(); // Optional: update on resize too
 		};
 		window.addEventListener('resize', handleResize);
 
-		// Clean up listeners on unmount
+		// ✅ Call this once after everything is ready
+		updateActiveIndex();
+
 		return () => {
 			container.removeEventListener('scroll', handleScroll);
 			window.removeEventListener('resize', handleResize);
 		};
 	});
+
 	let expanded = []; // same length as testimonials
 
 	// Initialize expanded flags as false
@@ -195,6 +195,25 @@
 			...Array(emptyStars).fill('empty')
 		];
 	}
+
+	let images = ['/images/laptop.png', '/images/mobile.png'];
+
+	let currentIndex = 0;
+
+	const goToSlide = (index) => {
+		currentIndex = index;
+	};
+
+	// const next = () => {
+	// 	currentIndex = (currentIndex + 1) % images.length;
+	// };
+
+	// const prev = () => {
+	// 	currentIndex = (currentIndex - 1 + images.length) % images.length;
+	// };
+
+
+
 </script>
 
 <section class="main-section">
@@ -386,6 +405,159 @@
 					realistic training scenarios. Learn to identify and avoid scams before they happen.
 				</p>
 				<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="protection-section-3">
+	<div class="container content-3">
+		<div class="step-header">
+			<h2>We Remove Your Data from Broker Sites</h2>
+			<p class="step-p">
+				We don’t just stop scams — we make sure your personal information is removed from broker
+				sites, reducing risks before they reach you.
+			</p>
+		</div>
+		<div class="p-3-bottom">
+			<div class="p-bottom-3-left">
+				<div class="p-b-3-card">
+					<svg
+						width="60"
+						height="60"
+						viewBox="0 0 60 60"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<circle cx="29.64" cy="29.64" r="29.64" fill="url(#paint0_linear_4155_25092)" />
+						<g clip-path="url(#clip0_4155_25092)">
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M23.1772 15.7803H26.4397C26.6321 14.2357 27.9005 13.0415 29.4391 13.0415C30.9685 13.0415 32.2298 14.2197 32.4342 15.7483L35.742 15.7803C35.9259 15.7803 36.0745 15.9263 36.0745 16.1077V19.7119C36.0745 19.8926 35.9259 20.0379 35.742 20.0379H23.1807C22.9996 20.0379 22.8476 19.8926 22.8476 19.7119V16.1077C22.8469 16.0648 22.855 16.0223 22.8713 15.9825C22.8876 15.9427 22.9118 15.9065 22.9425 15.8761C22.9732 15.8456 23.0097 15.8214 23.05 15.805C23.0903 15.7885 23.1336 15.7801 23.1772 15.7803ZM38.88 34.1475C42.9455 34.1475 46.2384 37.3854 46.2384 41.3782C46.2384 45.373 42.9433 48.6095 38.88 48.6095C34.8139 48.6095 31.5217 45.3709 31.5217 41.3782C31.5217 37.3826 34.8167 34.1475 38.88 34.1475ZM40.1314 38.6178C40.3599 38.3905 40.5021 38.2084 40.7829 38.4927L41.6948 39.4103C41.994 39.7008 41.9792 39.8711 41.6969 40.1422L40.4377 41.3789L41.6891 42.6078C41.9204 42.8324 42.1058 42.9721 41.8165 43.2487L40.8827 44.1441C40.5863 44.4388 40.413 44.4235 40.1371 44.1461L38.88 42.9102L37.6216 44.1461C37.3464 44.4235 37.1724 44.4388 36.8767 44.1441L35.9429 43.2487C35.6543 42.9721 35.8396 42.8324 36.071 42.6078L37.3216 41.3789L36.0625 40.1422C35.7809 39.8711 35.7654 39.7008 36.0646 39.4103L36.9757 38.4927C37.2573 38.2084 37.4002 38.3905 37.6279 38.6178L38.88 39.8475L40.1314 38.6178ZM19.5504 17.1622H21.2432V18.8569H19.5504C19.2129 18.8569 18.9052 18.9931 18.6838 19.2107C18.4617 19.429 18.323 19.7307 18.323 20.0615V41.9947C18.323 42.3263 18.461 42.6294 18.6824 42.8477C18.9052 43.0645 19.2129 43.2015 19.5504 43.2015H29.6386C29.7581 43.7875 29.9343 44.3554 30.1599 44.8962H19.5504C18.7432 44.8962 18.004 44.5688 17.4692 44.0433C16.9323 43.5143 16.5984 42.79 16.5984 41.9947V20.0615C16.5984 19.2635 16.9309 18.5385 17.465 18.0137C17.999 17.4889 18.7376 17.1622 19.5504 17.1622ZM40.599 32.2714V20.0615C40.599 19.7307 40.4597 19.4283 40.239 19.2093C40.0161 18.9924 39.7091 18.8569 39.371 18.8569H37.6796V17.1622H39.371C40.1802 17.1622 40.9166 17.4896 41.4521 18.0137C41.9898 18.5427 42.323 19.2684 42.323 20.0615V32.7552C41.7726 32.5425 41.1954 32.3791 40.599 32.2714ZM25.9735 31.7111C25.4692 31.7111 25.0596 31.3079 25.0596 30.8123C25.0596 30.3167 25.4692 29.9142 25.9735 29.9142H36.0766C36.581 29.9142 36.9913 30.3167 36.9913 30.8123C36.9913 31.3079 36.581 31.7111 36.0766 31.7111H25.9735ZM22.9296 29.8085C23.4934 29.8085 23.9511 30.2583 23.9511 30.8123C23.9511 31.367 23.4934 31.8168 22.9296 31.8168C22.3658 31.8168 21.9081 31.367 21.9081 30.8123C21.9081 30.2583 22.3658 29.8085 22.9296 29.8085ZM22.9296 35.2743C23.4934 35.2743 23.9511 35.7233 23.9511 36.2774C23.9511 36.8321 23.4934 37.2818 22.9296 37.2818C22.3658 37.2818 21.9081 36.8321 21.9081 36.2774C21.9081 35.7233 22.3658 35.2743 22.9296 35.2743ZM25.9743 37.1761C25.4699 37.1761 25.0596 36.773 25.0596 36.2774C25.0596 35.7817 25.4699 35.3793 25.9743 35.3793H31.7014C31.2246 35.9295 30.8148 36.5325 30.4804 37.1761H25.9743ZM22.9296 24.3449C23.4934 24.3449 23.9511 24.7939 23.9511 25.3486C23.9511 25.9027 23.4934 26.3517 22.9296 26.3517C22.3658 26.3517 21.9081 25.9027 21.9081 25.3486C21.9081 24.7939 22.3658 24.3449 22.9296 24.3449ZM25.9735 26.246C25.4692 26.246 25.0596 25.8436 25.0596 25.3479C25.0596 24.8523 25.4692 24.4492 25.9735 24.4492H36.0766C36.581 24.4492 36.9913 24.8523 36.9913 25.3479C36.9913 25.8436 36.581 26.246 36.0766 26.246H25.9735ZM29.4044 14.4429C30.2745 14.4429 30.9791 15.1359 30.9791 15.9909C30.9791 16.8452 30.2745 17.5376 29.4044 17.5376C28.535 17.5376 27.8298 16.8452 27.8298 15.9909C27.8298 15.1359 28.535 14.4429 29.4044 14.4429Z"
+								fill="#2766DC"
+							/>
+						</g>
+						<defs>
+							<linearGradient
+								id="paint0_linear_4155_25092"
+								x1="29.64"
+								y1="0"
+								x2="29.64"
+								y2="59.28"
+								gradientUnits="userSpaceOnUse"
+							>
+								<stop stop-color="#E2F4FE" />
+								<stop offset="1" stop-color="#ADF5FE" stop-opacity="0.56" />
+							</linearGradient>
+							<clipPath id="clip0_4155_25092">
+								<rect
+									width="29.64"
+									height="35.568"
+									fill="white"
+									transform="translate(16.5984 13.0415)"
+								/>
+							</clipPath>
+						</defs>
+					</svg>
+
+					<div class="p-3-content">
+						<h4>Automated Removals</h4>
+						<p>Immediate removal requests sent on your behalf.</p>
+					</div>
+				</div>
+				<div class="p-b-3-card">
+					<svg
+						width="60"
+						height="60"
+						viewBox="0 0 60 60"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<circle cx="29.64" cy="29.64" r="29.64" fill="url(#paint0_linear_4155_25097)" />
+						<g clip-path="url(#clip0_4155_25097)">
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M29.9521 15C35.1721 18.3203 39.8808 19.8906 43.9379 19.5182C44.2442 25.7422 43.4187 30.8594 41.6303 34.9479C41.1231 34.5471 40.5665 34.2136 39.9742 33.9557C41.4019 30.5443 42.0508 26.3125 41.7912 21.1953C38.3727 21.5104 34.3778 20.1797 29.9599 17.3672C26.1235 20.349 22.1884 21.2214 18.165 21.0104C17.9859 27.8255 19.1799 32.9688 21.4875 36.6927C23.1929 35.263 26.0975 35.4766 27.4577 33.5677C27.5298 33.4853 27.5798 33.3858 27.603 33.2786C27.603 33.2448 26.1105 31.4089 25.9755 31.1953C25.6251 30.6354 24.9658 29.8724 24.9658 29.2161C24.9799 29.006 25.056 28.8049 25.1846 28.6384C25.3131 28.4718 25.4881 28.3475 25.6874 28.2813C25.6562 27.724 25.6355 27.1615 25.6355 26.6042C25.6355 26.2734 25.6355 25.9401 25.6536 25.612C25.672 25.4427 25.7086 25.276 25.7627 25.1146C26.017 24.2774 26.572 23.5648 27.3201 23.1146C27.5883 22.9477 27.8737 22.8106 28.1715 22.7057C28.7114 22.5078 28.4492 21.6641 29.041 21.6432C30.422 21.6068 32.6958 22.8177 33.581 23.7813C34.1447 24.3598 34.4724 25.1289 34.4998 25.9375L34.4427 28.3646C34.5739 28.391 34.6961 28.4509 34.7975 28.5385C34.8988 28.6261 34.976 28.7384 35.0216 28.8646C35.2111 29.6302 34.4194 30.5833 34.0508 31.1927C33.7107 31.7552 32.4129 33.2917 32.4129 33.3021C32.4129 33.3698 32.4388 33.4505 32.5297 33.5859C32.7389 33.8722 32.9901 34.1251 33.2747 34.3359C32.731 34.6493 32.2287 35.0299 31.7795 35.4688L31.6965 35.5443C30.4102 36.8347 29.6362 38.5508 29.5192 40.3719C29.4021 42.1931 29.95 43.9947 31.0605 45.4401C30.7153 45.5911 30.3649 45.7344 30.0067 45.8698C20.9684 42.5625 15.6238 34.4557 16.0209 19.3021C20.7737 19.5625 25.4356 18.5208 29.9521 15Z"
+								fill="#2766DC"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M36.9941 34.7109C38.2058 34.7104 39.3905 35.0704 40.3982 35.7454C41.406 36.4204 42.1915 37.3801 42.6556 38.5031C43.1196 39.626 43.2413 40.8618 43.0052 42.0542C42.7692 43.2465 42.1859 44.3418 41.3293 45.2016C40.4727 46.0614 39.3812 46.647 38.1928 46.8843C37.0044 47.1217 35.7726 47.0001 34.6531 46.535C33.5336 46.0699 32.5767 45.2822 31.9034 44.2715C31.2302 43.2607 30.8708 42.0724 30.8708 40.8568C30.8715 39.2275 31.5168 37.665 32.6649 36.5127C33.813 35.3603 35.3701 34.7123 36.9941 34.7109ZM35.2446 39.9661L36.1713 40.8359L38.5827 38.3698C38.7956 38.1536 38.9306 37.9792 39.1927 38.25L40.0415 39.125C40.3219 39.401 40.3011 39.5651 40.0415 39.8229L36.6567 43.1745C36.1012 43.7214 36.1973 43.7552 35.634 43.1927L33.817 41.3698C33.7921 41.3438 33.7728 41.3129 33.7604 41.2791C33.748 41.2453 33.7427 41.2092 33.7449 41.1732C33.7471 41.1373 33.7567 41.1021 33.7731 41.0701C33.7896 41.038 33.8125 41.0097 33.8404 40.987L34.8293 39.9609C34.9773 39.8021 35.0889 39.8151 35.2498 39.9609L35.2446 39.9661Z"
+								fill="#2766DC"
+							/>
+						</g>
+						<defs>
+							<linearGradient
+								id="paint0_linear_4155_25097"
+								x1="29.64"
+								y1="0"
+								x2="29.64"
+								y2="59.28"
+								gradientUnits="userSpaceOnUse"
+							>
+								<stop stop-color="#E2F4FE" />
+								<stop offset="1" stop-color="#ADF5FE" stop-opacity="0.56" />
+							</linearGradient>
+							<clipPath id="clip0_4155_25097">
+								<rect width="28" height="32" fill="white" transform="translate(16 15)" />
+							</clipPath>
+						</defs>
+					</svg>
+
+					<div class="p-3-content">
+						<h4>Privacy Shield</h4>
+						<p>Stops unwanted calls, emails, and identity theft attempts.</p>
+					</div>
+				</div>
+				<div class="p-b-3-card">
+					<svg
+						width="60"
+						height="60"
+						viewBox="0 0 60 60"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<circle cx="29.64" cy="29.64" r="29.64" fill="url(#paint0_linear_4155_25102)" />
+						<g clip-path="url(#clip0_4155_25102)">
+							<path
+								d="M44 42.2051C44 42.7844 43.8467 43.2584 43.1226 43.2584H17.3166C16.5925 43.2584 16 42.6659 16 41.9418V17.619C16 16.8949 16.474 16.7415 17.0533 16.7415C17.6326 16.7415 18.1066 16.8949 18.1066 17.619V39.8353C18.1066 40.5594 18.6991 41.1519 19.4232 41.1519H43.1226C43.8467 41.1518 44 41.6259 44 42.2051Z"
+								fill="#2766DC"
+							/>
+							<path
+								d="M41.538 25.7561C41.8425 25.9474 42.0651 25.8109 42.0325 25.4528L41.5233 19.8442C41.4907 19.4861 41.1886 19.2962 40.8518 19.4223L35.5776 21.3965C35.2409 21.5227 35.2143 21.7823 35.5188 21.9737L36.4967 22.5881C36.8012 22.7794 36.8886 23.1817 36.6907 23.4821L32.7047 29.5364C32.507 29.8367 32.0701 29.9782 31.7336 29.8509L25.5384 27.5051C25.2021 27.3777 24.7395 27.5004 24.5105 27.7776L20.6199 32.4877C20.3909 32.7649 20.202 33.286 20.2001 33.6455L20.1802 37.4922C20.1784 37.8518 20.3686 37.9227 20.6027 37.6499L25.6133 31.814C25.8477 31.5412 26.3145 31.4221 26.6506 31.5496L32.8918 33.9148C33.228 34.0422 33.6662 33.9016 33.8656 33.6023L39.4517 25.2168C39.6511 24.9175 40.0632 24.8292 40.3677 25.0205L41.538 25.7561Z"
+								fill="#2766DC"
+							/>
+						</g>
+						<defs>
+							<linearGradient
+								id="paint0_linear_4155_25102"
+								x1="29.64"
+								y1="0"
+								x2="29.64"
+								y2="59.28"
+								gradientUnits="userSpaceOnUse"
+							>
+								<stop stop-color="#E2F4FE" />
+								<stop offset="1" stop-color="#ADF5FE" stop-opacity="0.56" />
+							</linearGradient>
+							<clipPath id="clip0_4155_25102">
+								<rect width="28" height="28" fill="white" transform="translate(16 16)" />
+							</clipPath>
+						</defs>
+					</svg>
+
+					<div class="p-3-content">
+						<h4>Progress Tracking</h4>
+						<p>Real-time updates so you know your data is secure.</p>
+					</div>
+				</div>
+			</div>
+			<div class="p-bottom-3-right">
+				<img src="/scam-sensei/p-3-img1.svg" alt="3-img1" class="p-3-img1" />
+				<img src="/scam-sensei/p-3-img2.svg" alt="3-img1" class="p-3-img2" />
 			</div>
 		</div>
 	</div>
@@ -678,6 +850,31 @@
 			<div class="f-card"><FeatureCard /></div>
 			<PriceCard_2 />
 			<div class="f-card-2"><FeatureCard_2 /></div>
+		</div>
+	</div>
+</section>
+
+<section class="alert-section">
+	<div class="container alert-content">
+		<div class="step-header">
+			<h2>We’ve Sent You Practical Scam Trainings</h2>
+			<p class="step-p">
+				Stay ahead of scammers with training messages delivered straight to your email and messenger
+				— teaching you how to spot and stop real threats in seconds.
+			</p>
+		</div>
+		<div class="carousel-2">
+			<div class="images" style="transform: translateX(-{currentIndex * 100}%)">
+				{#each images as img}
+					<img src={img} alt="Alert Image" />
+				{/each}
+			</div>
+		</div>
+
+		<div class="nav-buttons">
+			{#each images as _, i}
+				<button class:selected={i === currentIndex} onclick={() => goToSlide(i)}></button>
+			{/each}
 		</div>
 	</div>
 </section>
@@ -1023,11 +1220,8 @@
 															alt="undefined"
 														/>
 													{:else}
-													{""}
-
+														{''}
 													{/if}
-
-													
 												{/each}
 											</div>
 										{:else}
@@ -1041,17 +1235,18 @@
 								{#if testimonial.description.length > MAX_LENGTH}
 									{#if expanded[index]}
 										{testimonial.description}
-										<a class="see-less" onclick={() => toggleExpand(index)}> see less</a>
+										<button class="see-less" type="button" onclick={() => toggleExpand(index)}> see less</button>
 									{:else}
 										{testimonial.description.slice(0, MAX_LENGTH)}...
-										<a class="see-more" onclick={() => toggleExpand(index)}> see more</a>
+
+										<button class="see-more" onclick={() => toggleExpand(index)}> see more</button>
 									{/if}
 								{:else}
 									{testimonial.description}
 								{/if}
 							</p>
 							<div class="testimonial-footer">
-								<img width="24" height="24" src="/images/user.png	" />
+								<img width="24" height="24" src="/images/user.png" alt="testimonial" />
 								<div class="user-info">
 									<span class="user-name">{testimonial.writer}</span>
 									<span class="user-role">Marketing Manager of Upnow</span>
@@ -1063,7 +1258,8 @@
 			</div>
 		</div>
 		<div class="arrows">
-			<div onclick={scrollPrev}>
+			<div onclick={scrollPrev}  role="button" 
+			tabindex="0"  onkeydown={(e) => null}>
 				{#key leftClicked}
 					{#if leftClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="Left arrow" class="left-arrow" />
@@ -1073,7 +1269,8 @@
 				{/key}
 			</div>
 
-			<div onclick={scrollNext}>
+			<div onclick={scrollNext} role="button" 
+			tabindex="0"  onkeydown={(e) => null}>
 				{#key rightClicked}
 					{#if rightClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="right arrow" />
@@ -1120,7 +1317,8 @@
 				</div>
 
 				<div class="accordion-item">
-					<div class="accordion-header" onclick={triggerFunction()}>
+					<div class="accordion-header" onclick={triggerFunction()} role="button" 
+					tabindex="0"  onkeydown={(e) => null}>
 						How we work?
 						<span class="arrow"
 							><img
@@ -1194,7 +1392,6 @@
 		</div>
 	</div>
 </section>
-
 
 <style>
 	.container {
@@ -1286,7 +1483,7 @@
 	}
 	.robo {
 		position: absolute;
-		bottom: 45%;
+		top: -10%;
 		left: -5.5%;
 	}
 	.family {
@@ -1335,12 +1532,11 @@
 		background-position: center;
 
 		margin-top: 0;
-		padding: 100px 70px 60px 100px;
+		padding: 100px 70px 60px 70px;
 	}
 
 	.subscription-section {
 		padding-bottom: 100px;
-		
 	}
 	.sub-top {
 		display: flex;
@@ -1459,6 +1655,122 @@
 		cursor: pointer;
 		pointer-events: auto;
 	}
+	.step.no-transition {
+		transition: none !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+	}
+
+	.protection-section-3 {
+		background-image: url('/scam-sensei/protection-3.svg');
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center;
+	}
+	.p-b-3-card {
+		display: flex;
+		align-items: start;
+		gap: 20px;
+		width: 450px;
+		padding: 2rem;
+	}
+	.p-b-3-card svg {
+		width: 100px;
+		height: 100px;
+	}
+	.p-b-3-card h4 {
+		font-size: 24px;
+		margin-bottom: 18px;
+	}
+	.p-b-3-card p {
+		font-size: 18px;
+	}
+	.p-b-3-card:hover {
+		background-color: #ffffff;
+		box-shadow: 0px 4px 4px 0px rgba(35, 40, 105, 0.08);
+		border-radius: 8px;
+	}
+	.p-3-bottom {
+		display: flex;
+		gap: 8rem;
+	}
+	.p-bottom-3-right {
+		display: flex;
+	}
+	.p-bottom-3-right {
+		position: relative;
+	}
+	.p-3-img2 {
+		position: absolute;
+		bottom: 10%;
+		left: -20%;
+	}
+	.alert-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.carousel-2 {
+		overflow: hidden;
+		position: relative;
+		width: 100%;
+		display: flex;
+		gap: 10rem;
+	}
+
+	.images {
+		display: flex;
+		transition: transform 0.5s ease-in-out;
+
+		width: 100%;
+	}
+
+	.images img {
+		width: 100%;
+	}
+
+	.nav-buttons {
+		display: flex;
+		justify-content: space-between;
+		gap: 20px;
+		margin-top: 3rem;
+	}
+	.nav-buttons button {
+		width: 60px;
+		height: 12px;
+		border-radius: 9999px;
+		border: none;
+		background: rgba(234, 241, 250, 1);
+		cursor: pointer;
+	}
+	.nav-buttons button.selected {
+		background: linear-gradient(to right, #1da1f2, #0d8ddf); /* active */
+	}
+	.alert-section .container {
+		padding: 0rem 2rem 4rem 2rem;
+	}
+	.alert-section {
+		background-image: url('/scam-sensei/alert-bg.svg');
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center;
+		height: 100%;
+		width: 100%;
+	}
+
+	@media (min-width: 1200px) {
+		.images {
+			width: 104%;
+			height: 650px;
+			gap: 5rem;
+		}
+		.alert-content .step-header p,
+		.content-3 .step-header p {
+			width: 53%;
+		}
+	}
 
 	@media (max-width: 1200px) {
 		.scam-cover .container {
@@ -1480,6 +1792,12 @@
 		}
 		.steps-wrapper {
 			padding: 4rem 2rem;
+		}
+		.p-3-img1 {
+			width: 106%;
+		}
+		.p-3-img2 {
+			width: 60%;
 		}
 		/* .cover-left {
 			width: 100%;
@@ -1650,8 +1968,8 @@
 
 		.robo {
 			position: absolute;
-			bottom: 45%;
-			left: -7%;
+			top: -14% !important;
+			left: -1.5% !important;
 			width: 70%;
 			height: auto;
 		}
@@ -1678,11 +1996,45 @@
 		.step {
 			padding: 1rem !important;
 		}
+		.p-3-bottom {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 2rem;
+		}
+		.p-bottom-3-left {
+		}
+		.p-b-3-card {
+			width: 330px !important;
+			padding: 1rem !important;
+		}
+		.p-b-3-card h4 {
+			margin-bottom: 10px;
+			font-size: 20px;
+		}
+		.p-b-3-card p {
+			text-align: left;
+			font-size: 16px;
+		}
+		.p-bottom-3-right {
+		}
+		.p-3-img1 {
+			width: 100%;
+			height: auto;
+		}
+		.p-3-img2 {
+			width: 50%;
+			height: auto;
+			left: -1%;
+		}
+		.p-b-3-card svg {
+			width: 100px !important;
+			height: 100px !important;
+		}
 	}
 
 	@media (max-width: 375px) {
-		.accordion-section
-		.container {
+		.accordion-section .container {
 			padding: 1rem 2rem !important;
 		}
 		h2 {
@@ -1765,7 +2117,38 @@
 			height: auto;
 		} */
 		.container {
-			padding: 4rem 1rem; /* Adjusted padding for smaller screens */
+			padding: 2rem 1rem; /* Adjusted padding for smaller screens */
+		}
+		.p-3-bottom {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0rem;
+		}
+		.p-bottom-3-left {
+		}
+		.p-b-3-card {
+			width: 350px;
+			padding: 1rem;
+		}
+		.p-b-3-card h4 {
+			margin-bottom: 10px;
+			font-size: 20px;
+		}
+		.p-b-3-card p {
+			text-align: left;
+			font-size: 16px;
+		}
+		.p-bottom-3-right {
+		}
+		.p-3-img1 {
+			width: 100%;
+			height: auto;
+		}
+		.p-3-img2 {
+			width: 50%;
+			height: auto;
+			left: -1%;
 		}
 	}
 
@@ -1827,7 +2210,7 @@
 	.step-number {
 		position: absolute;
 		top: -30%;
-		left: 50%;
+		left: 38%;
 		transform: translateX(-50%);
 		background: #085edb;
 		color: white;
@@ -1869,28 +2252,30 @@
 		font-weight: 500;
 		line-height: 22px;
 	}
-	.timeline-line-2 {
-		background-color: #b9bfc7 !important;
-		position: absolute;
-		top: -20%; /* adjust to align behind the step numbers */
-		left: 5%;
-		right: 5%;
-		height: 4px;
-		margin: 0 50px; /* this trims the ends */
-	}
 	.timeline-line {
 		position: absolute;
-		top: -20%; /* adjust to align behind the step numbers */
-		left: 5%;
-		right: 5%;
+		top: -20%;
+		left: 11%;
+		width: 77.5%; /* fixed size to match gray line */
+		transform: scaleX(0); /* start collapsed */
+		transform-origin: left;
 		height: 4px;
 		background-color: #085edb;
+		z-index: 1;
+		transition: transform 0.8s ease-in-out;
+	}
+
+	.timeline-line-2 {
+		position: absolute;
+		top: -20%;
+		left: 11%;
+		width: 77.5%;
+		height: 4px;
+		background-color: #b9bfc7 !important;
+		border-radius: 2px;
 		z-index: 0;
-		margin: 0 50px; /* this trims the ends */
 	}
-	.timeline-line {
-		transition: width 1s ease-in-out; /* smooth fill over 1 second */
-	}
+
 	.step {
 		opacity: 0;
 		visibility: hidden;
@@ -1912,7 +2297,7 @@
 	.step-number-2 {
 		position: absolute;
 		top: -29.9%;
-		left: 62%;
+		left: 50%;
 		transform: translateX(-50%);
 		background: #a2a5a833;
 		color: #111111;
@@ -1939,27 +2324,27 @@
 		animation: colorShift 2s ease-in-out forwards; */
 	}
 	.step-number,
-	.step-animated {
+	/* .step-animated {
 		animation:
 			bgColorShift 2s ease-in-out forwards,
 			colorShift 2s ease-in-out forwards;
-	}
+	} */
 
-	@keyframes bgColorShift {
+	/* @keyframes bgColorShift {
 		0% {
-			background-color: #a2a5a833; /* translucent gray */
+			background-color: #a2a5a833; 
 		}
 		25% {
-			background-color: #7c8db899; /* mid-grayish blue, semi-transparent */
+			background-color: #7c8db899; 
 		}
 		50% {
-			background-color: #4c7fd2cc; /* stronger blue tint, more opaque */
+			background-color: #4c7fd2cc; 
 		}
 		75% {
-			background-color: #266ee8ee; /* close to final blue, almost fully opaque */
+			background-color: #266ee8ee; 
 		}
 		100% {
-			background-color: #085edb; /* final blue */
+			background-color: #085edb; 
 		}
 	}
 	@keyframes colorShift {
@@ -1978,7 +2363,7 @@
 		100% {
 			color: #ffffff;
 		}
-	}
+	} */
 
 	/* .protection-section-2 .container{
 		padding: 2rem 2rem 0rem 2rem;
@@ -1990,10 +2375,10 @@
 		transform: scale(1);
 	}
 
-	.step:not(.hidden) ~ .step-number-2 {
+	/* .step:not(.hidden) ~ .step-number-2 {
 		opacity: 0;
 		transform: scale(0.8);
-	}
+	} */
 
 	/* Responsive behavior */
 	@media (max-width: 1024px) {
@@ -2014,6 +2399,8 @@
 			width: 90%;
 		}
 		.robo {
+			top: 16%;
+			left: -1.5%;
 			width: 60%;
 		}
 		.family {
@@ -2084,8 +2471,92 @@
 			margin-top: 0;
 			/* padding: 100px 70px 60px 100px; */
 		}
+		.p-3-bottom {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 2rem;
+		}
+		.p-b-3-card {
+			width: 650px;
+		}
+		.p-b-3-card svg {
+			height: 80px;
+			width: 80px;
+		}
+		.p-bottom-3-right {
+			display: flex;
+			justify-content: center;
+		}
+		.p-3-img2 {
+			width: 40%;
+			height: auto;
+			left: -6%;
+			bottom: 12%;
+		}
+		.p-3-img1 {
+			width: 90%;
+		}
 	}
 
+	@media (max-width: 768px) {
+		.protection-content {
+			display: flex;
+			flex-direction: column;
+			gap: 6rem;
+		}
+		.price-card {
+			padding: 0 2rem;
+			grid-template-columns: repeat(2, 1fr);
+		}
+		.f-card-2,
+		.f-card {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+		}
+		.step-p {
+			width: 100%;
+		}
+		.feedback-top p {
+			width: 100%;
+		}
+		.p-3-bottom {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0rem;
+		}
+		.p-bottom-3-left {
+		}
+		.p-b-3-card {
+			width: 590px;
+			padding: 2rem;
+		}
+		.p-b-3-card svg {
+			width: 70px;
+			height: 70px;
+		}
+		.p-b-3-card h4 {
+			margin-bottom: 10px;
+			font-size: 20px;
+		}
+		.p-b-3-card p {
+			text-align: left;
+			font-size: 16px;
+		}
+		.p-bottom-3-right {
+		}
+		.p-3-img1 {
+			width: 100%;
+			height: auto;
+		}
+		.p-3-img2 {
+			width: 50%;
+			height: auto;
+			left: -1%;
+		}
+	}
 	@media (max-width: 600px) {
 		.step {
 			flex: 1 1 100%;
@@ -2111,29 +2582,8 @@
 			grid-auto-rows: 0fr;
 			row-gap: 2rem;
 		}
-	}
-
-	@media (max-width: 768px) {
-		.protection-content{
-			display: flex;
-			flex-direction: column;
-			gap: 6rem;
-		}
-		.price-card {
-			padding: 0 2rem;
-			grid-template-columns: repeat(2, 1fr);
-		}
-		.f-card-2,
-		.f-card {
-			display: flex;
-			flex-direction: column;
-			justify-content: flex-end;
-		}
-		.step-p {
-			width: 100%;
-		}
-		.feedback-top p {
-			width: 100%;
+		.p-b-3-card {
+			width: 480px;
 		}
 	}
 	/* 
@@ -2223,7 +2673,7 @@
 	.carousel::-webkit-scrollbar {
 		display: none; /* Chrome, Safari */
 	}
-	.card {
+	/* .card {
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
@@ -2234,7 +2684,7 @@
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
-	}
+	} */
 
 	.feedback-card {
 		scroll-snap-align: center;
@@ -2335,21 +2785,21 @@
 	}
 
 	@media screen and (width: 540px) and (height: 720px) {
-		.protection-content{
+		.protection-content {
 			display: flex;
 			flex-direction: column;
 			gap: 10rem;
 		}
 		.unscam {
-			
 			width: 85%;
 		}
 		.robo {
+			top: -13%;
+			left: -0.5%;
 			height: 70% !important;
-		
 		}
 		.family {
-			top:80%;
+			top: 80%;
 			height: 70% !important;
 			right: 1%;
 		}
@@ -2366,11 +2816,20 @@
 	}
 
 	@media screen and (width: 768px) and (height: 1024px) {
+		.robo {
+			top: -10%;
+			left: -8%;
+		}
 		.family {
-			top: 50%;
+			top: 71%;
+			right: -7%;
 		}
 	}
 	@media screen and (width: 820px) and (height: 1180px) {
+		.robo {
+			top: 13%;
+			left: -1.5%;
+		}
 		.family {
 			top: 50%;
 		}

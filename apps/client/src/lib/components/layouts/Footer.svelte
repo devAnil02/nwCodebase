@@ -1,49 +1,44 @@
 <script>
-	import Wrapper from '../Wrapper.svelte';
-	import { fly } from 'svelte/transition';
-	import { onMount } from 'svelte';
+    import Wrapper from '../Wrapper.svelte';
+    import { fly } from 'svelte/transition';
+    import { onMount } from 'svelte';
 
-	const IconMap = {
-		Facebook: '/fb.svg',
-		Instagram: '/insta.svg',
-		Tiktok: '/tiktok.svg',
-		Twitter: './twitter.svg'
-	};
+    const IconMap = {
+        Facebook: '/fb.svg',
+        Instagram: '/insta.svg',
+        Tiktok: '/tiktok.svg',
+        Twitter: '/twitter.svg'
+    };
 
-	let {
-		logo,
-		email,
-		phone_no,
-		footer_description,
-		company_links,
-		quick_links,
-		social_links,
-		copy_right_text,
-		disclaimer_description
-	} = $props();
+    let {
+        logo,
+        email,
+        phone_no,
+        footer_description,
+        company_links,
+        quick_links,
+        social_links,
+        copy_right_text,
+        disclaimer_description
+    } = $props();
 
-	let showDisclaimer = $state(false);
-	let hasBeenDismissed = $state(false);
-	let initialized = $state(false);
+    let showDisclaimer = $state(false);
+    let initialized = $state(false);
 
-	onMount(() => {
-		if (localStorage.getItem('disclaimerDismissed') === 'true') {
-			hasBeenDismissed = true;
-			showDisclaimer = false;
-		} else {
-			showDisclaimer = true;
-		}
+    onMount(() => {
+        // Only show disclaimer if not previously dismissed
+        showDisclaimer = localStorage.getItem('disclaimerDismissed') !== 'true';
+        initialized = true;
+    });
 
-		initialized = true;
-	});
+    function toggleDisclaimer() {
+        showDisclaimer = !showDisclaimer;
+    }
 
-	function handleClose() {
-		showDisclaimer = false;
-		setTimeout(() => {
-			hasBeenDismissed = true;
-		}, 500);
-		localStorage.setItem('disclaimerDismissed', 'true');
-	}
+    function handleClose() {
+        showDisclaimer = false;
+        localStorage.setItem('disclaimerDismissed', 'true');
+    }
 </script>
 
 <footer>
@@ -56,9 +51,15 @@
 		<div class="middle">
 			<section class="contact-details">
 				<h5>Email ID</h5>
-				<p>{email}</p>
+				<p>
+
+					<a href={`mailto:${email}`}>{email}</a>
+				</p>
 				<h5>Phone No.</h5>
-				<p>{phone_no}</p>
+				<p>
+
+					<a href={`tel:${phone_no}`}>{phone_no}</a>
+				</p>
 				<div class="social-icons_phone">
 					{#each social_links || [] as item}
 						<a target="_blank" href={item.url}>
@@ -102,29 +103,27 @@
 	</Wrapper>
 
 	{#if initialized}
-		<div class="disclaimer_container" class:dismissed={hasBeenDismissed}>
-			<div class="second-wrapper">
-				<button class="disclaimer_icon" onclick={handleClose}>
-					<img src="/disclaimer.svg" alt="Disclaimer Icon" />
-				</button>
+    <div class="disclaimer_container" class:dismissed={!showDisclaimer}>
+        <div class="second-wrapper">
+            <button class="disclaimer_icon" onclick={toggleDisclaimer}>
+                <img src="/disclaimer.svg" alt="Disclaimer Icon" />
+            </button>
 
-				{#if showDisclaimer}
-					<div class="disclaimer" transition:fly={{ y: 20, duration: 300 }}>
-						<div class="header">
-							<img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
-							<h4>Disclaimer</h4>
-							<button class="close-btn" onclick={handleClose}>&times;</button>
-						</div>
-						<p>
-							The information provided on this unscammed is for general informational purposes only.
-							All content is provided in good faith; however, we make no representations or
-							warranties, express or completeness of any information.
-						</p>
-					</div>
-				{/if}
-			</div>
-		</div>
-	{/if}
+            {#if showDisclaimer}
+                <div class="disclaimer" transition:fly={{ y: 20, duration: 300 }}>
+                    <div class="header">
+                        <img src="/danger_triangle.svg" alt="Warning" class="conatct img" />
+                        <h4>Disclaimer</h4>
+                        <button class="close-btn" onclick={handleClose}>&times;</button>
+                    </div>
+                    <p>
+                        {disclaimer_description}
+                    </p>
+                </div>
+            {/if}
+        </div>
+    </div>
+{/if}
 
 	<small class="bottom-para">{copy_right_text}</small>
 
@@ -148,7 +147,7 @@
 
 	.disclaimer_container.dismissed {
 		position: absolute;
-		bottom: calc(20%);
+		bottom: calc(5%);
 		left: 2dvw;
 	}
 
@@ -203,14 +202,23 @@
 		line-height: 20px;
 	}
 	.disclaimer_icon {
-		position: sticky;
-		left: 2%;
-		padding: 0;
-		background: none;
-		border: none;
-		cursor: pointer;
-		z-index: 100;
-	}
+    position: sticky;
+    left: 2%;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s ease;
+}
+
+.disclaimer_icon:hover {
+    transform: scale(1.1);
+}
+
+.disclaimer_icon:active {
+    transform: scale(0.98);
+}
 	.disclaimer_icon img {
 		width: 60px;
 		height: 60px;
@@ -235,6 +243,13 @@
 	.social-icons_phone {
 		display: none;
 	}
+	.contact-details a {
+		font-size: clamp(0.875rem, 2vw, 1rem);
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--dark-gray);
+		margin-bottom: var(--padding-15);
+	}
 
 	@media only screen and (max-width: 767px) {
 		.disclaimer_container {
@@ -242,7 +257,7 @@
 		}
 		.small_screen_disclaimer {
 			display: block;
-			font-size: 8px;
+			font-size: 10px;
 			line-height: 1.67;
 		}
 		.social-icons {
@@ -279,7 +294,7 @@
 		.contact-details {
 			min-width: 100%;
 		}
-		.contact-details p {
+		.contact-details a {
 			font-size: var(--font-size-16);
 			font-weight: 400;
 			color: var(--dark-gray);

@@ -8,12 +8,6 @@
 	let currentIndex = 0;
 	let interval;
 	const slides = [LandingOne, LandingTwo];
-	
-	// Variables for touch handling
-	let startX = 0;
-	let currentX = 0;
-	let isDragging = false;
-	let sliderTrack;
 
 	onMount(() => {
 		interval = setInterval(() => {
@@ -22,50 +16,10 @@
 
 		return () => clearInterval(interval);
 	});
-	
-	function handleTouchStart(e) {
-		clearInterval(interval); // Stop auto-sliding when user interacts
-		isDragging = true;
-		startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
-		currentX = -currentIndex * 100;
-		sliderTrack.style.transition = 'none';
-	}
-	
-	function handleTouchMove(e) {
-		if (!isDragging) return;
-		const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-		const diff = x - startX;
-		const newPosition = currentX + (diff / window.innerWidth) * 100;
-		
-		// Prevent sliding beyond the first/last slide
-		if ((currentIndex === 0 && newPosition > 0) || 
-			(currentIndex === slides.length - 1 && newPosition < -currentIndex * 100)) {
-			return;
-		}
-		
-		sliderTrack.style.transform = `translateX(${newPosition}vw)`;
-	}
-	
-	function handleTouchEnd(e) {
-		if (!isDragging) return;
-		isDragging = false;
-		
-		const x = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
-		const diff = x - startX;
-		
-		sliderTrack.style.transition = 'transform 0.6s ease-in-out';
-		
-		// Determine if we should switch slides based on drag distance
-		if (Math.abs(diff) > window.innerWidth * 0.2) { // 20% of screen width threshold
-			if (diff > 0 && currentIndex > 0) {
-				currentIndex--;
-			} else if (diff < 0 && currentIndex < slides.length - 1) {
-				currentIndex++;
-			}
-		}
-		
-		sliderTrack.style.transform = `translateX(${-currentIndex * 100}vw)`;
-		
+
+	function goToSlide(index) {
+		clearInterval(interval);
+		currentIndex = index;
 		// Restart auto-sliding
 		interval = setInterval(() => {
 			currentIndex = (currentIndex + 1) % slides.length;
@@ -74,21 +28,27 @@
 </script>
 
 <!-- Slider container -->
-<div class="slider-container"
-	on:touchstart={handleTouchStart}
-	on:touchmove={handleTouchMove}
-	on:touchend={handleTouchEnd}
-	on:mousedown={handleTouchStart}
-	on:mousemove={handleTouchMove}
-	on:mouseup={handleTouchEnd}
-	on:mouseleave={handleTouchEnd}>
-	<div class="slider-track" bind:this={sliderTrack} style="transform: translateX({-currentIndex * 100}vw);">
+<div class="slider-container">
+	<div class="slider-track" style="transform: translateX({-currentIndex * 100}vw);">
 		<div class="slide">
 			<LandingOne {hero} />
 		</div>
 		<div class="slide">
 			<LandingTwo {hero} />
 		</div>
+	</div>
+
+	<!-- Dot indicators -->
+	<div class="dots-container">
+		{#each slides as _, index}
+			<button 
+				class="dot {currentIndex === index ? 'active' : ''}" 
+				on:click={() => goToSlide(index)}
+				aria-label={`Go to slide ${index + 1}`}
+			>
+			</button>
+
+		{/each}
 	</div>
 </div>
 
@@ -99,16 +59,11 @@
 	</div>
 </section>
 
-<style>	
+<style>
 	.slider-container {
 		overflow: hidden;
 		width: 100%;
 		position: relative;
-		cursor: grab;
-	}
-
-	.slider-container:active {
-		cursor: grabbing;
 	}
 
 	.slider-track {
@@ -123,6 +78,31 @@
 		overflow: hidden;
 		min-height: 620px;
 		max-height: 70vh;
+	}
+
+	.dots-container {
+		position: absolute;
+		bottom: 20px;
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
+		gap: 10px;
+		z-index: 10;
+	}
+
+	.dot {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background-color: rgba(255, 255, 255, 0.5);
+		border: none;
+		cursor: pointer;
+		padding: 0;
+		transition: background-color 0.3s;
+	}
+
+	.dot.active {
+		background-color: white;
 	}
 
 	.bar-banner {
@@ -152,13 +132,21 @@
 			min-height: 500px;
 			max-height: 70vh;
 		}
-		.bar-banner{
-			display: none;
+		.bar-banner  p{
+			font-size: var(--font-size-14) !important;
+		}
+		.dots-container {
+			bottom: 10px;
+		}
+		.dot {
+			width: 8px;
+			height: 8px;
 		}
 	}
 
 	.wrapper {
 		gap: 1.38rem;
 		padding-left: 1.38rem;
+		padding: 1rem !important;
 	}
 </style>

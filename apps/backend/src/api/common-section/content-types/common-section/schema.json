@@ -1,0 +1,30 @@
+{
+  "kind": "singleType",
+  "collectionName": "common_sections",
+  "info": {
+    "singularName": "common-section",
+    "pluralName": "common-sections",
+    "displayName": "Common Section",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "service_form": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.service-form"
+    },
+    "service_offer": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.service-offer"
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.faq"
+    }
+  }
+}

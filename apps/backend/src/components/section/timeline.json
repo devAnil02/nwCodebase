@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_section_timelines",
+  "info": {
+    "displayName": "timeline",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "sub_heading": {
+      "type": "string"
+    },
+    "banner_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "files",
+        "videos"
+      ]
+    }
+  }
+}

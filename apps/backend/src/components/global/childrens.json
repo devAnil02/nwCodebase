@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_global_childrens",
+  "info": {
+    "displayName": "childrens"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page-slug.page-slug"
+    }
+  }
+}

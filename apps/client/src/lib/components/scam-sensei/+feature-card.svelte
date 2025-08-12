@@ -260,11 +260,11 @@
 		align-items: center;
 		gap: 10px;
 	}
-    .flower {
+    /* .flower {
         position: absolute;
         bottom: 0;
         right: 0;
-    }
+    } */
 	/* .card-section:hover {
 		transform: scale(1.03);
 		transition: transform 0.3s ease-in-out;
@@ -277,11 +277,11 @@
 			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
 	} */
 
-	 @media (max-width: 768px) {
+	 /* @media (max-width: 768px) {
 		.card-section {
 	
 		}
-	}
+	} */
 
 	@media (max-width: 600px) {
 		.card-section {

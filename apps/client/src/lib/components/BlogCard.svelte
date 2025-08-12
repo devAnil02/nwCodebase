@@ -1,11 +1,19 @@
 <script>
+	import { invalidate, invalidateAll } from '$app/navigation';
+
 	export let article;
 </script>
 
 <div class="article" key={article.id}>
 	<img src={article.thumbnail} alt={article.title} width="100%" />
 	<div class="article-content">
-		<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
+		<h3>
+			<a
+				href={`/online-safety/${article.slug}`}
+				data-sveltekit-preload-data="hover"
+				on:mouseenter={() => invalidate(`blog:${article.slug}`)}>{article.title}</a
+			>
+		</h3>
 		<p>{article.description}</p>
 		<span>Published: {article.publishedAt} </span>
 	</div>
@@ -62,9 +70,9 @@
 		}
 	}
 	@media only screen and (max-width: 698px) {
-		.article{
+		.article {
 			max-width: 100% !important;
-			img{
+			img {
 				max-height: 230px !important;
 			}
 		}

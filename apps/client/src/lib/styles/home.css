@@ -213,6 +213,9 @@ main {
 	.worry {
 		padding-inline: 0rem !important;
 	}
+	.carousel {
+		min-height: 67px !important;
+	}
 }
 
 @media only screen and (min-width: 991px) and (max-width: 1100px) {
@@ -222,6 +225,15 @@ main {
 			font-weight: 500;
 		}
 	}
+	.carousel {
+		min-height: 50px !important;
+	}
+}
+@media only screen and (min-width: 991px) and (max-width: 1300px) {
+
+	.carousel {
+		min-height: 50px !important;
+	}
 }
 
 @media (max-width: 991px) {
@@ -229,7 +241,7 @@ main {
 		min-width: 174px !important;
 	}
 	.carousel {
-		min-height: 70px !important;
+		min-height: 67px !important;
 	}
 }
 @media only screen and (max-width: 767px) {

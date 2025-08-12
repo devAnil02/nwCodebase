@@ -56,7 +56,6 @@
 	};
 
 	const nextSlide = () => {
-		console.log(articles.length - slidesPerView)
 		if (currentIndex < articles.length - slidesPerView) {
 			currentIndex += 1;
 		}

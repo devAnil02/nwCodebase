@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_global_plan_cards",
+  "info": {
+    "displayName": "plan_card"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "price": {
+      "type": "string"
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "section.features"
+    },
+    "best_plan": {
+      "type": "boolean"
+    }
+  }
+}

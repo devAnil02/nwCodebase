@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_global_seos",
+  "info": {
+    "displayName": "seo"
+  },
+  "options": {},
+  "attributes": {
+    "meta_title": {
+      "type": "string"
+    },
+    "meta_description": {
+      "type": "customField",
+      "customField": "global::textarea-with-counter"
+    },
+    "is_crawler_stopped": {
+      "type": "boolean"
+    }
+  }
+}
