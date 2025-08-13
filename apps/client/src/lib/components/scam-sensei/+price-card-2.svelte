@@ -1,25 +1,33 @@
 <script>
+	import { PUBLIC_CHECKOUT_BASE_URL } from '$env/static/public';
 	export let title;
 	export let price;
 	export let originalPrice = null; // null if no discount
 	export let hasDiscount = false;
 	export let currency_symbol = '$';
+	export let uuid;
+	export let countryCode;
+
+	function goToSubscription() {
+		console.log("button clicked",uuid);
+		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
+	}
 </script>
 
 <section class="card-section">
+	<h4>{title}</h4>
+	<p>4 Members</p>
 	<div class="number">
 		{#if hasDiscount}
 			<span class="original-price">{currency_symbol}{originalPrice}</span>
+
 			<span class="discount-price">{currency_symbol}{price}</span>
 		{:else}
 			<span class="price">{currency_symbol}{price}</span>
 		{/if}
-		<span>/month</span>
 	</div>
-
-	<h4>{title}</h4>
-	<p>4 Members</p>
-	<button class="btn btn-lg btn-secondary main-btn">Buy Now</button>
+	<p class="billing">Billed yearly</p>
+	<button class="btn btn-lg btn-secondary main-btn" on:click={goToSubscription}>Buy Now</button>
 
 	<div class="popular">popular</div>
 </section>
@@ -30,16 +38,46 @@
 		--PrimaryAlphaPRA05: rgba(39, 102, 220, 0.05);
 	}
 	.original-price {
-		text-decoration: line-through;
-		color: gray;
+		position: relative;
+		color: rgba(30, 29, 39, 1);
+		font-size: 22px;
+
+		font: bold;
+
 		margin-right: 0.5rem;
 	}
+
+	.original-price::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 50%;
+		width: 120%;
+		height: 2px;
+		background: red; /* line color */
+		transform: rotate(-13.21deg); /* slight tilt like in your image */
+	}
 	.discount-price {
-		color: red;
 		font-weight: bold;
 	}
 	.price {
 		font-weight: bold;
+	}
+	.number {
+		width: 130px;
+		height: 130px;
+		background-color: #ffffff;
+		border-radius: 50%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		color: #085edb;
+		font-size: 30px;
+		font-weight: bold;
+
+		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
+		margin-bottom: 35px;
 	}
 	.card-section {
 		width: 100%;
@@ -55,32 +93,12 @@
 		border-right: 8px solid rgba(104, 225, 253, 1);
 		position: relative;
 	}
-	.number {
-		width: 130px;
-		height: 130px;
-		background-color: #ffffff;
-		border-radius: 50%;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		color: #085edb;
-		font-weight: bold;
-		font-size: 44px;
-		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
-		margin-bottom: 35px;
-	}
-	.number span {
-		font-size: 18px;
-		color: #0a2e55;
-		font-weight: 400;
-	}
 
 	h4 {
 		font-size: var(--font-size-22);
 		font-weight: 700;
 		margin: 10px 0 2px 0;
-		font-size: 26px;
+		font-size: 20px;
 	}
 	.main-btn {
 		font-weight: 700;
@@ -89,12 +107,12 @@
 	}
 	p {
 		color: var(--light-gray);
-		margin-bottom: 35px;
+		margin-bottom: 20px;
 		font-size: 14px;
 	}
 	.popular {
 		position: absolute;
-		top: 40%;
+		bottom: 36%;
 		right: 50%;
 		background-color: #68e1fd;
 		transform: translate(50%, -50%);
@@ -104,6 +122,12 @@
 		font-weight: 500;
 		text-transform: uppercase;
 		font-size: 14px;
+	}
+	.billing {
+		color: var(--light-gray);
+		margin-bottom: 10px;
+		font-size: 18px;
+		font-weight: 500;
 	}
 	/* .card-section:hover {
 		transform: scale(1.03);

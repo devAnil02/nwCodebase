@@ -18,13 +18,25 @@
 
 	onMount(async () => {
 		try {
-			plans = await getPlans({ data: 'US' }); // Pass country code here
+			plans = await getPlans({ data: 'US' });
 			console.log('======', plans);
 		} catch (err) {
 			plans_error = err.message;
 		}
 	});
+//GET COUNTRY CODE
 
+let countryCode = null;
+  let countryName = null;
+
+  onMount(async () => {
+    const country = await getCountryFromIP();
+    if (country) {
+      countryCode = country.code; // "US"
+      countryName = country.name; // "United States"
+    }
+    console.log("Detected Country Code:", countryCode);
+  });
 	export let data;
 	const { testimonials } = data;
 
@@ -847,19 +859,25 @@
 
 		<div class="price-card">
 			<PriceCard
-				title={plans?.plans?.[0]?.features?.name || 'Basic Plan'}
+				title={plans?.plans?.[0]?.features?.name || "Basic Plan"}
+				description={plans?.plans?.[0]?.features?.description || '-----'}
 				price={plans?.plans?.[0]?.price}
 				originalPrice={plans?.plans?.[0]?.originalPrice}
 				hasDiscount={plans?.plans?.[0]?.hasDiscount}
 				currency_symbol={plans?.currency_symbol}
+				uuid={plans?.plans?.[0]?.plan_uuid}
+				countryCode={countryCode}
 			/>
 			<div class="f-card"><FeatureCard /></div>
 			<PriceCard_2
-				title={plans?.plans?.[1]?.features?.name || 'Premium Plan'}
+				title={plans?.plans?.[1]?.features?.name || '------'}
+				description={plans?.plans?.[1]?.features?.description || "Preminum Plan"}
 				price={plans?.plans?.[1]?.price}
 				originalPrice={plans?.plans?.[1]?.originalPrice}
 				hasDiscount={plans?.plans?.[1]?.hasDiscount}
 				currency_symbol={plans?.currency_symbol}
+				uuid={plans?.plans?.[1]?.plan_uuid}
+				countryCode={countryCode}
 			/>
 			<div class="f-card-2"><FeatureCard_2 /></div>
 		</div>
