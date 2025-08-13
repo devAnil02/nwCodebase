@@ -1,6 +1,9 @@
 import { Core } from "@strapi/strapi";
 import type { StrapiApp } from "@strapi/strapi/admin";
-import logo from "../../favicon.ico";
+import favicon from "../../favicon.ico";
+import logo from "../../logo.png"
+
+import "./app.css"
 
 export default {
   config: {
@@ -9,11 +12,11 @@ export default {
       logo: logo,
     },
     menu: {
-      logo: logo,
+      logo: favicon,
     },
     head: {
       title: "UnScammed",
-      favicon: logo,
+      favicon: favicon,
     },
     notifications: { releases: false },
     flags: { promoteEE: false },
