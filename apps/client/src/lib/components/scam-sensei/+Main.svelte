@@ -26,12 +26,9 @@
 	});
 
 	export let data;
-	console.log('data', data);
 	const { testimonials } = data;
-	console.log('testimonials', testimonials);
 
 	const triggerFunction = () => {
-		console.log('Button clicked!');
 		document.querySelectorAll('.accordion-header').forEach((header) => {
 			header.addEventListener('click', () => {
 				const item = header.parentElement;
@@ -1250,17 +1247,18 @@
 								{#if testimonial.description.length > MAX_LENGTH}
 									{#if expanded[index]}
 										{testimonial.description}
-										<a class="see-less" onclick={() => toggleExpand(index)}> see less</a>
+										<button class="see-less" type="button" onclick={() => toggleExpand(index)}> see less</button>
 									{:else}
 										{testimonial.description.slice(0, MAX_LENGTH)}...
-										<a class="see-more" onclick={() => toggleExpand(index)}> see more</a>
+
+										<button class="see-more" onclick={() => toggleExpand(index)}> see more</button>
 									{/if}
 								{:else}
 									{testimonial.description}
 								{/if}
 							</p>
 							<div class="testimonial-footer">
-								<img width="24" height="24" src="/images/user.png	" />
+								<img width="24" height="24" src="/images/user.png" alt="testimonial" />
 								<div class="user-info">
 									<span class="user-name">{testimonial.writer}</span>
 									<span class="user-role">Marketing Manager of Upnow</span>
@@ -1272,7 +1270,8 @@
 			</div>
 		</div>
 		<div class="arrows">
-			<div onclick={scrollPrev}>
+			<div onclick={scrollPrev}  role="button" 
+			tabindex="0"  onkeydown={(e) => null}>
 				{#key leftClicked}
 					{#if leftClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="Left arrow" class="left-arrow" />
@@ -1282,7 +1281,8 @@
 				{/key}
 			</div>
 
-			<div onclick={scrollNext}>
+			<div onclick={scrollNext} role="button" 
+			tabindex="0"  onkeydown={(e) => null}>
 				{#key rightClicked}
 					{#if rightClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="right arrow" />
@@ -1329,7 +1329,8 @@
 				</div>
 
 				<div class="accordion-item">
-					<div class="accordion-header" onclick={triggerFunction()}>
+					<div class="accordion-header" onclick={triggerFunction()} role="button" 
+					tabindex="0"  onkeydown={(e) => null}>
 						How we work?
 						<span class="arrow"
 							><img
@@ -2335,27 +2336,27 @@
 		animation: colorShift 2s ease-in-out forwards; */
 	}
 	.step-number,
-	.step-animated {
+	/* .step-animated {
 		animation:
 			bgColorShift 2s ease-in-out forwards,
 			colorShift 2s ease-in-out forwards;
-	}
+	} */
 
-	@keyframes bgColorShift {
+	/* @keyframes bgColorShift {
 		0% {
-			background-color: #a2a5a833; /* translucent gray */
+			background-color: #a2a5a833; 
 		}
 		25% {
-			background-color: #7c8db899; /* mid-grayish blue, semi-transparent */
+			background-color: #7c8db899; 
 		}
 		50% {
-			background-color: #4c7fd2cc; /* stronger blue tint, more opaque */
+			background-color: #4c7fd2cc; 
 		}
 		75% {
-			background-color: #266ee8ee; /* close to final blue, almost fully opaque */
+			background-color: #266ee8ee; 
 		}
 		100% {
-			background-color: #085edb; /* final blue */
+			background-color: #085edb; 
 		}
 	}
 	@keyframes colorShift {
@@ -2374,7 +2375,7 @@
 		100% {
 			color: #ffffff;
 		}
-	}
+	} */
 
 	/* .protection-section-2 .container{
 		padding: 2rem 2rem 0rem 2rem;
@@ -2386,10 +2387,10 @@
 		transform: scale(1);
 	}
 
-	.step:not(.hidden) ~ .step-number-2 {
+	/* .step:not(.hidden) ~ .step-number-2 {
 		opacity: 0;
 		transform: scale(0.8);
-	}
+	} */
 
 	/* Responsive behavior */
 	@media (max-width: 1024px) {
@@ -2684,7 +2685,7 @@
 	.carousel::-webkit-scrollbar {
 		display: none; /* Chrome, Safari */
 	}
-	.card {
+	/* .card {
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
@@ -2695,7 +2696,7 @@
 		opacity: 1;
 		visibility: visible;
 		pointer-events: auto;
-	}
+	} */
 
 	.feedback-card {
 		scroll-snap-align: center;

@@ -349,10 +349,11 @@
 		.label {
 			font-size: 10px !important;
 		}
-		.number , .rating-number{
+		.number,
+		.rating-number {
 			font-size: 16px !important;
 		}
-		.stat-item{
+		.stat-item {
 			gap: 6px;
 		}
 	}

@@ -8,6 +8,6 @@ export default defineConfig({
 		port: parseInt(process.env.VITE_PORT || '3000')
 	},
 	preview: {
-		allowedHosts: ['staging.unscammed.com','https://c536915392b6.ngrok-free.app']
+		allowedHosts: ['staging.unscammed.com','https://c536915392b6.ngrok-free.app', "unscammed.com", "www.unscammed.com"]
 	}
 });

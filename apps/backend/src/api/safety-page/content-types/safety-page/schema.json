@@ -1,0 +1,38 @@
+{
+  "kind": "singleType",
+  "collectionName": "safety_pages",
+  "info": {
+    "singularName": "safety-page",
+    "pluralName": "safety-pages",
+    "displayName": "Safety Page",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "blacklist": {
+      "displayName": "blacklist",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.blacklist"
+    },
+    "blacklist_imposter": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.blacklist"
+    },
+    "fraud_tool": {
+      "displayName": "fraud_tool",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.fraud-tool"
+    },
+    "report_form": {
+      "displayName": "head_desc",
+      "type": "component",
+      "repeatable": false,
+      "component": "global.head-desc"
+    }
+  }
+}

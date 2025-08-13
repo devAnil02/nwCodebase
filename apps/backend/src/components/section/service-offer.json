@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_section_service_offers",
+  "info": {
+    "displayName": "service_offer",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "sub_heading": {
+      "type": "string"
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "section.features"
+    },
+    "scam_types": {
+      "displayName": "scam_types",
+      "type": "component",
+      "repeatable": true,
+      "component": "section.scam-types"
+    }
+  }
+}

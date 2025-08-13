@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_section_scam_types",
+  "info": {
+    "displayName": "scam_types",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "svg": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "hover_svg": {
+      "type": "text"
+    }
+  }
+}

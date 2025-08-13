@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_global_table_contents",
+  "info": {
+    "displayName": "table_content"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "sectionId": {
+      "type": "string"
+    }
+  }
+}

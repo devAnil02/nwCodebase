@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_global_social_links",
+  "info": {
+    "displayName": "social_links"
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": [
+        "Instagram",
+        "Facebook",
+        "Tiktok",
+        "Youtube",
+        "Twitter"
+      ]
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

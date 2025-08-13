@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_global_head_descs",
+  "info": {
+    "displayName": "head_desc"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

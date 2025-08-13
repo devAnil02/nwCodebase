@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_global_scam_types",
+  "info": {
+    "displayName": "scam_type"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    }
+  }
+}

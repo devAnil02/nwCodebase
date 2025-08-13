@@ -92,6 +92,12 @@
 			window.removeEventListener('resize', checkIfMobile);
 		};
 	});
+
+	function handleClick(service) {
+		if (service.label === 'Others') {
+			modalStore.toggleModal()
+		}
+	}
 </script>
 
 <section class="scam-types">
@@ -105,7 +111,7 @@
 					role="button"
 					tabindex="0"
 					class="slider-track"
-					style={`transform: translateX(-${currentIndex * (100)}%);`}
+					style={`transform: translateX(-${currentIndex * 100}%);`}
 					on:touchstart={handleTouchStart}
 					on:touchmove={handleTouchMove}
 					on:touchend={handleTouchEnd}
@@ -119,6 +125,8 @@
 							tabindex="0"
 							on:mouseenter={() => handleMouseEnter(index)}
 							on:mouseleave={handleMouseLeave}
+							on:click={() => handleClick(service)}
+							on:keydown={(e) => (e.key === 'Enter' || e.key === ' ' ? null : null)}
 						>
 							{@html hoveredItem === index ? service.hover_svg : service.svg}
 							<span>{service.label}</span>
@@ -148,6 +156,8 @@
 							tabindex="0"
 							on:mouseenter={() => handleMouseEnter(index)}
 							on:mouseleave={handleMouseLeave}
+							on:click={() => handleClick(service)}
+							on:keydown={(e) => (e.key === 'Enter' || e.key === ' ' ? null : null)}
 						>
 							{@html hoveredItem === index ? service.hover_svg : service.svg}
 							<span>{service.label}</span>
@@ -255,7 +265,7 @@
 	}
 	@media only screen and (max-width: 767px) {
 		.scam-types {
-			padding: .5rem 0;
+			padding: 0.5rem 0;
 		}
 		.title {
 			font-size: var(--font-size-26);

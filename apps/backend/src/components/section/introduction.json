@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_section_introductions",
+  "info": {
+    "displayName": "introduction",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "sub_heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "bottom_description": {
+      "type": "string"
+    },
+    "banner_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "intro_card": {
+      "displayName": "intro_card",
+      "type": "component",
+      "repeatable": false,
+      "component": "global.intro-card"
+    },
+    "mobile_banner": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    }
+  }
+}

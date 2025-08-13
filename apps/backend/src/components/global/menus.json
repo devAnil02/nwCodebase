@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_global_menus",
+  "info": {
+    "displayName": "menus",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page-slug.page-slug"
+    },
+    "order": {
+      "type": "integer"
+    },
+    "childrens": {
+      "displayName": "childrens",
+      "type": "component",
+      "repeatable": true,
+      "component": "global.childrens"
+    }
+  }
+}

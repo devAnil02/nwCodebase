@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_section_banner_labels",
+  "info": {
+    "displayName": "banner_labels"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "top_label": {
+      "type": "string"
+    },
+    "bottom_label": {
+      "type": "string"
+    }
+  }
+}

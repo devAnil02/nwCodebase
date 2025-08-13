@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_section_contact_forms",
+  "info": {
+    "displayName": "contact_form"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "sub_heading": {
+      "type": "string"
+    },
+    "form_heading": {
+      "type": "string"
+    },
+    "banner_image": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": false
+    }
+  }
+}

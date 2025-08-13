@@ -20,6 +20,8 @@
 		<img
 			class="badge-logo"
 			style="position: absolute;"
+			loading="eager"
+			
 			src={hero.slide.logo}
 			alt={hero.slide.heading}
 		/>
@@ -102,47 +104,48 @@
 				<img class="badge-logo-1-1" src={hero.slide.logo} alt={hero.slide.heading} />
 			</div>
 		</div>
+		{#if hero.banner_labels?.length}
+			<div class="hero-image-container">
+				<img src="/images/hero.png" alt="Person using phone" class="hero-image" />
+				<div class="message-bubble ai">
+					<img src={hero.banner_labels[0].icon} alt="Federal agency" />
+					<div class="bubble-text">
+						{hero.banner_labels[0].top_label}
+						<br />
+						{hero.banner_labels[0].bottom_label}
+					</div>
+				</div>
 
-		<div class="hero-image-container">
-			<img src="/images/hero.png" alt="Person using phone" class="hero-image" />
-			<div class="message-bubble ai">
-				<img src={hero.banner_labels[0].icon} alt="Federal agency" />
-				<div class="bubble-text">
-					{hero.banner_labels[0].top_label}
-					<br />
-					{hero.banner_labels[0].bottom_label}
+				<div class="message-bubble powered">
+					<img src={hero.banner_labels[1].icon} alt="Federal agency" />
+					<div class="bubble-text">
+						{hero.banner_labels[1].top_label} <br />
+						{hero.banner_labels[1].bottom_label}
+					</div>
+				</div>
+
+				<div class="message-bubble federal">
+					<div class="bubble-icon">
+						<img src={hero.banner_labels[2].icon} alt="Federal agency" />
+					</div>
+					<div class="bubble-text">
+						{hero.banner_labels[2].top_label} <br />
+						{hero.banner_labels[2].bottom_label}
+					</div>
+				</div>
+
+				<div class="message-bubble police">
+					<div class="bubble-icon">
+						<img src={hero.banner_labels[3].icon} alt="Federal agency" />
+					</div>
+					<div class="bubble-text">
+						{hero.banner_labels[3].top_label}
+						<br />
+						{hero.banner_labels[3].bottom_label}
+					</div>
 				</div>
 			</div>
-
-			<div class="message-bubble powered">
-				<img src={hero.banner_labels[1].icon} alt="Federal agency" />
-				<div class="bubble-text">
-					{hero.banner_labels[1].top_label} <br />
-					{hero.banner_labels[1].bottom_label}
-				</div>
-			</div>
-
-			<div class="message-bubble federal">
-				<div class="bubble-icon">
-					<img src={hero.banner_labels[2].icon} alt="Federal agency" />
-				</div>
-				<div class="bubble-text">
-					{hero.banner_labels[2].top_label} <br />
-					{hero.banner_labels[2].bottom_label}
-				</div>
-			</div>
-
-			<div class="message-bubble police">
-				<div class="bubble-icon">
-					<img src={hero.banner_labels[3].icon} alt="Federal agency" />
-				</div>
-				<div class="bubble-text">
-					{hero.banner_labels[3].top_label}
-					<br />
-					{hero.banner_labels[3].bottom_label}
-				</div>
-			</div>
-		</div>
+		{/if}
 	</div>
 </div>
 

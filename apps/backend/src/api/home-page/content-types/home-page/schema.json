@@ -1,0 +1,65 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "hero": {
+      "displayName": "hero",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.hero"
+    },
+    "stats": {
+      "displayName": "stats",
+      "type": "component",
+      "repeatable": true,
+      "component": "section.stats"
+    },
+    "introduction": {
+      "displayName": "introduction",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.introduction"
+    },
+    "plans": {
+      "displayName": "plans",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.plans"
+    },
+    "growth": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.growth"
+    },
+    "testimonial": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.testimonials"
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.faq"
+    },
+    "articles": {
+      "type": "component",
+      "repeatable": false,
+      "component": "section.articles"
+    },
+    "timeline": {
+      "displayName": "timeline",
+      "type": "component",
+      "repeatable": false,
+      "component": "section.timeline"
+    }
+  }
+}
