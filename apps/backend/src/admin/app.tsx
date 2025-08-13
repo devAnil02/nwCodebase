@@ -1,9 +1,10 @@
+import "./app.css"
+
 import { Core } from "@strapi/strapi";
 import type { StrapiApp } from "@strapi/strapi/admin";
 import favicon from "../../favicon.ico";
 import logo from "../../logo.png"
 
-import "./app.css"
 
 export default {
   config: {
