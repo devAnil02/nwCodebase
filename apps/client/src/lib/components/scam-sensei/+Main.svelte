@@ -15,6 +15,8 @@
 	//get plans data
 	let plans = [];
 	let plans_error = null;
+	let loading = true;
+
 
 	onMount(async () => {
 		try {
@@ -22,21 +24,44 @@
 			console.log('======', plans);
 		} catch (err) {
 			plans_error = err.message;
+		} finally {
+			loading = false; // stop loading whether success or error
 		}
 	});
+
 //GET COUNTRY CODE
 
-let countryCode = null;
-  let countryName = null;
+	// Allowed countries
+	const ALLOWED_COUNTRIES = {
+		US: "United States",
+		IN: "India",
+		GB: "UK",
+		AU: "Australia",
+		NZ: "New Zealand"
+	};
 
-  onMount(async () => {
-    const country = await getCountryFromIP();
-    if (country) {
-      countryCode = country.code; // "US"
-      countryName = country.name; // "United States"
-    }
-    console.log("Detected Country Code:", countryCode);
-  });
+
+	let countryCode = "US"; // default
+	let countryName = "United States"; // default
+
+	onMount(async () => {
+		try {
+			// Get country from IP
+			const country = await getCountryFromIP();
+			if (country && ALLOWED_COUNTRIES[country.code]) {
+				countryCode = country.code;
+				countryName = ALLOWED_COUNTRIES[country.code];
+			}
+
+			// Fetch plans using validated country code
+			plans = await getPlans({ data: countryCode });
+			console.log('Plans:', plans);
+			console.log('Country Code:', countryCode, 'Country Name:', countryName);
+		} catch (err) {
+			plans_error = err.message;
+			console.error("Error fetching plans:", err);
+		}
+	});
 	export let data;
 	const { testimonials } = data;
 
@@ -867,6 +892,7 @@ let countryCode = null;
 				currency_symbol={plans?.currency_symbol}
 				uuid={plans?.plans?.[0]?.plan_uuid}
 				countryCode={countryCode}
+				loading={loading}
 			/>
 			<div class="f-card"><FeatureCard /></div>
 			<PriceCard_2
@@ -878,6 +904,7 @@ let countryCode = null;
 				currency_symbol={plans?.currency_symbol}
 				uuid={plans?.plans?.[1]?.plan_uuid}
 				countryCode={countryCode}
+				loading={loading}
 			/>
 			<div class="f-card-2"><FeatureCard_2 /></div>
 		</div>

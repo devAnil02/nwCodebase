@@ -1,5 +1,6 @@
 <script>
 	import { PUBLIC_CHECKOUT_BASE_URL } from '$env/static/public';
+	import CardSkelton from './CardSkelton.svelte';
 	export let title;
 	export let price;
 	export let originalPrice = null; // null if no discount
@@ -7,13 +8,16 @@
 	export let currency_symbol = '$';
 	export let uuid;
 	export let countryCode;
+	export let loading;
 
 	function goToSubscription() {
 		console.log("button clicked",uuid);
 		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
 	}
 </script>
-
+{#if loading}
+<CardSkelton/>
+{:else}
 <section class="card-section">
 	<h4>{title}</h4>
 	<p>4 Members</p>
@@ -31,6 +35,7 @@
 
 	<div class="popular">popular</div>
 </section>
+{/if}
 
 <style>
 	:root {
