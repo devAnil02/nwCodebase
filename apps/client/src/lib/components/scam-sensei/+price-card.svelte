@@ -1,11 +1,27 @@
 <script>
+	export let title;
+	export let price;
+	export let originalPrice = null; // null if no discount
+	export let hasDiscount = false;
+	export let currency_symbol = '$';
 </script>
 
 <section class="card-section">
-	<div class="number">$49 <span>/month</span></div>
-	<h4>Basic Plan</h4>
-	<p>Only For 2 Members</p>
+	<div class="number">
+		{#if hasDiscount}
+			<span class="original-price">{currency_symbol}{originalPrice}</span>
+			<span class="discount-price">{currency_symbol}{price}</span>
+		{:else}
+			<span class="price">{currency_symbol}{price}</span>
+		{/if}
+		<span>/month</span>
+	</div>
+
+	<h4>{title}</h4>
+	<p>4 Members</p>
 	<button class="btn btn-lg btn-secondary main-btn">Buy Now</button>
+
+
 </section>
 
 <style>
@@ -25,6 +41,18 @@
               /* TL   TR   BR   BL */
 
 		border-right: 8px solid rgba(104, 225, 253, 1);
+	}
+	.original-price {
+		text-decoration: line-through;
+		color: gray;
+		margin-right: 0.5rem;
+	}
+	.discount-price {
+		color: red;
+		font-weight: bold;
+	}
+	.price {
+		font-weight: bold;
 	}
 	.number {
 		width: 130px;
@@ -52,7 +80,7 @@
 		font-size: var(--font-size-22);
 		font-weight: 700;
 		margin: 10px 0 2px 0;
-		font-size: 26px;
+		font-size: 20px;
 	}
 	.main-btn {
 		font-weight: 700;

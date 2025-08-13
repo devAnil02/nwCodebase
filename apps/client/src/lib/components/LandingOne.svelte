@@ -12,19 +12,7 @@
 	const toggle = () => {
 		modalStore.toggleModal();
 	};
-	onMount(async () => {
-  try {
-    const res = await fetch('https://ipwho.is/');
-    const data = await res.json();
-
-    if (!data.success) throw new Error('Geolocation failed');
-
-    console.log(`IP: ${data.ip}`);
-    console.log(`Country: ${data.country}`);
-  } catch (err) {
-    console.error('Geolocation fetch error:', err);
-  }
-});
+	
 </script>
 
 <div class="hero-container">

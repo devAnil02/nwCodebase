@@ -9,10 +9,22 @@
 	import Carousel from './Carousel.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
+	import { getPlans } from './subsciptionAPIs';
+	import { getCountryFromIP } from './ipService.js';
 
-	// import { Carousel, Slide } from 'svelte-carousel';
+	//get plans data
+	let plans = [];
+	let plans_error = null;
 
-	// import mainjs from './main.js';
+	onMount(async () => {
+		try {
+			plans = await getPlans({ data: 'US' }); // Pass country code here
+			console.log('======', plans);
+		} catch (err) {
+			plans_error = err.message;
+		}
+	});
+
 	export let data;
 	console.log('data', data);
 	const { testimonials } = data;
@@ -205,9 +217,6 @@
 	// const prev = () => {
 	// 	currentIndex = (currentIndex - 1 + images.length) % images.length;
 	// };
-
-
-
 </script>
 
 <section class="main-section">
@@ -840,9 +849,21 @@
 		</div>
 
 		<div class="price-card">
-			<PriceCard />
+			<PriceCard
+				title={plans?.plans?.[0]?.features?.name || 'Basic Plan'}
+				price={plans?.plans?.[0]?.price}
+				originalPrice={plans?.plans?.[0]?.originalPrice}
+				hasDiscount={plans?.plans?.[0]?.hasDiscount}
+				currency_symbol={plans?.currency_symbol}
+			/>
 			<div class="f-card"><FeatureCard /></div>
-			<PriceCard_2 />
+			<PriceCard_2
+				title={plans?.plans?.[1]?.features?.name || 'Premium Plan'}
+				price={plans?.plans?.[1]?.price}
+				originalPrice={plans?.plans?.[1]?.originalPrice}
+				hasDiscount={plans?.plans?.[1]?.hasDiscount}
+				currency_symbol={plans?.currency_symbol}
+			/>
 			<div class="f-card-2"><FeatureCard_2 /></div>
 		</div>
 	</div>
