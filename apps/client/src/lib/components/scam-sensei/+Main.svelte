@@ -9,10 +9,59 @@
 	import Carousel from './Carousel.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
+	import { getPlans } from './subsciptionAPIs';
+	import { getCountryFromIP } from './ipService.js';
 
-	// import { Carousel, Slide } from 'svelte-carousel';
+	//get plans data
+	let plans = [];
+	let plans_error = null;
+	let loading = true;
 
-	// import mainjs from './main.js';
+
+	onMount(async () => {
+		try {
+			plans = await getPlans({ data: 'US' });
+			console.log('======', plans);
+		} catch (err) {
+			plans_error = err.message;
+		} finally {
+			loading = false; // stop loading whether success or error
+		}
+	});
+
+//GET COUNTRY CODE
+
+	// Allowed countries
+	const ALLOWED_COUNTRIES = {
+		US: "United States",
+		IN: "India",
+		GB: "UK",
+		AU: "Australia",
+		NZ: "New Zealand"
+	};
+
+
+	let countryCode = "US"; // default
+	let countryName = "United States"; // default
+
+	onMount(async () => {
+		try {
+			// Get country from IP
+			const country = await getCountryFromIP();
+			if (country && ALLOWED_COUNTRIES[country.code]) {
+				countryCode = country.code;
+				countryName = ALLOWED_COUNTRIES[country.code];
+			}
+
+			// Fetch plans using validated country code
+			plans = await getPlans({ data: countryCode });
+			console.log('Plans:', plans);
+			console.log('Country Code:', countryCode, 'Country Name:', countryName);
+		} catch (err) {
+			plans_error = err.message;
+			console.error("Error fetching plans:", err);
+		}
+	});
 	export let data;
 	const { testimonials } = data;
 
@@ -202,9 +251,6 @@
 	// const prev = () => {
 	// 	currentIndex = (currentIndex - 1 + images.length) % images.length;
 	// };
-
-
-
 </script>
 
 <section class="main-section">
@@ -837,9 +883,29 @@
 		</div>
 
 		<div class="price-card">
-			<PriceCard />
+			<PriceCard
+				title={plans?.plans?.[0]?.features?.name || "Basic Plan"}
+				description={plans?.plans?.[0]?.features?.description || '-----'}
+				price={plans?.plans?.[0]?.price}
+				originalPrice={plans?.plans?.[0]?.originalPrice}
+				hasDiscount={plans?.plans?.[0]?.hasDiscount}
+				currency_symbol={plans?.currency_symbol}
+				uuid={plans?.plans?.[0]?.plan_uuid}
+				countryCode={countryCode}
+				loading={loading}
+			/>
 			<div class="f-card"><FeatureCard /></div>
-			<PriceCard_2 />
+			<PriceCard_2
+				title={plans?.plans?.[1]?.features?.name || '------'}
+				description={plans?.plans?.[1]?.features?.description || "Preminum Plan"}
+				price={plans?.plans?.[1]?.price}
+				originalPrice={plans?.plans?.[1]?.originalPrice}
+				hasDiscount={plans?.plans?.[1]?.hasDiscount}
+				currency_symbol={plans?.currency_symbol}
+				uuid={plans?.plans?.[1]?.plan_uuid}
+				countryCode={countryCode}
+				loading={loading}
+			/>
 			<div class="f-card-2"><FeatureCard_2 /></div>
 		</div>
 	</div>
