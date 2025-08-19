@@ -1,6 +1,7 @@
 import { getCountryFromIP } from "./ipService";
+import { PUBLIC_STRIPE_BASE_URL } from '$env/static/public';
 
-const BASE_URL = "https://web-api-dev.unscammed.com/api";
+
 
 // Allowed country codes
 const ALLOWED_COUNTRIES = ["US", "IN", "GB", "AU", "NZ"];
@@ -24,7 +25,7 @@ export async function getPlans({ data }) {
 
     const query = `?country_code=${countryCode}`;
 
-    const res = await fetch(`${BASE_URL}/stripe/get-plans${query}`, {
+    const res = await fetch(`${PUBLIC_STRIPE_BASE_URL}/stripe/get-plans${query}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

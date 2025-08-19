@@ -11,32 +11,38 @@
 	export let loading;
 
 	function goToSubscription() {
-		console.log("button clicked",uuid);
+		console.log('button clicked', uuid);
 		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
 	}
 </script>
 
 {#if loading}
-<CardSkelton/>
+	<CardSkelton />
 {:else}
-<section class="card-section">
-	<h4>{title}</h4>
-	<p>Only For 2 Members </p>
-	<div class="number">
+	<section class="card-section">
+		<h4>{title}</h4>
+		<p>Only For 2 Members</p>
+		<hr class="border" />
 		{#if hasDiscount}
-			<span class="original-price">{currency_symbol}{originalPrice}</span>
-			
-			<span class="discount-price">{currency_symbol}{price}</span>
-		{:else}
-			<span class="price">{currency_symbol}{price}</span>
+			<div class="discount"><span>$40 </span>Off</div>
 		{/if}
+		<div class="month"><span>$10</span>/month</div>
+		<div class="number">
+			{#if hasDiscount}
+				<p class="price">
+					<span class="original-price">{currency_symbol}{originalPrice} </span><span
+						class="discount-price">{currency_symbol}{price}</span
+					>Billed yearly
+				</p>
+			{:else}
+				<p class="price">
+					<span class="discount-price">{currency_symbol}{price}</span>Billed yearly
+				</p>
+			{/if}
+		</div>
 
-	</div>
-	<p class="billing">Billed yearly</p>
-
-	
-	<button class="btn btn-lg btn-secondary main-btn"  on:click={goToSubscription}>Buy Now</button>
-</section>
+		<button class="btn btn-lg btn-secondary main-btn" on:click={goToSubscription}>Buy Now</button>
+	</section>
 {/if}
 
 <style>
@@ -59,12 +65,13 @@
 	}
 	.original-price {
 		position: relative;
-		color: rgba(30, 29, 39, 1);
-		font-size: 22px;
-
-		font: bold;
+		color: var(--light-gray);
+		font-size: 14px;
 
 		margin-right: 0.5rem;
+	}
+	.price span {
+		margin-right: 6px;
 	}
 
 	.original-price::after {
@@ -72,33 +79,25 @@
 		position: absolute;
 		left: 0;
 		top: 50%;
-		width: 120%;
+		width: 110%;
 		height: 2px;
 		background: red; /* line color */
 		transform: rotate(-13.21deg); /* slight tilt like in your image */
 	}
-	.discount-price {
-	
-		font-weight: bold;
-	}
-	.price {
+
+	.month span {
+		color: #085edb;
+		font-size: 44px;
 		font-weight: bold;
 	}
 	.number {
-		width: 130px;
-		height: 130px;
-		background-color: #ffffff;
-		border-radius: 50%;
 		display: flex;
-		flex-direction: column;
+
 		justify-content: center;
 		align-items: center;
-		color: #085edb;
-		font-size: 30px;
-		font-weight: bold;
-	
+
 		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
-		margin-bottom: 35px;
+		
 	}
 
 	h4 {
@@ -110,18 +109,37 @@
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
-		margin: 25px 0 0 0;
+		margin: 16px 0 0 0;
 	}
 	p {
-		color: var(--light-gray);
-		margin-bottom: 20px;
+		color: #0a2e55;
+
+		font-weight: 500;
 		font-size: 14px;
 	}
-	.billing{
-		color: var(--light-gray);
-		margin-bottom: 10px;
-		font-size: 18px;
+
+	.border {
+		border: 1.2px dashed rgba(255, 255, 255, 1);
+
+		width: 70%;
+		 margin: 24px auto;
+
+	}
+	.discount {
+		border-radius: 999px;
+		background: rgba(104, 253, 193, 1);
+		border: 1px solid rgba(255, 255, 255, 1);
+		padding: 8px 14px;
 		font-weight: 500;
+
+		font-size: 14px;
+		color: #0a2e55;
+
+		text-align: center;
+	}
+	.discount span {
+		font-weight: 700;
+		margin-right: 4px;
 	}
 	/* .card-section:hover {
 		transform: scale(1.03);
