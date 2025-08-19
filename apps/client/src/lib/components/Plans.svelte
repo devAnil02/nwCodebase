@@ -137,7 +137,7 @@
 						<!-- Best Plan Sidebar -->
 						{#if data.cards[0].best_plan}
 							<div class="best-plan-sidebar">
-								<div class="best-plan-text">Best Plan</div>
+								<div class="best-plan-text">Best Value</div>
 							</div>
 						{/if}
 					</div>
@@ -203,7 +203,10 @@
 										<div class="premium-price">
 											{slide.content.price}<span class="per-month">{slide.content.heading}</span>
 										</div>
-										<button on:click={modalStore.toggleModal} class="select-button premium-select-button">
+										<button
+											on:click={modalStore.toggleModal}
+											class="select-button premium-select-button"
+										>
 											Select Plan
 											<svg
 												width="20"
@@ -233,14 +236,17 @@
 									</div>
 									{#if slide.content.best_plan}
 										<div class="best-plan-sidebar">
-											<div class="best-plan-text">Best Plan</div>
+											<div class="best-plan-text">Best Value</div>
 										</div>
 									{/if}
 								</div>
 							{:else if slide.type === 'free'}
 								<div class="free-plan-card" class:visible={currentIndex === 2}>
 									<h2 class="free-plan-title">{slide.content.heading}</h2>
-									<button on:click={modalStore.toggleModal} class="select-button free-select-button">
+									<button
+										on:click={modalStore.toggleModal}
+										class="select-button free-select-button"
+									>
 										Select Plan
 										<svg
 											width="20"
@@ -287,14 +293,14 @@
 
 					<!-- Slide Indicators -->
 					<!-- <div class="slider-indicators">
-							{#each slides as _, index}
-								<button 
-									class="slider-indicator {currentIndex === index ? 'active' : ''}"
-									on:click={() => goToSlide(index)}
-									aria-label={`Go to slide ${index + 1}`}
-								></button>
-							{/each}
-						</div> -->
+{#each slides as _, index}
+<button
+class="slider-indicator {currentIndex === index ? 'active' : ''}"
+on:click={() => goToSlide(index)}
+aria-label={`Go to slide ${index + 1}`}
+></button>
+{/each}
+</div> -->
 
 					<!-- Navigation Arrows (Optional) -->
 					<div class="slider-nav">
@@ -569,40 +575,40 @@
 
 	/* .slide { */
 	/* flex: 0 0 33.333%;
-		box-sizing: border-box;
-		padding: 0 10px; 
-		border:1px solid black;
-		width: 100%;
-		box-sizing: border-box;*/
+box-sizing: border-box;
+padding: 0 10px;
+border:1px solid black;
+width: 100%;
+box-sizing: border-box;*/
 	/* } */
 
 	/* Slide Indicators */
 	/* .slider-indicators {
-		display: flex;
-		justify-content: center;
-		gap: 8px;
-		margin-top: 1.5rem;
-		padding: 0 1rem;
-	} */
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-top: 1.5rem;
+padding: 0 1rem;
+} */
 
 	/* .slider-indicator {
-		width: 10px;
-		height: 12px;
-		border-radius: 80%;
-		background-color: #ccc;
-		border: none;
-		cursor: pointer;
-		transition: all 0.3s ease;
-	}
+width: 10px;
+height: 12px;
+border-radius: 80%;
+background-color: #ccc;
+border: none;
+cursor: pointer;
+transition: all 0.3s ease;
+}
 
-	.slider-indicator.active {
-		background-color: var(--primary-color, #0864e4);
-		transform: scale(1.2);
-	}
+.slider-indicator.active {
+background-color: var(--primary-color, #0864e4);
+transform: scale(1.2);
+}
 
-	.slider-indicator:hover {
-		background-color: #999;
-	} */
+.slider-indicator:hover {
+background-color: #999;
+} */
 
 	/* Navigation Arrows */
 	.slider-nav {
@@ -705,15 +711,15 @@
 		/* Mobile Slider Adjustments */
 		/* .slide { */
 		/* flex: 0 0 28.333%; */
-		/* flex: 0 0 100%;	 */
+		/* flex: 0 0 100%; */
 		/* width: 33.333%; */
 		/* min-width: 0; */
 		/* margin-right:1rem; */
 		/* padding: 0 0px 0px 16px; */
 		/* flex: 0 0 33.33%;
-	width: 33.33%;
-	box-sizing: border-box;
-		} */
+width: 33.33%;
+box-sizing: border-box;
+} */
 
 		/* Mobile Image Slide */
 		.pricing-slider .image_slide {
@@ -833,9 +839,9 @@
 		}
 
 		/* .slider-indicators {
-			margin-top: 1rem;
-			margin-bottom: 1.5rem;
-		} */
+margin-top: 1rem;
+margin-bottom: 1.5rem;
+} */
 	}
 
 	/* Tablet Responsive Styles */

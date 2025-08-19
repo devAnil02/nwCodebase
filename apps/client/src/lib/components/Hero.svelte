@@ -23,7 +23,7 @@
 		// Restart auto-sliding
 		interval = setInterval(() => {
 			currentIndex = (currentIndex + 1) % slides.length;
-		}, 10000);
+		}, 20000);
 	}
 </script>
 

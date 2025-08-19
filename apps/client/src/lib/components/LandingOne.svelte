@@ -5,14 +5,13 @@
 	import ReportModal from './ReportModal.svelte';
 	import TextAnimate from './ui/TextAnimate.svelte';
 	import Wrapper from './Wrapper.svelte';
-	import {onMount} from 'svelte';
+	import { onMount } from 'svelte';
 	// You can replace these with your actual data
 	const { hero } = $props();
 	const isOpen = $state(false);
 	const toggle = () => {
 		modalStore.toggleModal();
 	};
-	
 </script>
 
 <div class="hero-container">
@@ -21,7 +20,6 @@
 			class="badge-logo"
 			style="position: absolute;"
 			loading="eager"
-			
 			src={hero.slide.logo}
 			alt={hero.slide.heading}
 		/>
@@ -40,38 +38,38 @@
 			<button
 				onclick={toggle}
 				style="letter-spacing: 1px;"
-				class="btn btn-arrow btn-secondary btn-lg font-500">Report a Scam for free</button
+				class="btn btn-arrow btn-secondary btn-lg font-500">Report My Scam for Free</button
 			>
 
 			<div class="trust-indicators">
 				{#each hero.ratings as rating}
 					{#if rating.platform === 'Google'}
 						<!-- <div class="trust-badge google">
-							<div class="badge-icon">
-								<img src="/images/Google.png" alt="Google" />
-							</div>
-							<div class="badge-content">
-								<div class="badge-title">{rating.reviews_count} reviews</div>
-								<div class="badge-rating">
-									{rating.rating_count}
-									<div class="stars">
-										{#each Array(5) as _, i}
-											<Star
-												id={i}
-												fill={rating.rating_count > i
-													? 1
-													: rating.rating_count === i + 0.5
-														? 0.5
-														: 0}
-												filledColor="#f1a10c"
-												emptyColor="#ddd"
-												size="1.2em"
-											/>
-										{/each}
-									</div>
-								</div>
-							</div>
-						</div> -->
+<div class="badge-icon">
+<img src="/images/Google.png" alt="Google" />
+</div>
+<div class="badge-content">
+<div class="badge-title">{rating.reviews_count} reviews</div>
+<div class="badge-rating">
+{rating.rating_count}
+<div class="stars">
+{#each Array(5) as _, i}
+<Star
+id={i}
+fill={rating.rating_count > i
+? 1
+: rating.rating_count === i + 0.5
+? 0.5
+: 0}
+filledColor="#f1a10c"
+emptyColor="#ddd"
+size="1.2em"
+/>
+{/each}
+</div>
+</div>
+</div>
+</div> -->
 						<img class="badge-logo-1" src={hero.slide.logo} alt={hero.slide.heading} />
 					{:else}
 						<div class="trust-badge trustpilot">
@@ -196,7 +194,7 @@
 		color: var(--dark-color);
 	}
 	.btn-arrow {
-		padding-inline: 4.7rem;
+		padding-inline: 4rem;
 	}
 	.btn-arrow:hover {
 		padding-right: 3.5rem;
@@ -253,8 +251,8 @@
 	}
 
 	/* .google .badge-icon {
-		color: #4285f4;
-	} */
+color: #4285f4;
+} */
 
 	.trustpilot .badge-icon {
 		color: #00b67a;
@@ -276,10 +274,10 @@
 	}
 
 	/* .google {
-		.badge-rating {
-			color: #f1a10c;
-		}
-	} */
+.badge-rating {
+color: #f1a10c;
+}
+} */
 
 	.trustpilot {
 		.badge-rating {
@@ -374,10 +372,10 @@
 		left: 5%;
 		padding: 0.85rem 1.69rem;
 		/* .bubble-icon {
-			background-color: transparent;
-			width:auto;
-			height: auto;
-		} */
+background-color: transparent;
+width:auto;
+height: auto;
+} */
 	}
 	.powered {
 		top: 33%;
@@ -407,26 +405,26 @@
 	}
 
 	/* count container */
-	/* 
-	.count-container {
-		width: 100%;
-		padding-block: 0.8rem;
-	}
-	.count-card {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		color: #fff;
+	/*
+.count-container {
+width: 100%;
+padding-block: 0.8rem;
+}
+.count-card {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+color: #fff;
 
-		span {
-			font-size: 1.4rem;
-			font-weight: 500;
-		}
-	}
-	.count-card h3 {
-		font-size: 4rem;
-		font-weight: 600;
-	} */
+span {
+font-size: 1.4rem;
+font-weight: 500;
+}
+}
+.count-card h3 {
+font-size: 4rem;
+font-weight: 600;
+} */
 
 	.stars {
 		display: inline-flex;
@@ -468,19 +466,19 @@
 		}
 
 		/* .count-container {
-			padding: 0.5rem 0;
-			div {
-				h3 {
-					font-size: 1.8rem;
-				}
-				span {
-					font-size: 0.95rem !important;
-				}
-				.count-card {
-					width: fit-content;
-				}
-			}
-		} */
+padding: 0.5rem 0;
+div {
+h3 {
+font-size: 1.8rem;
+}
+span {
+font-size: 0.95rem !important;
+}
+.count-card {
+width: fit-content;
+}
+}
+} */
 	}
 	@media (max-width: 568px) {
 		.ai {
@@ -541,8 +539,8 @@
 		}
 
 		/* .bubble-text {
-			font-size: 2px;
-		} */
+font-size: 2px;
+} */
 		.bubble-text {
 			font-size: 10px !important;
 			letter-spacing: -0.25px;
@@ -575,27 +573,27 @@
 		}
 
 		/* .count-container {
-			padding: 0.5rem 0;
-			div {
-				display: grid;
-				grid-template-columns: repeat(2, 1fr);
-				gap: 0.5rem;
-				h3 {
-					font-size: 1.5rem;
-				}
-				span {
-					font-size: 0.9rem !important;
-				}
-				.count-card {
-					display: flex;
-					flex-direction: column;
-					align-items: start;
-					width: 100%;
-					max-width: 100%;
-					min-width: 100%;
-				}
-			}
-		} */
+padding: 0.5rem 0;
+div {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 0.5rem;
+h3 {
+font-size: 1.5rem;
+}
+span {
+font-size: 0.9rem !important;
+}
+.count-card {
+display: flex;
+flex-direction: column;
+align-items: start;
+width: 100%;
+max-width: 100%;
+min-width: 100%;
+}
+}
+} */
 	}
 
 	/* @media (max-width: 991px) { */
@@ -686,13 +684,13 @@
 			text-align: left;
 		}
 		/* .federal {
-			top: 43.5%;
-			right: 73%;
-			width: 59% !important;
-			.bubble-text {
-				width: 76%;
-			}
-		} */
+top: 43.5%;
+right: 73%;
+width: 59% !important;
+.bubble-text {
+width: 76%;
+}
+} */
 		.police {
 			bottom: 21%;
 			right: -35%;
@@ -703,21 +701,21 @@
 			right: -31%;
 		}
 		/* .count-card span {
-			font-size: 0.75rem;
-			font-weight: 500;
-		}
-		.count-card h3 {
-			font-size: 2.19rem;
-		} */
+font-size: 0.75rem;
+font-weight: 500;
+}
+.count-card h3 {
+font-size: 2.19rem;
+} */
 		/* .wrapper { */
 		/* gap: 1.38rem; */
 
 		/* } */
 		/* .count-card {
-			width: 191px;
-			max-width: 192px;
-			min-width: 136px;
-		} */
+width: 191px;
+max-width: 192px;
+min-width: 136px;
+} */
 		.wrapper::-webkit-scrollbar {
 			display: none;
 		}
