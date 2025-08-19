@@ -11,30 +11,31 @@
 	export let loading;
 
 	function goToSubscription() {
-		console.log("button clicked",uuid);
+		console.log('button clicked', uuid);
 		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
 	}
 </script>
+
 {#if loading}
-<CardSkelton/>
+	<CardSkelton />
 {:else}
-<section class="card-section">
-	<h4>{title}</h4>
-	<p>4 Members</p>
-	<div class="number">
-		{#if hasDiscount}
-			<span class="original-price">{currency_symbol}{originalPrice}</span>
+	<section class="card-section">
+		<h4>{title}</h4>
+		<p>4 Members</p>
+		<div class="number">
+			{#if hasDiscount}
+				<span class="original-price">{currency_symbol}{originalPrice}</span>
 
-			<span class="discount-price">{currency_symbol}{price}</span>
-		{:else}
-			<span class="price">{currency_symbol}{price}</span>
-		{/if}
-	</div>
-	<p class="billing">Billed yearly</p>
-	<button class="btn btn-lg btn-secondary main-btn" on:click={goToSubscription}>Buy Now</button>
+				<span class="discount-price">{currency_symbol}{price}</span>
+			{:else}
+				<span class="price">{currency_symbol}{price}</span>
+			{/if}
+		</div>
+		<p class="billing">Billed yearly</p>
+		<button class="btn btn-lg btn-secondary main-btn" on:click={goToSubscription}>Buy Now</button>
 
-	<div class="popular">popular</div>
-</section>
+		<div class="popular">popular</div>
+	</section>
 {/if}
 
 <style>
