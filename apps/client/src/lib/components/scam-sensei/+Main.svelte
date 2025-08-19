@@ -184,6 +184,12 @@
 				firstCard.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 		}
 
+		// Scroll listener to track active index
+		// const handleScroll = () => {
+		// 	window.requestAnimationFrame(updateActiveIndex);
+		// };
+		let scrollTimeout;
+
 		// Scroll listener
 		const handleScroll = () => {
 			clearTimeout(scrollTimeout);
