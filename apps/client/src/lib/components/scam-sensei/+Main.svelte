@@ -895,6 +895,8 @@
 				currency_symbol={plans?.currency_symbol}
 				uuid={plans?.planA?.plan_uuid}
 				countryCode={plans?.countryCode}
+				totalOff={plans?.planA?.totalOff.toFixed(2)}
+				monthlyAmount={plans?.planA?.monthlyAmount.toFixed(2)}
 				{loading}
 			/>
 			<div class="f-card"><FeatureCard /></div>
@@ -909,6 +911,8 @@
 				uuid={plans?.planB?.plan_uuid}
 				countryCode={plans?.countryCode}
 				{loading}
+				totalOff={plans?.planB?.totalOff.toFixed(2)}
+				monthlyAmount={plans?.planB?.monthlyAmount.toFixed(2)}
 			/>
 			
 		</div>

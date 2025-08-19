@@ -1,8 +1,6 @@
 import { getCountryFromIP } from "./ipService";
 import { PUBLIC_STRIPE_BASE_URL } from '$env/static/public';
 
-
-
 // Allowed country codes
 const ALLOWED_COUNTRIES = ["US", "IN", "GB", "AU", "NZ"];
 
@@ -48,11 +46,17 @@ export async function getPlans({ data }) {
       const amountNum = Number(plan.amount);
       const originalNum = Number(plan.original_price);
 
+      const hasDiscount = originalNum > amountNum;
+      const monthlyAmount = amountNum / 12;
+      const totalOff = hasDiscount ? originalNum - amountNum : 0;
+
       const transformed = {
         ...plan,
         price: amountNum,
-        originalPrice: originalNum > amountNum ? originalNum : null,
-        hasDiscount: originalNum > amountNum
+        originalPrice: hasDiscount ? originalNum : null,
+        hasDiscount,
+        monthlyAmount,   // ✅ new field
+        totalOff         // ✅ new field
       };
 
       if (plan.plan_type === "A") planA = transformed;

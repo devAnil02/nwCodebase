@@ -4,11 +4,13 @@
 	export let title;
 	export let price;
 	export let originalPrice = null; // null if no discount
-	export let hasDiscount = false;
+	export let hasDiscount = true;
 	export let currency_symbol = '$';
 	export let uuid;
 	export let countryCode;
 	export let loading;
+	export let totalOff;
+	export let monthlyAmount;
 
 	function goToSubscription() {
 		console.log('button clicked', uuid);
@@ -20,21 +22,29 @@
 	<CardSkelton />
 {:else}
 	<section class="card-section">
+		<div class="p-banner"><div class="ribbon">POPULAR</div></div>
 		<h4>{title}</h4>
-		<p>4 Members</p>
+		<p>Only For 4 Members</p>
+		<hr class="border" />
+		{#if hasDiscount}
+			<div class="discount"><span>{currency_symbol}{totalOff} </span>Off</div>
+		{/if}
+		<div class="month"><span>{currency_symbol}{monthlyAmount}</span>/month</div>
 		<div class="number">
 			{#if hasDiscount}
-				<span class="original-price">{currency_symbol}{originalPrice}</span>
-
-				<span class="discount-price">{currency_symbol}{price}</span>
+				<p class="price">
+					<span class="original-price">{currency_symbol}{originalPrice} </span><span
+						class="discount-price">{currency_symbol}{price}</span
+					>Billed annually
+				</p>
 			{:else}
-				<span class="price">{currency_symbol}{price}</span>
+				<p class="price">
+					<span class="discount-price">{currency_symbol}{price}</span>Billed annually
+				</p>
 			{/if}
 		</div>
-		<p class="billing">Billed yearly</p>
-		<button class="btn btn-lg btn-secondary main-btn" on:click={goToSubscription}>Buy Now</button>
 
-		<div class="popular">popular</div>
+		<button class="main-btn btn btn-lg btn-secondary" on:click={goToSubscription}>Buy Now</button>
 	</section>
 {/if}
 
@@ -42,48 +52,6 @@
 	:root {
 		--PrimaryAlphaPRA30: rgba(39, 102, 220, 0.3);
 		--PrimaryAlphaPRA05: rgba(39, 102, 220, 0.05);
-	}
-	.original-price {
-		position: relative;
-		color: rgba(30, 29, 39, 1);
-		font-size: 22px;
-
-		font: bold;
-
-		margin-right: 0.5rem;
-	}
-
-	.original-price::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 50%;
-		width: 120%;
-		height: 2px;
-		background: red; /* line color */
-		transform: rotate(-13.21deg); /* slight tilt like in your image */
-	}
-	.discount-price {
-		font-weight: bold;
-	}
-	.price {
-		font-weight: bold;
-	}
-	.number {
-		width: 130px;
-		height: 130px;
-		background-color: #ffffff;
-		border-radius: 50%;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		color: #085edb;
-		font-size: 30px;
-		font-weight: bold;
-
-		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
-		margin-bottom: 35px;
 	}
 	.card-section {
 		width: 100%;
@@ -94,10 +62,49 @@
 		flex-direction: column;
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
 		border-radius: 20px 20px 0px 20px;
+		position: relative;
+		
 		/* TL   TR   BR   BL */
 
 		border-right: 8px solid rgba(104, 225, 253, 1);
+	}
+	.original-price {
 		position: relative;
+		color: var(--light-gray);
+		font-size: 14px;
+
+		margin-right: 0.5rem;
+	}
+	.price span {
+		margin-right: 6px;
+	}
+
+	.original-price::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 50%;
+		width: 110%;
+		height: 2px;
+		background: red; /* line color */
+		transform: rotate(-13.21deg); /* slight tilt like in your image */
+	}
+
+	.month span {
+		color: #085edb;
+		font-size: 44px;
+		font-weight: bold;
+	}
+	.number {
+		display: flex;
+
+		justify-content: center;
+		align-items: center;
+
+		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
+	}
+	.p-banner{
+		overflow: hidden;
 	}
 
 	h4 {
@@ -109,31 +116,41 @@
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
-		margin: 25px 0 0 0;
+		margin: 40px 0 0 0;
+		padding: 0 5rem;
 	}
 	p {
-		color: var(--light-gray);
-		margin-bottom: 20px;
-		font-size: 14px;
-	}
-	.popular {
-		position: absolute;
-		bottom: 36%;
-		right: 50%;
-		background-color: #68e1fd;
-		transform: translate(50%, -50%);
 		color: #0a2e55;
-		padding: 5px 12px;
-		border-radius: 16px;
+
 		font-weight: 500;
-		text-transform: uppercase;
 		font-size: 14px;
 	}
-	.billing {
-		color: var(--light-gray);
-		margin-bottom: 10px;
-		font-size: 18px;
+	.month {
+		margin: 10px 0;
+	}
+
+	.border {
+		border: 1.2px dashed rgba(255, 255, 255, 1);
+
+		width: 70%;
+		margin: 24px auto;
+	}
+	.discount {
+		border-radius: 999px;
+		background: rgba(104, 253, 193, 1);
+		border: 1px solid rgba(255, 255, 255, 1);
+		padding: 8px 14px;
 		font-weight: 500;
+
+		font-size: 14px;
+		color: #0a2e55;
+
+		text-align: center;
+	}
+	.discount span {
+		font-weight: 700;
+		margin-right: 4px;
+		margin-bottom: 10px;
 	}
 	/* .card-section:hover {
 		transform: scale(1.03);
@@ -146,4 +163,66 @@
 			0px 40px 16px 0px var(--PrimaryAlphaPRA05),
 			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
 	} */
+	/* .banner {
+		position: absolute;
+		top: 20px;
+		right: -35px;
+		background: #2ecbfa;
+		color: white;
+		font-weight: 700;
+		font-size: 12px;
+		padding: 6px 40px;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		transform: rotate(45deg);
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+	}
+
+	.banner::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 100%;
+		border-left: 6px solid transparent;
+		border-top: 6px solid #208fb2;
+	}
+
+	.banner::after {
+		content: '';
+		position: absolute;
+		right: 0;
+		top: 100%;
+		border-right: 6px solid transparent;
+		border-top: 6px solid #208fb2;
+	} */
+
+	.ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 28px;
+  padding: 0 16px 0 26px; /* more left padding so text clears the cut */
+
+  background: #2ecbfa;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 28px;
+  text-transform: uppercase;
+
+  /* inward cut shape */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0px) 0,
+    100% 0,
+    100% 100%,
+    calc(100% - 0px) 100%,
+    0 100%,
+    12px 50%   /* inward notch pointing inside */
+  );
+
+  border-radius: 0 8px 0 0; /* keep rounded right corner */
+}
+
+
 </style>

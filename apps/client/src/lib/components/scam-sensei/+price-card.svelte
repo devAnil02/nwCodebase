@@ -9,6 +9,8 @@
 	export let uuid;
 	export let countryCode;
 	export let loading;
+	export let totalOff;
+	export let monthlyAmount;
 
 	function goToSubscription() {
 		console.log('button clicked', uuid);
@@ -24,24 +26,24 @@
 		<p>Only For 2 Members</p>
 		<hr class="border" />
 		{#if hasDiscount}
-			<div class="discount"><span>$40 </span>Off</div>
+			<div class="discount"><span>{currency_symbol}{totalOff} </span>Off</div>
 		{/if}
-		<div class="month"><span>$10</span>/month</div>
+		<div class="month"><span>{currency_symbol}{monthlyAmount}</span>/month</div>
 		<div class="number">
 			{#if hasDiscount}
 				<p class="price">
 					<span class="original-price">{currency_symbol}{originalPrice} </span><span
 						class="discount-price">{currency_symbol}{price}</span
-					>Billed yearly
+					>Billed annually
 				</p>
 			{:else}
 				<p class="price">
-					<span class="discount-price">{currency_symbol}{price}</span>Billed yearly
+					<span class="discount-price">{currency_symbol}{price}</span>Billed annually
 				</p>
 			{/if}
 		</div>
 
-		<button class="btn btn-lg btn-secondary main-btn" on:click={goToSubscription}>Buy Now</button>
+		<button class="main-btn btn btn-lg btn-secondary " on:click={goToSubscription}>Buy Now</button>
 	</section>
 {/if}
 
@@ -109,13 +111,17 @@
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
-		margin: 16px 0 0 0;
+		margin: 40px 0 0 0;
+		padding: 0 5rem;
 	}
 	p {
 		color: #0a2e55;
 
 		font-weight: 500;
 		font-size: 14px;
+	}
+	.month{
+		margin: 10px 0;
 	}
 
 	.border {
@@ -140,6 +146,7 @@
 	.discount span {
 		font-weight: 700;
 		margin-right: 4px;
+		margin-bottom: 10px;
 	}
 	/* .card-section:hover {
 		transform: scale(1.03);
