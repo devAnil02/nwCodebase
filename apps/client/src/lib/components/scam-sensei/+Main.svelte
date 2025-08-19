@@ -881,33 +881,34 @@
 				</p>
 			</div>
 		</div>
-
 		<div class="price-card">
 			<PriceCard
-				title={plans?.plans?.[0]?.features?.name || "Basic Plan"}
-				description={plans?.plans?.[0]?.features?.description || '-----'}
-				price={plans?.plans?.[0]?.price}
-				originalPrice={plans?.plans?.[0]?.originalPrice}
-				hasDiscount={plans?.plans?.[0]?.hasDiscount}
-				currency_symbol={plans?.currency_symbol}
-				uuid={plans?.plans?.[0]?.plan_uuid}
-				countryCode={countryCode}
-				loading={loading}
+			  title={plans?.planA?.features?.name || 'Basic Plan'}
+			  description={plans?.planA?.features?.description || '-----'}
+			  price={plans?.planA?.price}
+			  originalPrice={plans?.planA?.originalPrice}
+			  hasDiscount={plans?.planA?.hasDiscount}
+			  currency_symbol={plans?.currency_symbol}
+			  uuid={plans?.planA?.plan_uuid}
+			  countryCode={plans?.countryCode}
+			  loading={loading}
 			/>
 			<div class="f-card"><FeatureCard /></div>
+		  
 			<PriceCard_2
-				title={plans?.plans?.[1]?.features?.name || '------'}
-				description={plans?.plans?.[1]?.features?.description || "Preminum Plan"}
-				price={plans?.plans?.[1]?.price}
-				originalPrice={plans?.plans?.[1]?.originalPrice}
-				hasDiscount={plans?.plans?.[1]?.hasDiscount}
-				currency_symbol={plans?.currency_symbol}
-				uuid={plans?.plans?.[1]?.plan_uuid}
-				countryCode={countryCode}
-				loading={loading}
+			  title={plans?.planB?.features?.name || '------'}
+			  description={plans?.planB?.features?.description || 'Premium Plan'}
+			  price={plans?.planB?.price}
+			  originalPrice={plans?.planB?.originalPrice}
+			  hasDiscount={plans?.planB?.hasDiscount}
+			  currency_symbol={plans?.currency_symbol}
+			  uuid={plans?.planB?.plan_uuid}
+			  countryCode={plans?.countryCode}
+			  loading={loading}
 			/>
 			<div class="f-card-2"><FeatureCard_2 /></div>
-		</div>
+		  </div>
+		  
 	</div>
 </section>
 

@@ -18,7 +18,6 @@ export async function getPlans({ data }) {
       console.error("Failed to get country:", err.message);
     }
 
-    // If `data` param exists, use it to override (but still validate)
     if (data && ALLOWED_COUNTRIES.includes(data)) {
       countryCode = data;
     }
@@ -40,23 +39,30 @@ export async function getPlans({ data }) {
 
     const json = await res.json();
 
-    // Transform the plans to add discount info
-    const transformedPlans = json.plans.map(plan => {
+    // Transform into planA and planB
+    let planA = null;
+    let planB = null;
+
+    json.plans.forEach(plan => {
       const amountNum = Number(plan.amount);
       const originalNum = Number(plan.original_price);
 
-      return {
+      const transformed = {
         ...plan,
         price: amountNum,
         originalPrice: originalNum > amountNum ? originalNum : null,
         hasDiscount: originalNum > amountNum
       };
+
+      if (plan.plan_type === "A") planA = transformed;
+      if (plan.plan_type === "B") planB = transformed;
     });
 
     return {
       ...json,
-      plans: transformedPlans,
-      countryCode // return countryCode so you can use it in the checkout URL later
+      planA,
+      planB,
+      countryCode
     };
 
   } catch (error) {
