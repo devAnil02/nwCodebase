@@ -23,7 +23,9 @@
 {:else}
 	<section class="card-section">
 		<h4>{title}</h4>
-		<p>Only For 2 Members</p>
+		<div class="p-member">
+			<p class="members">2 members</p>
+		</div>
 		<hr class="border" />
 		{#if hasDiscount}
 			<div class="discount"><span>{currency_symbol}{totalOff} </span>Off</div>
@@ -43,7 +45,7 @@
 			{/if}
 		</div>
 
-		<button class="main-btn btn btn-lg btn-secondary " on:click={goToSubscription}>Buy Now</button>
+		<button class="main-btn btn btn-lg btn-secondary" on:click={goToSubscription}>Buy Now</button>
 	</section>
 {/if}
 
@@ -64,6 +66,11 @@
 		/* TL   TR   BR   BL */
 
 		border-right: 8px solid rgba(104, 225, 253, 1);
+	}
+	.month {
+		color: #0a2e55;
+		font-size: 18px;
+		font-weight: 400;
 	}
 	.original-price {
 		position: relative;
@@ -91,15 +98,13 @@
 		color: #085edb;
 		font-size: 44px;
 		font-weight: bold;
+		margin-right: 4px;
 	}
 	.number {
 		display: flex;
 
 		justify-content: center;
 		align-items: center;
-
-		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
-		
 	}
 
 	h4 {
@@ -120,7 +125,7 @@
 		font-weight: 500;
 		font-size: 14px;
 	}
-	.month{
+	.month {
 		margin: 10px 0;
 	}
 
@@ -128,9 +133,26 @@
 		border: 1.2px dashed rgba(255, 255, 255, 1);
 
 		width: 70%;
-		 margin: 24px auto;
-
+		margin: 24px auto;
 	}
+	.p-member {
+		display: inline-block; /* shrink to fit content */
+		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
+		padding: 2px; /* thickness of the border */
+		border-radius: 999px; /* full pill */
+	}
+
+	.members {
+		border-radius: 999px;
+		background: #ffffff; /* inner background */
+		padding: 6px 16px; /* balanced padding */
+		font-weight: 700;
+		font-size: 12px;
+		color: #0a2e55;
+		text-align: center;
+		line-height: 1; /* keeps pill compact */
+	}
+
 	.discount {
 		border-radius: 999px;
 		background: rgba(104, 253, 193, 1);

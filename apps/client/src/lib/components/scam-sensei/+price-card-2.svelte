@@ -24,7 +24,9 @@
 	<section class="card-section">
 		<div class="p-banner"><div class="ribbon">POPULAR</div></div>
 		<h4>{title}</h4>
-		<p>Only For 4 Members</p>
+		<div class="p-member">
+			<p class="members">4 members</p>
+		</div>
 		<hr class="border" />
 		{#if hasDiscount}
 			<div class="discount"><span>{currency_symbol}{totalOff} </span>Off</div>
@@ -61,7 +63,7 @@
 		justify-content: center;
 		flex-direction: column;
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
-		border-radius: 20px 20px 0px 20px;
+		border-radius: 20px 20px 20px 0px;
 		position: relative;
 		
 		/* TL   TR   BR   BL */
@@ -89,11 +91,16 @@
 		background: red; /* line color */
 		transform: rotate(-13.21deg); /* slight tilt like in your image */
 	}
-
+	.month{
+		color: #0A2E55;
+		font-size: 18px;
+		font-weight: 400;
+	}
 	.month span {
 		color: #085edb;
 		font-size: 44px;
 		font-weight: bold;
+		margin-right: 4px;
 	}
 	.number {
 		display: flex;
@@ -152,49 +159,7 @@
 		margin-right: 4px;
 		margin-bottom: 10px;
 	}
-	/* .card-section:hover {
-		transform: scale(1.03);
-		transition: transform 0.3s ease-in-out;
-		border: 1px solid var(--blue-color);
-		box-shadow:
-			0px 2px 6px 0px rgba(56, 127, 245, 0.3),
-			0px 13px 12px 0px var(--PrimaryAlphaPRA05),
-			0px 24px 15px 0px var(--PrimaryAlphaPRA05),
-			0px 40px 16px 0px var(--PrimaryAlphaPRA05),
-			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
-	} */
-	/* .banner {
-		position: absolute;
-		top: 20px;
-		right: -35px;
-		background: #2ecbfa;
-		color: white;
-		font-weight: 700;
-		font-size: 12px;
-		padding: 6px 40px;
-		text-transform: uppercase;
-		letter-spacing: 0.5px;
-		transform: rotate(45deg);
-		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-	}
-
-	.banner::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 100%;
-		border-left: 6px solid transparent;
-		border-top: 6px solid #208fb2;
-	}
-
-	.banner::after {
-		content: '';
-		position: absolute;
-		right: 0;
-		top: 100%;
-		border-right: 6px solid transparent;
-		border-top: 6px solid #208fb2;
-	} */
+	
 
 	.ribbon {
   position: absolute;
@@ -206,7 +171,7 @@
   background: #2ecbfa;
   color: #fff;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 28px;
   text-transform: uppercase;
 
@@ -223,6 +188,23 @@
 
   border-radius: 0 8px 0 0; /* keep rounded right corner */
 }
+.p-member {
+		display: inline-block; /* shrink to fit content */
+		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
+		padding: 2px; /* thickness of the border */
+		border-radius: 999px; /* full pill */
+	}
+
+	.members {
+		border-radius: 999px;
+		background: #ffffff; /* inner background */
+		padding: 6px 16px; /* balanced padding */
+		font-weight: 700;
+		font-size: 12px;
+		color: #0a2e55;
+		text-align: center;
+		line-height: 1; /* keeps pill compact */
+	}
 
 
 </style>
