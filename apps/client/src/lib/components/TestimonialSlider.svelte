@@ -136,7 +136,7 @@
         text-align: center;
     }
     .toc_container section:first-of-type {
-        padding: clamp(2rem, 3.5vw, 3rem);
+        padding: clamp(2rem, 3.5vw, 3rem) 0;
     }
     .toc_container h1 {
         font-size: clamp(28px, 3.5vw, 36px);

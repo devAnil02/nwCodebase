@@ -9,13 +9,13 @@
 	let interval;
 	const slides = [LandingOne, LandingTwo];
 
-	onMount(() => {
-		interval = setInterval(() => {
-			currentIndex = (currentIndex + 1) % slides.length;
-		}, 10000);
+	// onMount(() => {
+	// 	interval = setInterval(() => {
+	// 		currentIndex = (currentIndex + 1) % slides.length;
+	// 	}, 10000);
 
-		return () => clearInterval(interval);
-	});
+	// 	return () => clearInterval(interval);
+	// });
 
 	function goToSlide(index) {
 		clearInterval(interval);
@@ -64,6 +64,7 @@
 		overflow: hidden;
 		width: 100%;
 		position: relative;
+		max-height: 580px;
 	}
 
 	.slider-track {
@@ -76,7 +77,7 @@
 		width: 100vw;
 		flex-shrink: 0;
 		overflow: hidden;
-		min-height: 620px;
+		min-height: 580px;
 		max-height: 70vh;
 	}
 

@@ -660,7 +660,7 @@ min-width: 100%;
 		}
 		h1 div {
 			justify-content: center;
-			gap: 0.2rem !important;
+			gap: 0.5rem !important;
 		}
 		.badge-title,
 		.badge-rating {
