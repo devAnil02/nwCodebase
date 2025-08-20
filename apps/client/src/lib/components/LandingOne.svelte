@@ -484,7 +484,7 @@ width: fit-content;
 	}
 	@media (max-width: 568px) {
 		.ai {
-			left: 65% !important;
+			left: 83% !important;
 			width: 70%;
 		}
 		.badge-logo-1 {
@@ -513,7 +513,7 @@ width: fit-content;
 		}
 		.federal {
 			top: 40% !important;
-			left: -25% !important;
+			left: -35% !important;
 			/* width: 100% !important; */
 			.bubble-text {
 				width: 70%;
@@ -562,13 +562,13 @@ font-size: 2px;
 		.powered {
 			top: 70%;
 			/* right: 0%; */
-			left: -25%;
+			left: -35%;
 			padding-inline: 1.5rem;
 			width: fit-content;
 		}
 		.police {
 			bottom: 21%;
-			right: -30% !important;
+			right: -40% !important;
 			gap: 0.69rem;
 		}
 		.hero-image-container {
@@ -732,20 +732,20 @@ min-width: 136px;
 	@media only screen and (max-width: 1024px) {
 		.ai {
 			top: 17%;
-			left: -29%;
+			left: -65%;
 			right: auto;
 		}
 		.powered {
-			right: -50%;
+			right: -60%;
 		}
 		.federal {
 			top: 62.5%;
-			left: -41%;
+			left: -51%;
 			text-align: left;
 		}
 		.police {
 			bottom: 21%;
-			right: -40%;
+			right: -50%;
 		}
 	}
 

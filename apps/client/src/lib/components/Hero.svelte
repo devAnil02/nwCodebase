@@ -3,19 +3,19 @@
 	import LandingTwo from './LandingTwo.svelte';
 	import { onMount } from 'svelte';
 
-	export let hero;
+	export let hero; 
 
 	let currentIndex = 0;
 	let interval;
 	const slides = [LandingOne, LandingTwo];
 
-	// onMount(() => {
-	// 	interval = setInterval(() => {
-	// 		currentIndex = (currentIndex + 1) % slides.length;
-	// 	}, 10000);
+	onMount(() => {
+		interval = setInterval(() => {
+			currentIndex = (currentIndex + 1) % slides.length;
+		}, 10000);
 
-	// 	return () => clearInterval(interval);
-	// });
+		return () => clearInterval(interval);
+	});
 
 	function goToSlide(index) {
 		clearInterval(interval);
