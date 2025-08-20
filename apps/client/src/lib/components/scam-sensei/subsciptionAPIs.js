@@ -1,6 +1,5 @@
 import { getCountryFromIP } from "./ipService";
-
-const BASE_URL = "https://web-api-dev.unscammed.com/api";
+import { PUBLIC_STRIPE_BASE_URL } from '$env/static/public';
 
 // Allowed country codes
 const ALLOWED_COUNTRIES = ["US", "IN", "GB", "AU", "NZ"];
@@ -18,14 +17,13 @@ export async function getPlans({ data }) {
       console.error("Failed to get country:", err.message);
     }
 
-    // If `data` param exists, use it to override (but still validate)
     if (data && ALLOWED_COUNTRIES.includes(data)) {
       countryCode = data;
     }
 
     const query = `?country_code=${countryCode}`;
 
-    const res = await fetch(`${BASE_URL}/stripe/get-plans${query}`, {
+    const res = await fetch(`${PUBLIC_STRIPE_BASE_URL}/stripe/get-plans${query}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -40,23 +38,36 @@ export async function getPlans({ data }) {
 
     const json = await res.json();
 
-    // Transform the plans to add discount info
-    const transformedPlans = json.plans.map(plan => {
+    // Transform into planA and planB
+    let planA = null;
+    let planB = null;
+
+    json.plans.forEach(plan => {
       const amountNum = Number(plan.amount);
       const originalNum = Number(plan.original_price);
 
-      return {
+      const hasDiscount = originalNum > amountNum;
+      const monthlyAmount = amountNum / 12;
+      const totalOff = hasDiscount ? originalNum - amountNum : 0;
+
+      const transformed = {
         ...plan,
         price: amountNum,
-        originalPrice: originalNum > amountNum ? originalNum : null,
-        hasDiscount: originalNum > amountNum
+        originalPrice: hasDiscount ? originalNum : null,
+        hasDiscount,
+        monthlyAmount,   // ✅ new field
+        totalOff         // ✅ new field
       };
+
+      if (plan.plan_type === "A") planA = transformed;
+      if (plan.plan_type === "B") planB = transformed;
     });
 
     return {
       ...json,
-      plans: transformedPlans,
-      countryCode // return countryCode so you can use it in the checkout URL later
+      planA,
+      planB,
+      countryCode
     };
 
   } catch (error) {
