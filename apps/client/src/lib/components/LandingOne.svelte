@@ -440,6 +440,8 @@ font-weight: 600;
 		}
 
 		.hero-text {
+			width: 100%;
+			text-align: center;
 			margin-bottom: 2rem;
 			display: flex;
 			flex-direction: column;
@@ -483,7 +485,7 @@ width: fit-content;
 	@media (max-width: 568px) {
 		.ai {
 			left: 65% !important;
-			width: 62%;
+			width: 70%;
 		}
 		.badge-logo-1 {
 			height: 4rem !important;
@@ -496,6 +498,7 @@ width: fit-content;
 			height: fit-content;
 		}
 		.hero-text {
+			width: 100%;
 			margin-bottom: 0rem;
 		}
 		.wrapper {
@@ -506,7 +509,7 @@ width: fit-content;
 		}
 		.message-bubble.federal {
 			/* right: auto !important; */
-			width: 50% !important;
+			width: 60% !important;
 		}
 		.federal {
 			top: 40% !important;
@@ -632,12 +635,14 @@ min-width: 100%;
 			font-size: 1.56rem;
 			line-height: 0;
 			font-weight: 500;
+			width: fit-content;
 		}
 		.hero-heading span {
 			font-size: 1.65rem;
 			font-weight: 500;
 			line-height: 2.5;
-			width: 56% !important;
+			/* width: 56% !important; */
+			min-width: fit-content;
 			text-align: start;
 			letter-spacing: -5%;
 		}

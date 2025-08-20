@@ -36,7 +36,7 @@
 	.text {
 		position: absolute;
 		/* width: 100%; */
-		text-align: center;
+		text-align: left;
 		top: 100%;
 		opacity: 0;
 		transition: opacity 0.5s ease-in-out;
@@ -85,6 +85,17 @@
 		100% {
 			top: -100%;
 			opacity: 0;
+		}
+	}
+
+	@media only screen and (max-width:1025px){
+		.carousel {
+		width: 100%;
+	}
+		.text{
+		text-wrap: nowrap;
+		width: 100%;
+
 		}
 	}
 </style>

@@ -13,6 +13,7 @@
 		</div>
 		<div class="right">
 			<h4 class="text-center">{data?.form_heading}</h4>
+			<p>{data?.form_sub_heading}</p>
 			<CommonForm />
 		</div>
 	</section>
