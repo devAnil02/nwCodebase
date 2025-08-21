@@ -46,7 +46,9 @@
 			{/if}
 		</div>
 
-		<button class="main-btn btn btn-lg btn-secondary" on:click={goToSubscription}>Buy Now</button>
+		<div class="p-button">
+			<button class="main-btn btn btn-lg btn-secondary" on:click={goToSubscription}>Buy Now</button>
+		</div>
 	</section>
 {/if}
 
@@ -65,10 +67,10 @@
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
 		border-radius: 20px 20px 20px 0px;
 		position: relative;
-		
+
 		/* TL   TR   BR   BL */
 
-		border-right: 8px solid rgba(104, 225, 253, 1);
+		border-right: 4px solid rgba(104, 225, 253, 1);
 	}
 	.original-price {
 		position: relative;
@@ -89,10 +91,9 @@
 		width: 110%;
 		height: 2px;
 		background: red; /* line color */
-		transform: rotate(-13.21deg); /* slight tilt like in your image */
 	}
-	.month{
-		color: #0A2E55;
+	.month {
+		color: #0a2e55;
 		font-size: 18px;
 		font-weight: 400;
 	}
@@ -110,21 +111,33 @@
 
 		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
 	}
-	.p-banner{
+	.p-banner {
 		overflow: hidden;
 	}
 
 	h4 {
-		font-size: var(--font-size-22);
+		color: #0a2e55;
+
 		font-weight: 700;
-		margin: 10px 0 2px 0;
-		font-size: 20px;
+		margin-bottom: 10px;
+		font-size: 26px;
+	}
+	.p-button {
+		background: rgba(255, 255, 255, 0.2); /* white with some transparency */
+		backdrop-filter: blur(12px);
+
+		-webkit-backdrop-filter: blur(10px); /* for Safari */
+		border-radius: 999px; /* optional: rounded corners */
+		margin-top: 40px;
+		padding: 6px;
+		
 	}
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
-		margin: 40px 0 0 0;
+
 		padding: 0 5rem;
+		height: 48px;
 	}
 	p {
 		color: #0a2e55;
@@ -159,36 +172,35 @@
 		margin-right: 4px;
 		margin-bottom: 10px;
 	}
-	
 
 	.ribbon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 28px;
-  padding: 0 16px 0 26px; /* more left padding so text clears the cut */
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 28px;
+		padding: 0 16px 0 26px; /* more left padding so text clears the cut */
 
-  background: #2ecbfa;
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 28px;
-  text-transform: uppercase;
+		background: #2ecbfa;
+		color: #fff;
+		font-weight: 700;
+		font-size: 16px;
+		line-height: 28px;
+		text-transform: uppercase;
 
-  /* inward cut shape */
-  clip-path: polygon(
-    0 0,
-    calc(100% - 0px) 0,
-    100% 0,
-    100% 100%,
-    calc(100% - 0px) 100%,
-    0 100%,
-    12px 50%   /* inward notch pointing inside */
-  );
+		/* inward cut shape */
+		clip-path: polygon(
+			0 0,
+			calc(100% - 0px) 0,
+			100% 0,
+			100% 100%,
+			calc(100% - 0px) 100%,
+			0 100%,
+			12px 50% /* inward notch pointing inside */
+		);
 
-  border-radius: 0 8px 0 0; /* keep rounded right corner */
-}
-.p-member {
+		border-radius: 0 16px 0 0; /* keep rounded right corner */
+	}
+	.p-member {
 		display: inline-block; /* shrink to fit content */
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
 		padding: 2px; /* thickness of the border */
@@ -200,11 +212,15 @@
 		background: #ffffff; /* inner background */
 		padding: 6px 16px; /* balanced padding */
 		font-weight: 700;
-		font-size: 12px;
+		font-size: 14px;
 		color: #0a2e55;
 		text-align: center;
 		line-height: 1; /* keeps pill compact */
 	}
 
-
+	@media (max-width: 600px) {
+		.card-section {
+			border-radius: 20px 20px 20px 20px;
+		}
+	}
 </style>

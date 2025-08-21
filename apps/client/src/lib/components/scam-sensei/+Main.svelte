@@ -914,7 +914,6 @@
 				totalOff={plans?.planB?.totalOff.toFixed(2)}
 				monthlyAmount={plans?.planB?.monthlyAmount.toFixed(2)}
 			/>
-			
 		</div>
 	</div>
 </section>
@@ -1464,6 +1463,11 @@
 </section>
 
 <style>
+	@import url('https://fonts.cdnfonts.com/css/satoshi');
+	section {
+		font-family: 'Satoshi', sans-serif !important;
+                                                
+	}
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
@@ -1631,7 +1635,7 @@
 	}
 	.price-card {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		grid-template-columns: 1fr 1.3fr 1fr; /* middle is 2x wider */
 		gap: 0; /* zero spacing between grid items */
 		margin-top: 40px;
 	}
