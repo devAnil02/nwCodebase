@@ -2,7 +2,7 @@
 </script>
 
 <section class="card-section">
-	<h4>Basic Plan Features</h4>
+	<h4>Features You Get</h4>
 	<ul>
 		<li>
 			<span>

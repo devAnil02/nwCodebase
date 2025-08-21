@@ -308,7 +308,8 @@ color: #f1a10c;
 	}
 
 	.hero-image {
-		max-height: 65vh;
+		/* max-height: 65vh; */
+		max-height: 520px;
 		min-height: 450px;
 		object-fit: contain;
 		position: relative;
