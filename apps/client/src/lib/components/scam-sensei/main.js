@@ -1,4 +1,4 @@
-// src/lib/components/scam-sensei/main.js
+
 import { browser } from '$app/environment';
 
 export function initTimelineSteps() {
@@ -13,7 +13,7 @@ export function initTimelineSteps() {
 	if (window.innerWidth < 1024) {
 		steps.forEach((step) => {
 			step.classList.remove('hidden');
-			step.classList.add('no-transition'); // 👈 prevent animation
+			step.classList.add('no-transition'); //  prevent animation
 		});
 		
 		return;
@@ -23,7 +23,7 @@ export function initTimelineSteps() {
 		if (index > 0) step.classList.add('hidden');
 	});
 
-	timelineLine.style.transform = 'scaleX(0)'; // ✅ Start hidden
+	timelineLine.style.transform = 'scaleX(0)'; // Start hidden
 
 
 	function isInViewport(element) {
@@ -54,28 +54,28 @@ export function initTimelineSteps() {
 					stepNumber.classList.add('step-animated');
 				}
 		
-				// ✅ Get bounding boxes
+				//  Get bounding boxes
 				const firstStepRect = steps[0].getBoundingClientRect();
 				const currentStepRect = step.getBoundingClientRect();
 				const lineRect = document.querySelector('.timeline-line-2').getBoundingClientRect();
 		
-				// ✅ Calculate center positions
+				//  Calculate center positions
 				const firstCenter = firstStepRect.left + firstStepRect.width / 2;
 				const currentCenter = currentStepRect.left + currentStepRect.width / 2;
 		
-				// ✅ Distance between first step and current step center
+				//  Distance between first step and current step center
 				const pixelDistance = currentCenter - firstCenter;
 		
-				// ✅ Get total usable width of timeline line
+				//  Get total usable width of timeline line
 				const totalLineWidth = lineRect.width;
 		
-				// ✅ Convert distance to scale ratio
+				//  Convert distance to scale ratio
 				const progressRatio = Math.min(Math.max(pixelDistance / totalLineWidth, 0), 1);
 		
-				// ✅ Apply transform
+				//  Apply transform
 				timelineLine.style.transform = `scaleX(${progressRatio})`;
 		
-				// ⏱️ Continue animating next step
+				// Continue animating next step
 				setTimeout(showNextStep, 800);
 			}
 		};
