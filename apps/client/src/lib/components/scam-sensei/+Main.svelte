@@ -4,7 +4,8 @@
 	import PriceCard from './+price-card.svelte';
 	import FeatureCard from './+feature-card.svelte';
 	import PriceCard_2 from './+price-card-2.svelte';
-	import FeatureCard_2 from './+feature-card-2.svelte';
+
+	
 	import FeedbackCard from './+feedbackCard.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
@@ -15,17 +16,6 @@
 	let plans = [];
 	let plans_error = null;
 	let loading = true;
-
-	onMount(async () => {
-		try {
-			plans = await getPlans({ data: 'US' });
-			console.log('======', plans);
-		} catch (err) {
-			plans_error = err.message;
-		} finally {
-			loading = false; // stop loading whether success or error
-		}
-	});
 
 	//GET COUNTRY CODE
 
@@ -43,22 +33,23 @@
 
 	onMount(async () => {
 		try {
-			// Get country from IP
 			const country = await getCountryFromIP();
 			if (country && ALLOWED_COUNTRIES[country.code]) {
 				countryCode = country.code;
 				countryName = ALLOWED_COUNTRIES[country.code];
 			}
 
-			// Fetch plans using validated country code
 			plans = await getPlans({ data: countryCode });
 			console.log('Plans:', plans);
 			console.log('Country Code:', countryCode, 'Country Name:', countryName);
 		} catch (err) {
 			plans_error = err.message;
 			console.error('Error fetching plans:', err);
+		} finally {
+			loading = false;
 		}
 	});
+
 	export let data;
 	const { testimonials } = data;
 
@@ -85,8 +76,6 @@
 		};
 	});
 
-
-
 	let container;
 	let cardWidth = 0;
 	let activeIndex = 1;
@@ -95,32 +84,32 @@
 
 	// Scroll to center the card at a given index
 	let isScrollingManually = false;
-let scrollTimeout;
+	let scrollTimeout;
 
-function scrollToIndex(index) {
-  const cards = container.querySelectorAll('.feedback-card');
-  if (!cards.length) return;
+	function scrollToIndex(index) {
+		const cards = container.querySelectorAll('.feedback-card');
+		if (!cards.length) return;
 
-  index = Math.max(0, Math.min(index, cards.length - 1));
-  const containerCenter = container.offsetWidth / 2;
-  const card = cards[index];
-  if (!card) return;
+		index = Math.max(0, Math.min(index, cards.length - 1));
+		const containerCenter = container.offsetWidth / 2;
+		const card = cards[index];
+		if (!card) return;
 
-  const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-  const targetScrollLeft = cardCenter - containerCenter;
-  const maxScroll = container.scrollWidth - container.offsetWidth;
-  const finalScroll = Math.max(0, Math.min(targetScrollLeft, maxScroll));
+		const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+		const targetScrollLeft = cardCenter - containerCenter;
+		const maxScroll = container.scrollWidth - container.offsetWidth;
+		const finalScroll = Math.max(0, Math.min(targetScrollLeft, maxScroll));
 
-  // 🔑 mark as manual scroll
-  isScrollingManually = true;
-  clearTimeout(scrollTimeout);
-  scrollTimeout = setTimeout(() => {
-    isScrollingManually = false; // re-enable auto update after animation
-  }, 300);
+		// 🔑 mark as manual scroll
+		isScrollingManually = true;
+		clearTimeout(scrollTimeout);
+		scrollTimeout = setTimeout(() => {
+			isScrollingManually = false; // re-enable auto update after animation
+		}, 300);
 
-  container.scrollTo({ left: finalScroll, behavior: 'smooth' });
-  activeIndex = index;
-}
+		container.scrollTo({ left: finalScroll, behavior: 'smooth' });
+		activeIndex = index;
+	}
 
 	// Scroll to the next card
 	const scrollNext = () => {
@@ -141,24 +130,24 @@ function scrollToIndex(index) {
 
 	// Update active index based on scroll position
 	function updateActiveIndex() {
-  if (isScrollingManually) return;  // ⬅️ skip during manual scroll
+		if (isScrollingManually) return; // ⬅️ skip during manual scroll
 
-  const center = container.scrollLeft + container.offsetWidth / 2;
-  const cards = container.querySelectorAll('.feedback-card');
-  let closest = 0;
-  let minDist = Infinity;
+		const center = container.scrollLeft + container.offsetWidth / 2;
+		const cards = container.querySelectorAll('.feedback-card');
+		let closest = 0;
+		let minDist = Infinity;
 
-  cards.forEach((card, i) => {
-    const c = card.offsetLeft + card.offsetWidth / 2;
-    const d = Math.abs(center - c);
-    if (d < minDist) {
-      minDist = d;
-      closest = i;
-    }
-  });
+		cards.forEach((card, i) => {
+			const c = card.offsetLeft + card.offsetWidth / 2;
+			const d = Math.abs(center - c);
+			if (d < minDist) {
+				minDist = d;
+				closest = i;
+			}
+		});
 
-  activeIndex = closest;
-}
+		activeIndex = closest;
+	}
 
 	// Setup on mount
 	onMount(() => {
@@ -927,7 +916,11 @@ function scrollToIndex(index) {
 
 		<div class="nav-buttons">
 			{#each images as _, i}
-				<button class:selected={i === currentIndex} onclick={() => goToSlide(i)} aria-label="nav-btn"></button>
+				<button
+					class:selected={i === currentIndex}
+					onclick={() => goToSlide(i)}
+					aria-label="nav-btn"
+				></button>
 			{/each}
 		</div>
 	</div>
@@ -1719,7 +1712,6 @@ function scrollToIndex(index) {
 		pointer-events: auto;
 	}
 
-
 	.protection-section-3 {
 		background-image: url('/scam-sensei/protection-3.svg');
 		background-size: cover;
@@ -2061,7 +2053,7 @@ function scrollToIndex(index) {
 			align-items: center;
 			gap: 2rem;
 		}
-		
+
 		.p-b-3-card {
 			width: 330px !important;
 			padding: 1rem !important;
@@ -2194,7 +2186,7 @@ function scrollToIndex(index) {
 			text-align: left;
 			font-size: 16px;
 		}
-	
+
 		.p-3-img1 {
 			width: 100%;
 			height: auto;
@@ -2581,7 +2573,7 @@ function scrollToIndex(index) {
 			align-items: center;
 			gap: 0rem;
 		}
-		
+
 		.p-b-3-card {
 			width: 590px;
 			padding: 2rem;
@@ -2598,7 +2590,7 @@ function scrollToIndex(index) {
 			text-align: left;
 			font-size: 16px;
 		}
-	
+
 		.p-3-img1 {
 			width: 100%;
 			height: auto;
@@ -2896,7 +2888,6 @@ function scrollToIndex(index) {
 		color: #cfb832;
 		font-weight: 600;
 		font-size: 16px;
-	
 	}
 	.see-less {
 		color: #e0535a;
