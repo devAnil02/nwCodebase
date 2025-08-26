@@ -45,7 +45,9 @@
 			{/if}
 		</div>
 
-		<button class="main-btn btn btn-lg btn-secondary" on:click={goToSubscription}>Buy Now</button>
+		<div class="p-button">
+			<button class="main-btn btn btn-lg btn-secondary" on:click={goToSubscription}>Buy Now</button>
+		</div>
 	</section>
 {/if}
 
@@ -53,6 +55,7 @@
 	:root {
 		--PrimaryAlphaPRA30: rgba(39, 102, 220, 0.3);
 		--PrimaryAlphaPRA05: rgba(39, 102, 220, 0.05);
+		font-family: var(--font-name-2);
 	}
 	.card-section {
 		width: 100%;
@@ -65,7 +68,7 @@
 		border-radius: 20px 20px 0px 20px;
 		/* TL   TR   BR   BL */
 
-		border-right: 8px solid rgba(104, 225, 253, 1);
+		border-right: 4px solid rgba(104, 225, 253, 1);
 	}
 	.month {
 		color: #0a2e55;
@@ -91,7 +94,7 @@
 		width: 110%;
 		height: 2px;
 		background: red; /* line color */
-		transform: rotate(-13.21deg); /* slight tilt like in your image */
+	
 	}
 
 	.month span {
@@ -108,16 +111,28 @@
 	}
 
 	h4 {
-		font-size: var(--font-size-22);
+		color: #0a2e55;
+		
 		font-weight: 700;
-		margin: 10px 0 2px 0;
-		font-size: 20px;
+		margin-bottom: 10px;
+		font-size: 26px;
+	}
+	.p-button {
+		background: rgba(255, 255, 255, 0.2); /* white with some transparency */
+		backdrop-filter: blur(12px);
+
+		-webkit-backdrop-filter: blur(10px); /* for Safari */
+		border-radius: 999px; /* optional: rounded corners */
+		margin-top: 40px;
+		padding: 6px;
+		
 	}
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
-		margin: 40px 0 0 0;
+
 		padding: 0 5rem;
+		height: 48px;
 	}
 	p {
 		color: #0a2e55;
@@ -147,7 +162,7 @@
 		background: #ffffff; /* inner background */
 		padding: 6px 16px; /* balanced padding */
 		font-weight: 700;
-		font-size: 12px;
+		font-size: 14px;
 		color: #0a2e55;
 		text-align: center;
 		line-height: 1; /* keeps pill compact */
@@ -181,4 +196,11 @@
 			0px 40px 16px 0px var(--PrimaryAlphaPRA05),
 			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
 	} */
+
+
+	@media (max-width: 600px) {
+		.card-section {
+			border-radius: 20px 20px 20px 20px;
+		}
+	}
 </style>
