@@ -13,6 +13,7 @@
 	import Counter from '$lib/components/Counter.svelte';
 	import Timeline from '$lib/components/Timeline.svelte';
 	import Main from '$lib/components/scam-sensei/+Main.svelte'
+	import TestimonialSlider from '$lib/components/TestimonialSlider.svelte';
 
 	export let data;
 	const { home, scam_types } = data;
@@ -20,6 +21,7 @@
 
 <!-- Hero --> 
 <Hero hero={home?.hero} />
+<TestimonialSlider data={home.testimonial} />
 <!-- counter -->
 <Counter stats={home.stats} />
 <!-- Timeline -->

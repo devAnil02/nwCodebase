@@ -9,10 +9,57 @@
 	import Carousel from './Carousel.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
+	import { getPlans } from './subsciptionAPIs';
+	import { getCountryFromIP } from './ipService.js';
 
-	// import { Carousel, Slide } from 'svelte-carousel';
+	//get plans data
+	let plans = [];
+	let plans_error = null;
+	let loading = true;
 
-	// import mainjs from './main.js';
+	onMount(async () => {
+		try {
+			plans = await getPlans({ data: 'US' });
+			console.log('======', plans);
+		} catch (err) {
+			plans_error = err.message;
+		} finally {
+			loading = false; // stop loading whether success or error
+		}
+	});
+
+	//GET COUNTRY CODE
+
+	// Allowed countries
+	const ALLOWED_COUNTRIES = {
+		US: 'United States',
+		IN: 'India',
+		GB: 'UK',
+		AU: 'Australia',
+		NZ: 'New Zealand'
+	};
+
+	let countryCode = 'US'; // default
+	let countryName = 'United States'; // default
+
+	onMount(async () => {
+		try {
+			// Get country from IP
+			const country = await getCountryFromIP();
+			if (country && ALLOWED_COUNTRIES[country.code]) {
+				countryCode = country.code;
+				countryName = ALLOWED_COUNTRIES[country.code];
+			}
+
+			// Fetch plans using validated country code
+			plans = await getPlans({ data: countryCode });
+			console.log('Plans:', plans);
+			console.log('Country Code:', countryCode, 'Country Name:', countryName);
+		} catch (err) {
+			plans_error = err.message;
+			console.error('Error fetching plans:', err);
+		}
+	});
 	export let data;
 	const { testimonials } = data;
 
@@ -135,6 +182,12 @@
 				firstCard.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 		}
 
+		// Scroll listener to track active index
+		// const handleScroll = () => {
+		// 	window.requestAnimationFrame(updateActiveIndex);
+		// };
+		let scrollTimeout;
+
 		// Scroll listener
 		const handleScroll = () => {
 			clearTimeout(scrollTimeout);
@@ -202,9 +255,6 @@
 	// const prev = () => {
 	// 	currentIndex = (currentIndex - 1 + images.length) % images.length;
 	// };
-
-
-
 </script>
 
 <section class="main-section">
@@ -835,12 +885,35 @@
 				</p>
 			</div>
 		</div>
-
 		<div class="price-card">
-			<PriceCard />
+			<PriceCard
+				title={plans?.planA?.features?.name || 'Basic Plan'}
+				description={plans?.planA?.features?.description || '-----'}
+				price={plans?.planA?.price}
+				originalPrice={plans?.planA?.originalPrice}
+				hasDiscount={plans?.planA?.hasDiscount}
+				currency_symbol={plans?.currency_symbol}
+				uuid={plans?.planA?.plan_uuid}
+				countryCode={plans?.countryCode}
+				totalOff={plans?.planA?.totalOff.toFixed(2)}
+				monthlyAmount={plans?.planA?.monthlyAmount.toFixed(2)}
+				{loading}
+			/>
 			<div class="f-card"><FeatureCard /></div>
-			<PriceCard_2 />
-			<div class="f-card-2"><FeatureCard_2 /></div>
+
+			<PriceCard_2
+				title={plans?.planB?.features?.name || '------'}
+				description={plans?.planB?.features?.description || 'Premium Plan'}
+				price={plans?.planB?.price}
+				originalPrice={plans?.planB?.originalPrice}
+				hasDiscount={plans?.planB?.hasDiscount}
+				currency_symbol={plans?.currency_symbol}
+				uuid={plans?.planB?.plan_uuid}
+				countryCode={plans?.countryCode}
+				{loading}
+				totalOff={plans?.planB?.totalOff.toFixed(2)}
+				monthlyAmount={plans?.planB?.monthlyAmount.toFixed(2)}
+			/>
 		</div>
 	</div>
 </section>
@@ -1226,7 +1299,9 @@
 								{#if testimonial.description.length > MAX_LENGTH}
 									{#if expanded[index]}
 										{testimonial.description}
-										<button class="see-less" type="button" onclick={() => toggleExpand(index)}> see less</button>
+										<button class="see-less" type="button" onclick={() => toggleExpand(index)}>
+											see less</button
+										>
 									{:else}
 										{testimonial.description.slice(0, MAX_LENGTH)}...
 
@@ -1249,8 +1324,7 @@
 			</div>
 		</div>
 		<div class="arrows">
-			<div onclick={scrollPrev}  role="button" 
-			tabindex="0"  onkeydown={(e) => null}>
+			<div onclick={scrollPrev} role="button" tabindex="0" onkeydown={(e) => null}>
 				{#key leftClicked}
 					{#if leftClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="Left arrow" class="left-arrow" />
@@ -1260,8 +1334,7 @@
 				{/key}
 			</div>
 
-			<div onclick={scrollNext} role="button" 
-			tabindex="0"  onkeydown={(e) => null}>
+			<div onclick={scrollNext} role="button" tabindex="0" onkeydown={(e) => null}>
 				{#key rightClicked}
 					{#if rightClicked}
 						<img src="/scam-sensei/right-arrow.svg" alt="right arrow" />
@@ -1308,8 +1381,13 @@
 				</div>
 
 				<div class="accordion-item">
-					<div class="accordion-header" onclick={triggerFunction()} role="button" 
-					tabindex="0"  onkeydown={(e) => null}>
+					<div
+						class="accordion-header"
+						onclick={triggerFunction()}
+						role="button"
+						tabindex="0"
+						onkeydown={(e) => null}
+					>
 						How we work?
 						<span class="arrow"
 							><img
@@ -1385,6 +1463,11 @@
 </section>
 
 <style>
+	@import url('https://fonts.cdnfonts.com/css/satoshi');
+	section {
+		font-family: 'Satoshi', sans-serif !important;
+                                                
+	}
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
@@ -1552,7 +1635,7 @@
 	}
 	.price-card {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		grid-template-columns: 1fr 1.3fr 1fr; /* middle is 2x wider */
 		gap: 0; /* zero spacing between grid items */
 		margin-top: 40px;
 	}

@@ -17,12 +17,6 @@
 				<p class="text">{label.top_label}</p>
 			</div>
 		{/each}
-		<img
-			class="badge-logo"
-			style="position: absolute;"
-			src={hero.slide.logo}
-			alt={hero.slide.heading}
-		/>
 
 		<h1>
 			{hero.slide.heading}
@@ -38,7 +32,7 @@
 		width: 100%;
 		height: 100%;
 		/* min-height: 658px;
-		max-height: 75vh; */
+max-height: 75vh; */
 		position: relative;
 		background-position: center;
 		background-size: cover;
@@ -112,7 +106,7 @@
 		width: 250px;
 	}
 	.badge-0 {
-		top: 30%;
+		top: 20%;
 		left: 5%;
 	}
 	.badge-1 {
@@ -169,7 +163,7 @@
 			width: 230px;
 		}
 		.badge-0 {
-			top: 30%;
+			top: 20%;
 			left: 3%;
 		}
 		.badge-1 {
@@ -198,7 +192,7 @@
 			width: 220px;
 		}
 		.badge-0 {
-			top: 22%;
+			top: 15%;
 			left: 2%;
 		}
 		.badge-1 {
@@ -235,7 +229,7 @@
 			margin-top: 1rem;
 
 			.text {
-				max-width: 170px;
+				/* max-width: 170px; */
 				display: -webkit-box;
 				line-clamp: 2;
 				-webkit-line-clamp: 2;

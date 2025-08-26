@@ -22,7 +22,7 @@
 		return () => window.removeEventListener('resize', checkMobile);
 	});
 
-	// Enhanced touch handler
+	// Enhanced touch handler for mobile swipe
 	let startX = 0;
 	let startY = 0;
 
@@ -38,12 +38,11 @@
 		const diffY = startY - endY;
 		const threshold = 50;
 
-		// Only trigger horizontal swipe if it's more horizontal than vertical
 		if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) {
 			if (diffX > 0 && currentIndex < slides.length - 1) {
-				currentIndex++; // Swipe left (next)
+				currentIndex++;
 			} else if (diffX < 0 && currentIndex > 0) {
-				currentIndex--; // Swipe right (previous)
+				currentIndex--;
 			}
 		}
 	}
@@ -63,28 +62,42 @@
 		}
 	];
 
-	// Navigation functions
+	// Desktop nav
 	function goToSlide(index) {
 		currentIndex = index;
 	}
-
 	function nextSlide() {
 		if (currentIndex < slides.length - 1) {
 			currentIndex++;
 		}
 	}
-
 	function prevSlide() {
 		if (currentIndex > 0) {
 			currentIndex--;
 		}
 	}
+
+	/* ----------------- CHANGES START ----------------- */
+	// state for show more.../less in premium and free cards
+	let showMorePremium = false;
+	let showMoreFree = false;
+
+	function togglePremium() {
+		showMorePremium = !showMorePremium;
+	}
+
+	function toggleFree() {
+		showMoreFree = !showMoreFree;
+	}
+	/* ----------------- CHANGES END ----------------- */
 </script>
 
 <section id="plans" class="plans-container">
 	<img src="./leaves-bg.svg" alt="bg" class="leaves-bg" />
 	<img src={data.showcase_image} class="plans-bg" alt="plans" />
+
 	{#if !isMobile}
+		<!-- DESKTOP VERSION -->
 		<Wrapper>
 			<h1 class="plan-title center">{data.heading}</h1>
 			<h4 class="plan-para center font-weight-normal">{data.sub_heading}</h4>
@@ -97,16 +110,24 @@
 					<div class="image_slide">
 						<img src={data.showcase_image} alt="our plans" class="men" />
 					</div>
-					<!-- Premium Plan Container -->
+
+					<!-- Premium Plan Card -->
 					<div class="premium-container">
-						<!-- Premium Plan Card -->
 						<div class="premium-plan-card">
 							<div class="premium-price">
-								{data.cards[0].price}<span class="per-month">{data.cards[0].heading}</span>
+								<span class="per-month">{data.cards[0].heading}</span>
+<span class="price-wrapper">
+	<span class="strike">{data.cards[0].strike_price}</span>
+{data.cards[0].price}
+<span class="small">{data.cards[0].price_text}</span>
+</span>
+								
+								<span class="per-month">{data.cards[0].description}</span>
 							</div>
 
 							<button on:click={modalStore.toggleModal} class="select-button premium-select-button">
-								Select Plan <svg
+								{data.cards[0].cta}
+								<svg
 									width="24"
 									height="24"
 									viewBox="0 0 24 24"
@@ -124,31 +145,39 @@
 								</svg>
 							</button>
 
+							<!-- ----------------- CHANGES START ----------------- -->
 							<div class="features-list">
-								{#each data.cards[0].features as feature}
+								{#each showMorePremium ? data.cards[0].features : data.cards[0].features.slice(0, 5) as feature}
 									<div class="feature-item">
 										<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
 										<span class="feature-text">{feature.label}</span>
 									</div>
 								{/each}
+
+								{#if data.cards[0].features.length > 7}
+									<button class="show-more-btn" style="color: white;" on:click={togglePremium}>
+										{showMorePremium ? 'Show Less' : 'Show More...'}
+									</button>
+								{/if}
 							</div>
+							<!-- ----------------- CHANGES END ----------------- -->
 						</div>
 
-						<!-- Best Plan Sidebar -->
 						{#if data.cards[0].best_plan}
 							<div class="best-plan-sidebar">
-								<div class="best-plan-text">Best Plan</div>
+								<div class="best-plan-text">Best Value</div>
 							</div>
 						{/if}
 					</div>
+
 					<!-- Free Plan Card -->
 					<div class="free-plan-card">
-						<h2 class="free-plan-title">
-							{data.cards[1].heading}
-						</h2>
+						<h2 class="free-plan-title">{data.cards[1].heading}</h2>
+						<span class="free-plan-desc">{data.cards[1].description}</span>
 
 						<button on:click={modalStore.toggleModal} class="select-button free-select-button">
-							Select Plan <svg
+							{data.cards[1].cta}
+							<svg
 								width="24"
 								height="24"
 								viewBox="0 0 24 24"
@@ -166,14 +195,29 @@
 							</svg>
 						</button>
 
+						<!-- ----------------- CHANGES START ----------------- -->
 						<div class="features-list">
-							{#each data.cards[1].features as feature}
+							{#each showMoreFree ? data.cards[1].features : data.cards[1].features.slice(0, 5) as feature}
 								<div class="feature-item">
-									<img src={feature.icon ? feature.icon : '/bluetick.svg'} alt="tick" />
+									<img
+										src={feature.icon
+											? feature.icon
+											: feature.included
+												? '/bluetick.svg'
+												: '/cross.svg'}
+										alt="tick"
+									/>
 									<span class="feature-text">{feature.label}</span>
 								</div>
 							{/each}
+
+							{#if data.cards[1].features.length > 7}
+								<button class="show-more-btn" on:click={toggleFree}>
+									{showMoreFree ? 'Show Less' : 'Show More...'}
+								</button>
+							{/if}
 						</div>
+						<!-- ----------------- CHANGES END ----------------- -->
 					</div>
 				</div>
 			</div>
@@ -191,8 +235,7 @@
 						on:touchend={handleTouchEnd}
 						style={`transform: translateX(-${currentIndex === 1 ? 33.33 : currentIndex * 32}%);`}
 					>
-						{#each slides as slide}
-							<!-- <div class="slide"> -->
+						{#each slides as slide, index}
 							{#if slide.type === 'image'}
 								<div class="image_slide" class:visible={currentIndex === 0}>
 									<img src={slide.content} alt="our plans" class="men" />
@@ -201,10 +244,17 @@
 								<div class="premium-container">
 									<div class="premium-plan-card">
 										<div class="premium-price">
-											{slide.content.price}<span class="per-month">{slide.content.heading}</span>
+											<span class="per-month">{data.cards[0].heading}</span>
+											<span class="strike">{data.cards[0].strike_price}</span>
+
+											{data.cards[0].price}
+											<span class="per-month">{data.cards[0].description}</span>
 										</div>
-										<button on:click={modalStore.toggleModal} class="select-button premium-select-button">
-											Select Plan
+										<button
+											on:click={modalStore.toggleModal}
+											class="select-button premium-select-button"
+										>
+											{data.cards[0].cta}
 											<svg
 												width="20"
 												height="20"
@@ -223,25 +273,40 @@
 											</svg>
 										</button>
 										<div class="features-list">
-											{#each slide.content.features as feature}
+											{#each showMorePremium ? slide.content.features : slide.content.features.slice(0, 5) as feature}
 												<div class="feature-item">
 													<img src={feature.icon || '/tickwhite.svg'} alt="tick" />
 													<span class="feature-text">{feature.label}</span>
 												</div>
 											{/each}
+
+											{#if slide.content.features.length > 5}
+												<button
+													class="show-more-btn"
+													style="color: white;"
+													on:click={togglePremium}
+												>
+													{showMorePremium ? 'Show Less' : 'Show More...'}
+												</button>
+											{/if}
 										</div>
 									</div>
 									{#if slide.content.best_plan}
 										<div class="best-plan-sidebar">
-											<div class="best-plan-text">Best Plan</div>
+											<div class="best-plan-text">Best Value</div>
 										</div>
 									{/if}
 								</div>
 							{:else if slide.type === 'free'}
 								<div class="free-plan-card" class:visible={currentIndex === 2}>
-									<h2 class="free-plan-title">{slide.content.heading}</h2>
-									<button on:click={modalStore.toggleModal} class="select-button free-select-button">
-										Select Plan
+									<h2 class="free-plan-title">{data.cards[1].heading}</h2>
+									<span class="free-plan-desc">{data.cards[1].description}</span>
+
+									<button
+										on:click={modalStore.toggleModal}
+										class="select-button free-select-button"
+									>
+										{slide.content.cta}
 										<svg
 											width="20"
 											height="20"
@@ -261,16 +326,24 @@
 									</button>
 
 									<div class="features-list">
-										{#each slide.content.features as feature}
+										{#each showMoreFree ? slide.content.features : slide.content.features.slice(0, 5) as feature}
 											<div class="feature-item">
-												<img src={feature.icon || '/bluetick.svg'} alt="tick" />
+												<img
+													src={feature.icon || feature.included ? '/bluetick.svg' : '/cross.svg'}
+													alt="tick"
+												/>
 												<span class="feature-text">{feature.label}</span>
 											</div>
 										{/each}
+
+										{#if slide.content.features.length > 5}
+											<button class="show-more-btn" on:click={toggleFree}>
+												{showMoreFree ? 'Show Less' : 'Show More...'}
+											</button>
+										{/if}
 									</div>
 								</div>
 							{/if}
-							<!-- </div> -->
 						{/each}
 					</div>
 
@@ -284,17 +357,6 @@
 							></button>
 						{/each}
 					</div>
-
-					<!-- Slide Indicators -->
-					<!-- <div class="slider-indicators">
-							{#each slides as _, index}
-								<button 
-									class="slider-indicator {currentIndex === index ? 'active' : ''}"
-									on:click={() => goToSlide(index)}
-									aria-label={`Go to slide ${index + 1}`}
-								></button>
-							{/each}
-						</div> -->
 
 					<!-- Navigation Arrows (Optional) -->
 					<div class="slider-nav">
@@ -338,6 +400,15 @@
 </section>
 
 <style>
+	.show-more-btn {
+		background: none;
+		border: none;
+		color: var(--blue-color);
+		font-weight: 600;
+		cursor: pointer;
+		margin-top: 10px;
+		align-self: flex-start;
+	}
 	.plan-title {
 		color: var(--blue-color);
 		font-weight: 500;
@@ -396,7 +467,15 @@
 		align-items: center;
 		margin-right: auto;
 	}
+.price-wrapper{
+	display: flex;
+	align-items: center; 
 
+	.small{
+		font-size: 1.5rem;
+		font-weight: 500;
+	}
+}
 	/* Desktop Card Styles */
 	.free-plan-card {
 		background-color: white;
@@ -410,9 +489,15 @@
 
 	.free-plan-title {
 		font-weight: 600;
-		margin-bottom: 32px;
+		margin-bottom: 1rem;
+		margin-top: 1rem;
 		line-height: 1;
 		color: #0864e4;
+	}
+	.free-plan-desc {
+		margin-bottom: 1.5rem;
+		font-size: 20px;
+		font-weight: normal;
 	}
 
 	.premium-container {
@@ -436,6 +521,15 @@
 		font-weight: 700;
 		margin-bottom: 2.5rem;
 		line-height: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+	}
+	.strike {
+		text-decoration: line-through;
+		font-size: 1.5rem;
+		color: var(--border-color);
+		margin-right: .5rem;
 	}
 
 	.per-month {
@@ -517,12 +611,14 @@
 	.features-list {
 		display: flex;
 		flex-direction: column;
-		gap: 1.7rem;
+		gap: 1.2rem;
+		/* gap: 1.7rem; */
 	}
 
 	.feature-item {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
+		/* align-items: baseline; */
 	}
 
 	.feature-text {
@@ -569,40 +665,40 @@
 
 	/* .slide { */
 	/* flex: 0 0 33.333%;
-		box-sizing: border-box;
-		padding: 0 10px; 
-		border:1px solid black;
-		width: 100%;
-		box-sizing: border-box;*/
+box-sizing: border-box;
+padding: 0 10px;
+border:1px solid black;
+width: 100%;
+box-sizing: border-box;*/
 	/* } */
 
 	/* Slide Indicators */
 	/* .slider-indicators {
-		display: flex;
-		justify-content: center;
-		gap: 8px;
-		margin-top: 1.5rem;
-		padding: 0 1rem;
-	} */
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-top: 1.5rem;
+padding: 0 1rem;
+} */
 
 	/* .slider-indicator {
-		width: 10px;
-		height: 12px;
-		border-radius: 80%;
-		background-color: #ccc;
-		border: none;
-		cursor: pointer;
-		transition: all 0.3s ease;
-	}
+width: 10px;
+height: 12px;
+border-radius: 80%;
+background-color: #ccc;
+border: none;
+cursor: pointer;
+transition: all 0.3s ease;
+}
 
-	.slider-indicator.active {
-		background-color: var(--primary-color, #0864e4);
-		transform: scale(1.2);
-	}
+.slider-indicator.active {
+background-color: var(--primary-color, #0864e4);
+transform: scale(1.2);
+}
 
-	.slider-indicator:hover {
-		background-color: #999;
-	} */
+.slider-indicator:hover {
+background-color: #999;
+} */
 
 	/* Navigation Arrows */
 	.slider-nav {
@@ -670,6 +766,19 @@
 		background-color: #999;
 	}
 
+	/* Add mobile-specific styles for show more... button */
+	@media only screen and (max-width: 767px) {
+		.pricing-slider .show-more-btn {
+			margin-top: 8px;
+			font-size: 14px;
+			align-self: flex-start;
+		}
+
+		.pricing-slider .premium-plan-card .show-more-btn {
+			color: white !important;
+		}
+	}
+
 	/* Mobile Responsive Styles */
 	@media only screen and (max-width: 767px) {
 		.plan-title {
@@ -705,15 +814,15 @@
 		/* Mobile Slider Adjustments */
 		/* .slide { */
 		/* flex: 0 0 28.333%; */
-		/* flex: 0 0 100%;	 */
+		/* flex: 0 0 100%; */
 		/* width: 33.333%; */
 		/* min-width: 0; */
 		/* margin-right:1rem; */
 		/* padding: 0 0px 0px 16px; */
 		/* flex: 0 0 33.33%;
-	width: 33.33%;
-	box-sizing: border-box;
-		} */
+width: 33.33%;
+box-sizing: border-box;
+} */
 
 		/* Mobile Image Slide */
 		.pricing-slider .image_slide {
@@ -833,9 +942,9 @@
 		}
 
 		/* .slider-indicators {
-			margin-top: 1rem;
-			margin-bottom: 1.5rem;
-		} */
+margin-top: 1rem;
+margin-bottom: 1.5rem;
+} */
 	}
 
 	/* Tablet Responsive Styles */

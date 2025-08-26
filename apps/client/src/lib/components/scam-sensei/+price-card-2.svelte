@@ -1,14 +1,56 @@
 <script>
+	import { PUBLIC_CHECKOUT_BASE_URL } from '$env/static/public';
+	import CardSkelton from './CardSkelton.svelte';
+	export let title;
+	export let price;
+	export let originalPrice = null; // null if no discount
+	export let hasDiscount = true;
+	export let currency_symbol = '$';
+	export let uuid;
+	export let countryCode;
+	export let loading;
+	export let totalOff;
+	export let monthlyAmount;
+
+	function goToSubscription() {
+		console.log('button clicked', uuid);
+		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
+	}
 </script>
 
-<section class="card-section">
-	<div class="number">$99 <span>/month</span></div>
-	<h4>Family Plan</h4>
-	<p>4 Members</p>
-	<button class="btn btn-lg btn-secondary main-btn">Buy Now</button>
+{#if loading}
+	<CardSkelton />
+{:else}
+	<section class="card-section">
+		<div class="p-banner"><div class="ribbon">POPULAR</div></div>
+		<h4>{title}</h4>
+		<div class="p-member">
+			<p class="members">4 members</p>
+		</div>
+		<hr class="border" />
+		{#if hasDiscount}
+			<div class="discount"><span>{currency_symbol}{totalOff} </span>Off</div>
+		{/if}
+		<div class="month"><span>{currency_symbol}{monthlyAmount}</span>/month</div>
+		<div class="number">
+			{#if hasDiscount}
+				<p class="price">
+					<span class="original-price">{currency_symbol}{originalPrice} </span><span
+						class="discount-price">{currency_symbol}{price}</span
+					>Billed annually
+				</p>
+			{:else}
+				<p class="price">
+					<span class="discount-price">{currency_symbol}{price}</span>Billed annually
+				</p>
+			{/if}
+		</div>
 
-    <div class="popular">popular</div>
-</section>
+		<div class="p-button">
+			<button class="main-btn btn btn-lg btn-secondary" on:click={goToSubscription}>Buy Now</button>
+		</div>
+	</section>
+{/if}
 
 <style>
 	:root {
@@ -23,72 +65,162 @@
 		justify-content: center;
 		flex-direction: column;
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
-		border-radius: 20px 20px 0px 20px;
-              /* TL   TR   BR   BL */
+		border-radius: 20px 20px 20px 0px;
+		position: relative;
 
-		border-right: 8px solid rgba(104, 225, 253, 1);
-        position: relative;
+		/* TL   TR   BR   BL */
+
+		border-right: 4px solid rgba(104, 225, 253, 1);
+	}
+	.original-price {
+		position: relative;
+		color: var(--light-gray);
+		font-size: 14px;
+
+		margin-right: 0.5rem;
+	}
+	.price span {
+		margin-right: 6px;
+	}
+
+	.original-price::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 50%;
+		width: 110%;
+		height: 2px;
+		background: red; /* line color */
+	}
+	.month {
+		color: #0a2e55;
+		font-size: 18px;
+		font-weight: 400;
+	}
+	.month span {
+		color: #085edb;
+		font-size: 44px;
+		font-weight: bold;
+		margin-right: 4px;
 	}
 	.number {
-		width: 130px;
-		height: 130px;
-		background-color: #ffffff;
-		border-radius: 50%;
 		display: flex;
-		flex-direction: column;
+
 		justify-content: center;
 		align-items: center;
-		color: #085edb;
-		font-weight: bold;
-		font-size: 44px;
+
 		box-shadow: 0px 30px 60px 0px rgba(104, 225, 253, 0.25);
-		margin-bottom: 35px;
 	}
-	.number span {
-		font-size: 18px;
-		color: #0A2E55;
-        font-weight: 400;
+	.p-banner {
+		overflow: hidden;
 	}
 
 	h4 {
-		font-size: var(--font-size-22);
+		color: #0a2e55;
+
 		font-weight: 700;
-		margin: 10px 0 2px 0;
+		margin-bottom: 10px;
 		font-size: 26px;
+	}
+	.p-button {
+		background: rgba(255, 255, 255, 0.2); /* white with some transparency */
+		backdrop-filter: blur(12px);
+
+		-webkit-backdrop-filter: blur(10px); /* for Safari */
+		border-radius: 999px; /* optional: rounded corners */
+		margin-top: 40px;
+		padding: 6px;
+		
 	}
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
-		margin: 25px 0 0 0;
+
+		padding: 0 5rem;
+		height: 48px;
 	}
 	p {
-	
-		color: var(--light-gray);
-		margin-bottom: 35px;
+		color: #0a2e55;
+
+		font-weight: 500;
 		font-size: 14px;
 	}
-    .popular {
-        position: absolute;
-        top: 40%;
-        right: 50%;
-        background-color: #68E1FD;
-        transform: translate(50%, -50%);
-        color: #0A2E55;
-        padding: 5px 12px;
-        border-radius: 16px;
-        font-weight: 500;
-        text-transform: uppercase;
-        font-size: 14px;
-    }
-	/* .card-section:hover {
-		transform: scale(1.03);
-		transition: transform 0.3s ease-in-out;
-		border: 1px solid var(--blue-color);
-		box-shadow:
-			0px 2px 6px 0px rgba(56, 127, 245, 0.3),
-			0px 13px 12px 0px var(--PrimaryAlphaPRA05),
-			0px 24px 15px 0px var(--PrimaryAlphaPRA05),
-			0px 40px 16px 0px var(--PrimaryAlphaPRA05),
-			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
-	} */
+	.month {
+		margin: 10px 0;
+	}
+
+	.border {
+		border: 1.2px dashed rgba(255, 255, 255, 1);
+
+		width: 70%;
+		margin: 24px auto;
+	}
+	.discount {
+		border-radius: 999px;
+		background: rgba(104, 253, 193, 1);
+		border: 1px solid rgba(255, 255, 255, 1);
+		padding: 8px 14px;
+		font-weight: 500;
+
+		font-size: 14px;
+		color: #0a2e55;
+
+		text-align: center;
+	}
+	.discount span {
+		font-weight: 700;
+		margin-right: 4px;
+		margin-bottom: 10px;
+	}
+
+	.ribbon {
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 28px;
+		padding: 0 16px 0 26px; /* more left padding so text clears the cut */
+
+		background: #2ecbfa;
+		color: #fff;
+		font-weight: 700;
+		font-size: 16px;
+		line-height: 28px;
+		text-transform: uppercase;
+
+		/* inward cut shape */
+		clip-path: polygon(
+			0 0,
+			calc(100% - 0px) 0,
+			100% 0,
+			100% 100%,
+			calc(100% - 0px) 100%,
+			0 100%,
+			12px 50% /* inward notch pointing inside */
+		);
+
+		border-radius: 0 16px 0 0; /* keep rounded right corner */
+	}
+	.p-member {
+		display: inline-block; /* shrink to fit content */
+		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
+		padding: 2px; /* thickness of the border */
+		border-radius: 999px; /* full pill */
+	}
+
+	.members {
+		border-radius: 999px;
+		background: #ffffff; /* inner background */
+		padding: 6px 16px; /* balanced padding */
+		font-weight: 700;
+		font-size: 14px;
+		color: #0a2e55;
+		text-align: center;
+		line-height: 1; /* keeps pill compact */
+	}
+
+	@media (max-width: 600px) {
+		.card-section {
+			border-radius: 20px 20px 20px 20px;
+		}
+	}
 </style>

@@ -76,7 +76,10 @@ export async function load() {
 			...data.growth,
 			banner_image: data.growth.banner_image?.url
 				? `${SERVER_URL}${data.growth.banner_image.url}`
-				: null
+				: null,
+			mobile_banner: data.growth.mobile_banner?.url
+				? `${SERVER_URL}${data.growth.mobile_banner.url}`
+				: null,
 		},
 		//    service_form : {
 		//         ...data.service_form,
@@ -102,8 +105,8 @@ export async function load() {
 		},
 		timeline: {
 			...data.timeline,
-			banner_image: data.timeline.banner_image?.url
-				? `${SERVER_URL}${data.timeline.banner_image?.url}`
+			banner_image: data.timeline.mobile_banner?.url
+				? `${SERVER_URL}${data.timeline.mobile_banner?.url}`
 				: null
 		}
 	};

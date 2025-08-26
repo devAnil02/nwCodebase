@@ -1,5 +1,6 @@
 :root {
 	--font-name: 'Inter', sans-serif;
+	--font-name-2:'Satoshi', sans-serif;
 
 	--wrapper-max-width: 1400px;
 
@@ -9,7 +10,7 @@
 	--black-color: #000000;
 	--dark-color: #111111;
 	--border-color: #cccccc;
-	--blue-color: #0864e4;
+	--blue-color: #0864e4; 
 	--blue-color1: #dff3ff;
 	--dark-gray: #141414;
 	--light-blue: #41a3ff33;

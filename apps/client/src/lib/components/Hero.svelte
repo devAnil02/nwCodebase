@@ -3,7 +3,7 @@
 	import LandingTwo from './LandingTwo.svelte';
 	import { onMount } from 'svelte';
 
-	export let hero;
+	export let hero; 
 
 	let currentIndex = 0;
 	let interval;
@@ -23,7 +23,7 @@
 		// Restart auto-sliding
 		interval = setInterval(() => {
 			currentIndex = (currentIndex + 1) % slides.length;
-		}, 10000);
+		}, 20000);
 	}
 </script>
 
@@ -64,6 +64,7 @@
 		overflow: hidden;
 		width: 100%;
 		position: relative;
+		max-height: 580px;
 	}
 
 	.slider-track {
@@ -76,7 +77,7 @@
 		width: 100vw;
 		flex-shrink: 0;
 		overflow: hidden;
-		min-height: 620px;
+		min-height: 580px;
 		max-height: 70vh;
 	}
 

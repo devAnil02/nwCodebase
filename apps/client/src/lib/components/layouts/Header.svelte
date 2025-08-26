@@ -9,10 +9,13 @@
 
 	let isOpen = $state(false);
 	let scrolled = $state(false);
+	let openDropdownId = $state(null);
 	let modalState;
+
 	const unsubscribe = modalStore.subscribe((state) => {
 		modalState = state;
 	});
+
 	$effect(() => {
 		if (isOpen) {
 			document.body.style.overflow = 'hidden';
@@ -20,10 +23,22 @@
 			document.body.style.overflow = '';
 		}
 	});
+
 	let { logo, menus, phone_no, scam_types, currency_types } = $props();
 
 	function toggleMenu() {
 		isOpen = !isOpen;
+		openDropdownId = null; // Close any open dropdowns when menu toggles
+	}
+
+	function toggleDropdown(id, event) {
+		event.preventDefault();
+		event.stopPropagation();
+		openDropdownId = openDropdownId === id ? null : id;
+	}
+
+	function closeDropdowns() {
+		openDropdownId = null;
 	}
 
 	function handleKeyDown(event) {
@@ -37,6 +52,16 @@
 		const isMenuButton = event.target.closest('.menu-btn');
 		if (!isMenuButton && !event.target.closest('.sidebar')) {
 			isOpen = false;
+			closeDropdowns();
+		}
+	}
+
+	function handleDropdownKeyDown(event, item) {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			toggleDropdown(item.id, event);
+		} else if (event.key === 'Escape') {
+			closeDropdowns();
 		}
 	}
 
@@ -48,6 +73,7 @@
 	onMount(() => {
 		const unsubscribe = afterNavigate(() => {
 			isOpen = false;
+			closeDropdowns();
 		});
 		return () => unsubscribe();
 	});
@@ -64,10 +90,9 @@
 			window.removeEventListener('scroll', handleScroll);
 		};
 	});
+
 	function scrollToTop(e) {
 		e.preventDefault();
-
-		// Optional: Update URL without reload if using SPA navigation
 		if (window.location.pathname !== '/') {
 			goto('/');
 		} else {
@@ -119,30 +144,57 @@
 			</div>
 			<ul class="flex align-center justify-between">
 				{#each menus as item}
-					<li class="font-lg">
-						<a
-							href={item.slug.slug}
-							onclick={toggleMenu}
-							onkeydown={handleKeyDown}
-							class={$page.url.pathname === item.slug.slug ? 'active' : ''}
-						>
-							{item.label}
-							{#if item.chidrens?.length}
-								<Chevron size="16" />
+					<li class="font-lg nav-item {item.childrens?.length ? 'has-dropdown' : ''}">
+						{#if item.childrens?.length}
+							<div
+								class="dropdown-trigger"
+								onclick={(e) => toggleDropdown(item.id, e)}
+								onkeydown={(e) => handleDropdownKeyDown(e, item)}
+								tabindex="0"
+								role="button"
+								aria-haspopup="true"
+								aria-expanded={openDropdownId === item.id}
+							>
+								<span>{item.label}</span>
+								<Chevron size="16" class={openDropdownId === item.id ? 'rotated' : ''} />
+							</div>
+							{#if openDropdownId === item.id}
+								<ul class="dropdown-menu" role="menu">
+									{#each item.childrens as child}
+										<li role="none">
+											<a
+												href={child.slug?.slug || '#'}
+												onclick={toggleMenu}
+												class={$page.url.pathname === child.slug?.slug ? 'active' : ''}
+												role="menuitem"
+											>
+												{child.label}
+											</a>
+										</li>
+									{/each}
+								</ul>
 							{/if}
-						</a>
+						{:else}
+							<a
+								href={item.slug?.slug || '#'}
+								onclick={toggleMenu}
+								class={$page.url.pathname === item.slug?.slug ? 'active' : ''}
+							>
+								{item.label}
+							</a>
+						{/if}
 					</li>
 				{/each}
-				<li class="font-lg">
+				<!-- <li class="font-lg">
 					<a
 						href="scam-sensei"
 						onclick={toggleMenu}
 						onkeydown={handleKeyDown}
-						class={$page.url.pathname === "/scam-sensei" ? 'active' : ''}
+						class={$page.url.pathname === '/scam-sensei' ? 'active' : ''}
 					>
-					Scam Sensei
+						Scam Sensei
 					</a>
-				</li>
+				</li> -->
 			</ul>
 			<button class="btn" onclick={modalStore.toggleModal}>Get Protected Now</button>
 		</nav>
@@ -163,11 +215,11 @@
 		<!-- Contact + Button -->
 		<div class="flex align-center contact-container">
 			<a href="tel:+18008672269" class="flex align-center font-500 font-lg contact-link">
-				<Phone size="20"/>
+				<Phone size="20" />
 				<span>{phone_no}</span>
 			</a>
 			<button
-			class="menu-btn"
+				class="menu-btn"
 				onclick={toggleMenu}
 				onkeydown={handleKeyDown}
 				aria-label="Toggle menu"
@@ -175,12 +227,12 @@
 				aria-controls="mobile-navigation"
 			>
 				<!-- {#if !isOpen} -->
-					<img src="/menu.svg" alt="" aria-hidden="true" />
-					<!-- {:else} -->
-					<!-- <span aria-hidden="true">x</span> -->
+				<img src="/menu.svg" alt="" aria-hidden="true" />
+				<!-- {:else} -->
+				<!-- <span aria-hidden="true">x</span> -->
 				<!-- {/if} -->
 			</button>
-			
+
 			<ReportModal data={{ scam_types, currency_types }} />
 		</div>
 	</div>
@@ -222,7 +274,7 @@
 		.logo {
 			display: none;
 		}
-		.btn{
+		.btn {
 			display: none;
 		}
 	}
@@ -271,6 +323,70 @@
 			font-weight: 600 !important;
 		}
 	}
+	.has-dropdown {
+		position: relative;
+	}
+
+	.dropdown-trigger {
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		color: #060606;
+		text-decoration: none;
+		border: none;
+		outline: none;
+		:global(svg) {
+			outline: none !important;
+			border: none !important;
+		}
+	}
+
+	.dropdown-trigger:hover {
+		color: var(--blue-color);
+	}
+
+	.dropdown-menu {
+		display: flex;
+		position: absolute;
+		top: 130%;
+		flex-direction: column;
+		left: 0;
+		gap: 0 !important;
+		display: flex;
+		background: white;
+		min-width: 200px;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		border-radius: 4px;
+		padding: 0.5rem 0;
+		z-index: 100;
+		display: none;
+		border-radius: 10px;
+		overflow: hidden;
+	}
+
+	.dropdown-menu li {
+		padding: 0;
+		margin: 0;
+	}
+
+	.dropdown-menu a {
+		display: block;
+		padding: 0.5rem 1rem;
+		color: #333;
+		text-decoration: none;
+		white-space: nowrap;
+		font-size: 1rem;
+	}
+
+	.dropdown-menu a:hover {
+		background: #f5f5f5;
+	}
+
+	:global(.rotated) {
+		transform: rotate(180deg);
+		transition: transform 0.2s ease;
+	}
 
 	@media (max-width: 1025px) {
 		.menu-btn {
@@ -308,6 +424,23 @@
 			.wrapper {
 				padding: 0 !important;
 			}
+		}
+		.dropdown-menu{
+			position: relative !important;
+			margin-top: 0 !important;
+			box-shadow: none !important;
+			border: none;
+			gap: .0 !important;
+
+
+			li{
+				margin: 0 !important;
+				padding: 0 !important;
+				a{
+					font-size: .9rem;
+				}
+			}
+
 		}
 
 		.sidebar {
@@ -373,7 +506,6 @@
 			margin-top: 2rem;
 			align-items: flex-start;
 			gap: 0;
-
 		}
 
 		.sidebar ul li {
@@ -381,7 +513,7 @@
 			font-size: var(--font-size-16);
 			/* border-bottom: 1px solid var(--border-color); */
 			margin: 0 0 17px;
-			padding-bottom: 5px; 
+			padding-bottom: 5px;
 			width: 100%;
 		}
 
@@ -417,6 +549,9 @@
 		.sidebar ul {
 			flex-direction: row;
 			margin-top: 0;
+		}
+		.dropdown-menu{
+			flex-direction: column !important;
 		}
 
 		.overlay {

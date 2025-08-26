@@ -22,7 +22,7 @@
 				<h3>{data.intro_card.sub_heading}</h3>
 				<p>{data.intro_card.description}</p>
 				<a href="tel:1-800-UNSCAMY">
-					<img src="phone-calling.svg" alt="call"  class="img_call"/>
+					<img src="phone-calling.svg" alt="call" class="img_call" />
 					Talk to unscammy
 				</a>
 				<p>{data.intro_card.bottom_description}</p>
@@ -57,6 +57,12 @@
 	.content {
 		z-index: 2;
 		position: relative;
+	}
+	.content {
+		max-width: 42%;
+	}
+	.left {
+		padding-inline: 0.5rem;
 	}
 	h3 {
 		font-size: var(--font-size-50);
@@ -124,7 +130,7 @@
 		margin: 1.63rem 0 0.94rem;
 		border-radius: 1.69rem;
 	}
-	
+
 	.elephantimg {
 		z-index: 20;
 		margin-left: -0.75rem;
@@ -135,8 +141,7 @@
 		.introduction {
 			padding: 4.38rem 1rem;
 			grid-template-columns: auto;
-					gap: 2rem;
-
+			gap: 2rem;
 		}
 		h5 {
 			font-size: var(--font-size-16);
@@ -184,8 +189,7 @@
 			font-weight: 600;
 			margin: 0.56rem 0 0.38rem;
 			width: fit-content;
-			position:relative;
-
+			position: relative;
 		}
 		.right p {
 			font-size: var(--font-size-12);
@@ -230,10 +234,10 @@
 		/* .mobile-girl {
 			width:40%;
 		} */
-		.introduction{
+		.introduction {
 			padding: 2rem 1rem;
 		}
-		
+
 		.mobile-girl {
 			display: block;
 			position: absolute;
@@ -241,33 +245,33 @@
 			width: 63%;
 			left: 5%;
 		}
-		.elephantimg { 
+		.elephantimg {
 			margin-left: -14%;
 			width: 45%;
 		}
-		.w-100{
+		.w-100 {
 			width: 135%;
 		}
-		.left{
+		.left {
 			margin-top: 2rem;
 			padding: 0 0 3rem 4rem;
 		}
-		.mobile-girl{
+		.mobile-girl {
 			margin-top: 2rem;
 		}
-		h6{
+		h6 {
 			font-size: 16px;
 			color: #111111;
 			font-weight: 400;
 		}
-		 .left-div div{
+		.left-div div {
 			font-size: 12px;
 			font-weight: 400;
 			padding-left: 2rem;
 			padding-right: 1.75rem;
 			line-height: 1.5;
-		 }
-		 .left h5:first-of-type {
+		}
+		.left h5:first-of-type {
 			line-height: 1.5;
 			letter-spacing: -0.2px !important;
 		}
@@ -277,7 +281,6 @@
 			letter-spacing: -0.8px;
 			line-height: 1.2;
 		}
-
 	}
 
 	@media only screen and (min-width: 700px) and (max-width: 900px) {
