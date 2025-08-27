@@ -156,7 +156,7 @@
 		background-color: var(--white-color);
 		position: absolute;
 		bottom: 100%;
-		left: 100%;
+		left: 40%;
 		z-index: 99;
 		width: 300px;
 		border-radius: 10px;
