@@ -16,7 +16,7 @@
 		</div>
 		<div class="right">
 			<h4 class="text-center">{home.form_heading}</h4>
-			<p>{home?.form_sub_heading}</p>
+			<p style="margin-bottom: 0;">{home?.form_sub_heading}</p>
 			<CommonForm  scamTypes={scamTypes}/>
 		</div>
 	</section>
