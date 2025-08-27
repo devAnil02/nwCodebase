@@ -16,7 +16,7 @@
 	import TestimonialSlider from '$lib/components/TestimonialSlider.svelte';
 
 	export let data;
-	const { home, scam_types } = data;
+	const { home, scam_types,phone_no } = data;
 </script>
 
 <!-- Hero --> 
@@ -27,7 +27,7 @@
 <!-- Timeline -->
 <Timeline data={home.timeline} />
 <!-- Introduction -->
-<Introduction data={home.introduction} />
+<Introduction data={{...home.introduction,phone_no}} />
 <!-- Plans -->
 <Plans data={home.plans} />
 <!-- don't worry -->

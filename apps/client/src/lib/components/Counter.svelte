@@ -116,6 +116,7 @@
 		
 		h4 {
 			position: absolute;
+			display: none !important;
 			height: 70px;
 			width: 70px;
 			background: #102051;
