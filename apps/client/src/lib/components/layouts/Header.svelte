@@ -25,7 +25,7 @@
 	});
 
 	let { logo, menus, phone_no, scam_types, currency_types } = $props();
-
+	console.log(menus, 'menus');
 	function toggleMenu() {
 		isOpen = !isOpen;
 		openDropdownId = null; // Close any open dropdowns when menu toggles
@@ -163,7 +163,9 @@
 									{#each item.childrens as child}
 										<li role="none">
 											<a
-												href={child.slug?.slug || '#'}
+												href={child?.slug?.slug ||
+													child?.slug ||
+													(child.label === 'Scam Sensei' ? '/scam-sensei' : '/')}
 												onclick={toggleMenu}
 												class={$page.url.pathname === child.slug?.slug ? 'active' : ''}
 												role="menuitem"
@@ -425,22 +427,20 @@
 				padding: 0 !important;
 			}
 		}
-		.dropdown-menu{
+		.dropdown-menu {
 			position: relative !important;
 			margin-top: 0 !important;
 			box-shadow: none !important;
 			border: none;
-			gap: .0 !important;
+			gap: 0 !important;
 
-
-			li{
+			li {
 				margin: 0 !important;
 				padding: 0 !important;
-				a{
-					font-size: .9rem;
+				a {
+					font-size: 0.9rem;
 				}
 			}
-
 		}
 
 		.sidebar {
@@ -550,7 +550,7 @@
 			flex-direction: row;
 			margin-top: 0;
 		}
-		.dropdown-menu{
+		.dropdown-menu {
 			flex-direction: column !important;
 		}
 

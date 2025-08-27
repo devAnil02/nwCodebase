@@ -40,6 +40,7 @@ footer {
 
 	.top {
 		display: grid;
+		align-items: center;
 		grid-template-columns: 1fr 2fr;
 		gap: clamp(10px, 5vw, 20px);
 

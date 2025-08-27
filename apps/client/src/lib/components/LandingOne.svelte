@@ -70,7 +70,15 @@ size="1.2em"
 </div>
 </div>
 </div> -->
-						<img class="badge-logo-1" src={hero.slide.logo} alt={hero.slide.heading} />
+						<img
+							class="badge-logo-1"
+							style="cursor: pointer;"
+							role="button"
+							tabindex="-1"
+							onclick={() => window.open(rating.link, '_blank')}
+							src={hero.slide.logo}
+							alt={hero.slide.heading}
+						/>
 					{:else}
 						<div class="trust-badge trustpilot">
 							<div class="badge-icon">
