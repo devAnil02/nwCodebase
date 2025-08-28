@@ -78,7 +78,7 @@
 	}
 
 	/* ----------------- CHANGES START ----------------- */
-	// state for show more.../less in premium and free cards
+	// state for View more.../less in premium and free cards
 	let showMorePremium = false;
 	let showMoreFree = false;
 
@@ -156,7 +156,7 @@
 
 								{#if data.cards[0].features.length > 7}
 									<button class="show-more-btn" style="color: white;" on:click={togglePremium}>
-										{showMorePremium ? 'Show Less' : 'Show More...'}
+										{showMorePremium ? 'View Less' : 'View More...'}
 									</button>
 								{/if}
 							</div>
@@ -213,7 +213,7 @@
 
 							{#if data.cards[1].features.length > 7}
 								<button class="show-more-btn" on:click={toggleFree}>
-									{showMoreFree ? 'Show Less' : 'Show More...'}
+									{showMoreFree ? 'View Less' : 'View More...'}
 								</button>
 							{/if}
 						</div>
@@ -286,7 +286,7 @@
 													style="color: white;"
 													on:click={togglePremium}
 												>
-													{showMorePremium ? 'Show Less' : 'Show More...'}
+													{showMorePremium ? 'View Less' : 'View More...'}
 												</button>
 											{/if}
 										</div>
@@ -338,7 +338,7 @@
 
 										{#if slide.content.features.length > 5}
 											<button class="show-more-btn" on:click={toggleFree}>
-												{showMoreFree ? 'Show Less' : 'Show More...'}
+												{showMoreFree ? 'View Less' : 'View More...'}
 											</button>
 										{/if}
 									</div>
@@ -766,7 +766,7 @@ background-color: #999;
 		background-color: #999;
 	}
 
-	/* Add mobile-specific styles for show more... button */
+	/* Add mobile-specific styles for View more... button */
 	@media only screen and (max-width: 767px) {
 		.pricing-slider .show-more-btn {
 			margin-top: 8px;

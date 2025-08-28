@@ -11,8 +11,8 @@
 		<div class="left text-center">
 			<h5>{data.heading}</h5>
 			<div class="left-div">
-				<span>{data.sub_heading}</span>
-				<div>{data.description}</div>
+				<span style="text-wrap:balance;">{data.sub_heading}</span>
+				<div style="text-wrap:balance;">{data.description}</div>
 			</div>
 			<p>{data.bottom_description}</p>
 		</div>
@@ -21,7 +21,7 @@
 				<h6>{data.intro_card.heading}</h6>
 				<h3>{data.intro_card.sub_heading}</h3>
 				<p>{data.intro_card.description}</p>
-				<a href="tel:1-800-UNSCAMY">
+				<a href={`tel:${data.phone_no}`}>
 					<img src="phone-calling.svg" alt="call" class="img_call" />
 					Talk to unscammy
 				</a>
@@ -141,8 +141,14 @@
 		.introduction {
 			padding: 4.38rem 1rem;
 			grid-template-columns: auto;
-			gap: 2rem;
+			gap: .5rem;
 		}
+		.left-div  > div{
+			margin-block:.5rem;
+		}
+		.content {
+		max-width: fit-content;
+	}
 		h5 {
 			font-size: var(--font-size-16);
 			padding-inline: 0;
@@ -165,9 +171,12 @@
 			display: block;
 			position: absolute;
 			top: 5.6%;
-			width: 43%;
+			/* width: 43%; */
 			left: 3%;
 		}
+		        /* margin-left: 21%;
+        width: 113%;
+        max-width: 240px; */
 		.left h5:first-of-type {
 			padding-inline: 0;
 
@@ -180,7 +189,7 @@
 			font-size: var(--font-size-30);
 		}
 		.right {
-			padding: 2rem 0 0.2rem 1.19rem;
+			padding: 1rem 0 1rem 1.19rem;
 			border-radius: 1.25rem;
 		}
 		.right a {
@@ -208,6 +217,12 @@
 		.elephantimg {
 			margin-left: -1.5rem;
 			width: 48%;
+		}
+	}
+	@media only screen and (min-width: 320px) and (max-width: 400px) {
+		.elephantimg{
+	 margin-left: -8% !important;
+		max-width: 120px !important;
 		}
 	}
 
@@ -242,15 +257,18 @@
 			display: block;
 			position: absolute;
 			top: -0.5%;
-			width: 63%;
+			/* width: 63%; */
+			width:270px;
 			left: 5%;
 		}
 		.elephantimg {
 			margin-left: -14%;
 			width: 45%;
+
 		}
 		.w-100 {
 			width: 135%;
+			max-width: 240px;
 		}
 		.left {
 			margin-top: 2rem;
@@ -270,6 +288,12 @@
 			padding-left: 2rem;
 			padding-right: 1.75rem;
 			line-height: 1.5;
+			
+		}
+		.left-div {
+			span{
+				text-wrap:balance ;
+			}
 		}
 		.left h5:first-of-type {
 			line-height: 1.5;
@@ -280,6 +304,7 @@
 			/* width: 100%;	 */
 			letter-spacing: -0.8px;
 			line-height: 1.2;
+
 		}
 	}
 
