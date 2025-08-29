@@ -4,9 +4,9 @@
 	import PriceCard from './+price-card.svelte';
 	import FeatureCard from './+feature-card.svelte';
 	import PriceCard_2 from './+price-card-2.svelte';
-	import FeatureCard_2 from './+feature-card-2.svelte';
+
+	
 	import FeedbackCard from './+feedbackCard.svelte';
-	import Carousel from './Carousel.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
 	import { getPlans } from './subsciptionAPIs';
@@ -16,17 +16,6 @@
 	let plans = [];
 	let plans_error = null;
 	let loading = true;
-
-	onMount(async () => {
-		try {
-			plans = await getPlans({ data: 'US' });
-			console.log('======', plans);
-		} catch (err) {
-			plans_error = err.message;
-		} finally {
-			loading = false; // stop loading whether success or error
-		}
-	});
 
 	//GET COUNTRY CODE
 
@@ -44,22 +33,23 @@
 
 	onMount(async () => {
 		try {
-			// Get country from IP
 			const country = await getCountryFromIP();
 			if (country && ALLOWED_COUNTRIES[country.code]) {
 				countryCode = country.code;
 				countryName = ALLOWED_COUNTRIES[country.code];
 			}
 
-			// Fetch plans using validated country code
 			plans = await getPlans({ data: countryCode });
 			console.log('Plans:', plans);
 			console.log('Country Code:', countryCode, 'Country Name:', countryName);
 		} catch (err) {
 			plans_error = err.message;
 			console.error('Error fetching plans:', err);
+		} finally {
+			loading = false;
 		}
 	});
+
 	export let data;
 	const { testimonials } = data;
 
@@ -86,23 +76,6 @@
 		};
 	});
 
-	let cards = [
-		{ name: 'Mike Torello', role: 'CEO of Initech', svg: '/scam-sensei/mike.svg' },
-		{ name: 'Mike Torello', role: 'CEO of Initech', svg: '/scam-sensei/mike.svg' },
-		{ name: 'Mike Torello', role: 'CEO of Initech', svg: '/scam-sensei/mike.svg' },
-		{ name: 'Mike Torello', role: 'CEO of Initech', svg: '/scam-sensei/mike.svg' },
-		{
-			name: 'Richards Hawkins',
-			role: 'Marketing Manager of Upnow',
-			svg: '/scam-sensei/richard.svg'
-		},
-		{
-			name: 'Thomas Magnum',
-			role: 'Barellon NSW',
-			svg: '/scam-sensei/thomas.svg'
-		}
-	];
-
 	let container;
 	let cardWidth = 0;
 	let activeIndex = 1;
@@ -110,26 +83,33 @@
 	let rightClicked = false;
 
 	// Scroll to center the card at a given index
-	const scrollToIndex = (index) => {
-		const cards = container?.querySelectorAll('.feedback-card');
-		if (!cards?.length) return;
+	let isScrollingManually = false;
+	let scrollTimeout;
 
-		// Clamp index to stay within bounds
+	function scrollToIndex(index) {
+		const cards = container.querySelectorAll('.feedback-card');
+		if (!cards.length) return;
+
 		index = Math.max(0, Math.min(index, cards.length - 1));
-
 		const containerCenter = container.offsetWidth / 2;
 		const card = cards[index];
 		if (!card) return;
 
 		const cardCenter = card.offsetLeft + card.offsetWidth / 2;
 		const targetScrollLeft = cardCenter - containerCenter;
-
 		const maxScroll = container.scrollWidth - container.offsetWidth;
 		const finalScroll = Math.max(0, Math.min(targetScrollLeft, maxScroll));
 
+		// 🔑 mark as manual scroll
+		isScrollingManually = true;
+		clearTimeout(scrollTimeout);
+		scrollTimeout = setTimeout(() => {
+			isScrollingManually = false; // re-enable auto update after animation
+		}, 300);
+
 		container.scrollTo({ left: finalScroll, behavior: 'smooth' });
 		activeIndex = index;
-	};
+	}
 
 	// Scroll to the next card
 	const scrollNext = () => {
@@ -149,26 +129,25 @@
 	};
 
 	// Update active index based on scroll position
-	const updateActiveIndex = () => {
-		if (!container) return;
+	function updateActiveIndex() {
+		if (isScrollingManually) return; // ⬅️ skip during manual scroll
 
-		const containerCenter = container.scrollLeft + container.offsetWidth / 2;
+		const center = container.scrollLeft + container.offsetWidth / 2;
 		const cards = container.querySelectorAll('.feedback-card');
+		let closest = 0;
+		let minDist = Infinity;
 
-		let closestIndex = 0;
-		let minDistance = Infinity;
-
-		cards.forEach((card, index) => {
-			const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-			const distance = Math.abs(containerCenter - cardCenter);
-			if (distance < minDistance) {
-				minDistance = distance;
-				closestIndex = index;
+		cards.forEach((card, i) => {
+			const c = card.offsetLeft + card.offsetWidth / 2;
+			const d = Math.abs(center - c);
+			if (d < minDist) {
+				minDist = d;
+				closest = i;
 			}
 		});
 
-		activeIndex = closestIndex;
-	};
+		activeIndex = closest;
+	}
 
 	// Setup on mount
 	onMount(() => {
@@ -937,7 +916,11 @@
 
 		<div class="nav-buttons">
 			{#each images as _, i}
-				<button class:selected={i === currentIndex} onclick={() => goToSlide(i)}></button>
+				<button
+					class:selected={i === currentIndex}
+					onclick={() => goToSlide(i)}
+					aria-label="nav-btn"
+				></button>
 			{/each}
 		</div>
 	</div>
@@ -1466,7 +1449,6 @@
 	@import url('https://fonts.cdnfonts.com/css/satoshi');
 	section {
 		font-family: 'Satoshi', sans-serif !important;
-                                                
 	}
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
@@ -1643,7 +1625,7 @@
 	.f-card {
 		margin-right: -16px;
 	}
-	.f-card-2,
+
 	.f-card {
 		display: flex;
 		flex-direction: column;
@@ -1728,11 +1710,6 @@
 	.arrows img {
 		cursor: pointer;
 		pointer-events: auto;
-	}
-	.step.no-transition {
-		transition: none !important;
-		opacity: 1 !important;
-		visibility: visible !important;
 	}
 
 	.protection-section-3 {
@@ -2076,8 +2053,7 @@
 			align-items: center;
 			gap: 2rem;
 		}
-		.p-bottom-3-left {
-		}
+
 		.p-b-3-card {
 			width: 330px !important;
 			padding: 1rem !important;
@@ -2090,8 +2066,7 @@
 			text-align: left;
 			font-size: 16px;
 		}
-		.p-bottom-3-right {
-		}
+
 		.p-3-img1 {
 			width: 100%;
 			height: auto;
@@ -2199,8 +2174,6 @@
 			align-items: center;
 			gap: 0rem;
 		}
-		.p-bottom-3-left {
-		}
 		.p-b-3-card {
 			width: 350px;
 			padding: 1rem;
@@ -2213,8 +2186,7 @@
 			text-align: left;
 			font-size: 16px;
 		}
-		.p-bottom-3-right {
-		}
+
 		.p-3-img1 {
 			width: 100%;
 			height: auto;
@@ -2583,7 +2555,7 @@
 			padding: 0 2rem;
 			grid-template-columns: repeat(2, 1fr);
 		}
-		.f-card-2,
+
 		.f-card {
 			display: flex;
 			flex-direction: column;
@@ -2601,8 +2573,7 @@
 			align-items: center;
 			gap: 0rem;
 		}
-		.p-bottom-3-left {
-		}
+
 		.p-b-3-card {
 			width: 590px;
 			padding: 2rem;
@@ -2619,8 +2590,7 @@
 			text-align: left;
 			font-size: 16px;
 		}
-		.p-bottom-3-right {
-		}
+
 		.p-3-img1 {
 			width: 100%;
 			height: auto;
@@ -2911,14 +2881,17 @@
 
 	.see-less,
 	.see-more {
+		border: none; /* removes border */
+		background: none; /* removes background */
+
+		cursor: pointer; /* makes it still clickable */
 		color: #cfb832;
 		font-weight: 600;
 		font-size: 16px;
-		cursor: pointer;
 	}
 	.see-less {
 		color: #e0535a;
-		margin-left: 10px;
+		margin-left: 5px;
 	}
 	.active .see-less {
 		color: #ffffff;
