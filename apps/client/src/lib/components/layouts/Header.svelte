@@ -106,7 +106,9 @@
 
 <header class:scrolled>
 	<div class="flex justify-between align-center wrapper">
-		<a href="/" onclick={scrollToTop}><img src={logo} alt="Unscammed" class="logo" /></a>
+		<a href="/" onclick={scrollToTop}>
+			<img src={logo} alt="Unscammed" class="logo" />
+		</a>
 
 		<!-- Toggle button - now fully accessible -->
 		<!-- <button
@@ -139,7 +141,9 @@
 		<!-- Sidebar with proper ID for aria-controls -->
 		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}">
 			<div class="header">
-				<a href="/"><img src={logo} alt="Unscammed" class="logo" /></a>
+				<a href="/">
+					<img src={logo} alt="Unscammed" class="logo" />
+				</a>
 				<button class="close-btn" onclick={toggleMenu}><span aria-hidden="true">X</span></button>
 			</div>
 			<ul class="flex align-center justify-between">
@@ -241,6 +245,15 @@
 </header>
 
 <style>
+	/* Logo styling - responsive */
+	.logo {
+		height: 2.75rem;
+		width: auto;
+		max-width: 220px;
+		object-fit: contain;
+		transition: height 0.3s ease;
+	}
+
 	.menu-btn {
 		display: none;
 		background: #0864e4;
@@ -390,7 +403,20 @@
 		transition: transform 0.2s ease;
 	}
 
+	/* Responsive logo sizing */
+	@media (max-width: 1200px) {
+		.logo {
+			height: 2.42rem;
+			max-width: 198px;
+		}
+	}
+
 	@media (max-width: 1025px) {
+		.logo {
+			height: 2.2rem;
+			max-width: 176px;
+		}
+
 		.menu-btn {
 			display: flex;
 			justify-content: center;
@@ -531,6 +557,21 @@
 			height: 1.7rem;
 			margin-left: auto;
 			/* padding-left: 3rem; */
+		}
+	}
+
+	/* Mobile logo sizing */
+	@media (max-width: 768px) {
+		.logo {
+			height: 1.76rem;
+			max-width: 132px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.logo {
+			height: 1.54rem;
+			max-width: 110px;
 		}
 	}
 

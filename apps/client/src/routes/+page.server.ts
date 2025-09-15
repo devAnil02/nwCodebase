@@ -9,7 +9,9 @@ export async function load() {
 		'home-page?populate[hero][populate][features][populate]=*&populate[hero][populate][slide][populate][banner_image][populate]=*&populate[hero][populate][slide][populate][logo][populate]=*&populate[hero][populate][slide][populate][banner_labels][populate]=*&populate[hero][populate][ratings][populate]=*&populate[hero][populate][banner_image][populate]=*&populate[hero][populate][banner_labels][populate]=*&populate[stats][populate]=*&populate[timeline][populate]=*&populate[introduction][populate][intro_card][populate]=*&populate[introduction][populate][banner_image][populate]=*&populate[introduction][populate][mobile_banner][populate]=*&populate[plans][populate][cards][populate][features][populate]=*&populate[plans][populate][showcase_image][populate]=*&populate[plans][populate][contact_form][populate][banner_image][populate]=*&populate[growth][populate]=*&populate[testimonial][populate][testimonials][populate]=*&populate[faq][populate]=*&populate[articles][populate]=*'
 	);
 
-	const blogs = await fetchData('blogs?sort[0]=createdAt:desc&pagination[limit]=3&populate=thumbnail');
+	const blogs = await fetchData(
+		'blogs?sort[0]=createdAt:desc&pagination[limit]=3&populate=thumbnail'
+	);
 
 	const newHome = {
 		...data,
@@ -79,7 +81,7 @@ export async function load() {
 				: null,
 			mobile_banner: data.growth.mobile_banner?.url
 				? `${SERVER_URL}${data.growth.mobile_banner.url}`
-				: null,
+				: null
 		},
 		//    service_form : {
 		//         ...data.service_form,

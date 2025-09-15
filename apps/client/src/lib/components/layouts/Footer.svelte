@@ -7,7 +7,8 @@
 		Facebook: '/fb.svg',
 		Instagram: '/insta.svg',
 		Tiktok: '/tiktok.svg',
-		Twitter: '/twitter.svg'
+		Twitter: '/twitter.svg',
+		Linkedin: '/linkdin.svg'
 	};
 
 	let {
@@ -71,6 +72,7 @@
 				<h4>{company_links.heading}</h4>
 				<ul>
 					{#each company_links.menus || [] as item}
+					{console.log(item)}
 						<li>
 							<a href={item?.slug?.slug}>{item.label}</a>
 						</li>
@@ -196,8 +198,8 @@
 		right: -10px;
 	}
 	.disclaimer p {
-		font-size: var(--font-size-12);
-		line-height: 20px;
+		font-size: var(--font-size-14);
+		line-height: 22px;
 	}
 	.disclaimer_icon {
 		position: sticky;

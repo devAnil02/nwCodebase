@@ -9,12 +9,52 @@
 		<!-- <img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" /> -->
 		<img src="/gtk.svg" alt="girl" class="mobile-girl" />
 		<div class="left text-center">
-			<h5>{data.heading}</h5>
+			<!-- Small pre-heading -->
+			<p class="intro-eyebrow" aria-label="Suspicious call, text, or email help">{data.heading}</p>
 			<div class="left-div">
-				<span style="text-wrap:balance;">{data.sub_heading}</span>
-				<div style="text-wrap:balance;">{data.description}</div>
+				<!-- Primary headline for SEO -->
+				<h1 class="intro-headline" style="text-wrap:balance;">
+					{data.sub_heading}
+				</h1>
+				<!-- Subheading: Toll-free availability, important but secondary -->
+				<h4 class="intro-subheading" style="text-wrap:balance;">
+					{data.description}
+				</h4>
 			</div>
-			<p>{data.bottom_description}</p>
+			<p class="intro-description">{data.bottom_description}</p>
+			
+			{#if data.bullet_point_1 || data.bullet_point_2 || data.bullet_point_3}
+				<ul class="intro-features">
+					{#if data.bullet_point_1}
+						<li>{data.bullet_point_1}</li>
+					{/if}
+					{#if data.bullet_point_2}
+						<li>{data.bullet_point_2}</li>
+					{/if}
+					{#if data.bullet_point_3}
+						<li>{data.bullet_point_3}</li>
+					{/if}
+				</ul>
+			{/if}
+
+
+
+			<!-- JSON-LD ContactPoint for SEO -->
+			<script type="application/ld+json">
+				{JSON.stringify({
+					'@context': 'https://schema.org',
+					'@type': 'Organization',
+					'name': 'Unscammed',
+					'contactPoint': [{
+						'@type': 'ContactPoint',
+						'telephone': data?.phone_no || '',
+						'contactType': 'customer support',
+						'availableLanguage': ['English'],
+						'areaServed': 'US',
+						'contactOption': ['TollFree']
+					}]
+				})}
+			</script>
 		</div>
 		<div class="right">
 			<div class="content">
@@ -23,7 +63,7 @@
 				<p>{data.intro_card.description}</p>
 				<a href={`tel:${data.phone_no}`}>
 					<img src="phone-calling.svg" alt="call" class="img_call" />
-					Talk to unscammy
+					Talk to unscamy
 				</a>
 				<p>{data.intro_card.bottom_description}</p>
 			</div>
@@ -86,7 +126,7 @@
 		display: block;
 		width: 100%;
 	}
-	p {
+	.left p {
 		font-size: var(--font-size-16);
 		color: var(--light-gray);
 		margin-top: 0.94rem;
@@ -98,16 +138,13 @@
 		padding-inline: 13%;
 		line-height: 1.5;
 	}
-	.left p {
-		padding-inline: 13%;
-	}
 	.right {
 		background-image: url('/bg-introduce.png');
 		background-position: center;
 		background-size: cover;
 		background-repeat: no-repeat;
 		display: flex;
-		flex-wrap: wrap;
+		/*flex-wrap: wrap;*/
 		align-items: center;
 		padding: 2.81rem 0 0.94rem 2.81rem;
 		border-radius: 2.25rem;
@@ -157,12 +194,18 @@
 		.left div span {
 			font-size: var(--font-size-22);
 		}
-		p {
+		.left p {
 			font-size: 0.63rem;
 			margin-top: 0.4rem;
 		}
 		.left {
 			padding: 0 0 3rem 5rem;
+		}
+		.intro-features {
+			padding-inline: 0;
+		}
+		.intro-features li {
+			font-size: 0.63rem;
 		}
 		.girl-image {
 			display: none;
@@ -396,5 +439,81 @@
 		.elephantimg {
 			width: 36%;
 		}
+	}
+
+	/* New semantic styles */
+	.intro-eyebrow {
+		font-size: var(--font-size-16);
+		color: var(--light-gray);
+		margin: 0 0 0.5rem 0;
+	}
+	.intro-headline {
+		font-size: clamp(28px, 3.6vw, 48px);
+		color: var(--blue-color);
+		font-weight: 600;
+		margin: 0;
+	}
+	.intro-subheading {
+		font-size: clamp(16px, 2.2vw, 22px);
+		color: var(--black-color);
+		font-weight: 400;
+		margin: 0.35rem 0 0;
+	}
+	.intro-description {
+		font-size: var(--font-size-16);
+		color: var(--light-gray);
+		margin-top: 0.94rem;
+	}
+	.intro-features {
+		list-style: none;
+		padding: 0;
+		margin: 0.5rem 0 0 0;
+		padding-inline: 13%;
+	}
+	.intro-features li {
+		font-size: var(--font-size-16);
+		color: var(--light-gray);
+		margin-bottom: 0.4rem;
+		position: relative;
+		padding-left: 1.2rem;
+		text-align: left;
+	}
+	.intro-features li::before {
+		content: "✓";
+		color: var(--blue-color);
+		font-weight: bold;
+		position: absolute;
+		left: 0;
+		top: 0;
+		line-height: 1.6;
+	}
+	.intro-call {
+		margin-top: 0.75rem;
+	}
+	.intro-call-link {
+		color: var(--blue-color);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.intro-call-link:hover { text-decoration: underline; }
+
+	/* breathing space between left and right blocks on mobile */
+	@media only screen and (max-width: 767px) {
+		.left {
+			margin-bottom: 1.25rem;
+		}
+	}
+
+	/* Screen-reader only utility */
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
 </style>

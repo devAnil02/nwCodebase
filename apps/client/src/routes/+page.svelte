@@ -21,7 +21,7 @@
 
 <!-- Hero --> 
 <Hero hero={home?.hero} />
-<TestimonialSlider data={home.testimonial} />
+<!-- <TestimonialSlider data={home.testimonial} /> -->
 <!-- counter -->
 <Counter stats={home.stats} />
 <!-- Timeline -->
