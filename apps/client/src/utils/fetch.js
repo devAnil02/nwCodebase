@@ -1,5 +1,9 @@
 import { PUBLIC_SERVER_TOKEN, PUBLIC_SERVER_URL } from '$env/static/public';
 
+// Provide default values if environment variables are not set
+const SERVER_URL = PUBLIC_SERVER_URL || 'http://localhost:3000';
+const SERVER_TOKEN = PUBLIC_SERVER_TOKEN || 'your-strapi-token-here';
+
 export const fetchData = async (endpoint, options) => {
 	const cacheKey = `${endpoint}:${JSON.stringify(options)}`;
 

@@ -125,7 +125,23 @@
 								<span class="per-month">{data.cards[0].description}</span>
 							</div>
 
-							<button on:click={modalStore.toggleModal} class="select-button premium-select-button">
+							<!-- ----------------- CHANGES START ----------------- -->
+							<div class="features-list">
+								{#each showMorePremium ? data.cards[0].features : data.cards[0].features.slice(0, 6) as feature}
+									<div class="feature-item">
+										<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
+										<span class="feature-text">{feature.label}</span>
+									</div>
+								{/each}
+
+								{#if data.cards[0].features.length > 7}
+									<button class="show-more-btn" style="color: white;" on:click={togglePremium}>
+										{showMorePremium ? 'View Less' : 'View More...'}
+									</button>
+								{/if}
+							</div>
+
+							<button on:click={modalStore.toggleModal} class="select-button premium-select-button" style="margin-top: 2.5rem; margin-bottom: 0.5rem;">
 								{data.cards[0].cta}
 								<svg
 									width="24"
@@ -144,22 +160,6 @@
 									/>
 								</svg>
 							</button>
-
-							<!-- ----------------- CHANGES START ----------------- -->
-							<div class="features-list">
-								{#each showMorePremium ? data.cards[0].features : data.cards[0].features.slice(0, 5) as feature}
-									<div class="feature-item">
-										<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
-										<span class="feature-text">{feature.label}</span>
-									</div>
-								{/each}
-
-								{#if data.cards[0].features.length > 7}
-									<button class="show-more-btn" style="color: white;" on:click={togglePremium}>
-										{showMorePremium ? 'View Less' : 'View More...'}
-									</button>
-								{/if}
-							</div>
 							<!-- ----------------- CHANGES END ----------------- -->
 						</div>
 
@@ -175,7 +175,30 @@
 						<h2 class="free-plan-title">{data.cards[1].heading}</h2>
 						<span class="free-plan-desc">{data.cards[1].description}</span>
 
-						<button on:click={modalStore.toggleModal} class="select-button free-select-button">
+						<!-- ----------------- CHANGES START ----------------- -->
+						<div class="features-list">
+							{#each showMoreFree ? data.cards[1].features : data.cards[1].features.slice(0, 6) as feature}
+								<div class="feature-item">
+									<img
+										src={feature.icon
+											? feature.icon
+											: feature.included
+												? '/bluetick.svg'
+												: '/cross.svg'}
+										alt="tick"
+									/>
+									<span class="feature-text" class:strikethrough={!feature.included}>{feature.label}</span>
+								</div>
+							{/each}
+
+							{#if data.cards[1].features.length > 7}
+								<button class="show-more-btn" on:click={toggleFree}>
+									{showMoreFree ? 'View Less' : 'View More...'}
+								</button>
+							{/if}
+						</div>
+
+						<button on:click={modalStore.toggleModal} class="select-button free-select-button" style="margin-top: 2.5rem; margin-bottom: 0.5rem;">
 							{data.cards[1].cta}
 							<svg
 								width="24"
@@ -194,29 +217,6 @@
 								/>
 							</svg>
 						</button>
-
-						<!-- ----------------- CHANGES START ----------------- -->
-						<div class="features-list">
-							{#each showMoreFree ? data.cards[1].features : data.cards[1].features.slice(0, 5) as feature}
-								<div class="feature-item">
-									<img
-										src={feature.icon
-											? feature.icon
-											: feature.included
-												? '/bluetick.svg'
-												: '/cross.svg'}
-										alt="tick"
-									/>
-									<span class="feature-text">{feature.label}</span>
-								</div>
-							{/each}
-
-							{#if data.cards[1].features.length > 7}
-								<button class="show-more-btn" on:click={toggleFree}>
-									{showMoreFree ? 'View Less' : 'View More...'}
-								</button>
-							{/if}
-						</div>
 						<!-- ----------------- CHANGES END ----------------- -->
 					</div>
 				</div>
@@ -250,9 +250,28 @@
 											{data.cards[0].price}
 											<span class="per-month">{data.cards[0].description}</span>
 										</div>
+										<div class="features-list">
+											{#each showMorePremium ? slide.content.features : slide.content.features.slice(0, 6) as feature}
+												<div class="feature-item">
+													<img src={feature.icon || '/tickwhite.svg'} alt="tick" />
+													<span class="feature-text">{feature.label}</span>
+												</div>
+											{/each}
+
+											{#if slide.content.features.length > 5}
+												<button
+													class="show-more-btn"
+													style="color: white;"
+													on:click={togglePremium}
+												>
+													{showMorePremium ? 'View Less' : 'View More...'}
+												</button>
+											{/if}
+										</div>
 										<button
 											on:click={modalStore.toggleModal}
 											class="select-button premium-select-button"
+											style="margin-top: 1.5rem; margin-bottom: 0.5rem;"
 										>
 											{data.cards[0].cta}
 											<svg
@@ -272,24 +291,6 @@
 												/>
 											</svg>
 										</button>
-										<div class="features-list">
-											{#each showMorePremium ? slide.content.features : slide.content.features.slice(0, 5) as feature}
-												<div class="feature-item">
-													<img src={feature.icon || '/tickwhite.svg'} alt="tick" />
-													<span class="feature-text">{feature.label}</span>
-												</div>
-											{/each}
-
-											{#if slide.content.features.length > 5}
-												<button
-													class="show-more-btn"
-													style="color: white;"
-													on:click={togglePremium}
-												>
-													{showMorePremium ? 'View Less' : 'View More...'}
-												</button>
-											{/if}
-										</div>
 									</div>
 									{#if slide.content.best_plan}
 										<div class="best-plan-sidebar">
@@ -302,9 +303,28 @@
 									<h2 class="free-plan-title">{data.cards[1].heading}</h2>
 									<span class="free-plan-desc">{data.cards[1].description}</span>
 
+									<div class="features-list">
+										{#each showMoreFree ? slide.content.features : slide.content.features.slice(0, 6) as feature}
+											<div class="feature-item">
+												<img
+													src={feature.icon || feature.included ? '/bluetick.svg' : '/cross.svg'}
+													alt="tick"
+												/>
+												<span class="feature-text" class:strikethrough={!feature.included}>{feature.label}</span>
+											</div>
+										{/each}
+
+										{#if slide.content.features.length > 5}
+											<button class="show-more-btn" on:click={toggleFree}>
+												{showMoreFree ? 'View Less' : 'View More...'}
+											</button>
+										{/if}
+									</div>
+
 									<button
 										on:click={modalStore.toggleModal}
 										class="select-button free-select-button"
+										style="margin-top: 1.5rem; margin-bottom: 0.5rem;"
 									>
 										{slide.content.cta}
 										<svg
@@ -324,24 +344,6 @@
 											/>
 										</svg>
 									</button>
-
-									<div class="features-list">
-										{#each showMoreFree ? slide.content.features : slide.content.features.slice(0, 5) as feature}
-											<div class="feature-item">
-												<img
-													src={feature.icon || feature.included ? '/bluetick.svg' : '/cross.svg'}
-													alt="tick"
-												/>
-												<span class="feature-text">{feature.label}</span>
-											</div>
-										{/each}
-
-										{#if slide.content.features.length > 5}
-											<button class="show-more-btn" on:click={toggleFree}>
-												{showMoreFree ? 'View Less' : 'View More...'}
-											</button>
-										{/if}
-									</div>
 								</div>
 							{/if}
 						{/each}
@@ -625,6 +627,11 @@
 		margin-left: 12px;
 		font-weight: 300;
 		line-height: 1.4;
+	}
+	
+	.feature-text.strikethrough {
+		text-decoration: line-through;
+		opacity: 0.6;
 	}
 
 	.men {

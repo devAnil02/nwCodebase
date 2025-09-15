@@ -81,7 +81,7 @@
 						</button>
 						<div>
 							{#if faq.open}
-								<small class="faq-answer show" transition:slide>{faq.answer}</small>
+								<p class="faq-answer show" transition:slide>{faq.answer}</p>
 							{/if}
 						</div>
 					</div>
@@ -166,6 +166,8 @@
 			color: var(--dark-gray);
 			padding-bottom: var(--padding-15);
 			display: block;
+			font-size: clamp(0.875rem, 2.2vw, 1rem);
+			line-height: 1.6;
 		}
 	}
 }
