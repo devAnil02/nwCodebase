@@ -7,7 +7,7 @@
 	<section class="introduction">
 		<img src={data.banner_image || data.mobile_banner} alt="girl" class="girl-image" />
 		<!-- <img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" /> -->
-		<img src="/gtk.svg" alt="girl" class="mobile-girl" />
+		<img src="/gtk copy.svg" alt="girl" class="mobile-girl" />
 		<div class="left text-center">
 			<!-- Small pre-heading -->
 			<p class="intro-eyebrow" aria-label="Suspicious call, text, or email help">{data.heading}</p>
