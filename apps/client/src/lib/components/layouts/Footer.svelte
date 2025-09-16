@@ -45,7 +45,8 @@
 <footer>
 	<Wrapper>
 		<section class="top">
-			<img src={logo} alt="Unscammed" />
+			<!-- <img src={logo} alt="Unscammed" /> -->
+			<img src="/logo2.png" alt="Unscammed" />
 			<small>{footer_description}</small>
 		</section>
 

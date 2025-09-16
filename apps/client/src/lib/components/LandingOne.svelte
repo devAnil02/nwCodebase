@@ -93,7 +93,7 @@ size="1.2em"
 									<div class="stars">
 										{#each Array(5) as _, i}
 											<Star
-												fill={Math.max(0, Math.min(1, +rating.rating_count - i)).toFixed(1)}
+												fill={Math.max(0, Math.min(1, +rating.rating_count - i))}
 												filledColor="#00b67a"
 												emptyColor="#ddd"
 												size="1.2em"
@@ -644,7 +644,7 @@ min-width: 100%;
 			font-size: 1.56rem;
 			line-height: 0;
 			font-weight: 500;
-			width: fit-content;
+			width: 67%;
 		}
 		.hero-heading span {
 			font-size: 1.65rem;

@@ -107,7 +107,8 @@
 <header class:scrolled>
 	<div class="flex justify-between align-center wrapper">
 		<a href="/" onclick={scrollToTop}>
-			<img src={logo} alt="Unscammed" class="logo" />
+			<!-- <img src={logo} alt="Unscammed" class="logo" /> -->
+			<img src="/logo2.png" alt="Unscammed" class="logo" />
 		</a>
 
 		<!-- Toggle button - now fully accessible -->
@@ -142,7 +143,8 @@
 		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}">
 			<div class="header">
 				<a href="/">
-					<img src={logo} alt="Unscammed" class="logo" />
+					<!-- <img src={logo} alt="Unscammed" class="logo" /> -->
+					<img src="/logo2.png" alt="Unscammed" class="logo" />
 				</a>
 				<button class="close-btn" onclick={toggleMenu}><span aria-hidden="true">X</span></button>
 			</div>
