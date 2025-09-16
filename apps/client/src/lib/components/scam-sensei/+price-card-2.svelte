@@ -22,7 +22,7 @@
 	<CardSkelton />
 {:else}
 	<section class="card-section">
-		<div class="p-banner"><div class="ribbon">POPULAR</div></div>
+		<div class="p-banner"><div class="ribbon">recommended</div></div>
 		<h4>{title}</h4>
 		<div class="p-member">
 			<p class="members">4 members</p>
@@ -177,15 +177,17 @@
 		position: absolute;
 		top: 0;
 		right: 0;
-		height: 28px;
-		padding: 0 16px 0 26px; /* more left padding so text clears the cut */
+		height: 42px;
+		padding: 0 24px 0 36px; /* more left padding so text clears the cut */
 
-		background: #2ecbfa;
+		background: linear-gradient(135deg, #ff4757 0%, #ff3838 50%, #e74c3c 100%);
 		color: #fff;
-		font-weight: 700;
-		font-size: 16px;
-		line-height: 28px;
+		font-weight: 800;
+		font-size: 14px;
+		line-height: 42px;
 		text-transform: uppercase;
+		letter-spacing: 1px;
+		box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
 
 		/* inward cut shape */
 		clip-path: polygon(
@@ -195,10 +197,12 @@
 			100% 100%,
 			calc(100% - 0px) 100%,
 			0 100%,
-			12px 50% /* inward notch pointing inside */
+			18px 50% /* inward notch pointing inside */
 		);
 
-		border-radius: 0 16px 0 0; /* keep rounded right corner */
+		border-radius: 0 20px 0 0; /* keep rounded right corner */
+		transform: translateY(-2px);
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 	}
 	.p-member {
 		display: inline-block; /* shrink to fit content */

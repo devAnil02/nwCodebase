@@ -5,8 +5,9 @@
 
 <section class="header">
 	<div class="header-content">
+		<button id="p-btn" class="btn">AI Scam Protection Training</button>
 		<h1>
-			Keep Your Loved Ones Safe from <br /><span class="header-span">Online Scams</span>
+			Stop Scammers Before They Strike <br /><span class="header-span">Your Family</span>
 		</h1>
 		<svg
 			class="curve"
@@ -25,30 +26,30 @@
 		</svg>
 
 		<p>
-			Stay informed and safeguard your loved ones from online scams. True happiness comes from peace
-			of mind stay alert, stay safe, and keep those you care about protected.
+			Simple daily training that builds real-world protection for seniors and teens
 		</p>
-		<button class="btn-lg btn-secondary btn">Protect Loved Ones</button>
+		<div>
+			<button class="main-btn btn-lg btn-secondary btn ">
+				<span class="button-text">PROTECT MY FAMILY NOW - GET STARTED</span>
+				<img 		class="arrow-icon"  width="30" height="30" src="https://img.icons8.com/ios-filled/50/long-arrow-right.png" alt="long-arrow-right"/>
+		
+			</button>
+		</div>
 		<div class="stats-container">
 			<div class="stat-item">
 				<div class="avatars">
-					<img src="/images/avatar-1.png" alt="User 1" />
-					<img src="/images/avatar-2.png" alt="User 2" />
-					<img src="/images/avatar-3.png" alt="User 3" />
+					<img src="/scam-sensei/user-1.jpg" alt="User 1" />
+					<img src="/scam-sensei/user-2.jpg" alt="User 2" />
+					<img src="/scam-sensei/user-3.jpg" alt="User 3" />
 				</div>
 				<div id="customers" class="stat-text">
-					<div class="number">2,291</div>
-					<div class="label">Happy Customers</div>
+					
+					<div class="label">Trusted by 50,000+ families</div>
 				</div>
 			</div>
 			<div class="divider"></div>
-			<div id="ratings" class="stat-item">
-				<div class="rating-number">4.8/5</div>
-				<div class="rating-stars">
-					★★★★☆
-					<span class="label">Rating</span>
-				</div>
-			</div>
+			<img src="/scam-sensei/bbb.svg" alt="bbb" class="bbb-img">
+		
 		</div>
 	</div>
 	<div class="header-image">
@@ -77,7 +78,7 @@
 	.header h1 {
 		font-weight: 700;
 		font-style: Bold;
-		font-size: 64px;
+		font-size: 60px;
 		color: #102051;
 
 		line-height: 74px;
@@ -105,22 +106,23 @@
 
 		font-weight: 700;
 		font-style: Bold;
-		font-size: 64px;
+		font-size: 60px;
 
 		line-height: 74px;
 		letter-spacing: 0%;
 
 		font-weight: 700;
 		font-style: Bold;
-		font-size: 64px;
+		font-size: 60px;
 
 		line-height: 74px;
 		letter-spacing: 0%;
 	}
 
-	button {
+	.main-btn {
 		width: fit-content;
-		margin: 36px 0 42px 0;
+		margin: 36px 0 20px 0;
+		padding: 10px 20px;
 
 		font-weight: 700;
 		font-style: Bold;
@@ -128,7 +130,27 @@
 
 		line-height: 100%;
 		letter-spacing: 0%;
+		
+		/* Add flexbox and overflow for arrow animation */
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		overflow: hidden;
+		position: relative;
+		transition: all 0.3s ease;
 	}
+	
+	.button-text {
+		transition: transform 0.3s ease;
+	}
+	
+	.arrow-icon {
+	
+		filter: brightness(0) invert(1); /* Make arrow white */
+	}
+	
+
+	
 	.stats-container {
 		display: flex;
 		align-items: center;
@@ -136,11 +158,12 @@
 		padding: 20px 0px;
 		border-radius: 12px;
 		font-family: sans-serif;
-		gap: 30px;
+		gap: 10px;
 	}
 
 	.stat-item {
 		display: flex;
+		align-items: center;
 
 		gap: 12px;
 	}
@@ -150,8 +173,8 @@
 	}
 
 	.avatars img {
-		width: 52px;
-		height: 52px;
+		width: 36px;
+		height: 36px;
 		border-radius: 50%;
 		border: 3px solid #d8ebfe;
 		margin-left: -10px;
@@ -186,7 +209,7 @@
 		justify-content: start;
 		gap: 8px;
 	}
-
+/* 
 	.rating-number {
 		font-weight: bold;
 		font-size: 1.25rem;
@@ -198,12 +221,17 @@
 		gap: 6px;
 		color: orange;
 		font-size: 1rem;
-	}
+	} */
 
 	.divider {
 		height: 40px;
 		width: 1px;
-		background: #ccc;
+		background: #adaaaa;
+	}
+	.bbb-img {
+		height: 35px;
+		
+	
 	}
 	.header-image {
 		display: none;
@@ -216,7 +244,7 @@
 	}
 	@media (max-width: 1400px) {
 		.header-content {
-			padding: 100px 80px 50px 80px;
+			padding: 30px 80px 50px 80px;
 			width: 55%;
 		}
 	}
@@ -240,7 +268,7 @@
 	}
 	@media (max-width: 1200px) {
 		.header-content {
-			padding: 50px 80px 50px 40px;
+			padding: 0px 80px 50px 40px;
 		}
 		button {
 			margin: 24px 0 20px 0;
@@ -262,7 +290,7 @@
 	@media (max-width: 1100px) {
 		.header-content {
 			width: 57%;
-			padding: 50px 80px 50px 30px;
+			padding: 0px 80px 50px 30px;
 		}
 	}
 
@@ -379,4 +407,19 @@
 			font-size: 16px;
 		}
 	}
+
+
+	#p-btn {
+		margin: 0 0 20px 0;
+		width: fit-content;
+		background-color: rgba(255, 255, 255, 1);
+		border: 1px solid rgba(39, 102, 220, 0.2);
+		color: var(--blue-color);
+		font-weight: 500;
+		font-size: 18px;
+	}
+	p {
+		width: 80%;
+	}
+	
 </style>

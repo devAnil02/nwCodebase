@@ -5,12 +5,17 @@
 	import FeatureCard from './+feature-card.svelte';
 	import PriceCard_2 from './+price-card-2.svelte';
 
-	
 	import FeedbackCard from './+feedbackCard.svelte';
+	import ProtectionCard from '../ProtectionCard.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
 	import { getPlans } from './subsciptionAPIs';
 	import { getCountryFromIP } from './ipService.js';
+
+	// Timer variables
+	let timeLeft = 360; // 6 minutes in seconds
+	let timerDisplay = '06:00';
+	let timerInterval;
 
 	//get plans data
 	let plans = [];
@@ -31,6 +36,30 @@
 	let countryCode = 'US'; // default
 	let countryName = 'United States'; // default
 
+	// Timer functions
+	function updateTimer() {
+		const minutes = Math.floor(timeLeft / 60);
+		const seconds = timeLeft % 60;
+		timerDisplay = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+		
+		if (timeLeft > 0) {
+			timeLeft--;
+		} else {
+			// Reset to 6 minutes when timer reaches 00:00
+			timeLeft = 360;
+		}
+	}
+
+	function startTimer() {
+		timerInterval = setInterval(updateTimer, 1000);
+	}
+
+	function stopTimer() {
+		if (timerInterval) {
+			clearInterval(timerInterval);
+		}
+	}
+
 	onMount(async () => {
 		try {
 			const country = await getCountryFromIP();
@@ -48,6 +77,14 @@
 		} finally {
 			loading = false;
 		}
+
+		// Start the timer when component mounts
+		startTimer();
+
+		// Cleanup timer when component is destroyed
+		return () => {
+			stopTimer();
+		};
 	});
 
 	export let data;
@@ -219,21 +256,44 @@
 		];
 	}
 
-	let images = ['/images/laptop.png', '/images/mobile.png'];
+	let images = ['/scam-sensei/laptop.svg', '/images/mobile.png'];
 
 	let currentIndex = 0;
+	let startX = 0;
+	let startY = 0;
+	let isDragging = false;
 
 	const goToSlide = (index) => {
-		currentIndex = index;
+		currentIndex = Math.max(0, Math.min(index, images.length - 1));
 	};
 
-	// const next = () => {
-	// 	currentIndex = (currentIndex + 1) % images.length;
-	// };
+	const handleTouchStart = (e) => {
+		startX = e.touches[0].clientX;
+		startY = e.touches[0].clientY;
+		isDragging = true;
+	};
 
-	// const prev = () => {
-	// 	currentIndex = (currentIndex - 1 + images.length) % images.length;
-	// };
+	const handleTouchEnd = (e) => {
+		if (!isDragging) return;
+		
+		const endX = e.changedTouches[0].clientX;
+		const endY = e.changedTouches[0].clientY;
+		const deltaX = startX - endX;
+		const deltaY = startY - endY;
+		
+		// Only handle horizontal swipes (ignore vertical scrolling)
+		if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+			if (deltaX > 0 && currentIndex < images.length - 1) {
+				// Swipe left - next slide
+				goToSlide(currentIndex + 1);
+			} else if (deltaX < 0 && currentIndex > 0) {
+				// Swipe right - previous slide
+				goToSlide(currentIndex - 1);
+			}
+		}
+		
+		isDragging = false;
+	};
 </script>
 
 <section class="main-section">
@@ -241,15 +301,28 @@
 		<div class="main-top">
 			<div class="top-left">
 				<button id="p-btn" class="btn">The Problem</button>
-				<h2>Seniors Are Losing Billions to Scams</h2>
+				<h2>It Happens Every 6 Minutes in America</h2>
+				<h4 class="main-sub">Another family loses their savings to a scam they never saw coming.</h4>
+				<div class="Prob-p">
 				<p>
-					The financial impact on our seniors is growing at an alarming rate. It's time to take
-					action.
+					Right now, a grandmother is handing over bail money to a scammer pretending to be her
+					grandchild. A father is downloading “security software” that’s quietly emptying his bank
+					account.
 				</p>
+				
+				<p>
+					<span class="frustrating-truth">The frustrating truth:</span> Everyone knows scams exist. But knowing and recognizing in the moment
+					of pressure are completely different skills.
+				</p>
+				</div>
 				<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
 			</div>
 
-			<div class="top-right">
+			<div class="top-right">	
+				<div class="timer">
+					<h1 class="timer-text">Time until next scam victim</h1>
+					<h1 class="timer-count">" {timerDisplay} "</h1>
+				</div>
 				<img src="/scam-sensei/chart.svg" alt="" />
 			</div>
 		</div>
@@ -271,11 +344,25 @@
 			</div>
 			<div class="protection-right">
 				<button id="p-btn" class="btn"> Advance Protection</button>
-				<h2>Smart Security That <br id="br" /> Grows With Your Family</h2>
+				<h2>The Simple Solutionn <br/> That Actually Works</h2>
 				<p>
-					Our AI-powered system learns and adapts to new threats, providing increasingly
-					sophisticated protection for your loved ones.
+					Think of it like a fire drill for scams.
 				</p>
+				<div class="solution-body">
+					<h4 class="solution-sub">Instead of just talking about danger, we practice escaping it.</h4>
+					<p>Scam Sensei sends your family safe, realistic scam simulations through text, email, and phone calls. Just like fire drills prepare you for real emergencies, our training builds automatic recognition that kicks in when it matters most.</p>
+					
+					<ul style="list-style: disc; padding-left: 20px;">
+						<li class="solution-list-item" style="list-style: disc;">No complicated software to learn</li>
+						<li class="solution-list-item" style="list-style: disc;">No tech skills required</li>
+						<li class="solution-list-item" style="list-style: disc;">Works on any phone or email</li>
+						<li class="solution-list-item" style="list-style: disc;">Fits right into your daily routine</li>
+					</ul>
+					<h4 class="solution-sub">
+						It's as simple as getting a text message - but instead of falling for a scam, you're learning to spot one.
+					</h4>
+
+				</div>
 				<div class="protection-cards">
 					<div class="protection-card">
 						<svg
@@ -415,17 +502,47 @@
 
 <section class="protection-section-2">
 	<div class="container">
-		<div class="protection-content">
-			<!-- <div class="protection-left"></div> -->
-			<div class="protection-right">
-				<button id="p-btn" class="btn">The Problem</button>
-				<h2>How Scam Sensei Trains and Protects</h2>
-				<p>
-					Our innovative system uses AI-powered simulations to build your scam resistance through
-					realistic training scenarios. Learn to identify and avoid scams before they happen.
-				</p>
-				<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
+		<div class="protection-content-centered">
+			<button id="p-btn" class="btn">The Problem</button>
+			<h2>How Scam Sensei Trains and Protects</h2>
+			<p>
+				Our innovative system uses AI-powered simulations to build your scam resistance through
+				realistic training scenarios. Learn to identify and avoid scams before they happen.
+			</p>
+			
+			<div class="protection-cards-grid">
+				<ProtectionCard 
+					title="For Worried Adult Children:"
+					quote="Finally, I can sleep knowing my parents are prepared, not just warned."
+					benefits={[
+						"Morning updates on your parent's progress",
+						"Vigilant and self aware parents",
+						"Family protection dashboard showing everyone's readiness levels"
+					]}
+				/>
+				
+				<ProtectionCard 
+					title="For Independent Seniors:"
+					quote="I feel confident and sharp, not scared and helpless."
+					benefits={[
+						"Gentle daily practice that builds confidence gradually",
+						"Private learning - no embarrassment or judgment",
+						"Mental exercise that's actually useful for staying safe"
+					]}
+				/>
+				
+				<ProtectionCard 
+					title="For Parents of Teens:"
+					quote="My teenager now spots fake investment schemes before sharing their bank info."
+					benefits={[
+						"Age-appropriate scenarios for teen-targeted scams",
+						"Training delivered personalized for channels they actually use",
+						"Builds critical thinking without feeling like a lecture"
+					]}
+				/>
 			</div>
+			
+			<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
 		</div>
 	</div>
 </section>
@@ -586,10 +703,9 @@
 <section class="step-section">
 	<div class="container">
 		<div class="step-header">
-			<h2>Our Step-by-Step Protection Process</h2>
+			<h2>Getting Started Is Easier Than Ordering Coffee</h2>
 			<p class="step-p">
-				Scam Sensei's comprehensive approach builds digital resilience through personalized training
-				and support.
+				Your 5-Step Journey to Family Protection
 			</p>
 		</div>
 
@@ -644,10 +760,9 @@
 							/>
 						</svg>
 					</div>
-					<div class="step-title">Choose Your Protection Focus</div>
+					<div class="step-title"> Choose Your Protection Focus</div>
 					<div class="step-desc">
-						Select whether you're protecting yourself or a loved one like an elderly parent or
-						teenager.
+						Tell us who you're protecting - yourself, elderly parents, or teenagers. We customize everything for their specific needs.
 					</div>
 				</div>
 
@@ -685,9 +800,9 @@
 								/>
 							</svg>
 						</div>
-						<div class="step-title">Configure Training Channels</div>
+						<div class="step-title"> Pick Your Training Channels</div>
 						<div class="step-desc">
-							Choose which communication channels to include in your personalized training program.
+							Select which ways your family prefers to communicate - text messages, emails, or phone calls. We'll practice through those channels
 						</div>
 					</div>
 				</div>
@@ -726,10 +841,9 @@
 								</defs>
 							</svg>
 						</div>
-						<div class="step-title">Experience AI Simulations</div>
+						<div class="step-title">Scam Drills Go Live</div>
 						<div class="step-desc">
-							Receive realistic scam simulations powered by AI that adapt to your skill level and
-							response patterns.
+							Receive simple, clearly-marked training scenarios that gradually build recognition skills. No pressure, no confusion.
 						</div>
 					</div>
 				</div>
@@ -767,10 +881,9 @@
 								/>
 							</svg>
 						</div>
-						<div class="step-title">Track Your Progress</div>
+						<div class="step-title"> Watch Progress Build</div>
 						<div class="step-desc">
-							Monitor your performance and build scam resistance through personalized insights and
-							analytics.
+							See real improvement through easy-to-understand reports. Celebrate wins and identify areas for a little extra practice.
 						</div>
 					</div>
 				</div>
@@ -838,10 +951,9 @@
 								<path d="M29.2891 22.293H27.7891V29.793H29.2891V22.293Z" fill="white" />
 							</svg>
 						</div>
-						<div class="step-title">Access Real-Time Support</div>
+						<div class="step-title"> 24/7 Instant Support</div>
 						<div class="step-desc">
-							Get immediate assistance if you encounter a real scam attempt or need guidance on
-							suspicious activity.
+							If you ever run into something suspicious in real life, just call our toll-free <span class="step-span">Unscammy Live Companion </span> line for instant verification and guidance.
 						</div>
 					</div>
 				</div>
@@ -857,7 +969,7 @@
 				<h2>Choose Your Scam Sensei Plan</h2>
 			</div>
 			<div class="sub-top-right">
-				<button id="p-btn" class="btn">Get Scam Sensei Plan</button>
+				<button id="p-btn" class="btn">Start your free trial today</button>
 				<p>
 					Get complete protection with AI training, deepfake call defense, personal data cleanup,
 					scam insurance, and real-time support.
@@ -907,10 +1019,18 @@
 			</p>
 		</div>
 		<div class="carousel-2">
-			<div class="images" style="transform: translateX(-{currentIndex * 100}%)">
-				{#each images as img}
-					<img src={img} alt="Alert Image" />
-				{/each}
+			<div 
+				class="carousel-wrapper"
+				ontouchstart={handleTouchStart}
+				ontouchend={handleTouchEnd}
+			>
+				<div class="carousel-slides" style="transform: translateX(-{currentIndex * 100}%)">
+					{#each images as img, index}
+						<div class="carousel-slide">
+							<img src={img} alt="Alert Image" class="caraousel-img" />
+						</div>
+					{/each}
+				</div>
 			</div>
 		</div>
 
@@ -1272,7 +1392,7 @@
 												{/each}
 											</div>
 										{:else}
-											<span>No rating</span>
+											<span class="no-rating">No rating</span>
 										{/if}
 									</div>
 									<img src="/scam-sensei/google.svg" alt="" />
@@ -1347,7 +1467,7 @@
 			<div class="accordion">
 				<div class="accordion-item open">
 					<div class="accordion-header">
-						What is unscammed?
+						Will this confuse my elderly parent who isn't good with technology?
 						<span class="arrow"
 							><img
 								width="18"
@@ -1358,8 +1478,7 @@
 						>
 					</div>
 					<div class="accordion-content">
-						Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						Not at all! Training comes through regular text messages and emails - no apps to download or passwords to remember. Everything is clearly marked as "SCAM SENSEI TRAINING."
 					</div>
 				</div>
 
@@ -1371,7 +1490,7 @@
 						tabindex="0"
 						onkeydown={(e) => null}
 					>
-						How we work?
+					What if someone thinks a training scenario is real?
 						<span class="arrow"
 							><img
 								width="18"
@@ -1382,14 +1501,13 @@
 						>
 					</div>
 					<div class="accordion-content">
-						Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						If someone falls for a training scenario thinking its real they will simply receive a notification and tips for future prevention. Plus, our 24/7 toll free live companion is always available to help if anyone gets confused.
 					</div>
 				</div>
 
 				<div class="accordion-item">
 					<div class="accordion-header">
-						How do I know if I’ve been scammed?
+						How quickly will we see results?
 						<span class="arrow"
 							><img
 								width="18"
@@ -1400,14 +1518,13 @@
 						>
 					</div>
 					<div class="accordion-content">
-						Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						Most families notice improved awareness within the first week. Real confidence builds over 30 days of consistent practice.he 1500s.
 					</div>
 				</div>
 
 				<div class="accordion-item">
 					<div class="accordion-header">
-						Can I get my money back after a scam?
+						Is this really necessary for teenagers?
 						<span class="arrow"
 							><img
 								width="18"
@@ -1418,28 +1535,11 @@
 						>
 					</div>
 					<div class="accordion-content">
-						CLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						Absolutely. Teen scam losses increased 200% in 2024, especially around fake investments and social media schemes. We make the training engaging, not preachy.
 					</div>
 				</div>
 
-				<div class="accordion-item">
-					<div class="accordion-header">
-						How can I report a scam?
-						<span class="arrow"
-							><img
-								width="18"
-								height="18"
-								src="https://img.icons8.com/ios/18/expand-arrow--v2.png"
-								alt="expand-arrow--v2"
-							/></span
-						>
-					</div>
-					<div class="accordion-content">
-						CLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
-					</div>
-				</div>
+				
 			</div>
 		</div>
 	</div>
@@ -1449,6 +1549,10 @@
 	@import url('https://fonts.cdnfonts.com/css/satoshi');
 	section {
 		font-family: 'Satoshi', sans-serif !important;
+	}
+	.solution-list-item {
+		font-weight: 600;
+		color: #1e1d27;
 	}
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
@@ -1492,7 +1596,14 @@
 		width: 49%;
 	}
 	.top-right {
-		padding-top: 35px;
+		
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 30px;
+
+		padding: 40px 0 0 0;
 	}
 	.cards {
 		display: grid;
@@ -1506,7 +1617,8 @@
 	}
 	.protection-content {
 		display: flex;
-		justify-content: flex-end;
+		justify-content: center;
+		
 		gap: 30px;
 	}
 	.protection-left {
@@ -1514,7 +1626,7 @@
 		position: relative;
 	}
 	.protection-right {
-		width: 50%;
+
 		display: flex;
 		flex-direction: column;
 	}
@@ -1617,7 +1729,7 @@
 	}
 	.price-card {
 		display: grid;
-		grid-template-columns: 1fr 1.3fr 1fr; /* middle is 2x wider */
+		grid-template-columns: 1fr 1fr 1fr; /* middle is 2x wider */
 		gap: 0; /* zero spacing between grid items */
 		margin-top: 40px;
 	}
@@ -1764,22 +1876,43 @@
 	}
 
 	.carousel-2 {
-		overflow: hidden;
 		position: relative;
 		width: 100%;
-		display: flex;
-		gap: 10rem;
+		max-width: 100%;
+		margin: 0 auto;
 	}
 
-	.images {
+	.carousel-wrapper {
+		overflow: hidden;
+		width: 100%;
+		position: relative;
+		border-radius: 8px;
+	}
+
+	.carousel-slides {
 		display: flex;
 		transition: transform 0.5s ease-in-out;
-
 		width: 100%;
+		height: auto;
 	}
 
-	.images img {
+	.carousel-slide {
+		min-width: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-shrink: 0;
+		padding: 20px;
+		box-sizing: border-box;
+	}
+	
+	.caraousel-img {
 		width: 100%;
+		max-width: 600px;
+		height: auto;
+		object-fit: contain;
+		margin: 0 auto;
+		display: block;
 	}
 
 	.nav-buttons {
@@ -1811,17 +1944,6 @@
 		width: 100%;
 	}
 
-	@media (min-width: 1200px) {
-		.images {
-			width: 104%;
-			height: 650px;
-			gap: 5rem;
-		}
-		.alert-content .step-header p,
-		.content-3 .step-header p {
-			width: 53%;
-		}
-	}
 
 	@media (max-width: 1200px) {
 		.scam-cover .container {
@@ -2238,7 +2360,7 @@
 
 		flex: 1 1 212px;
 		max-width: 212px;
-		min-height: 262px;
+		min-height: 274px;
 
 		background-color: rgba(255, 255, 255, 1);
 		border: 1px solid rgba(8, 94, 219, 1);
@@ -2814,7 +2936,7 @@
 	.not-active {
 		background-color: #ffffff;
 	}
-	.active .user-name {
+	.active .user-name , .active p , .active .user-role , .active .no-rating {
 		color: #ffffff;
 	}
 
@@ -2899,4 +3021,186 @@
 	.accordion-section .container {
 		padding: 0 2rem 8rem 2rem;
 	}
+
+
+	/* frustrating truth */
+	.frustrating-truth {
+		font-weight: 600;
+		font-size: 16px;
+		color: #1e1d27;
+	}
+	.Prob-p {
+		margin: 20px 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.main-sub , .solution-sub{
+
+
+		color: #1e1d27;
+	}
+	.timer {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		align-items: center;
+		font-weight: 600;
+
+		color: #1e1d27;
+	}
+	.timer-text {
+		font-size: 36px;
+		
+		
+		color: #1e1d27;
+	}
+	.timer-count {
+		font-size: 36px;
+		font-family: 'Orbitron', sans-serif;
+
+  font-weight: bold;
+  
+
+
+  letter-spacing: 4px;
+
+		color: #ec341c;
+	}
+	.solution-body{
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	
+	.protection-content-centered {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	
+		margin: 0 auto;
+	}
+	
+	.protection-cards-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		gap: 30px;
+		margin: 40px 0;
+		width: 100%;
+		justify-items: center;
+	}
+	.protection-content-centered p {
+		width: 70%;
+		margin: 0 auto;
+	}
+	.step-span {
+		color: #1e1d27;
+		font-weight: 600;
+	}
+	
+	.caraousel-img {
+		width: 100%;
+		max-width: 600px;
+		height: auto;
+		object-fit: contain;
+		margin: 0 auto;
+		display: block;
+	}
+	
+	/* Responsive styles for carousel */
+	@media (max-width: 800px) {
+		.carousel-slide {
+			padding: 15px;
+		}
+		
+		.caraousel-img {
+			max-width: 90%;
+			max-height: 350px;
+		}
+		
+		.nav-buttons {
+			gap: 15px;
+			margin-top: 2rem;
+		}
+		
+		.nav-buttons button {
+			width: 50px;
+			height: 10px;
+		}
+	}
+	
+	@media (max-width: 768px) {
+		.protection-cards-grid {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+		
+		.carousel-slide {
+			padding: 10px;
+		}
+		
+		.caraousel-img {
+			max-width: 100%;
+			max-height: 300px;
+		}
+		
+		.carousel-wrapper {
+			height: auto;
+		}
+		
+		.alert-section .container {
+			padding: 0rem 1rem 3rem 1rem;
+		}
+		
+		.nav-buttons {
+			gap: 10px;
+			margin-top: 1.5rem;
+		}
+		
+		.nav-buttons button {
+			width: 40px;
+			height: 8px;
+		}
+	}
+	
+	@media (max-width: 600px) {
+		.carousel-slide {
+			padding: 5px;
+		}
+		
+		.caraousel-img {
+			max-width: 100%;
+			max-height: 250px;
+		}
+		
+		.alert-section .container {
+			padding: 0rem 0.5rem 2rem 0.5rem;
+		}
+	}
+	
+	@media (max-width: 480px) {
+		.carousel-slide {
+			padding: 5px 2px;
+		}
+		
+		.caraousel-img {
+			max-width: 100%;
+			max-height: 200px;
+		}
+		
+		.step-header h2 {
+			font-size: 1.5rem;
+		}
+		
+		.step-p {
+			font-size: 0.9rem;
+		}
+		
+		.nav-buttons button {
+			width: 30px;
+			height: 6px;
+		}
+	}
+	
 </style>
