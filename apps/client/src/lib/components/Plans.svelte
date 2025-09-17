@@ -157,7 +157,7 @@
 
 							<!-- ----------------- CHANGES START ----------------- -->
 							<div class="features-list">
-								{#each showMorePremium ? data.cards[0].features : data.cards[0].features.slice(0, 6) as feature}
+								{#each showMorePremium ? data.cards[0].features : data.cards[0].features.slice(0, 7) as feature}
 									<div class="feature-item">
 										<img src={feature.icon ? feature.icon : '/tickwhite.svg'} alt="tick" />
 										<span class="feature-text">{feature.label}</span>
@@ -203,7 +203,7 @@
 
 						<!-- ----------------- CHANGES START ----------------- -->
 						<div class="features-list">
-							{#each showMoreFree ? data.cards[1].features : data.cards[1].features.slice(0, 6) as feature}
+							{#each showMoreFree ? data.cards[1].features : data.cards[1].features.slice(0, 7) as feature}
 								<div class="feature-item">
 									<img
 										src={feature.icon
@@ -292,14 +292,14 @@
 											</div>
 										</div>
 										<div class="features-list">
-											{#each showMorePremium ? slide.content.features : slide.content.features.slice(0, 6) as feature}
+											{#each showMorePremium ? slide.content.features : slide.content.features.slice(0, 7) as feature}
 												<div class="feature-item">
 													<img src={feature.icon || '/tickwhite.svg'} alt="tick" />
 													<span class="feature-text">{feature.label}</span>
 												</div>
 											{/each}
 
-											{#if slide.content.features.length > 5}
+											{#if slide.content.features.length > 7}
 												<button
 													class="show-more-btn"
 													style="color: white;"
@@ -340,7 +340,7 @@
 									<span class="free-plan-desc">{data.cards[1].description}</span>
 
 									<div class="features-list">
-										{#each showMoreFree ? slide.content.features : slide.content.features.slice(0, 6) as feature}
+										{#each showMoreFree ? slide.content.features : slide.content.features.slice(0, 7) as feature}
 											<div class="feature-item">
 												<img
 													src={feature.icon || feature.included ? '/bluetick.svg' : '/cross.svg'}
@@ -350,7 +350,7 @@
 											</div>
 										{/each}
 
-										{#if slide.content.features.length > 5}
+										{#if slide.content.features.length > 7}
 											<button class="show-more-btn" onclick={toggleFree}>
 												{showMoreFree ? 'View Less' : 'View More...'}
 											</button>
