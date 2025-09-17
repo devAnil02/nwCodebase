@@ -9,6 +9,10 @@
 	let sliderContainer;
 	let dotContainer;
 	
+	// Touch handlers for mobile swipe
+	let startX = 0;
+	let startY = 0;
+	
 	// Calculate how many slides we need (2 cards per slide)
 	$: totalSlides = Math.ceil(stats.length / 2);
 	
@@ -39,6 +43,28 @@
 		}
 	}
 	
+	// Touch handlers for mobile swipe
+	function handleTouchStart(e) {
+		startX = e.touches[0].clientX;
+		startY = e.touches[0].clientY;
+	}
+	
+	function handleTouchEnd(e) {
+		const endX = e.changedTouches[0].clientX;
+		const endY = e.changedTouches[0].clientY;
+		const diffX = startX - endX;
+		const diffY = startY - endY;
+		const threshold = 50;
+
+		if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) {
+			if (diffX > 0 && currentSlide < totalSlides - 1) {
+				goToSlide(currentSlide + 1);
+			} else if (diffX < 0 && currentSlide > 0) {
+				goToSlide(currentSlide - 1);
+			}
+		}
+	}
+	
 	onMount(() => {
 		updateDots();
 	});
@@ -47,7 +73,12 @@
 <Wrapper className="p-none">
 	<section class="counter-container">
 		<div class="slider-wrapper">
-			<div class="slider" bind:this={sliderContainer}>
+			<div 
+				class="slider" 
+				bind:this={sliderContainer}
+				ontouchstart={handleTouchStart}
+				ontouchend={handleTouchEnd}
+			>
 				{#each slides as slide, i}
 					<div class="slide">
 						{#each slide as stat}
@@ -67,7 +98,7 @@
 				<button
 				tabindex="0"
 					class="dot {i === currentSlide ? 'active' : ''}"
-					on:click={() => goToSlide(i)}
+					onclick={() => goToSlide(i)}
 					aria-label={`Go to slide ${i + 1}`}
 				></button>
 			{/each}

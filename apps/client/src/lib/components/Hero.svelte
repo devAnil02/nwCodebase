@@ -8,6 +8,10 @@
 	let currentIndex = 0;
 	let interval;
 	const slides = [LandingOne, LandingTwo];
+	
+	// Touch handlers for mobile swipe
+	let startX = 0;
+	let startY = 0;
 
 	onMount(() => {
 		interval = setInterval(() => {
@@ -25,11 +29,38 @@
 			currentIndex = (currentIndex + 1) % slides.length;
 		}, 20000);
 	}
+	
+	// Touch handlers for mobile swipe
+	function handleTouchStart(e) {
+		startX = e.touches[0].clientX;
+		startY = e.touches[0].clientY;
+	}
+	
+	function handleTouchEnd(e) {
+		const endX = e.changedTouches[0].clientX;
+		const endY = e.changedTouches[0].clientY;
+		const diffX = startX - endX;
+		const diffY = startY - endY;
+		const threshold = 50;
+
+		if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) {
+			if (diffX > 0 && currentIndex < slides.length - 1) {
+				goToSlide(currentIndex + 1);
+			} else if (diffX < 0 && currentIndex > 0) {
+				goToSlide(currentIndex - 1);
+			}
+		}
+	}
 </script>
 
 <!-- Slider container -->
 <div class="slider-container">
-	<div class="slider-track" style="transform: translateX({-currentIndex * 100}vw);">
+	<div 
+		class="slider-track" 
+		style="transform: translateX({-currentIndex * 100}vw);"
+		ontouchstart={handleTouchStart}
+		ontouchend={handleTouchEnd}
+	>
 		<div class="slide">
 			<LandingOne {hero} />
 		</div>
@@ -43,7 +74,7 @@
 		{#each slides as _, index}
 			<button 
 				class="dot {currentIndex === index ? 'active' : ''}" 
-				on:click={() => goToSlide(index)}
+				onclick={() => goToSlide(index)}
 				aria-label={`Go to slide ${index + 1}`}
 			>
 			</button>
