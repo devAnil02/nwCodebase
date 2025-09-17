@@ -252,7 +252,7 @@
 		margin-bottom: var(--padding-15);
 	}
 
-	@media only screen and (max-width: 767px) {
+	@media only screen and (max-width: 768px) {
 		.disclaimer_container {
 			display: none;
 		}
@@ -276,8 +276,8 @@
 			display: none;
 		}
 		.top img {
-			height: 1.76rem;
-			max-width: 132px;
+			max-width: 215px;
+			height: auto;
 			width: auto;
 			object-fit: contain;
 			margin: 0 auto;
@@ -323,10 +323,4 @@
 		}
 	}
 
-	@media (max-width: 480px) {
-		.top img {
-			height: 1.54rem;
-			max-width: 110px;
-		}
-	}
 </style>
