@@ -22,12 +22,7 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+      "allowedTypes": ["images", "files", "videos", "audios"]
     },
     "intro_card": {
       "displayName": "intro_card",
@@ -36,11 +31,18 @@
       "component": "global.intro-card"
     },
     "mobile_banner": {
-      "allowedTypes": [
-        "images"
-      ],
+      "allowedTypes": ["images"],
       "type": "media",
       "multiple": false
+    },
+    "bullet_point_1": {
+      "type": "string"
+    },
+    "bullet_point_2": {
+      "type": "string"
+    },
+    "bullet_point_3": {
+      "type": "string"
     }
   }
 }
