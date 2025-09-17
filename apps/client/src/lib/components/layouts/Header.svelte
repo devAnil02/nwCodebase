@@ -565,15 +565,10 @@
 	/* Mobile logo sizing */
 	@media (max-width: 768px) {
 		.logo {
-			height: 1.76rem;
-			max-width: 132px;
-		}
-	}
-
-	@media (max-width: 480px) {
-		.logo {
-			height: 1.54rem;
-			max-width: 110px;
+			max-width: 215px;
+			height: auto;
+			width: auto;
+			object-fit: contain;
 		}
 	}
 
