@@ -276,7 +276,10 @@
 			display: none;
 		}
 		.top img {
-			max-width: 215px;
+			height: 1.76rem;
+			max-width: 132px;
+			width: auto;
+			object-fit: contain;
 			margin: 0 auto;
 		}
 		.top small {
@@ -317,6 +320,13 @@
 			text-align: center;
 			font-weight: 400;
 			line-height: 2.14;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.top img {
+			height: 1.54rem;
+			max-width: 110px;
 		}
 	}
 </style>
