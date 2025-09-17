@@ -252,7 +252,7 @@
 		margin-bottom: var(--padding-15);
 	}
 
-	@media only screen and (max-width: 767px) {
+	@media only screen and (max-width: 768px) {
 		.disclaimer_container {
 			display: none;
 		}

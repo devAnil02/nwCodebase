@@ -562,6 +562,16 @@
 		}
 	}
 
+	/* Tablet logo sizing aligned with footer */
+	@media only screen and (min-width: 769px) and (max-width: 1025px) {
+		.logo {
+			max-width: 215px;
+			height: auto;
+			width: auto;
+			object-fit: contain;
+		}
+	}
+
 	/* Mobile logo sizing */
 	@media (max-width: 768px) {
 		.logo {
