@@ -301,7 +301,7 @@
 		<div class="main-top">
 			<div class="top-left">
 				<button id="p-btn" class="btn">The Problem</button>
-				<h2>It Happens Every 6 Minutes in America</h2>
+				<h2 class="main-title">It Happens Every 6 Minutes in America</h2>
 				<h4 class="main-sub">Another family loses their savings to a scam they never saw coming.</h4>
 				<div class="Prob-p">
 				<p>
@@ -315,22 +315,22 @@
 					of pressure are completely different skills.
 				</p>
 				</div>
-				<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
+				
 			</div>
 
 			<div class="top-right">	
-				<div class="timer">
-					<h1 class="timer-text">Time until next scam victim</h1>
-					<h1 class="timer-count">" {timerDisplay} "</h1>
-				</div>
-				<img src="/scam-sensei/chart.svg" alt="" />
+
+			
+				<div class="glass-card">
+					<p>Time until next scam victim</p>
+					<h1>{timerDisplay}</h1>
+				  </div>
+				  <img src="/scam-sensei/blue-circle.svg" alt="circle-1" class="circle-1">
+				  <img src="/scam-sensei/blue-circle.svg" alt="circle-2" class="circle-2">
+				  
 			</div>
 		</div>
-		<div class="cards">
-			<Card />
-			<Card />
-			<Card />
-		</div>
+	
 	</div>
 </section>
 
@@ -502,47 +502,54 @@
 
 <section class="protection-section-2">
 	<div class="container">
-		<div class="protection-content-centered">
-			<button id="p-btn" class="btn">The Problem</button>
-			<h2>How Scam Sensei Trains and Protects</h2>
-			<p>
-				Our innovative system uses AI-powered simulations to build your scam resistance through
-				realistic training scenarios. Learn to identify and avoid scams before they happen.
-			</p>
-			
+		<div class=" ">
+		<div class="protection-content-1">
+			<div class=" 	">
+				<button id="p-btn" class="btn">The Problem</button>
+				<h2>How Scam Sensei Trains and Protects</h2>
+			</div>
+				<button class="btn btn-lg btn-secondary main-btn"> <span> Get started</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M16.172 10.9999L10.808 5.63592L12.222 4.22192L20 11.9999L12.222 19.7779L10.808 18.3639L16.172 12.9999H4V10.9999H16.172Z" fill="white"/>
+					</svg>
+					 </button>
+				
+		</div>
 			<div class="protection-cards-grid">
 				<ProtectionCard 
-					title="For Worried Adult Children:"
+					title="For Worried Adult Children"
 					quote="Finally, I can sleep knowing my parents are prepared, not just warned."
 					benefits={[
 						"Morning updates on your parent's progress",
 						"Vigilant and self aware parents",
 						"Family protection dashboard showing everyone's readiness levels"
 					]}
+					image="/scam-sensei/p-card-1.svg"
 				/>
 				
 				<ProtectionCard 
-					title="For Independent Seniors:"
+					title="For Independent Seniors"
 					quote="I feel confident and sharp, not scared and helpless."
 					benefits={[
 						"Gentle daily practice that builds confidence gradually",
 						"Private learning - no embarrassment or judgment",
 						"Mental exercise that's actually useful for staying safe"
 					]}
+					image="/scam-sensei/p-card-2.svg"
 				/>
 				
 				<ProtectionCard 
-					title="For Parents of Teens:"
+					title="For Parents of Teens"
 					quote="My teenager now spots fake investment schemes before sharing their bank info."
 					benefits={[
 						"Age-appropriate scenarios for teen-targeted scams",
 						"Training delivered personalized for channels they actually use",
 						"Builds critical thinking without feeling like a lecture"
 					]}
+					image="/scam-sensei/p-card-3.svg"
 				/>
 			</div>
 			
-			<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
+			
 		</div>
 	</div>
 </section>
@@ -1562,7 +1569,11 @@
 	}
 
 	.main-section {
-		background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+		background: url('/scam-sensei/main-sec-bg.svg') no-repeat center center;
+		background-size: cover;
+		background-position: center;
+		height: 100%;
+		width: 100%;
 	}
 	button {
 		width: fit-content;
@@ -1579,7 +1590,9 @@
 		font-size: 18px;
 		margin: 25px 0 0 0;
 	}
-
+	.top-left h2, .top-left p ,.top-left h4{
+		color: #ffffff;
+	}
 	h2 {
 		color: #1e1d27;
 		margin: 18px 0 14px 0;
@@ -1588,9 +1601,13 @@
 		font-size: 16px;
 		color: var(--light-gray);
 	}
+	.main-content{
+		height: 100%;
+	}
 	.main-top {
 		display: flex;
 		justify-content: space-between;
+		height: 100%;
 	}
 	.top-left {
 		width: 49%;
@@ -1602,15 +1619,27 @@
 		align-items: center;
 		justify-content: center;
 		gap: 30px;
-
+		position: relative;
 		padding: 40px 0 0 0;
+
+		
+		
+		width: 43%;
 	}
-	.cards {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 20px;
-		margin-top: 40px;
+	.circle-1{
+		position: absolute;
+		top: 10%;
+		right: -8%;
+		z-index: 1;
+	
 	}
+	.circle-2{
+		position: absolute;
+		bottom: 2%;
+		left: -8%;
+		z-index: 1;
+	}
+
 
 	.protection-section {
 		background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
@@ -1722,6 +1751,7 @@
 		width: 50%;
 		display: flex;
 		flex-direction: column;
+		
 		gap: 14px;
 	}
 	.sub-top-right p {
@@ -1944,6 +1974,100 @@
 		width: 100%;
 	}
 
+	/* new css */
+
+		/* frustrating truth */
+		.Prob-p p:last-child {
+  background: linear-gradient(135deg, #0d355e 0%, #1a3f6b 100%);
+  border: 0.93px solid #FFFFFF; /* updated border */
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 20px 0;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 0 10px rgba(74, 158, 255, 0.25),
+    inset 0 0 6px rgba(255, 255, 255, 0.05);
+  position: relative;
+  backdrop-filter: blur(372.789px); /* added blur */
+}
+
+.Prob-p p:last-child::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(74, 158, 255, 0.08) 0%,
+    rgba(74, 158, 255, 0.04) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.Prob-p p:last-child .frustrating-truth {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.Prob-p {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05); /* semi-transparent */
+  border: 0.93px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px); /* glass effect */
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 15px;
+  padding: 40px 60px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  height: 80%;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.glass-card p {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.glass-card h1 {
+  font-size: 90px;
+  margin: 0;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+
+.protection-content-1 {
+	display: flex;
+
+	justify-content: space-between;
+	align-items: center;
+}
+.btn{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
 
 	@media (max-width: 1200px) {
 		.scam-cover .container {
@@ -2038,6 +2162,13 @@
 	}
 
 	@media (max-width: 820px) {
+		.protection-content-1{
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+	
+		}
 		.container {
 			padding: 3rem 2rem;
 		}
@@ -2064,12 +2195,7 @@
 			justify-content: center;
 		}
 
-		.top-right img {
-			width: 80%;
-			height: 80%;
-			object-fit: cover;
-			display: block;
-		}
+	
 		/* .protection-content {
 			display: flex;
 			flex-direction: column;
@@ -2099,9 +2225,7 @@
 
 			justify-content: center;
 		}
-		.protection-section-2 {
-			background-image: url('');
-		}
+		
 		.family {
 			right: -4.5%;
 		}
