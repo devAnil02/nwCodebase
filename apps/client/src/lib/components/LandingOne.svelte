@@ -381,7 +381,7 @@ height: auto;
 		margin-top: 1rem;
 		background-color: var(--primary-color);
 		border-radius: 0.9rem;
-		width: 35%;
+		width: 50%;
 		/* height: 50px; */
 	}
 
