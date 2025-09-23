@@ -1,6 +1,6 @@
 <script>
 	import Wrapper from '$lib/components/Wrapper.svelte';
-	import FreeServices from '$lib/components/FreeServices.svelte';
+	import GrowingThreat from '$lib/components/GrowingThreat.svelte';
 	import ScamTypes from '$lib/components/ScamTypes.svelte';
 	import { formatDate, sliceText } from '../../utils/index.js';
 	import { goto } from '$app/navigation';
@@ -18,6 +18,7 @@
 	let categories = $state([]);
 	let tags = $state([]);
 	let scam_types = $state([]);
+	let growth = $state(null);
 	let loading = $state(false);
 	let error = $state(null);
 
@@ -104,6 +105,11 @@
 	$effect(() => {
 		loadData();
 		// console.log('testing')
+	});
+
+	// Initialize growth data from server
+	$effect(() => {
+		growth = $page.data.growth;
 	});
 
 	// Apply all filters
@@ -316,16 +322,16 @@
 						<!-- Show articles only when filtering produced results -->
 						<div class="articles">
 							{#each paginatedArticles as article (article.id)}
-								<div class="article" key={article.id}>
+								<a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
 									<div class="latestimg">
 										<img src={article.thumbnail} alt={article.title} />
 									</div>
 									<div class="article-content">
-										<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
+										<h3>{article.title}</h3>
 										<p>{sliceText(article.description, 80)}</p>
 										<span>Published: {formatDate(article.publishedAt)}</span>
 									</div>
-								</div>
+								</a>
 							{/each}
 						</div>
 
@@ -538,17 +544,17 @@
 					<section class="right_section">
 						<h4>Popular Blogs</h4>
 						<div class="articles">
-							{#each blogs as article (article.id)}
-								<div class="article" key={article.id}>
-									<div>
-										<img src={article.thumbnail} alt={article.title} />
-									</div>
-									<div class="article-content">
-										<h3><a href={`/online-safety/${article.slug}`}>{article.title}</a></h3>
-										<small>{article.description}</small>
-									</div>
-								</div>
-							{/each}
+                {#each blogs as article (article.id)}
+                    <a href={`/online-safety/${article.slug}`} class="article" key={article.id}>
+                        <div>
+                            <img src={article.thumbnail} alt={article.title} />
+                        </div>
+                        <div class="article-content">
+                            <h3>{article.title}</h3>
+                            <small>{article.description}</small>
+                        </div>
+                    </a>
+                {/each}
 						</div>
 					</section>
 				{/if}
@@ -560,8 +566,8 @@
 		<Spinner />
 	</Wrapper>
 {/if}
-{#if scam_types.length > 0}
-	<FreeServices scamTypes={scam_types} />
+{#if growth}
+	<GrowingThreat data={growth} />
 {/if}
 <ScamTypes />
 
