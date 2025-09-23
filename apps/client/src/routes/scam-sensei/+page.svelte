@@ -1,19 +1,12 @@
 <script>
-  
-    import Header from "$lib/components/scam-sensei/+Header.svelte";
-   
-    import Main from "$lib/components/scam-sensei/+Main.svelte";
-    import '$lib/styles/home.css';
+	import Header from '$lib/components/scam-sensei/+Header.svelte';
 
+	import Main from '$lib/components/scam-sensei/+Main.svelte';
+	import '$lib/styles/home.css';
 
-   export let data;
+	export let data;
+</script>
 
-    </script>
-    <Header/>
+<Header />
 
-    <Main data={data} />
-
-    
-    
-    
-    
+<Main {data} />

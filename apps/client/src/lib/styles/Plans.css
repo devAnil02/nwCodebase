@@ -402,16 +402,16 @@
 	}
 
 	.plans {
-		display: block !important;
-		flex-direction: column !important;
-		justify-content: flex-start !important;
-		align-items: stretch !important;
-		padding: 0 !important;
+		/*display: block; */
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: stretch;
+		padding: 0;
 		overflow: visible;
 		margin-bottom: 2rem;
-		gap: 0 !important;
-		position: static !important;
-		z-index: auto !important;
+		gap: 0;
+		position: static;
+		z-index: auto;
 	}
 
 	.mobile-slider-wrapper {
@@ -421,7 +421,7 @@
 		/* Allow badge to overflow upward and avoid clipping */
 		overflow: visible;
 		min-height: 400px;
-		padding: 0 10%;
+		padding: 0 12%;
 		box-sizing: border-box;
 	}
 
@@ -434,6 +434,8 @@
 		height: auto;
 		-webkit-overflow-scrolling: touch;
 		overflow: visible; /* allow vertical overflow for badge */
+		touch-action: pan-x; /* enable horizontal swiping */
+		pointer-events: auto; /* ensure touch events work */
 	}
 
 	.pricing-slider > div {
@@ -481,7 +483,7 @@
 		padding: 0;
 		border: none;
 		opacity: 1;
-		transform: scale(0.85);
+		transform: scale(1);
 		transition: all 0.3s ease;
 	}
 
@@ -498,13 +500,14 @@
 
 	/* Mobile Premium Card - Center and prominent */
 	.pricing-slider .premium-container {
-		width: 100%;
-		max-width: 400px;
+		width: 85%;
+		max-width: 320px;
 		border: none;
 		opacity: 1;
 		transform: scale(0.85);
 		transition: all 0.3s ease;
 		overflow: visible; /* ensure badge can overflow */
+		margin: 0 auto;
 	}
 
 	.pricing-slider .premium-container.visible {
@@ -525,14 +528,14 @@
 	.pricing-slider .premium-header {
 		font-size: 2rem !important;
 		font-weight: 700 !important;
-		margin-bottom: 0.5rem !important;
+		margin-bottom: 0.25rem !important;
 		color: var(--text-white) !important;
 	}
 
 	.pricing-slider .premium-desc {
 		font-size: 1rem !important;
 		font-weight: 400 !important;
-		margin-bottom: 1rem !important;
+		margin-bottom: 0.5rem !important;
 		color: var(--text-white) !important;
 	}
 
@@ -543,7 +546,7 @@
 		border-radius: var(--radius-badge) !important;
 		font-size: 0.875rem !important;
 		font-weight: 600 !important;
-		margin-bottom: 1.5rem !important;
+		margin-bottom: 0.75rem !important;
 		display: inline-block !important;
 	}
 
@@ -551,7 +554,7 @@
 		display: flex !important;
 		align-items: baseline !important;
 		gap: 0.5rem !important;
-		margin-bottom: 0.5rem !important;
+		margin-bottom: 0.25rem !important;
 		justify-content: center !important;
 	}
 
@@ -577,7 +580,7 @@
 	.pricing-slider .billing-note {
 		font-size: 1rem !important;
 		color: rgba(255, 255, 255, 0.8) !important;
-		margin-bottom: 2rem !important;
+		margin-bottom: 1.25rem !important;
 		text-align: center !important;
 	}
 

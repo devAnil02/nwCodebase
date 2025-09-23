@@ -79,7 +79,6 @@
 
 			// Validate scroll position isn't beyond document bounds
 			if (scrollPosition < 0 || scrollPosition > document.body.scrollHeight - viewportHeight) {
-				console.log('Calculated scroll position out of bounds');
 				return;
 			}
 

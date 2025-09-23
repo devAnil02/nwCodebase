@@ -95,7 +95,7 @@
 
 	function handleClick(service) {
 		if (service.label === 'Others') {
-			modalStore.toggleModal()
+			modalStore.toggleModal();
 		}
 	}
 </script>

@@ -12,8 +12,6 @@
 	font-display: swap;
 }
 
-  
-
 body {
 	margin: 0;
 	padding: 0;
@@ -23,7 +21,6 @@ body {
 }
 * {
 	box-sizing: border-box;
-
 }
 h1,
 h2,
@@ -177,7 +174,6 @@ a {
 	-ms-overflow-style: none;
 	scrollbar-width: none;
 }
-
 
 @media only screen and (max-width: 767px) {
 	.dm-none {

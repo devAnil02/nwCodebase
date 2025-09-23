@@ -73,7 +73,6 @@
 				<h4>{company_links.heading}</h4>
 				<ul>
 					{#each company_links.menus || [] as item}
-					{console.log(item)}
 						<li>
 							<a href={item?.slug?.slug}>{item.label}</a>
 						</li>
@@ -323,4 +322,12 @@
 		}
 	}
 
+	/* Desktop logo target size */
+	@media only screen and (min-width: 1026px) {
+		.top img {
+			width: 250px;
+			height: 45px;
+			object-fit: contain;
+		}
+	}
 </style>

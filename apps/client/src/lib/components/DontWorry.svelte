@@ -1,11 +1,10 @@
 <script>
 	import CommonForm from './CommonForm.svelte';
 	import Wrapper from './Wrapper.svelte';
-	
-    export let data;
-	const {home,scamTypes} =data
-</script>
 
+	export let data;
+	const { home, scamTypes } = data;
+</script>
 
 <Wrapper>
 	<section id="contact" class="worry">
@@ -17,7 +16,7 @@
 		<div class="right">
 			<h4 class="text-center">{home.form_heading}</h4>
 			<p style="margin-bottom: 0;">{home?.form_sub_heading}</p>
-			<CommonForm  scamTypes={scamTypes}/>
+			<CommonForm {scamTypes} />
 		</div>
 	</section>
 </Wrapper>
@@ -52,7 +51,6 @@
 		border-radius: 2rem;
 		margin-top: 7rem;
 	}
-	
 
 	@media only screen and (max-width: 767px) {
 		h3 {
@@ -94,7 +92,7 @@
 			padding-inline: 1rem !important;
 		}
 	}
-	@media only screen and (min-width:768px) and (max-width: 1024px) {
+	@media only screen and (min-width: 768px) and (max-width: 1024px) {
 		.worry {
 			.left {
 				img {

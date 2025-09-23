@@ -10,7 +10,6 @@
 	<div class="skeleton-billing"></div>
 
 	<div class="skeleton-button"></div>
-
 </section>
 
 <style>
