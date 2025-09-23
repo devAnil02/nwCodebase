@@ -121,7 +121,7 @@
 
 		-webkit-backdrop-filter: blur(10px); /* for Safari */
 		border-radius: 999px; /* optional: rounded corners */
-		margin-top: 40px;
+		margin-top: 10px;
 		padding: 6px;
 	}
 	.main-btn {

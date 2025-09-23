@@ -4,59 +4,87 @@
 </script>
 
 <section class="header">
-	<div class="header-content">
+	<div class="header-content container">
+		<div class="header-content-left">
+			<button id="p-btn" class="btn">AI Scam Protection Training</button>
 		<h1>
-			Keep Your Loved Ones Safe from <br /><span class="header-span">Online Scams</span>
+			Stop Scammers Before They Strike Your <span class="header-span">Family</span>
 		</h1>
-		<svg
-			class="curve"
-			width="418"
-			height="13"
-			viewBox="0 0 418 13"
-			fill="none"
-			xmlns="http://www.w3.org/2000/svg"
-		>
-			<path
-				d="M1.71577 11.3011C73.9059 4.65945 257.753 -5.24749 415.62 8.25822"
-				stroke="#0360D9"
-				stroke-width="3"
-				stroke-linecap="round"
-			/>
-		</svg>
+	
 
 		<p>
-			Stay informed and safeguard your loved ones from online scams. True happiness comes from peace
-			of mind stay alert, stay safe, and keep those you care about protected.
+			Simple daily training that builds real-world protection for seniors and teens
 		</p>
-		<button class="btn-lg btn-secondary btn">Protect Loved Ones</button>
+		<div>
+			<button class="main-btn btn-lg btn-secondary btn ">
+				<span class="button-text">PROTECT MY FAMILY NOW - GET STARTED</span>
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<g clip-path="url(#clip0_5190_13745)">
+					<path d="M16.172 11L10.808 5.63598L12.222 4.22198L20 12L12.222 19.778L10.808 18.364L16.172 13H4V11H16.172Z" fill="white"/>
+					</g>
+					<defs>
+					<clipPath id="clip0_5190_13745">
+					<rect width="24" height="24" fill="white"/>
+					</clipPath>
+					</defs>
+					</svg>
+					
+		
+			</button>
+		</div>
 		<div class="stats-container">
 			<div class="stat-item">
 				<div class="avatars">
-					<img src="/images/avatar-1.png" alt="User 1" />
-					<img src="/images/avatar-2.png" alt="User 2" />
-					<img src="/images/avatar-3.png" alt="User 3" />
+					<img src="/images/user-1.png" alt="User 1" />
+					<img src="/images/user-2.png" alt="User 2" />
+					<img src="/images/user-3.png" alt="User 3" />
 				</div>
 				<div id="customers" class="stat-text">
-					<div class="number">2,291</div>
-					<div class="label">Happy Customers</div>
+					
+					<div class="label">
+						<div class="label-text"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<g clip-path="url(#clip0_5185_11923)">
+							<path d="M10.5 19.25C5.66738 19.25 1.75 15.3326 1.75 10.5C1.75 5.66738 5.66738 1.75 10.5 1.75C15.3326 1.75 19.25 5.66738 19.25 10.5C19.25 15.3326 15.3326 19.25 10.5 19.25ZM9.62763 14L15.8139 7.81287L14.5766 6.57562L9.62763 11.5255L7.15225 9.05013L5.915 10.2874L9.62763 14Z" fill="#22CE83"/>
+							</g>
+							<defs>
+							<clipPath id="clip0_5185_11923">
+							<rect width="21" height="21" fill="white"/>
+							</clipPath>
+							</defs>
+							</svg>
+							<span>Trusted by</span></div>
+						<div class="label-number"><span>50,000+ families</span></div>
+					</div>
 				</div>
 			</div>
 			<div class="divider"></div>
-			<div id="ratings" class="stat-item">
-				<div class="rating-number">4.8/5</div>
-				<div class="rating-stars">
-					★★★★☆
-					<span class="label">Rating</span>
-				</div>
+			<div class="bbb-container">
+				<img src="/scam-sensei/bbb.svg" alt="bbb" class="bbb-img">
+				<span>BBB Accredited</span>
 			</div>
 		</div>
+		
+		</div>
+		<div class="header-image">	
+			<img src="/images/header-laptop.png" alt="" class="header-laptop" />
+			<img src="/scam-sensei/h-card-1.svg" alt="" class="h-card-1">
+			<img src="/scam-sensei/h-card-2.svg" alt="" class="h-card-2">
+			<img src="/scam-sensei/h-card-3.svg" alt="" class="h-card-3">
+			<img src="/scam-sensei/h-card-4.svg" alt="" class="h-card-4">
+
+		</div>
+		<div class="mob-img">
+			<img src="/images/laptop-gp.png" alt="">
+		</div>
 	</div>
-	<div class="header-image">
-		<img src="/scam-sensei/header-group.svg" alt="" />
-	</div>
+
 </section>
 
 <style>
+		@import url('https://fonts.cdnfonts.com/css/satoshi');
+	section {
+		font-family: 'Satoshi', sans-serif !important;
+	}
 	.header {
 		background-image: url('/scam-sensei/header-bg.svg');
 		height: 100%;
@@ -64,31 +92,37 @@
 		background-size: cover;
 		background-repeat: no-repeat;
 		background-position: center;
-		aspect-ratio: 16/9;
+	
 	}
 	.header-content {
 		display: flex;
-		flex-direction: column;
-		padding: 135px 100px 70px 100px;
-
+		align-items: end;
+		justify-content: space-between;
+		margin: 0 auto;
 		height: 100%;
-		width: 50%;
+		gap: 4rem;
+	}
+	.header-content-left {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		justify-content: start;
+
+	}
+	.container {
+		max-width: 1200px; /* limits how wide it can stretch */
+		margin: 0 auto; /* centers the container */
+		padding: 8rem 0; /* adds horizontal spacing */
+		width: 100%; /* full width up to max */
 	}
 	.header h1 {
 		font-weight: 700;
 		font-style: Bold;
-		font-size: 64px;
+		font-size: 49px;
 		color: #102051;
 
-		line-height: 74px;
+		line-height: 66px;
 		letter-spacing: 0%;
-	}
-	.curve {
-		opacity: 1;
-
-		border-width: 3px;
-
-		transform: rotate(-0.14deg);
 	}
 
 	p {
@@ -105,22 +139,19 @@
 
 		font-weight: 700;
 		font-style: Bold;
-		font-size: 64px;
-
-		line-height: 74px;
+	
 		letter-spacing: 0%;
 
 		font-weight: 700;
 		font-style: Bold;
-		font-size: 64px;
-
-		line-height: 74px;
+	
 		letter-spacing: 0%;
 	}
 
-	button {
+	.main-btn {
 		width: fit-content;
-		margin: 36px 0 42px 0;
+		margin: 36px 0 20px 0;
+		padding: 10px 20px;
 
 		font-weight: 700;
 		font-style: Bold;
@@ -128,7 +159,27 @@
 
 		line-height: 100%;
 		letter-spacing: 0%;
+		
+		/* Add flexbox and overflow for arrow animation */
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		overflow: hidden;
+		position: relative;
+		transition: all 0.3s ease;
 	}
+	
+	.button-text {
+		transition: transform 0.3s ease;
+	}
+	
+	.arrow-icon {
+	
+		filter: brightness(0) invert(1); /* Make arrow white */
+	}
+	
+
+	
 	.stats-container {
 		display: flex;
 		align-items: center;
@@ -136,11 +187,12 @@
 		padding: 20px 0px;
 		border-radius: 12px;
 		font-family: sans-serif;
-		gap: 30px;
+		gap: 10px;
 	}
 
 	.stat-item {
 		display: flex;
+		align-items: center;
 
 		gap: 12px;
 	}
@@ -150,8 +202,8 @@
 	}
 
 	.avatars img {
-		width: 52px;
-		height: 52px;
+		width: 36px;
+		height: 36px;
 		border-radius: 50%;
 		border: 3px solid #d8ebfe;
 		margin-left: -10px;
@@ -160,7 +212,22 @@
 	.avatars img:first-child {
 		margin-left: 0;
 	}
-
+	 .label{
+		display: flex;
+		flex-direction: column;
+		
+		
+	 }	
+	 .label-text{
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	 }
+	.label-number{
+		font-weight: 700;
+		font-size: 18px;
+		color: #102051;
+	}
 	.stat-text .number {
 		font-weight: bold;
 		font-size: 22px;
@@ -186,7 +253,7 @@
 		justify-content: start;
 		gap: 8px;
 	}
-
+/* 
 	.rating-number {
 		font-weight: bold;
 		font-size: 1.25rem;
@@ -198,50 +265,122 @@
 		gap: 6px;
 		color: orange;
 		font-size: 1rem;
-	}
+	} */
 
 	.divider {
 		height: 40px;
 		width: 1px;
-		background: #ccc;
+		background: #adaaaa;
+	}
+	.bbb-container{
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-weight: 500;
+		font-size: 18px;
+		color: #1E1D27;
+		line-height: 100%;
+		letter-spacing: 0%;
+		
+	}
+	.bbb-img {
+		height: 35px;
+
+	
 	}
 	.header-image {
+		position: relative;
+	}
+	.h-card-1{
+		position: absolute;
+		top: -7%;
+		left: 0%;
+		width: 230px;
+		height: 80px;
+	}
+	.h-card-2{
+		position: absolute;
+		top: 4%;
+		right: 0%;
+		width: 230px;
+		height: 80px;
+	}
+	.h-card-3{
+		position: absolute;
+		bottom: 27%;
+		left: -4%;
+	
+		width: 230px;
+		height: 80px;
+	}
+	.h-card-4{
+		position: absolute;
+		bottom: 6%;
+		right: 3%;
+	
+		width: 230px;
+		height: 80px;
+	}
+
+	.mob-img{
 		display: none;
 	}
 
 	@media (max-width: 1500px) {
-		.header-content {
+		/* .header-content {
 			width: 52%;
-		}
+		} */
+	
 	}
 	@media (max-width: 1400px) {
-		.header-content {
-			padding: 100px 80px 50px 80px;
+		/* .header-content {
+			padding: 30px 80px 50px 80px;
 			width: 55%;
-		}
+		} */
 	}
 	@media (max-width: 1250px) {
-		.header-content {
+		/* .header-content {
 			width: 55%;
-		}
+		} */
 		.header h1 {
 			font-size: 58px;
 			color: #102051;
 
 			line-height: 65px;
 		}
-		.header-span {
-			font-size: 58px;
-			line-height: 65px;
-		}
+	
 		button {
 			margin: 28px 0 32px 0;
 		}
+		.container {
+		max-width: 1200px; /* limits how wide it can stretch */
+		margin: 0 auto; /* centers the container */
+		padding: 4rem 2rem; /* adds horizontal spacing */
+		width: 100%; /* full width up to max */
+	}
 	}
 	@media (max-width: 1200px) {
-		.header-content {
-			padding: 50px 80px 50px 40px;
-		}
+
+		 .header-content {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 8rem;
+			
+		
+		} 
+		.header-content-left {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		width: 80%;
+		
+	
+
+	}
 		button {
 			margin: 24px 0 20px 0;
 		}
@@ -260,16 +399,16 @@
 	}
 
 	@media (max-width: 1100px) {
-		.header-content {
+		/* .header-content {
 			width: 57%;
-			padding: 50px 80px 50px 30px;
-		}
+			padding: 0px 80px 50px 30px;
+		} */
 	}
 
 	@media (max-width: 1024px) {
-		.header-content {
+		/* .header-content {
 			width: 55%;
-		}
+		} */
 		.curve {
 			width: 300px;
 		}
@@ -289,10 +428,7 @@
 			font-size: 44px !important;
 			line-height: 50px !important;
 		}
-		.header-span {
-			font-size: 44px !important;
-			line-height: 50px !important;
-		}
+		
 		p {
 			font-size: 16px;
 			line-height: 22px;
@@ -304,13 +440,42 @@
 		}
 	}
 	@media (max-width: 768px) {
+		.header-laptop {
+			width: 100%;
+		}
+		.header-image{
+			display: none;
+		}
+		.mob-img{
+			display: block !important;
+			width: 100%;
+			height: 100%;
+		}
+		.mob-img img{
+			width: 100%;
+			height: 100%;
+		}
+	
+
+	}
+	@media (max-width: 600px) {
+		.stats-container {
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 20px;
+		}
+		.divider {
+			display: none;
+		}
+		
 	}
 	@media (max-width: 900px) {
 		.header {
 			background-image: url('/scam-sensei/header-bg-2.svg');
 			aspect-ratio: inherit;
 		}
-
+/* 
 		.header-content {
 			padding: 30px 80px 50px 20px;
 			width: 100%;
@@ -319,12 +484,10 @@
 			align-items: center;
 			text-align: center;
 			justify-content: center;
-		}
-		.header-image img {
+		} */
+		
+		.header-content-left {
 			width: 100%;
-			height: auto;
-			max-width: 100%;
-			object-fit: contain;
 		}
 		.btn {
 			margin: 0;
@@ -335,14 +498,14 @@
 		h1 {
 			font-size: 34px !important;
 		}
-		.header-image {
+		/* .header-image {
 			display: block;
-		}
+		} */
 	}
 	@media (max-width: 475px) {
-		.header-content {
+		/* .header-content {
 			padding: 30px 20px 50px 20px;
-		}
+		} */
 		.stats-container {
 			gap: 10px;
 		}
@@ -359,17 +522,14 @@
 	}
 
 	@media (max-width: 375px) {
-		.header-content {
+		/* .header-content {
 			padding: 10px 20px 20px 20px;
-		}
+		} */
 		.header h1 {
 			font-size: 25px;
 			line-height: 25px;
 		}
-		.header-span {
-			font-size: 25px;
-			line-height: 25px;
-		}
+		
 		p {
 			font-size: 12px;
 			line-height: 12px;
@@ -379,4 +539,19 @@
 			font-size: 16px;
 		}
 	}
+
+
+	#p-btn {
+		margin: 0 0 20px 0;
+		width: fit-content;
+		background-color: rgba(255, 255, 255, 1);
+		border: 1px solid rgba(39, 102, 220, 0.2);
+		color: var(--blue-color);
+		font-weight: 500;
+		font-size: 18px;
+	}
+	p {
+		width: 80%;
+	}
+
 </style>

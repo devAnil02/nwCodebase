@@ -6,10 +6,22 @@
 	import PriceCard_2 from './+price-card-2.svelte';
 
 	import FeedbackCard from './+feedbackCard.svelte';
+	import ProtectionCard from '../ProtectionCard.svelte';
 	import { onMount } from 'svelte';
 	import { initTimelineSteps } from './main.js';
 	import { getPlans } from './subsciptionAPIs';
 	import { getCountryFromIP } from './ipService.js';
+
+	 // Track which accordion is currently open (-1 means none)
+	 let openIndex = 0;
+
+function toggleAccordion(i) {
+  openIndex = openIndex === i ? -1 : i; // toggle open/close
+}
+	// Timer variables
+	let timeLeft = 360; // 6 minutes in seconds
+	let timerDisplay = '06:00';
+	let timerInterval;
 
 	//get plans data
 	let plans = [];
@@ -30,6 +42,30 @@
 	let countryCode = 'US'; // default
 	let countryName = 'United States'; // default
 
+	// Timer functions
+	function updateTimer() {
+		const minutes = Math.floor(timeLeft / 60);
+		const seconds = timeLeft % 60;
+		timerDisplay = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+		if (timeLeft > 0) {
+			timeLeft--;
+		} else {
+			// Reset to 6 minutes when timer reaches 00:00
+			timeLeft = 360;
+		}
+	}
+
+	function startTimer() {
+		timerInterval = setInterval(updateTimer, 1000);
+	}
+
+	function stopTimer() {
+		if (timerInterval) {
+			clearInterval(timerInterval);
+		}
+	}
+
 	onMount(async () => {
 		try {
 			const country = await getCountryFromIP();
@@ -45,6 +81,14 @@
 		} finally {
 			loading = false;
 		}
+
+		// Start the timer when component mounts
+		startTimer();
+
+		// Cleanup timer when component is destroyed
+		return () => {
+			stopTimer();
+		};
 	});
 
 	export let data;
@@ -214,21 +258,44 @@
 		];
 	}
 
-	let images = ['/images/laptop.png', '/images/mobile.png'];
+	let images = ['/scam-sensei/laptop.svg', '/images/mobile.png'];
 
 	let currentIndex = 0;
+	let startX = 0;
+	let startY = 0;
+	let isDragging = false;
 
 	const goToSlide = (index) => {
-		currentIndex = index;
+		currentIndex = Math.max(0, Math.min(index, images.length - 1));
 	};
 
-	// const next = () => {
-	// 	currentIndex = (currentIndex + 1) % images.length;
-	// };
+	const handleTouchStart = (e) => {
+		startX = e.touches[0].clientX;
+		startY = e.touches[0].clientY;
+		isDragging = true;
+	};
 
-	// const prev = () => {
-	// 	currentIndex = (currentIndex - 1 + images.length) % images.length;
-	// };
+	const handleTouchEnd = (e) => {
+		if (!isDragging) return;
+
+		const endX = e.changedTouches[0].clientX;
+		const endY = e.changedTouches[0].clientY;
+		const deltaX = startX - endX;
+		const deltaY = startY - endY;
+
+		// Only handle horizontal swipes (ignore vertical scrolling)
+		if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+			if (deltaX > 0 && currentIndex < images.length - 1) {
+				// Swipe left - next slide
+				goToSlide(currentIndex + 1);
+			} else if (deltaX < 0 && currentIndex > 0) {
+				// Swipe right - previous slide
+				goToSlide(currentIndex - 1);
+			}
+		}
+
+		isDragging = false;
+	};
 </script>
 
 <section class="main-section">
@@ -236,173 +303,101 @@
 		<div class="main-top">
 			<div class="top-left">
 				<button id="p-btn" class="btn">The Problem</button>
-				<h2>Seniors Are Losing Billions to Scams</h2>
-				<p>
-					The financial impact on our seniors is growing at an alarming rate. It's time to take
-					action.
-				</p>
-				<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
+				<h2 class="main-title">It Happens Every 6 Minutes in America <img src="/scam-sensei/america.svg" alt=""></h2>
+				<h4 class="main-sub">
+					Another family loses their savings to a scam they never saw coming.
+				</h4>
+				<div class="Prob-p">
+					<p>
+						Right now, a grandmother is handing over bail money to a scammer pretending to be her
+						grandchild. A father is downloading “security software” that’s quietly emptying his bank
+						account.
+					</p>
+
+				<div class="border-gradient">
+					<p>
+						<span class="frustrating-truth">The frustrating truth:</span> Everyone knows scams exist.
+						But knowing and recognizing in the moment of pressure are completely different skills.
+					</p>
+				</div>
+		
+				</div>
 			</div>
 
 			<div class="top-right">
-				<img src="/scam-sensei/chart.svg" alt="" />
+				<div class="glass-card">
+					<p>Time until next scam victim</p>
+					<h1>{timerDisplay}</h1>
+					<div id='spinner'>
+						<div class='bounce1'></div>
+						<div class='bounce2'></div>
+						<div class='bounce3'></div>
+					</div>
+				</div>
+				<img src="/scam-sensei/blue-circle.svg" alt="circle-1" class="circle-1" />
+				<img src="/scam-sensei/blue-circle.svg" alt="circle-2" class="circle-2" />
 			</div>
-		</div>
-		<div class="cards">
-			<Card />
-			<Card />
-			<Card />
 		</div>
 	</div>
 </section>
 
 <section class="protection-section">
 	<div class="container">
+		<div class="protection-top">
+			<button id="p-btn" class="btn"> Advance Protection</button>
+			<h2>The Simple Solutionn That Actually Works</h2>
+			<h4>Think of it like a fire drill for scams.</h4>
+			<p>Instead of just talking about danger, we practice escaping it</p>
+		</div>
 		<div class="protection-content">
 			<div class="protection-left">
-				<img class="unscam" src="/scam-sensei/unscammed.svg" alt="" />
-				<img class="family" src="/scam-sensei/family-2.svg" alt="" />
-				<img class="robo" src="/scam-sensei/robo.svg" alt="" />
+				<img class="" src="/images/hero-img-2.png" alt="hero-2" />
 			</div>
 			<div class="protection-right">
-				<button id="p-btn" class="btn"> Advance Protection</button>
-				<h2>Smart Security That <br id="br" /> Grows With Your Family</h2>
-				<p>
-					Our AI-powered system learns and adapts to new threats, providing increasingly
-					sophisticated protection for your loved ones.
-				</p>
-				<div class="protection-cards">
+				<div class="solution-body">
+					<p>
+						Scam Sensei sends your family safe, realistic scam simulations through text, email, and
+						phone calls. Just like fire drills prepare you for real emergencies, our training builds
+						automatic recognition that kicks in when it matters most.
+					</p>
+				</div>
+				<div class="protection-cards-2">
 					<div class="protection-card">
-						<svg
-							width="43"
-							height="46"
-							viewBox="0 0 43 46"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-						>
-							<rect width="43" height="46" rx="6" fill="#2766DC" fill-opacity="0.1" />
-							<path
-								d="M22.623 13.2594C22.1719 13.3711 21.8023 13.6289 21.5273 14.0199C21.4285 14.1617 21.3254 14.2734 21.2953 14.2734C21.1621 14.2734 20.7066 14.5484 20.5391 14.7289C20.2469 15.0469 20.1309 15.3434 20.1309 15.7773C20.1309 16.0824 20.1523 16.1812 20.2469 16.3832C20.3887 16.6969 20.6293 16.959 20.9129 17.118L21.1406 17.2469V17.5863V17.9258H20.2812H19.4219V16.9633C19.4219 16.0352 19.4176 16.0008 19.323 15.859C19.0781 15.4937 18.8762 15.5238 18.1156 16.0309C17.3766 16.525 17.2562 16.7012 17.4238 17.0277C17.5055 17.1781 17.7246 17.3242 17.875 17.3242C17.9352 17.3242 18.0684 17.277 18.1715 17.2168C18.2703 17.1566 18.3648 17.1094 18.3734 17.1094C18.382 17.1094 18.3906 17.2941 18.3906 17.5176V17.9215L15.8684 17.9344L13.3418 17.9473L13.1055 18.0633C12.7832 18.2223 12.5168 18.493 12.3578 18.8281L12.2246 19.1074V24.6719V30.2363L12.3621 30.5199C12.5297 30.8594 12.8004 31.1215 13.1398 31.2805L13.3848 31.3965L17.6215 31.4094L21.8625 31.418L21.9098 31.6199C21.9828 31.9035 22.0688 32.0496 22.3094 32.3031C22.4383 32.4406 22.6188 32.5695 22.7863 32.6469L23.0527 32.7715H26.834H30.6152L30.9031 32.6297C31.466 32.3547 31.7711 31.8605 31.7711 31.2246C31.7711 30.9453 31.7496 30.8379 31.6637 30.6445C31.5047 30.3051 28.1574 24.5086 28.007 24.3238C27.848 24.1133 27.5387 23.9242 27.225 23.834C26.7051 23.6836 26.0691 23.8598 25.7125 24.2508C25.618 24.3539 25.3258 24.818 25.0551 25.282C24.7887 25.7504 24.548 26.1328 24.5309 26.1328C24.4707 26.1328 22.9238 24.7191 22.9238 24.6633C22.9238 24.6418 23.9121 23.7223 25.1152 22.6309L27.3066 20.6371L27.3281 21.548C27.3496 22.5363 27.3668 22.5965 27.5988 22.7383C27.775 22.8457 27.9168 22.8457 28.0887 22.7383C28.3637 22.5707 28.3637 22.5664 28.3508 20.7488L28.3379 19.1074L28.2047 18.8281C28.0457 18.493 27.7793 18.2223 27.457 18.0633L27.2207 17.9473L24.6984 17.9344L22.1719 17.9215V17.5863V17.2469L22.3996 17.118C22.6832 16.959 22.9238 16.6969 23.0656 16.3832C23.1602 16.1855 23.1816 16.0781 23.1816 15.7773C23.1816 15.4465 23.1687 15.382 23.0398 15.1242C22.9496 14.9438 22.8207 14.7676 22.6875 14.6473C22.4512 14.4367 22.4555 14.4152 22.7434 14.2949C23.2246 14.0973 23.65 14.3465 23.8477 14.948C24.1227 15.7773 24.6125 16.3488 25.3602 16.7012C25.6953 16.8602 26.2109 16.9805 26.559 16.9805C26.9156 16.9805 27.4141 16.8559 27.8008 16.6711C28.1531 16.5035 28.2047 16.4562 29.4422 15.223C30.2844 14.3852 30.727 13.9125 30.7484 13.8309C30.7871 13.6633 30.7355 13.5086 30.598 13.3668C30.4563 13.2293 30.3016 13.1777 30.134 13.2207C30.0566 13.2379 29.5883 13.6676 28.832 14.4195C28.1832 15.0641 27.5645 15.6441 27.457 15.7043C26.6234 16.1812 25.5621 15.932 25.0551 15.1371C24.982 15.0211 24.866 14.7633 24.7973 14.5613C24.5523 13.8395 24.1441 13.4355 23.4738 13.2637C23.1816 13.1863 22.9195 13.1863 22.623 13.2594ZM21.9141 15.3305C22.2535 15.5324 22.2535 16.0223 21.9141 16.2242C21.4715 16.4863 20.9473 15.9664 21.2094 15.5238C21.3555 15.2746 21.6734 15.1887 21.9141 15.3305ZM18.3906 19.4898C18.3906 20.375 18.5109 20.7488 18.932 21.1957C19.2328 21.5051 19.5938 21.6941 20.0191 21.7629C20.2812 21.8016 20.3457 21.7973 20.4746 21.7371C20.6422 21.6598 20.7969 21.4406 20.7969 21.2859C20.7969 21.1613 20.7066 20.9809 20.5906 20.8777C20.5434 20.8348 20.3887 20.7832 20.234 20.7617C19.8988 20.7145 19.6625 20.5555 19.5207 20.2934C19.4305 20.1215 19.4219 20.0484 19.4219 19.5285V18.957H23.2289H27.0359L27.1648 19.0859C27.2336 19.159 27.2852 19.232 27.2766 19.2578C27.268 19.2793 25.7941 20.6328 23.998 22.2656C20.9859 25.0027 20.7152 25.2391 20.509 25.2992C20.3027 25.3594 20.2598 25.3594 20.0578 25.2992C19.8473 25.2391 19.5766 25.0027 16.5645 22.2656C14.7684 20.6328 13.2945 19.2793 13.2859 19.2578C13.2773 19.232 13.3289 19.159 13.3977 19.0859L13.5266 18.957H15.9586H18.3906V19.4898ZM15.632 22.7984C16.7492 23.8125 17.6559 24.659 17.6516 24.6762C17.643 24.6977 17.2691 25.0457 16.8223 25.4539C16.3711 25.8621 15.3785 26.7645 14.618 27.4562L13.2344 28.7152V24.6676V20.6242L13.4191 20.7875C13.518 20.8777 14.5148 21.7801 15.632 22.7984ZM19.2414 26.0383C19.6711 26.3391 20.3156 26.4293 20.8441 26.2617C21.1578 26.1672 21.3941 26.0125 21.8195 25.6258L22.1203 25.3594L23.0699 26.223C23.9723 27.0437 24.0195 27.0953 23.9637 27.1813C23.9336 27.2285 23.5039 27.9719 23.0098 28.8312L22.1117 30.3867H17.8621C13.2516 30.3867 13.4707 30.3996 13.3246 30.159C13.2559 30.0516 12.9938 30.3051 16.0016 27.5766L18.4422 25.3594L18.743 25.6258C18.9062 25.7762 19.1297 25.9609 19.2414 26.0383ZM27.0445 26.2832C27.3195 26.4164 27.3281 26.4637 27.3281 27.8086V29.0203L27.182 29.1664C27.0617 29.2867 27.0016 29.3125 26.8555 29.3125C26.7566 29.3125 26.6191 29.2781 26.5504 29.2395C26.3141 29.0977 26.2969 29.0031 26.2969 27.7785C26.2969 26.5281 26.3141 26.4336 26.5977 26.2961C26.7824 26.2016 26.8684 26.2016 27.0445 26.2832ZM27.0445 30.0645C27.2594 30.1676 27.3281 30.3266 27.3281 30.7305C27.3281 31.0742 27.3238 31.0871 27.182 31.2289C27.0617 31.3492 27.0016 31.375 26.8555 31.375C26.4902 31.375 26.2969 31.143 26.2969 30.7004C26.2969 30.3867 26.4 30.1762 26.5977 30.0773C26.7824 29.9828 26.8684 29.9828 27.0445 30.0645Z"
-								fill="#2766DC"
-							/>
-						</svg>
+						<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
 						<div class="card-content">
-							<h4>Smart Detection</h4>
-							<p>Identifies new scam patterns</p>
+							<p class="card-p">No complicated software to learn</p>
 						</div>
 					</div>
 					<div class="protection-card">
-						<svg
-							width="43"
-							height="46"
-							viewBox="0 0 43 46"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-						>
-							<rect width="43" height="46" rx="6" fill="#2766DC" fill-opacity="0.1" />
-							<g clip-path="url(#clip0_2015_6982)">
-								<path
-									d="M26.5573 31.2461V29.4128C26.5573 28.4403 26.171 27.5077 25.4834 26.82C24.7957 26.1324 23.8631 25.7461 22.8906 25.7461H15.5573C14.5848 25.7461 13.6522 26.1324 12.9646 26.82C12.2769 27.5077 11.8906 28.4403 11.8906 29.4128V31.2461"
-									stroke="#2766DC"
-									stroke-width="1.83333"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-								<path
-									d="M19.2214 22.0794C21.2464 22.0794 22.888 20.4378 22.888 18.4128C22.888 16.3877 21.2464 14.7461 19.2214 14.7461C17.1963 14.7461 15.5547 16.3877 15.5547 18.4128C15.5547 20.4378 17.1963 22.0794 19.2214 22.0794Z"
-									stroke="#2766DC"
-									stroke-width="1.83333"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-								<path
-									d="M32.0547 31.2461V29.4127C32.0541 28.6003 31.7837 27.8111 31.2859 27.169C30.7882 26.5269 30.0913 26.0683 29.3047 25.8652"
-									stroke="#2766DC"
-									stroke-width="1.83333"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-								<path
-									d="M25.6406 14.8652C26.4293 15.0672 27.1284 15.5259 27.6276 16.169C28.1268 16.8122 28.3978 17.6032 28.3978 18.4173C28.3978 19.2315 28.1268 20.0225 27.6276 20.6656C27.1284 21.3088 26.4293 21.7675 25.6406 21.9694"
-									stroke="#2766DC"
-									stroke-width="1.83333"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</g>
-							<defs>
-								<clipPath id="clip0_2015_6982">
-									<rect
-										width="22"
-										height="22"
-										fill="white"
-										transform="translate(10.9727 11.9961)"
-									/>
-								</clipPath>
-							</defs>
-						</svg>
+						<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
 
 						<div class="card-content">
-							<h4>Family Access</h4>
-							<p>Monitor and manage together</p>
+							<p class="card-p">No tech skills required</p>
 						</div>
 					</div>
 					<div class="protection-card">
-						<svg
-							width="43"
-							height="46"
-							viewBox="0 0 43 46"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-						>
-							<rect width="43" height="46" rx="6" fill="#2766DC" fill-opacity="0.1" />
-							<path
-								d="M28.6162 24.9893L28.2174 24.6685C28.1103 24.5826 28.0237 24.4738 27.9642 24.3501C27.9047 24.2263 27.8738 24.0908 27.8737 23.9535V20.2501C27.8732 18.6586 27.3205 17.1166 26.31 15.8871C25.2995 14.6576 23.8937 13.8168 22.3324 13.508C22.2563 13.2128 22.0842 12.9512 21.8432 12.7644C21.6022 12.5777 21.3059 12.4763 21.001 12.4763C20.6961 12.4763 20.3998 12.5777 20.1588 12.7644C19.9178 12.9512 19.7457 13.2128 19.6695 13.508C18.1074 13.8158 16.7006 14.6563 15.6892 15.8859C14.6778 17.1155 14.1244 18.658 14.1237 20.2501V23.9535C14.1236 24.0908 14.0927 24.2263 14.0332 24.3501C13.9737 24.4738 13.8871 24.5826 13.7799 24.6685L13.3812 24.9893C12.8996 25.3743 12.5105 25.8624 12.2424 26.4176C11.9743 26.9728 11.8341 27.5811 11.832 28.1976V28.9585C11.832 29.4447 12.0252 29.911 12.369 30.2548C12.7128 30.5986 13.1791 30.7918 13.6654 30.7918H17.4512C17.6578 31.5744 18.1176 32.2667 18.7589 32.7607C19.4002 33.2547 20.1869 33.5225 20.9964 33.5225C21.8059 33.5225 22.5926 33.2547 23.2339 32.7607C23.8752 32.2667 24.335 31.5744 24.5416 30.7918H28.332C28.8183 30.7918 29.2846 30.5986 29.6284 30.2548C29.9722 29.911 30.1654 29.4447 30.1654 28.9585V28.2068C30.1647 27.5887 30.0251 26.9786 29.757 26.4217C29.4889 25.8648 29.099 25.3753 28.6162 24.9893ZM20.9987 31.7085C20.6788 31.7065 20.3649 31.6209 20.0883 31.4601C19.8117 31.2993 19.582 31.0689 19.422 30.7918H22.5799C22.4196 31.0695 22.1892 31.3004 21.9117 31.4612C21.6342 31.6221 21.3194 31.7073 20.9987 31.7085ZM28.332 28.9585H13.6654V28.2068C13.6659 27.8633 13.7435 27.5243 13.8927 27.2149C14.0418 26.9055 14.2586 26.6336 14.527 26.4193L14.9258 26.0985C15.2474 25.841 15.507 25.5146 15.6855 25.1433C15.864 24.772 15.9568 24.3654 15.957 23.9535V20.2501C15.957 18.913 16.4882 17.6306 17.4337 16.6851C18.3792 15.7396 19.6616 15.2085 20.9987 15.2085C22.3358 15.2085 23.6182 15.7396 24.5637 16.6851C25.5092 17.6306 26.0404 18.913 26.0404 20.2501V23.9535C26.0399 24.3662 26.1324 24.7737 26.3109 25.1458C26.4894 25.5179 26.7494 25.8451 27.0716 26.103L27.4704 26.4239C27.7382 26.6377 27.9546 26.9089 28.1037 27.2175C28.2528 27.526 28.3309 27.8641 28.332 28.2068V28.9585Z"
-								fill="#2766DC"
-							/>
-						</svg>
+						<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
 
 						<div class="card-content">
-							<h4>Real-time Alerts</h4>
-							<p>Instant threat notifications</p>
+							<p class="card-p">Works on any phone or email</p>
 						</div>
 					</div>
 					<div class="protection-card">
-						<svg
-							width="43"
-							height="46"
-							viewBox="0 0 43 46"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-						>
-							<rect width="43" height="46" rx="6" fill="#2766DC" fill-opacity="0.1" />
-							<g clip-path="url(#clip0_3564_7603)">
-								<path
-									fill-rule="evenodd"
-									clip-rule="evenodd"
-									d="M31.9727 33.2151H9.97266C9.69616 33.2151 9.47266 32.9916 9.47266 32.7151C9.47266 32.4386 9.69616 32.2151 9.97266 32.2151H31.9727C32.2492 32.2151 32.4727 32.4386 32.4727 32.7151C32.4727 32.9916 32.2492 33.2151 31.9727 33.2151ZM16.9727 28.2151C17.2492 28.2151 17.4727 28.4386 17.4727 28.7151C17.4727 28.9916 17.2492 29.2151 16.9727 29.2151H12.9727C12.6962 29.2151 12.4727 28.9916 12.4727 28.7151C12.4727 28.4386 12.6962 28.2151 12.9727 28.2151H13.4727V21.7151H12.9727C12.6962 21.7151 12.4727 21.4916 12.4727 21.2151C12.4727 20.9391 12.6962 20.7151 12.9727 20.7151H16.9727C17.2492 20.7151 17.4727 20.9391 17.4727 21.2151C17.4727 21.4916 17.2492 21.7151 16.9727 21.7151H16.4727V28.2151H16.9727ZM15.4727 21.7151H14.4727V28.2151H15.4727V21.7151ZM22.9727 28.2151C23.2492 28.2151 23.4727 28.4386 23.4727 28.7151C23.4727 28.9916 23.2492 29.2151 22.9727 29.2151H18.9727C18.6962 29.2151 18.4727 28.9916 18.4727 28.7151C18.4727 28.4386 18.6962 28.2151 18.9727 28.2151H19.4727V21.7151H18.9727C18.6962 21.7151 18.4727 21.4916 18.4727 21.2151C18.4727 20.9391 18.6962 20.7151 18.9727 20.7151H22.9727C23.2492 20.7151 23.4727 20.9391 23.4727 21.2151C23.4727 21.4916 23.2492 21.7151 22.9727 21.7151H22.4727V28.2151H22.9727ZM21.4727 21.7151H20.4727V28.2151H21.4727V21.7151ZM30.9727 30.7151C30.9727 30.9916 30.7492 31.2151 30.4727 31.2151H11.4727C11.1962 31.2151 10.9727 30.9916 10.9727 30.7151C10.9727 30.4386 11.1962 30.2151 11.4727 30.2151H30.4727C30.7492 30.2151 30.9727 30.4386 30.9727 30.7151ZM28.9727 28.2151C29.2492 28.2151 29.4727 28.4386 29.4727 28.7151C29.4727 28.9916 29.2492 29.2151 28.9727 29.2151H24.9727C24.6962 29.2151 24.4727 28.9916 24.4727 28.7151C24.4727 28.4386 24.6962 28.2151 24.9727 28.2151H25.4727V21.7151H24.9727C24.6962 21.7151 24.4727 21.4916 24.4727 21.2151C24.4727 20.9391 24.6962 20.7151 24.9727 20.7151H28.9727C29.2492 20.7151 29.4727 20.9391 29.4727 21.2151C29.4727 21.4916 29.2492 21.7151 28.9727 21.7151H28.4727V28.2151H28.9727ZM27.4727 21.7151H26.4727V28.2151H27.4727V21.7151ZM10.4727 18.7151L20.9727 12.9961L31.4727 18.7151V19.7151H10.4727V18.7151ZM29.2432 18.7151L20.9727 14.4391L12.6707 18.7151H29.2432Z"
-									fill="#2766DC"
-								/>
-							</g>
-							<defs>
-								<clipPath id="clip0_3564_7603">
-									<rect
-										width="24"
-										height="24"
-										fill="white"
-										transform="translate(8.97266 10.9961)"
-									/>
-								</clipPath>
-							</defs>
-						</svg>
+						<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
 
 						<div class="card-content">
-							<h4>Bank-grade Security</h4>
-							<p>Maximum data protection</p>
+							<p class="card-p">Fits right into your daily routine</p>
 						</div>
 					</div>
 				</div>
-				<button class="btn btn-lg btn-secondary main-btn"> Get Started Now </button>
+				
+					<div class="protection-bottom">
+						<p>
+							It's as simple as getting a text message - but instead of falling for a scam, you're
+							learning to spot one.
+						</p>
+					</div>
+				
 			</div>
 		</div>
 	</div>
@@ -410,16 +405,62 @@
 
 <section class="protection-section-2">
 	<div class="container">
-		<div class="protection-content">
-			<!-- <div class="protection-left"></div> -->
-			<div class="protection-right">
-				<button id="p-btn" class="btn">The Problem</button>
-				<h2>How Scam Sensei Trains and Protects</h2>
-				<p>
-					Our innovative system uses AI-powered simulations to build your scam resistance through
-					realistic training scenarios. Learn to identify and avoid scams before they happen.
-				</p>
-				<button class="btn btn-lg btn-secondary main-btn"> See How Scam Sensei Stops This </button>
+		<div class=" ">
+			<div class="protection-content-1">
+				<div class=" 	">
+					<button id="p-btn" class="btn">Family Guard</button>
+					<h2>How Scam Sensei Trains and Protects</h2>
+				</div>
+				<div class="p-button">
+					<button class="btn btn-lg btn-secondary main-btn">
+						<span> Get started</span><svg
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M16.172 10.9999L10.808 5.63592L12.222 4.22192L20 11.9999L12.222 19.7779L10.808 18.3639L16.172 12.9999H4V10.9999H16.172Z"
+								fill="white"
+							/>
+						</svg>
+					</button>
+				</div>
+			</div>
+			<div class="protection-cards-grid">
+				<ProtectionCard
+					title="For Worried Adult Children"
+					quote="Finally, I can sleep knowing my parents are prepared, not just warned."
+					benefits={[
+						"Morning updates on your parent's progress",
+						'Vigilant and self aware parents',
+						"Family protection dashboard showing everyone's readiness levels"
+					]}
+					image="/scam-sensei/p-card-1.svg"
+				/>
+
+				<ProtectionCard
+					title="For Independent Seniors"
+					quote="I feel confident and sharp, not scared and helpless."
+					benefits={[
+						'Gentle daily practice that builds confidence gradually',
+						'Private learning - no embarrassment or judgment',
+						"Mental exercise that's actually useful for staying safe"
+					]}
+					image="/scam-sensei/p-card-2.svg"
+				/>
+
+				<ProtectionCard
+					title="For Parents of Teens"
+					quote="My teenager now spots fake investment schemes before sharing their bank info."
+					benefits={[
+						'Age-appropriate scenarios for teen-targeted scams',
+						'Training delivered personalized for channels they actually use',
+						'Builds critical thinking without feeling like a lecture'
+					]}
+					image="/scam-sensei/p-card-3.svg"
+				/>
 			</div>
 		</div>
 	</div>
@@ -427,153 +468,50 @@
 
 <section class="protection-section-3">
 	<div class="container content-3">
-		<div class="step-header">
-			<h2>We Remove Your Data from Broker Sites</h2>
-			<p class="step-p">
-				We don’t just stop scams — we make sure your personal information is removed from broker
-				sites, reducing risks before they reach you.
-			</p>
-		</div>
 		<div class="p-3-bottom">
 			<div class="p-bottom-3-left">
+				<div class="p-button">
+					<button id="p-btn" class="btn">Data Removal</button>
+				</div>
+				<h2>Your Data Stays Private - Guaranteed</h2>
+				<p class="">
+					Beyond scam training, Scam Sensei actively protects your family's information.
+				</p>
+				<h4>We automatically</h4>
+
 				<div class="p-b-3-card">
-					<svg
-						width="60"
-						height="60"
-						viewBox="0 0 60 60"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<circle cx="29.64" cy="29.64" r="29.64" fill="url(#paint0_linear_4155_25092)" />
-						<g clip-path="url(#clip0_4155_25092)">
-							<path
-								fill-rule="evenodd"
-								clip-rule="evenodd"
-								d="M23.1772 15.7803H26.4397C26.6321 14.2357 27.9005 13.0415 29.4391 13.0415C30.9685 13.0415 32.2298 14.2197 32.4342 15.7483L35.742 15.7803C35.9259 15.7803 36.0745 15.9263 36.0745 16.1077V19.7119C36.0745 19.8926 35.9259 20.0379 35.742 20.0379H23.1807C22.9996 20.0379 22.8476 19.8926 22.8476 19.7119V16.1077C22.8469 16.0648 22.855 16.0223 22.8713 15.9825C22.8876 15.9427 22.9118 15.9065 22.9425 15.8761C22.9732 15.8456 23.0097 15.8214 23.05 15.805C23.0903 15.7885 23.1336 15.7801 23.1772 15.7803ZM38.88 34.1475C42.9455 34.1475 46.2384 37.3854 46.2384 41.3782C46.2384 45.373 42.9433 48.6095 38.88 48.6095C34.8139 48.6095 31.5217 45.3709 31.5217 41.3782C31.5217 37.3826 34.8167 34.1475 38.88 34.1475ZM40.1314 38.6178C40.3599 38.3905 40.5021 38.2084 40.7829 38.4927L41.6948 39.4103C41.994 39.7008 41.9792 39.8711 41.6969 40.1422L40.4377 41.3789L41.6891 42.6078C41.9204 42.8324 42.1058 42.9721 41.8165 43.2487L40.8827 44.1441C40.5863 44.4388 40.413 44.4235 40.1371 44.1461L38.88 42.9102L37.6216 44.1461C37.3464 44.4235 37.1724 44.4388 36.8767 44.1441L35.9429 43.2487C35.6543 42.9721 35.8396 42.8324 36.071 42.6078L37.3216 41.3789L36.0625 40.1422C35.7809 39.8711 35.7654 39.7008 36.0646 39.4103L36.9757 38.4927C37.2573 38.2084 37.4002 38.3905 37.6279 38.6178L38.88 39.8475L40.1314 38.6178ZM19.5504 17.1622H21.2432V18.8569H19.5504C19.2129 18.8569 18.9052 18.9931 18.6838 19.2107C18.4617 19.429 18.323 19.7307 18.323 20.0615V41.9947C18.323 42.3263 18.461 42.6294 18.6824 42.8477C18.9052 43.0645 19.2129 43.2015 19.5504 43.2015H29.6386C29.7581 43.7875 29.9343 44.3554 30.1599 44.8962H19.5504C18.7432 44.8962 18.004 44.5688 17.4692 44.0433C16.9323 43.5143 16.5984 42.79 16.5984 41.9947V20.0615C16.5984 19.2635 16.9309 18.5385 17.465 18.0137C17.999 17.4889 18.7376 17.1622 19.5504 17.1622ZM40.599 32.2714V20.0615C40.599 19.7307 40.4597 19.4283 40.239 19.2093C40.0161 18.9924 39.7091 18.8569 39.371 18.8569H37.6796V17.1622H39.371C40.1802 17.1622 40.9166 17.4896 41.4521 18.0137C41.9898 18.5427 42.323 19.2684 42.323 20.0615V32.7552C41.7726 32.5425 41.1954 32.3791 40.599 32.2714ZM25.9735 31.7111C25.4692 31.7111 25.0596 31.3079 25.0596 30.8123C25.0596 30.3167 25.4692 29.9142 25.9735 29.9142H36.0766C36.581 29.9142 36.9913 30.3167 36.9913 30.8123C36.9913 31.3079 36.581 31.7111 36.0766 31.7111H25.9735ZM22.9296 29.8085C23.4934 29.8085 23.9511 30.2583 23.9511 30.8123C23.9511 31.367 23.4934 31.8168 22.9296 31.8168C22.3658 31.8168 21.9081 31.367 21.9081 30.8123C21.9081 30.2583 22.3658 29.8085 22.9296 29.8085ZM22.9296 35.2743C23.4934 35.2743 23.9511 35.7233 23.9511 36.2774C23.9511 36.8321 23.4934 37.2818 22.9296 37.2818C22.3658 37.2818 21.9081 36.8321 21.9081 36.2774C21.9081 35.7233 22.3658 35.2743 22.9296 35.2743ZM25.9743 37.1761C25.4699 37.1761 25.0596 36.773 25.0596 36.2774C25.0596 35.7817 25.4699 35.3793 25.9743 35.3793H31.7014C31.2246 35.9295 30.8148 36.5325 30.4804 37.1761H25.9743ZM22.9296 24.3449C23.4934 24.3449 23.9511 24.7939 23.9511 25.3486C23.9511 25.9027 23.4934 26.3517 22.9296 26.3517C22.3658 26.3517 21.9081 25.9027 21.9081 25.3486C21.9081 24.7939 22.3658 24.3449 22.9296 24.3449ZM25.9735 26.246C25.4692 26.246 25.0596 25.8436 25.0596 25.3479C25.0596 24.8523 25.4692 24.4492 25.9735 24.4492H36.0766C36.581 24.4492 36.9913 24.8523 36.9913 25.3479C36.9913 25.8436 36.581 26.246 36.0766 26.246H25.9735ZM29.4044 14.4429C30.2745 14.4429 30.9791 15.1359 30.9791 15.9909C30.9791 16.8452 30.2745 17.5376 29.4044 17.5376C28.535 17.5376 27.8298 16.8452 27.8298 15.9909C27.8298 15.1359 28.535 14.4429 29.4044 14.4429Z"
-								fill="#2766DC"
-							/>
-						</g>
-						<defs>
-							<linearGradient
-								id="paint0_linear_4155_25092"
-								x1="29.64"
-								y1="0"
-								x2="29.64"
-								y2="59.28"
-								gradientUnits="userSpaceOnUse"
-							>
-								<stop stop-color="#E2F4FE" />
-								<stop offset="1" stop-color="#ADF5FE" stop-opacity="0.56" />
-							</linearGradient>
-							<clipPath id="clip0_4155_25092">
-								<rect
-									width="29.64"
-									height="35.568"
-									fill="white"
-									transform="translate(16.5984 13.0415)"
-								/>
-							</clipPath>
-						</defs>
-					</svg>
+					<img src="/scam-sensei/blur-icon-1.svg" alt="blur-icon-1" />
 
 					<div class="p-3-content">
-						<h4>Automated Removals</h4>
-						<p>Immediate removal requests sent on your behalf.</p>
+						<p>Scan data broker sites every 90 days</p>
 					</div>
 				</div>
 				<div class="p-b-3-card">
-					<svg
-						width="60"
-						height="60"
-						viewBox="0 0 60 60"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<circle cx="29.64" cy="29.64" r="29.64" fill="url(#paint0_linear_4155_25097)" />
-						<g clip-path="url(#clip0_4155_25097)">
-							<path
-								fill-rule="evenodd"
-								clip-rule="evenodd"
-								d="M29.9521 15C35.1721 18.3203 39.8808 19.8906 43.9379 19.5182C44.2442 25.7422 43.4187 30.8594 41.6303 34.9479C41.1231 34.5471 40.5665 34.2136 39.9742 33.9557C41.4019 30.5443 42.0508 26.3125 41.7912 21.1953C38.3727 21.5104 34.3778 20.1797 29.9599 17.3672C26.1235 20.349 22.1884 21.2214 18.165 21.0104C17.9859 27.8255 19.1799 32.9688 21.4875 36.6927C23.1929 35.263 26.0975 35.4766 27.4577 33.5677C27.5298 33.4853 27.5798 33.3858 27.603 33.2786C27.603 33.2448 26.1105 31.4089 25.9755 31.1953C25.6251 30.6354 24.9658 29.8724 24.9658 29.2161C24.9799 29.006 25.056 28.8049 25.1846 28.6384C25.3131 28.4718 25.4881 28.3475 25.6874 28.2813C25.6562 27.724 25.6355 27.1615 25.6355 26.6042C25.6355 26.2734 25.6355 25.9401 25.6536 25.612C25.672 25.4427 25.7086 25.276 25.7627 25.1146C26.017 24.2774 26.572 23.5648 27.3201 23.1146C27.5883 22.9477 27.8737 22.8106 28.1715 22.7057C28.7114 22.5078 28.4492 21.6641 29.041 21.6432C30.422 21.6068 32.6958 22.8177 33.581 23.7813C34.1447 24.3598 34.4724 25.1289 34.4998 25.9375L34.4427 28.3646C34.5739 28.391 34.6961 28.4509 34.7975 28.5385C34.8988 28.6261 34.976 28.7384 35.0216 28.8646C35.2111 29.6302 34.4194 30.5833 34.0508 31.1927C33.7107 31.7552 32.4129 33.2917 32.4129 33.3021C32.4129 33.3698 32.4388 33.4505 32.5297 33.5859C32.7389 33.8722 32.9901 34.1251 33.2747 34.3359C32.731 34.6493 32.2287 35.0299 31.7795 35.4688L31.6965 35.5443C30.4102 36.8347 29.6362 38.5508 29.5192 40.3719C29.4021 42.1931 29.95 43.9947 31.0605 45.4401C30.7153 45.5911 30.3649 45.7344 30.0067 45.8698C20.9684 42.5625 15.6238 34.4557 16.0209 19.3021C20.7737 19.5625 25.4356 18.5208 29.9521 15Z"
-								fill="#2766DC"
-							/>
-							<path
-								fill-rule="evenodd"
-								clip-rule="evenodd"
-								d="M36.9941 34.7109C38.2058 34.7104 39.3905 35.0704 40.3982 35.7454C41.406 36.4204 42.1915 37.3801 42.6556 38.5031C43.1196 39.626 43.2413 40.8618 43.0052 42.0542C42.7692 43.2465 42.1859 44.3418 41.3293 45.2016C40.4727 46.0614 39.3812 46.647 38.1928 46.8843C37.0044 47.1217 35.7726 47.0001 34.6531 46.535C33.5336 46.0699 32.5767 45.2822 31.9034 44.2715C31.2302 43.2607 30.8708 42.0724 30.8708 40.8568C30.8715 39.2275 31.5168 37.665 32.6649 36.5127C33.813 35.3603 35.3701 34.7123 36.9941 34.7109ZM35.2446 39.9661L36.1713 40.8359L38.5827 38.3698C38.7956 38.1536 38.9306 37.9792 39.1927 38.25L40.0415 39.125C40.3219 39.401 40.3011 39.5651 40.0415 39.8229L36.6567 43.1745C36.1012 43.7214 36.1973 43.7552 35.634 43.1927L33.817 41.3698C33.7921 41.3438 33.7728 41.3129 33.7604 41.2791C33.748 41.2453 33.7427 41.2092 33.7449 41.1732C33.7471 41.1373 33.7567 41.1021 33.7731 41.0701C33.7896 41.038 33.8125 41.0097 33.8404 40.987L34.8293 39.9609C34.9773 39.8021 35.0889 39.8151 35.2498 39.9609L35.2446 39.9661Z"
-								fill="#2766DC"
-							/>
-						</g>
-						<defs>
-							<linearGradient
-								id="paint0_linear_4155_25097"
-								x1="29.64"
-								y1="0"
-								x2="29.64"
-								y2="59.28"
-								gradientUnits="userSpaceOnUse"
-							>
-								<stop stop-color="#E2F4FE" />
-								<stop offset="1" stop-color="#ADF5FE" stop-opacity="0.56" />
-							</linearGradient>
-							<clipPath id="clip0_4155_25097">
-								<rect width="28" height="32" fill="white" transform="translate(16 15)" />
-							</clipPath>
-						</defs>
-					</svg>
+					<img src="/scam-sensei/blur-icon-2.svg" alt="blur-icon-3" />
 
 					<div class="p-3-content">
-						<h4>Privacy Shield</h4>
-						<p>Stops unwanted calls, emails, and identity theft attempts.</p>
+						<p>Submit removal requests for your entire family</p>
 					</div>
 				</div>
 				<div class="p-b-3-card">
-					<svg
-						width="60"
-						height="60"
-						viewBox="0 0 60 60"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<circle cx="29.64" cy="29.64" r="29.64" fill="url(#paint0_linear_4155_25102)" />
-						<g clip-path="url(#clip0_4155_25102)">
-							<path
-								d="M44 42.2051C44 42.7844 43.8467 43.2584 43.1226 43.2584H17.3166C16.5925 43.2584 16 42.6659 16 41.9418V17.619C16 16.8949 16.474 16.7415 17.0533 16.7415C17.6326 16.7415 18.1066 16.8949 18.1066 17.619V39.8353C18.1066 40.5594 18.6991 41.1519 19.4232 41.1519H43.1226C43.8467 41.1518 44 41.6259 44 42.2051Z"
-								fill="#2766DC"
-							/>
-							<path
-								d="M41.538 25.7561C41.8425 25.9474 42.0651 25.8109 42.0325 25.4528L41.5233 19.8442C41.4907 19.4861 41.1886 19.2962 40.8518 19.4223L35.5776 21.3965C35.2409 21.5227 35.2143 21.7823 35.5188 21.9737L36.4967 22.5881C36.8012 22.7794 36.8886 23.1817 36.6907 23.4821L32.7047 29.5364C32.507 29.8367 32.0701 29.9782 31.7336 29.8509L25.5384 27.5051C25.2021 27.3777 24.7395 27.5004 24.5105 27.7776L20.6199 32.4877C20.3909 32.7649 20.202 33.286 20.2001 33.6455L20.1802 37.4922C20.1784 37.8518 20.3686 37.9227 20.6027 37.6499L25.6133 31.814C25.8477 31.5412 26.3145 31.4221 26.6506 31.5496L32.8918 33.9148C33.228 34.0422 33.6662 33.9016 33.8656 33.6023L39.4517 25.2168C39.6511 24.9175 40.0632 24.8292 40.3677 25.0205L41.538 25.7561Z"
-								fill="#2766DC"
-							/>
-						</g>
-						<defs>
-							<linearGradient
-								id="paint0_linear_4155_25102"
-								x1="29.64"
-								y1="0"
-								x2="29.64"
-								y2="59.28"
-								gradientUnits="userSpaceOnUse"
-							>
-								<stop stop-color="#E2F4FE" />
-								<stop offset="1" stop-color="#ADF5FE" stop-opacity="0.56" />
-							</linearGradient>
-							<clipPath id="clip0_4155_25102">
-								<rect width="28" height="28" fill="white" transform="translate(16 16)" />
-							</clipPath>
-						</defs>
-					</svg>
+					<img src="/scam-sensei/blur-icon-3.svg" alt="blur-icon-2" />
 
 					<div class="p-3-content">
-						<h4>Progress Tracking</h4>
-						<p>Real-time updates so you know your data is secure.</p>
+						<p>Monitor for new data leaks and respond immediately</p>
+					</div>
+				</div>
+				<div class="p-b-3-card">
+					<img src="/scam-sensei/blur-icon-4.svg" alt="blur-icon-3" />
+
+					<div class="p-3-content">
+						<p>Send you confirmation when your data is successfully removed</p>
 					</div>
 				</div>
 			</div>
 			<div class="p-bottom-3-right">
-				<img src="/scam-sensei/p-3-img1.svg" alt="3-img1" class="p-3-img1" />
-				<img src="/scam-sensei/p-3-img2.svg" alt="3-img1" class="p-3-img2" />
+				<img src="/images/blur-person.png" alt="person" class="blur-person-2" />
 			</div>
+			<img src="/images/blur-person.png" alt="person" class="blur-person-1" />
 		</div>
 	</div>
 </section>
@@ -581,11 +519,8 @@
 <section class="step-section">
 	<div class="container">
 		<div class="step-header">
-			<h2>Our Step-by-Step Protection Process</h2>
-			<p class="step-p">
-				Scam Sensei's comprehensive approach builds digital resilience through personalized training
-				and support.
-			</p>
+			<h2>Getting Started Is Easier Than Ordering Coffee</h2>
+			<p class="step-p-1">Your 5-Step Journey to Family Protection</p>
 		</div>
 
 		<div class="steps-wrapper">
@@ -641,8 +576,8 @@
 					</div>
 					<div class="step-title">Choose Your Protection Focus</div>
 					<div class="step-desc">
-						Select whether you're protecting yourself or a loved one like an elderly parent or
-						teenager.
+						Tell us who you're protecting - yourself, elderly parents, or teenagers. We customize
+						everything for their specific needs.
 					</div>
 				</div>
 
@@ -680,9 +615,10 @@
 								/>
 							</svg>
 						</div>
-						<div class="step-title">Configure Training Channels</div>
+						<div class="step-title">Pick Your Training Channels</div>
 						<div class="step-desc">
-							Choose which communication channels to include in your personalized training program.
+							Select which ways your family prefers to communicate - text messages, emails, or phone
+							calls. We'll practice through those channels
 						</div>
 					</div>
 				</div>
@@ -721,10 +657,10 @@
 								</defs>
 							</svg>
 						</div>
-						<div class="step-title">Experience AI Simulations</div>
+						<div class="step-title">Scam Drills Go Live</div>
 						<div class="step-desc">
-							Receive realistic scam simulations powered by AI that adapt to your skill level and
-							response patterns.
+							Receive simple, clearly-marked training scenarios that gradually build recognition
+							skills. No pressure, no confusion.
 						</div>
 					</div>
 				</div>
@@ -762,10 +698,10 @@
 								/>
 							</svg>
 						</div>
-						<div class="step-title">Track Your Progress</div>
+						<div class="step-title">Watch Progress Build</div>
 						<div class="step-desc">
-							Monitor your performance and build scam resistance through personalized insights and
-							analytics.
+							See real improvement through easy-to-understand reports. Celebrate wins and identify
+							areas for a little extra practice.
 						</div>
 					</div>
 				</div>
@@ -833,10 +769,12 @@
 								<path d="M29.2891 22.293H27.7891V29.793H29.2891V22.293Z" fill="white" />
 							</svg>
 						</div>
-						<div class="step-title">Access Real-Time Support</div>
+						<div class="step-title">24/7 Instant Support</div>
 						<div class="step-desc">
-							Get immediate assistance if you encounter a real scam attempt or need guidance on
-							suspicious activity.
+							If you ever run into something suspicious in real life, just call our toll-free <span
+								class="step-span"
+								>Unscammy Live Companion
+							</span> line for instant verification and guidance.
 						</div>
 					</div>
 				</div>
@@ -849,14 +787,17 @@
 	<div class="sub-container container">
 		<div class="sub-top">
 			<div class="sub-top-left">
-				<h2>Choose Your Scam Sensei Plan</h2>
+				<h2>Choose Your Family's Protection Level</h2>
 			</div>
 			<div class="sub-top-right">
-				<button id="p-btn" class="btn">Get Scam Sensei Plan</button>
 				<p>
 					Get complete protection with AI training, deepfake call defense, personal data cleanup,
 					scam insurance, and real-time support.
 				</p>
+				<div class="p-button">
+					<button id="p-btn" class="btn">Start your free trial today <img src="/scam-sensei/right-arrow-1.svg" alt="right-arrow" /></button>
+				</div>
+			
 			</div>
 		</div>
 		<div class="price-card">
@@ -901,22 +842,12 @@
 				— teaching you how to spot and stop real threats in seconds.
 			</p>
 		</div>
-		<div class="carousel-2">
-			<div class="images" style="transform: translateX(-{currentIndex * 100}%)">
-				{#each images as img}
-					<img src={img} alt="Alert Image" />
-				{/each}
+		<div class="alert-images">
+			<img src="/images/alert-1.png" alt="alert-1" class="big-left" />
+			<div class="right-stack">
+				<img src="/images/alert-2.png" alt="alert-2" />
+				<img src="/images/alert-3.png" alt="alert-3" />
 			</div>
-		</div>
-
-		<div class="nav-buttons">
-			{#each images as _, i}
-				<button
-					class:selected={i === currentIndex}
-					onclick={() => goToSlide(i)}
-					aria-label="nav-btn"
-				></button>
-			{/each}
 		</div>
 	</div>
 </section>
@@ -1255,19 +1186,14 @@
 															alt="star--v1"
 														/>
 													{:else if star === 'half'}
-														<img
-															width="24"
-															height="24"
-															src="https://img.icons8.com/fluency/24/undefined.png"
-															alt="undefined"
-														/>
+													<img width="24" height="24" src="https://img.icons8.com/fluency/48/star-half-empty.png" alt="star-half-empty"/>
 													{:else}
 														{''}
 													{/if}
 												{/each}
 											</div>
 										{:else}
-											<span>No rating</span>
+											<span class="no-rating">No rating</span>
 										{/if}
 									</div>
 									<img src="/scam-sensei/google.svg" alt="" />
@@ -1329,110 +1255,118 @@
 	<div class="container a-section">
 		<div class="a-left">
 			<div class="a-top">
-				<h3>Any questions?</h3>
-				<span>We Got You</span>
+				<button style="margin-bottom: 1rem; text-align: center;" id="p-btn" class="btn">Answers Made Easy</button>
+				<h1>Questions? We've Got Answers</h1>
 			</div>
 			<p class="a-para">
-				Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-				been the industry's standard dummy text ever since the 1500s.
+				Got a concern or need clarity? Our team is ready with quick, clear answers to help you stay
+				safe.
 			</p>
-			<button class="btn btn-lg btn-secondary main-btn">Get Protected Now</button>
+			<div style="width: 100%;" class="p-button">
+				<button class="btn btn-lg btn-secondary main-btn">Get Started <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<g clip-path="url(#clip0_5221_9539)">
+					<path d="M16.172 10.9997L10.808 5.63568L12.222 4.22168L20 11.9997L12.222 19.7777L10.808 18.3637L16.172 12.9997H4V10.9997H16.172Z" fill="white"/>
+					</g>
+					<defs>
+					<clipPath id="clip0_5221_9539">
+					<rect width="24" height="24" fill="white"/>
+					</clipPath>
+					</defs>
+					</svg>
+					</button>
+
+			</div>
+			
 		</div>
 		<div class="b-left">
 			<div class="accordion">
 				<div class="accordion-item open">
 					<div class="accordion-header">
-						What is unscammed?
+						Will this confuse my elderly parent who isn't good with technology?
 						<span class="arrow"
 							><img
-								width="18"
-								height="18"
-								src="https://img.icons8.com/ios/18/expand-arrow--v2.png"
+								width="24"
+								height="24"
+								src="/scam-sensei/minus.svg"
 								alt="expand-arrow--v2"
 							/></span
 						>
 					</div>
 					<div class="accordion-content">
-						Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						Not at all! Training comes through regular text messages and emails - no apps to
+						download or passwords to remember. Everything is clearly marked as "SCAM SENSEI
+						TRAINING."
 					</div>
 				</div>
 
-				<div class="accordion-item">
+				<div class="accordion-item" {openIndex} {toggleAccordion}>
 					<div
 						class="accordion-header"
-						onclick={triggerFunction()}
+						onclick={() => {
+							toggleAccordion(1);
+						}}
+						
+						
 						role="button"
 						tabindex="0"
 						onkeydown={(e) => null}
 					>
-						How we work?
+						What if someone thinks a training scenario is real?
 						<span class="arrow"
 							><img
-								width="18"
-								height="18"
-								src="https://img.icons8.com/ios/18/expand-arrow--v2.png"
+								width="24"
+								height="24"
+								src={openIndex === 1 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"}
 								alt="expand-arrow--v2"
 							/></span
 						>
 					</div>
 					<div class="accordion-content">
-						Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						If someone falls for a training scenario thinking its real they will simply receive a
+						notification and tips for future prevention. Plus, our 24/7 toll free live companion is
+						always available to help if anyone gets confused.
 					</div>
 				</div>
 
-				<div class="accordion-item">
-					<div class="accordion-header">
-						How do I know if I’ve been scammed?
+				<div class="accordion-item" {openIndex} {toggleAccordion}>
+					<div {openIndex} {toggleAccordion}  class="accordion-header" onclick={() => {
+						triggerFunction();
+						toggleAccordion(2);
+					}}>
+						How quickly will we see results?
 						<span class="arrow"
-							><img
-								width="18"
-								height="18"
-								src="https://img.icons8.com/ios/18/expand-arrow--v2.png"
+							><img	
+								width="24"
+								height="24"
+								src={openIndex === 2 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"}
 								alt="expand-arrow--v2"
 							/></span
 						>
 					</div>
 					<div class="accordion-content">
-						Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						Most families notice improved awareness within the first week. Real confidence builds
+						over 30 days of consistent practice.he 1500s.
 					</div>
 				</div>
 
-				<div class="accordion-item">
-					<div class="accordion-header">
-						Can I get my money back after a scam?
+				<div class="accordion-item" {openIndex} {toggleAccordion}>
+						<div class="accordion-header" onclick={() => {
+						triggerFunction();
+						toggleAccordion(3);
+					}}>
+						Is this really necessary for teenagers?
 						<span class="arrow"
 							><img
-								width="18"
-								height="18"
-								src="https://img.icons8.com/ios/18/expand-arrow--v2.png"
+								width="24"
+								height="24"
+								src={openIndex === 3 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"}
 								alt="expand-arrow--v2"
 							/></span
 						>
 					</div>
 					<div class="accordion-content">
-						CLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
-					</div>
-				</div>
-
-				<div class="accordion-item">
-					<div class="accordion-header">
-						How can I report a scam?
-						<span class="arrow"
-							><img
-								width="18"
-								height="18"
-								src="https://img.icons8.com/ios/18/expand-arrow--v2.png"
-								alt="expand-arrow--v2"
-							/></span
-						>
-					</div>
-					<div class="accordion-content">
-						CLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-						has been the industry's standard dummy text ever since the 1500s.
+						Absolutely. Teen scam losses increased 200% in 2024, especially around fake investments
+						and social media schemes. We make the training engaging, not preachy.
 					</div>
 				</div>
 			</div>
@@ -1445,6 +1379,10 @@
 	section {
 		font-family: 'Satoshi', sans-serif !important;
 	}
+	.solution-list-item {
+		font-weight: 600;
+		color: #1e1d27;
+	}
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
@@ -1453,7 +1391,11 @@
 	}
 
 	.main-section {
-		background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+		background: url('/scam-sensei/main-sec-bg.svg') no-repeat center center;
+		background-size: cover;
+		background-position: center;
+		height: 100%;
+		width: 100%;
 	}
 	button {
 		width: fit-content;
@@ -1465,12 +1407,22 @@
 		font-weight: 500;
 		font-size: 18px;
 	}
+
+.card-p{
+	color: #1e1d27 !important;
+	font-weight: 500 !important;
+	font-size: 18px !important;
+}
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
 		margin: 25px 0 0 0;
 	}
-
+	.top-left h2,
+	.top-left p,
+	.top-left h4 {
+		color: #ffffff;
+	}
 	h2 {
 		color: #1e1d27;
 		margin: 18px 0 14px 0;
@@ -1479,37 +1431,58 @@
 		font-size: 16px;
 		color: var(--light-gray);
 	}
+	.main-content {
+		height: 100%;
+	}
 	.main-top {
 		display: flex;
 		justify-content: space-between;
+		height: 100%;
 	}
 	.top-left {
 		width: 49%;
 	}
 	.top-right {
-		padding-top: 35px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 30px;
+		position: relative;
+		padding: 40px 0 0 0;
+
+		width: 43%;
 	}
-	.cards {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 20px;
-		margin-top: 40px;
+	.circle-1 {
+		position: absolute;
+		top: 10%;
+		right: -8%;
+		z-index: 1;
+	}
+	.circle-2 {
+		position: absolute;
+		bottom: 2%;
+		left: -8%;
+		z-index: 1;
 	}
 
 	.protection-section {
-		background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
+		background: url('/scam-sensei/protection-section-bg.svg');
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center;
+		height: 100%;
+		width: 100%;
 	}
 	.protection-content {
 		display: flex;
-		justify-content: flex-end;
-		gap: 30px;
+		justify-content: center;
+
+		gap: 4rem;
 	}
 	.protection-left {
-		width: 50%;
-		position: relative;
 	}
 	.protection-right {
-		width: 50%;
 		display: flex;
 		flex-direction: column;
 	}
@@ -1519,29 +1492,32 @@
 		gap: 20px;
 		margin-top: 20px;
 	}
+	.protection-cards-2 {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 20px;
+		margin-top: 20px;
+		column-span: 12;
+	}
 	.protection-card {
 		display: flex;
 		align-items: center;
-		gap: 10px;
+		gap: 1rem;
 		background-color: #ffffff;
-		padding: 8px;
-		border-radius: 12px;
+		padding: 1rem;
+		border-radius: 10px;
+		column-span: 12;
+		page-break-inside: avoid;
+		page-break-after: avoid;
+		page-break-before: avoid;
+		box-shadow: 0px 4px 4px 0px #23286914;
 	}
 	.protection-card p {
 		font-size: 14px;
 		font-weight: 500;
 		color: var(--light-gray);
 	}
-	.robo {
-		position: absolute;
-		top: -10%;
-		left: -5.5%;
-	}
-	.family {
-		position: absolute;
-		top: 60%;
-		right: 0;
-	}
+
 
 	.protection-section-2 {
 		background-image: url('/scam-sensei/protect-bg.svg');
@@ -1572,8 +1548,20 @@
 		margin-bottom: 50px;
 	}
 	.step-p {
-		width: 40%;
+		width: 70%;
 		text-align: center;
+	
+		font-weight: 500;
+		font-size: 16px;
+		text-transform: uppercase;
+	}
+	.step-p-1 {
+		
+		text-align: center;
+		color: #2766DC;
+		font-weight: 500;
+		font-size: 16px;
+		text-transform: uppercase;
 	}
 
 	.sub-container {
@@ -1605,6 +1593,7 @@
 		width: 50%;
 		display: flex;
 		flex-direction: column;
+
 		gap: 14px;
 	}
 	.sub-top-right p {
@@ -1612,7 +1601,7 @@
 	}
 	.price-card {
 		display: grid;
-		grid-template-columns: 1fr 1.3fr 1fr; /* middle is 2x wider */
+		grid-template-columns: 1fr 1fr 1fr; /* middle is 2x wider */
 		gap: 0; /* zero spacing between grid items */
 		margin-top: 40px;
 	}
@@ -1714,11 +1703,12 @@
 		background-position: center;
 	}
 	.p-b-3-card {
+		column-count: 12;
 		display: flex;
-		align-items: start;
+		align-items: center;
 		gap: 20px;
 		width: 450px;
-		padding: 2rem;
+		padding: 1rem;
 	}
 	.p-b-3-card svg {
 		width: 100px;
@@ -1739,6 +1729,7 @@
 	.p-3-bottom {
 		display: flex;
 		gap: 8rem;
+		position: relative;
 	}
 	.p-bottom-3-right {
 		display: flex;
@@ -1746,11 +1737,20 @@
 	.p-bottom-3-right {
 		position: relative;
 	}
-	.p-3-img2 {
+	.blur-person-1 {
 		position: absolute;
-		bottom: 10%;
-		left: -20%;
+		top: 50%;
+		left: 80%;
+		transform: translate(-50%, -50%);
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		z-index: 1;
 	}
+	.blur-person-2 {
+		display: none;
+	}
+
 	.alert-content {
 		display: flex;
 		flex-direction: column;
@@ -1759,22 +1759,43 @@
 	}
 
 	.carousel-2 {
-		overflow: hidden;
 		position: relative;
 		width: 100%;
-		display: flex;
-		gap: 10rem;
+		max-width: 100%;
+		margin: 0 auto;
 	}
 
-	.images {
+	.carousel-wrapper {
+		overflow: hidden;
+		width: 100%;
+		position: relative;
+		border-radius: 8px;
+	}
+
+	.carousel-slides {
 		display: flex;
 		transition: transform 0.5s ease-in-out;
-
 		width: 100%;
+		height: auto;
 	}
 
-	.images img {
+	.carousel-slide {
+		min-width: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-shrink: 0;
+		padding: 20px;
+		box-sizing: border-box;
+	}
+
+	.caraousel-img {
 		width: 100%;
+		max-width: 600px;
+		height: auto;
+		object-fit: contain;
+		margin: 0 auto;
+		display: block;
 	}
 
 	.nav-buttons {
@@ -1806,18 +1827,147 @@
 		width: 100%;
 	}
 
-	@media (min-width: 1200px) {
-		.images {
-			width: 104%;
-			height: 650px;
-			gap: 5rem;
-		}
-		.alert-content .step-header p,
-		.content-3 .step-header p {
-			width: 53%;
-		}
+	/* new css */
+
+	/* frustrating truth */
+	.Prob-p p:last-child {
+		/* top right bottom left */
+/* border-style: solid;
+border-width: 4px 4px 0px 4px;
+border-color: #406587; */
+		
+		
+		border-radius: 10px;
+		padding: 18px 22px;
+		/* margin: 20px 0; */
+		color: #ffffff;
+		font-size: 16px;
+		line-height: 1.5;
+		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+		box-shadow:
+			0 0 10px rgba(74, 158, 255, 0.25),
+			inset 0 0 6px rgba(255, 255, 255, 0.05);
+		position: relative;
+		backdrop-filter: blur(372.789px); /* added blur */
 	}
 
+	.Prob-p p:last-child::before {
+		
+		content: '';
+		position: absolute;
+	
+		
+		pointer-events: none;
+	
+	}
+
+	.Prob-p p:last-child .frustrating-truth {
+		color: #ffffff;
+		font-weight: 700;
+		font-size: 18px;
+	}
+
+	.Prob-p {
+		margin: 20px 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.glass-card {
+		position: relative;
+		background: rgba(255, 255, 255, 0.05); /* semi-transparent */
+		border: 0.93px solid rgba(255, 255, 255, 0.3);
+		backdrop-filter: blur(20px); /* glass effect */
+		-webkit-backdrop-filter: blur(20px);
+		border-radius: 15px;
+		padding: 40px 60px;
+		text-align: center;
+		color: #ffffff;
+		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+		height: 80%;
+		width: 100%;
+		z-index: 10;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.glass-card p {
+		font-size: 24px;
+		font-weight: 500;
+		margin-bottom: 10px;
+		color: #ffffff;
+	}
+
+	.glass-card h1 {
+		font-size: 90px;
+		margin: 0;
+		font-weight: 700;
+		color: #ffffff;
+	}
+
+	.protection-content-1 {
+		display: flex;
+
+		justify-content: space-between;
+		align-items: center;
+	}
+	.btn {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.protection-top {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 40px;
+	}
+	.protection-top h4,
+	.p-bottom-3-left h4 {
+		font-size: 18px;
+		font-weight: 700;
+		color: #2766dc;
+		margin: 1rem 0;
+		text-transform: uppercase;
+	}
+	.protection-top p {
+		font-size: 16px;
+		font-weight: 500;
+		color: #6b7782;
+	}
+	.protection-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1rem;
+		background: linear-gradient(
+			180deg,
+			rgba(226, 244, 254, 0.3) 0%,
+			rgba(173, 245, 254, 0.168) 100%
+		);
+		border: 1px solid;
+		border-image-source: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
+		border-radius: 10px;
+		margin-top: 1rem;
+	}
+	.protection-bottom p {
+		font-size: 16px;
+		font-weight: 500;
+		color: #6b7782;
+	}
+	.p-3-content p {
+		font-size: 18px;
+		font-weight: 500;
+		color: #1e1d27;
+	}
+	.a-left {
+		width: 35% !important;
+	}
 	@media (max-width: 1200px) {
 		.scam-cover .container {
 			padding: 0 2rem 4rem 2rem;
@@ -1828,14 +1978,23 @@
 		.step-p {
 			width: 60%;
 		}
+		.protection-content {
+			gap: 2rem;
+		}
 
 		.protection-left {
-			width: 45%;
 			margin-top: 40px;
 			display: flex;
 			align-items: center;
 			justify-content: center;
 		}
+		.protection-left img {
+			width: 100%;
+		}
+		.protection-right {
+			width: 50%;
+		}
+
 		.steps-wrapper {
 			padding: 4rem 2rem;
 		}
@@ -1911,6 +2070,12 @@
 	}
 
 	@media (max-width: 820px) {
+		.protection-content-1 {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		}
 		.container {
 			padding: 3rem 2rem;
 		}
@@ -1937,12 +2102,6 @@
 			justify-content: center;
 		}
 
-		.top-right img {
-			width: 80%;
-			height: 80%;
-			object-fit: cover;
-			display: block;
-		}
 		/* .protection-content {
 			display: flex;
 			flex-direction: column;
@@ -1972,9 +2131,7 @@
 
 			justify-content: center;
 		}
-		.protection-section-2 {
-			background-image: url('');
-		}
+
 		.family {
 			right: -4.5%;
 		}
@@ -2233,7 +2390,7 @@
 
 		flex: 1 1 212px;
 		max-width: 212px;
-		min-height: 262px;
+		min-height: 274px;
 
 		background-color: rgba(255, 255, 255, 1);
 		border: 1px solid rgba(8, 94, 219, 1);
@@ -2538,6 +2695,36 @@
 		.p-3-img1 {
 			width: 90%;
 		}
+		.blur-person-2 {
+			display: block;
+			width: 100%;
+		}
+		.blur-person-1 {
+			display: none;
+		}
+		.p-bottom-3-left h4 {
+			text-align: center;
+		}
+		.a-top{
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		
+		}
+		.a-para{
+			text-align: center;
+		}
+		.p-button{
+			width: 100%;
+			text-align: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		
+		}
+
 	}
 
 	@media (max-width: 768px) {
@@ -2652,24 +2839,35 @@
 	}
 
 	.accordion .accordion-item {
-		border-bottom: 1px solid #ddd;
+		border: 1px solid #eaf1fa;
+		box-shadow: 0px 1px 2px 0px #00000005;
+
+		box-shadow: 0px 3px 3px 0px #00000005;
+
+		box-shadow: 0px 7px 4px 0px #00000003;
+
+		box-shadow: 0px 12px 5px 0px #00000000;
+
+		box-shadow: 0px 18px 5px 0px #00000000;
+		margin: 0.5rem 0;
+		border-radius: 16px;
 	}
 
 	.accordion-header {
 		cursor: pointer;
-		font-weight: 600;
+		font-weight: 500;
 		padding: 16px;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		font-size: 18px;
-		color: #333;
+		color: #1e1d27;
 	}
 
 	.accordion-content {
 		padding: 0 16px 16px 16px;
 		font-size: 14px;
-		color: #555;
+		color: #6b7782;
 		display: none;
 		transition: all 0.3s ease;
 		font-weight: 500;
@@ -2678,14 +2876,15 @@
 	.accordion-item.open .accordion-content {
 		display: block;
 	}
+	.accordion-item.open {
+		background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
+	
+	}
 
 	.arrow {
 		transition: transform 0.3s ease;
 	}
 
-	.accordion-item.open .arrow {
-		transform: rotate(180deg);
-	}
 
 	.carousel-wrapper {
 		position: relative;
@@ -2809,7 +3008,10 @@
 	.not-active {
 		background-color: #ffffff;
 	}
-	.active .user-name {
+	.active .user-name,
+	.active p,
+	.active .user-role,
+	.active .no-rating {
 		color: #ffffff;
 	}
 
@@ -2817,10 +3019,10 @@
 	.left-arrow {
 		transform: rotate(180deg);
 	}
-	.a-para,
-	.a-top span {
-		font-weight: 600;
-		color: #111111;
+	.a-para {
+		font-weight: 500;
+		color: #6b7782;
+		font-size: 16px;
 	}
 
 	@media screen and (width: 540px) and (height: 720px) {
@@ -2894,4 +3096,284 @@
 	.accordion-section .container {
 		padding: 0 2rem 8rem 2rem;
 	}
+
+	/* frustrating truth */
+	.frustrating-truth {
+		font-weight: 600;
+		font-size: 16px;
+		color: #1e1d27;
+	}
+	.Prob-p {
+		margin: 20px 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.main-sub,
+	.solution-sub {
+		color: #1e1d27;
+	}
+	.timer {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		align-items: center;
+		font-weight: 600;
+
+		color: #1e1d27;
+	}
+	.timer-text {
+		font-size: 36px;
+
+		color: #1e1d27;
+	}
+	.timer-count {
+		font-size: 36px;
+		font-family: 'Orbitron', sans-serif;
+
+		font-weight: bold;
+
+		letter-spacing: 4px;
+
+		color: #ec341c;
+	}
+	.solution-body p {
+		font-size: 16px;
+		font-weight: 500;
+		color: #6b7782;
+	}
+
+	.protection-content-centered {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+
+		margin: 0 auto;
+	}
+
+	.protection-cards-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		gap: 30px;
+		margin: 40px 0;
+		width: 100%;
+		justify-items: center;
+	}
+	.protection-content-centered p {
+		width: 70%;
+		margin: 0 auto;
+	}
+	.step-span {
+		color: #0029C9;
+		font-weight: 700;
+	}
+
+	.caraousel-img {
+		width: 100%;
+		max-width: 600px;
+		height: auto;
+		object-fit: contain;
+		margin: 0 auto;
+		display: block;
+	}
+
+	/* Responsive styles for carousel */
+	@media (max-width: 800px) {
+		.carousel-slide {
+			padding: 15px;
+		}
+
+		.caraousel-img {
+			max-width: 90%;
+			max-height: 350px;
+		}
+
+		.nav-buttons {
+			gap: 15px;
+			margin-top: 2rem;
+		}
+
+		.nav-buttons button {
+			width: 50px;
+			height: 10px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.protection-cards-grid {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+
+		.carousel-slide {
+			padding: 10px;
+		}
+
+		.caraousel-img {
+			max-width: 100%;
+			max-height: 300px;
+		}
+
+		.carousel-wrapper {
+			height: auto;
+		}
+
+		.alert-section .container {
+			padding: 0rem 1rem 3rem 1rem;
+		}
+
+		.nav-buttons {
+			gap: 10px;
+			margin-top: 1.5rem;
+		}
+
+		.nav-buttons button {
+			width: 40px;
+			height: 8px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.carousel-slide {
+			padding: 5px;
+		}
+
+		.caraousel-img {
+			max-width: 100%;
+			max-height: 250px;
+		}
+
+		.alert-section .container {
+			padding: 0rem 0.5rem 2rem 0.5rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.carousel-slide {
+			padding: 5px 2px;
+		}
+
+		.caraousel-img {
+			max-width: 100%;
+			max-height: 200px;
+		}
+
+		.step-header h2 {
+			font-size: 1.5rem;
+		}
+
+		.step-p {
+			font-size: 0.9rem;
+		}
+
+		.nav-buttons button {
+			width: 30px;
+			height: 6px;
+		}
+	}
+	.alert-images {
+		display: flex;
+		gap: 2rem; /* space between left & right */
+		align-items: stretch; /* match heights if possible */
+	}
+
+	.big-left {
+		flex: 1; /* take full available left side */
+		object-fit: cover;
+		width: 100%;
+		height: auto;
+	}
+
+	.right-stack {
+		display: flex;
+		flex-direction: column; /* stack vertically */
+		gap: 2rem;
+	}
+	.right-stack img {
+		width: 100%;
+		height: 100%;
+	}
+
+	/* 📱 Responsive for small screens */
+	@media (max-width: 1024px) {
+		.alert-images {
+			flex-direction: column; /* stack everything vertically */
+			align-items: center;
+		}
+
+		.big-left,
+		.right-stack img {
+			width: 100%; /* take full width on small screens */
+		}
+
+		.right-stack {
+			flex-direction: column; /* optional: side by side on small screens */
+			justify-content: center;
+		}
+	}
+	.p-button {
+  background: rgba(255, 255, 255, 0.2); /* white with some transparency */
+  backdrop-filter: blur(12px);
+
+  -webkit-backdrop-filter: blur(10px); /* for Safari */
+  border-radius: 999px; /* optional: rounded corners */
+
+  padding: 6px;
+  width: fit-content;
+  
+}
+#spinner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 40px;
+				gap: 10px;
+                
+            }
+            #spinner > div {
+                width: 24px;
+                height: 24px;
+                background-color: #587995;
+                border-radius: 100%;
+                display: inline-block;
+                -webkit-animation: fuse-bouncedelay 1s infinite ease-in-out both;
+                animation: fuse-bouncedelay 1s infinite ease-in-out both;
+            }
+            #spinner .bounce1 {
+                -webkit-animation-delay: -0.32s;
+                animation-delay: -0.32s;
+            }
+            #spinner .bounce2 {
+                -webkit-animation-delay: -0.16s;
+                animation-delay: -0.16s;
+            }
+            @-webkit-keyframes fuse-bouncedelay {
+                0%, 80%, 100% {
+                    -webkit-transform: scale(0)
+                }
+                40% {
+                    -webkit-transform: scale(1.0)
+                }
+            }
+            @keyframes fuse-bouncedelay {
+                0%, 80%, 100% {
+                    -webkit-transform: scale(0);
+                    transform: scale(0);
+                }
+                40% {
+                    -webkit-transform: scale(1.0);
+                    transform: scale(1.0);
+                }
+            }
+.border-gradient {
+	background: linear-gradient(to bottom right, #406587, rgba(90, 101, 135, 0)); /* gradient fades to right */
+ padding: 5px;
+  display: inline-block; /* shrink to content width */
+  border-radius: 16px; /* optional rounded corners */
+}
+.main-sub{
+	text-transform: uppercase;
+	font-size: 14px;
+}
 </style>

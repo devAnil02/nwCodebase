@@ -21,7 +21,7 @@
 	<CardSkelton />
 {:else}
 	<section class="card-section">
-		<div class="p-banner"><div class="ribbon">POPULAR</div></div>
+		<div class="p-banner"><div class="ribbon">recommended</div></div>
 		<h4>{title}</h4>
 		<div class="p-member">
 			<p class="members">4 members</p>
@@ -127,7 +127,7 @@
 
 		-webkit-backdrop-filter: blur(10px); /* for Safari */
 		border-radius: 999px; /* optional: rounded corners */
-		margin-top: 40px;
+		margin-top: 10px;
 		padding: 6px;
 	}
 	.main-btn {
@@ -174,29 +174,21 @@
 	.ribbon {
 		position: absolute;
 		top: 0;
-		right: 0;
-		height: 28px;
-		padding: 0 16px 0 26px; /* more left padding so text clears the cut */
+		left: 50%;
+		transform: translateX(-50%);
+		height: 32px;
+		padding: 0 24px;
+		background: linear-gradient(90deg, #096AF2 0%, #00ADD5 100%);
 
-		background: #2ecbfa;
 		color: #fff;
 		font-weight: 700;
-		font-size: 16px;
-		line-height: 28px;
-		text-transform: uppercase;
-
-		/* inward cut shape */
-		clip-path: polygon(
-			0 0,
-			calc(100% - 0px) 0,
-			100% 0,
-			100% 100%,
-			calc(100% - 0px) 100%,
-			0 100%,
-			12px 50% /* inward notch pointing inside */
-		);
-
-		border-radius: 0 16px 0 0; /* keep rounded right corner */
+		font-size: 14px;
+		line-height: 32px;
+		text-transform: uppercase;	
+		letter-spacing: 0.5px;
+		border-radius: 0 0 16px 16px;
+		box-shadow: 0 2px 8px rgba(39, 102, 220, 0.3);
+		z-index: 10;
 	}
 	.p-member {
 		display: inline-block; /* shrink to fit content */
