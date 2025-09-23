@@ -11,7 +11,7 @@
 	let slidesPerView = 3; // initially 3
 	let startX = 0;
 	let endX = 0;
-	
+
 	function handleTouchStart(event) {
 		startX = event.touches[0].clientX;
 	}
@@ -33,11 +33,27 @@
 	const testimonials = data.testimonials;
 	const totalSlides = testimonials.length;
 
+	// Dynamic star rating logic
+	function getStars(rating) {
+		if (!rating || rating === null || rating === undefined) {
+			return Array(5).fill('full'); // Fallback: show 5 full stars
+		}
+
+		const fullStars = Math.floor(rating);
+		const hasHalfStar = rating % 1 >= 0.5;
+		const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+		return [
+			...Array(fullStars).fill('full'),
+			...(hasHalfStar ? ['half'] : []),
+			...Array(emptyStars).fill('empty')
+		];
+	}
+
 	// Setup responsiveness
 	const checkMobile = () => {
 		isMobile = window.innerWidth < 768;
 		slidesPerView = isMobile ? 1 : 0;
-		
 	};
 
 	// Auto slide
@@ -75,7 +91,9 @@
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div
 					class="carousel-track"
-					style={isMobile ? `transform: translateX(-${currentIndex * (100/slidesPerView)}%);` : ''}
+					style={isMobile
+						? `transform: translateX(-${currentIndex * (100 / slidesPerView)}%);`
+						: ''}
 					on:mouseenter={stopAutoPlay}
 					on:touchstart={handleTouchStart}
 					on:touchmove={handleTouchMove}
@@ -88,11 +106,18 @@
 								<div class="top">
 									<img src="Google.svg" alt="Google" />
 									<span class="stars">
-										<img src="star.svg" alt="star" />
-										<img src="star.svg" alt="star" />
-										<img src="star.svg" alt="star" />
-										<img src="star.svg" alt="star" />
-										<img src="star.svg" alt="star" />
+										{#each getStars(t.rating?.rating_count) as star}
+											{#if star === 'full'}
+												<img src="star.svg" alt="star" class="star-full" />
+											{:else if star === 'half'}
+												<div class="star-half">
+													<img src="star.svg" alt="half-star" class="star-half-filled" />
+													<img src="star.svg" alt="half-star" class="star-half-empty" />
+												</div>
+											{:else}
+												<img src="star.svg" alt="empty-star" class="star-empty" />
+											{/if}
+										{/each}
 									</span>
 									<span style="margin-left:auto;font-size:12px;color:gray">
 										{formatDate(t.publishedAt)}
@@ -182,6 +207,40 @@
 	}
 	.stars {
 		color: #fbc02d;
+		display: flex;
+		gap: 2px;
+	}
+
+	.star-full {
+		width: 17px;
+		height: 17px;
+	}
+
+	.star-empty {
+		width: 17px;
+		height: 17px;
+		opacity: 0.2;
+	}
+
+	.star-half {
+		position: relative;
+		width: 17px;
+		height: 17px;
+	}
+
+	.star-half-filled {
+		position: absolute;
+		width: 17px;
+		height: 17px;
+		clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+	}
+
+	.star-half-empty {
+		position: absolute;
+		width: 17px;
+		height: 17px;
+		opacity: 0.2;
+		clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
 	}
 	.card p {
 		font-size: var(--font-size-14) !important;
@@ -211,8 +270,7 @@
 		background-color: #1a73e8;
 	}
 
-
-	 @media (min-width: 768px) and (max-width: 1024px) {
+	@media (min-width: 768px) and (max-width: 1024px) {
 		.carousel-track {
 			column-count: 2;
 		}
@@ -225,7 +283,7 @@
 		p {
 			font-size: var(--font-size-14);
 		}
-		.card{
+		.card {
 			height: 100%;
 			width: 100%;
 		}
@@ -240,7 +298,6 @@
 			width: 100%;
 			padding: 0em;
 			gap: 0em;
-
 		}
 		.toc_container section:first-of-type {
 			padding: 0.5rem 0.5rem 0.5rem;

@@ -45,7 +45,8 @@
 <footer>
 	<Wrapper>
 		<section class="top">
-			<img src={logo} alt="Unscammed" />
+			<!-- <img src={logo} alt="Unscammed" /> -->
+			<img src="/logo2.png" alt="Unscammed" />
 			<small>{footer_description}</small>
 		</section>
 
@@ -72,7 +73,6 @@
 				<h4>{company_links.heading}</h4>
 				<ul>
 					{#each company_links.menus || [] as item}
-					{console.log(item)}
 						<li>
 							<a href={item?.slug?.slug}>{item.label}</a>
 						</li>
@@ -251,7 +251,7 @@
 		margin-bottom: var(--padding-15);
 	}
 
-	@media only screen and (max-width: 767px) {
+	@media only screen and (max-width: 768px) {
 		.disclaimer_container {
 			display: none;
 		}
@@ -276,6 +276,9 @@
 		}
 		.top img {
 			max-width: 215px;
+			height: auto;
+			width: auto;
+			object-fit: contain;
 			margin: 0 auto;
 		}
 		.top small {
@@ -316,6 +319,15 @@
 			text-align: center;
 			font-weight: 400;
 			line-height: 2.14;
+		}
+	}
+
+	/* Desktop logo target size */
+	@media only screen and (min-width: 1026px) {
+		.top img {
+			width: 250px;
+			height: 45px;
+			object-fit: contain;
 		}
 	}
 </style>

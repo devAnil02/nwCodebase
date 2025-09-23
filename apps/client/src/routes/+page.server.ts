@@ -26,6 +26,7 @@ export async function load() {
 				...label,
 				icon: label.icon?.url ? `${SERVER_URL}${label.icon?.url}` : null
 			})),
+			ratings: data.hero.ratings || [],
 			slide: {
 				...data.hero.slide,
 				banner_image: data.hero.slide.banner_image?.url

@@ -1,10 +1,10 @@
 .svelte-select {
-    min-height: 48px !important;
-    width: 100% !important;
-    color: black;
-    border-radius: 200px !important;
+	min-height: 48px !important;
+	width: 100% !important;
+	color: black;
+	border-radius: 200px !important;
 
-    .svelte-select-list {
-        border-radius: 20px !important; 
-    }
+	.svelte-select-list {
+		border-radius: 20px !important;
+	}
 }

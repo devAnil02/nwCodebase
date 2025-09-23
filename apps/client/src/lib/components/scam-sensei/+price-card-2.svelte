@@ -13,7 +13,6 @@
 	export let monthlyAmount;
 
 	function goToSubscription() {
-		console.log('button clicked', uuid);
 		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
 	}
 </script>
@@ -130,7 +129,6 @@
 		border-radius: 999px; /* optional: rounded corners */
 		margin-top: 10px;
 		padding: 6px;
-		
 	}
 	.main-btn {
 		font-weight: 700;

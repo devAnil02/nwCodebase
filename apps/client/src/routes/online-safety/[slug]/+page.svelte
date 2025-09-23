@@ -100,7 +100,6 @@
 			top: offsetPosition,
 			behavior: 'smooth'
 		});
-
 	}
 	function scrollTo(node, { sectionId }) {
 		const handleClick = () => {
@@ -333,6 +332,12 @@
 		padding-inline: 0.03rem;
 	}
 
+	.share a img {
+		width: 21px;
+		height: 20px;
+		object-fit: contain;
+	}
+
 	.article-img {
 		margin-block: 1rem;
 		border-radius: 1rem;
@@ -389,7 +394,7 @@
 		font-weight: 500;
 		font-size: var(--font-size-16);
 		line-height: var(--font-size-25);
-		button{
+		button {
 			color: var(--light-gray1);
 			font-weight: 500;
 			font-size: var(--font-size-16);

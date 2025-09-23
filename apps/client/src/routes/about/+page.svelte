@@ -92,7 +92,6 @@
 				`;
 	export let data;
 	const { about, scam_types } = data;
-	// console.log(about, 'about');
 </script>
 
 <section class="about-us">

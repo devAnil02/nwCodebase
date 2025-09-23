@@ -89,7 +89,7 @@
 						<h6>{data.cards[1]?.heading}</h6>
 						{@html data.cards[1]?.desc}
 					</div>
-					<div class="end">
+					<div class="end m-none">
 						<div class="inner">
 							<h6>{data.cards[2]?.heading}</h6>
 							{@html data.cards[2]?.desc}
@@ -108,15 +108,13 @@
 	</Wrapper>
 </section>
 
-  
-
 <style>
 	.growing {
 		position: relative;
 		overflow: hidden;
 		background-color: #fafafa;
 		background-color: rgba(250, 250, 250, 0.5);
-		padding-bottom: 5.375rem;
+		padding-bottom: 1.5rem;
 	}
 	.left {
 		width: 40%;
@@ -147,9 +145,11 @@
 		font-size: var(--font-size-40);
 		color: var(--blue-color);
 		font-weight: 500;
-		white-space: nowrap;
+		white-space: normal;
 		padding: 0.5rem;
 		min-width: 300px; /* Prevent collapsing in older browsers */
+		word-wrap: break-word;
+		overflow-wrap: break-word;
 	}
 	h5 {
 		font-size: var(--font-size-26);
@@ -213,7 +213,7 @@
 	.end {
 		width: 23.063rem;
 		position: absolute;
-		right: -70%;
+		right: -55%;
 		bottom: 28%;
 	}
 	/* @media not all and (min-resolution: 0.001dpcm) {
@@ -243,7 +243,7 @@
 		display: inline-block;
 		border-radius: 10px;
 		padding: 13px 36px;
-		margin-top: 0.8rem;
+		margin-top: 1.5rem;
 	}
 	.phishing h5 {
 		font-size: var(--font-size-20);
@@ -282,7 +282,7 @@
 		display: block !important;
 	}
 
-	@media only screen and (min-width:600px) and (max-width: 767px) {
+	@media only screen and (min-width: 600px) and (max-width: 767px) {
 		.growing {
 			margin-bottom: 0 !important;
 			:global(.responsive) {
@@ -305,7 +305,6 @@
 		.d-none {
 			display: block !important;
 		}
-
 		.phishing.d-none {
 			position: absolute;
 			text-align: center;
@@ -445,7 +444,7 @@
 			display: block;
 		}
 	}
-	@media only screen and (min-width:300px) and (max-width: 599px) {
+	@media only screen and (min-width: 300px) and (max-width: 599px) {
 		.growing {
 			margin-bottom: 0 !important;
 			:global(.responsive) {
@@ -461,8 +460,6 @@
 		}
 		.phishing :global(p) {
 			font-size: 12px !important;
-			
-			
 		}
 		.m-none {
 			display: none !important;
@@ -475,8 +472,8 @@
 			background-color: white !important;
 			position: absolute;
 			text-align: center;
-			bottom: -275px;
-			/* bottom: -17rem; */
+			bottom: -240px;
+			left:185px;
 			padding: 0.5rem 5%;
 			display: flex !important;
 			align-items: center;
@@ -588,7 +585,7 @@
 			margin: auto;
 		}
 		.inner {
-			padding: .5rem;
+			padding: 0.5rem;
 		}
 		.inner h6 {
 			font-size: var(--font-size-10);
@@ -600,7 +597,7 @@
 		}
 
 		.end .inner {
-			padding: .5rem;
+			padding: 0.5rem;
 			/* width: 46%; */
 		}
 		.end {
@@ -619,20 +616,22 @@
 			font-size: 22px !important;
 		}
 		.content {
+			position: relative;
+			top: 0;
+			height: auto;
 			gap: 3%;
-			height: -moz-fit-content;
-			height: -webkit-fit-content;
-			height: fit-content;
+			margin-bottom: -2rem;
+			z-index: 2;
 		}
 		.content .left {
-			width: 100%;
-			text-align: center;
+			width: 50%;
+			text-align: left;
 		}
 		.content .left h3 {
-			font-size: var(--font-size-26);
+			font-size: var(--font-size-40);
 		}
 		.content .left h5 {
-			font-size: var(--font-size-18);
+			font-size: var(--font-size-20);
 		}
 		.content .right {
 			width: 43%;
@@ -641,26 +640,25 @@
 			font-size: var(--font-size-16) !important;
 		}
 		.content .end {
-			right: -128% !important;
-			bottom: 0;
+			width: 20rem;
+			position: absolute;
+			left: 33%;
+			bottom: -90%;
+		}
+		img {
+			width: 100%;
+			height: auto;
+			max-height: 400px;
+			object-fit: contain;
+			position: relative;
+			z-index: 1;
+			margin-top: -10rem;
+			margin-bottom: 3rem;
 		}
 	}
 
 	@media only screen and (min-width: 1280px) and (max-width: 1600px) {
-		.end {
-			right: -47% !important;
-		}
-		/* @media not all and (min-resolution: 0.001dpcm) {
-			@supports (-webkit-appearance: none) and (stroke-color: transparent) {
-				.end {
-					right: -21% !important;
-				}
-			}
-		} */
+		
 	}
-	@media only screen and (min-width: 991px) and (max-width: 1279px) {
-		.end {
-			right: -24% !important;
-		}
-	}
+	
 </style>

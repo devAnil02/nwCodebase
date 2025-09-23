@@ -75,8 +75,6 @@ function toggleAccordion(i) {
 			}
 
 			plans = await getPlans({ data: countryCode });
-			console.log('Plans:', plans);
-			console.log('Country Code:', countryCode, 'Country Name:', countryName);
 		} catch (err) {
 			plans_error = err.message;
 			console.error('Error fetching plans:', err);
@@ -159,12 +157,10 @@ function toggleAccordion(i) {
 		rightClicked = true;
 		leftClicked = false;
 		scrollToIndex(activeIndex + 1);
-		console.log('rightClicked', rightClicked);
 	};
 
 	// Scroll to the previous card
 	const scrollPrev = () => {
-		console.log('leftClicked', leftClicked);
 		leftClicked = true;
 		rightClicked = false;
 

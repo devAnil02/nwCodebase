@@ -7,10 +7,10 @@
 	<section class="introduction">
 		<img src={data.banner_image || data.mobile_banner} alt="girl" class="girl-image" />
 		<!-- <img src={data.mobile_banner || data.banner_image} alt="girl" class="mobile-girl" /> -->
-		<img src="/gtk.svg" alt="girl" class="mobile-girl" />
+		<img src="/gtk copy.svg" alt="girl" class="mobile-girl" />
 		<div class="left text-center">
 			<!-- Small pre-heading -->
-			<p class="intro-eyebrow" aria-label="Suspicious call, text, or email help">{data.heading}</p>
+			<h4 class="intro-eyebrow" aria-label="Suspicious call, text, or email help">{data.heading}</h4>
 			<div class="left-div">
 				<!-- Primary headline for SEO -->
 				<h1 class="intro-headline" style="text-wrap:balance;">
@@ -22,7 +22,7 @@
 				</h4>
 			</div>
 			<p class="intro-description">{data.bottom_description}</p>
-			
+
 			{#if data.bullet_point_1 || data.bullet_point_2 || data.bullet_point_3}
 				<ul class="intro-features">
 					{#if data.bullet_point_1}
@@ -36,8 +36,6 @@
 					{/if}
 				</ul>
 			{/if}
-
-
 
 			<!-- JSON-LD ContactPoint for SEO -->
 			<script type="application/ld+json">
@@ -178,14 +176,11 @@
 		.introduction {
 			padding: 4.38rem 1rem;
 			grid-template-columns: auto;
-			gap: .5rem;
-		}
-		.left-div  > div{
-			margin-block:.5rem;
+			gap: 0.5rem;
 		}
 		.content {
-		max-width: fit-content;
-	}
+			max-width: fit-content;
+		}
 		h5 {
 			font-size: var(--font-size-16);
 			padding-inline: 0;
@@ -217,7 +212,7 @@
 			/* width: 43%; */
 			left: 3%;
 		}
-		        /* margin-left: 21%;
+		/* margin-left: 21%;
         width: 113%;
         max-width: 240px; */
 		.left h5:first-of-type {
@@ -263,9 +258,9 @@
 		}
 	}
 	@media only screen and (min-width: 320px) and (max-width: 400px) {
-		.elephantimg{
-	 margin-left: -8% !important;
-		max-width: 120px !important;
+		.elephantimg {
+			margin-left: -8% !important;
+			max-width: 120px !important;
 		}
 	}
 
@@ -276,7 +271,7 @@
 	}
 	@media only screen and (min-width: 768px) and (max-width: 1100px) {
 		.elephantimg {
-			width: 42%;
+			width: 55%;
 		}
 		.girl-image {
 			bottom: 18px;
@@ -301,13 +296,12 @@
 			position: absolute;
 			top: -0.5%;
 			/* width: 63%; */
-			width:270px;
+			width: 270px;
 			left: 5%;
 		}
 		.elephantimg {
 			margin-left: -14%;
 			width: 45%;
-
 		}
 		.w-100 {
 			width: 135%;
@@ -331,11 +325,10 @@
 			padding-left: 2rem;
 			padding-right: 1.75rem;
 			line-height: 1.5;
-			
 		}
 		.left-div {
-			span{
-				text-wrap:balance ;
+			span {
+				text-wrap: balance;
 			}
 		}
 		.left h5:first-of-type {
@@ -347,7 +340,6 @@
 			/* width: 100%;	 */
 			letter-spacing: -0.8px;
 			line-height: 1.2;
-
 		}
 	}
 
@@ -444,7 +436,7 @@
 	/* New semantic styles */
 	.intro-eyebrow {
 		font-size: var(--font-size-16);
-		color: var(--light-gray);
+		color: var(--black-color);
 		margin: 0 0 0.5rem 0;
 	}
 	.intro-headline {
@@ -479,7 +471,7 @@
 		text-align: left;
 	}
 	.intro-features li::before {
-		content: "✓";
+		content: '✓';
 		color: var(--blue-color);
 		font-weight: bold;
 		position: absolute;
@@ -495,7 +487,9 @@
 		font-weight: 700;
 		text-decoration: none;
 	}
-	.intro-call-link:hover { text-decoration: underline; }
+	.intro-call-link:hover {
+		text-decoration: underline;
+	}
 
 	/* breathing space between left and right blocks on mobile */
 	@media only screen and (max-width: 767px) {
@@ -515,5 +509,52 @@
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		border: 0;
+	}
+
+	/* Generic, consolidated breakpoints */
+	/* Mobile (<= 767px) is already handled above; keeping a tiny safeguard here */
+	@media only screen and (max-width: 767px) {
+		/* Ensure single-column layout and breathing space */
+		.introduction {
+			grid-template-columns: auto;
+			gap: 0.5rem;
+		}
+	}
+
+	/* Tablet (768px – 1024px): provide a sane default that complements existing ranges */
+	@media only screen and (min-width: 768px) and (max-width: 1024px) {
+		.introduction {
+			grid-template-columns: 1fr 1fr;
+			padding: 2.5rem 2rem 5rem 4rem;
+			align-items: center;
+			/*	gap: 1.5rem; */
+		}
+		.content {
+			max-width: 48%;
+		}
+		.intro-headline {
+			font-size: clamp(26px, 3.2vw, 40px);
+			line-height: 1.25;
+		}
+		.intro-subheading {
+			font-size: clamp(15px, 2vw, 20px);
+			line-height: 1.4;
+		}
+		.right {
+			padding: 1.25rem 0 1rem 1.25rem;
+			border-radius: 1.5rem;
+		}
+	}
+
+	/* Desktop (>= 1025px): reaffirm base layout without altering look */
+	@media only screen and (min-width: 1025px) {
+		.introduction {
+			/* Mirror base values to make intent explicit for desktop */
+			padding: 3.88rem 0 5.63rem 10.81rem;
+			grid-template-columns: auto auto;
+		}
+		.content {
+			max-width: 42%;
+		}
 	}
 </style>

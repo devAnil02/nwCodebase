@@ -171,12 +171,12 @@ max-height: 75vh; */
 			right: 3%;
 		}
 		.badge-2 {
-			bottom: 15%;
-			left: 3%;
+			bottom: 30%;
+			left: 5%;
 		}
 		.badge-3 {
-			bottom: 15%;
-			right: 3%;
+			bottom: 30%;
+			right: 5%;
 		}
 	}
 

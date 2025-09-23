@@ -1,158 +1,123 @@
 <script>
-	import { modalStore } from '../../stores/storeModal';
-	import { generateStars } from '../../utils';
-	import Star from './icon/Star.svelte';
-	import ReportModal from './ReportModal.svelte';
-	import TextAnimate from './ui/TextAnimate.svelte';
-	import Wrapper from './Wrapper.svelte';
-	import { onMount } from 'svelte';
-	// You can replace these with your actual data
-	const { hero } = $props();
-	const isOpen = $state(false);
-	const toggle = () => {
-		modalStore.toggleModal();
-	};
+    import { modalStore } from '../../stores/storeModal';
+    import TextAnimate from './ui/TextAnimate.svelte';
+    import Star from './icon/Star.svelte';
+
+    const { hero } = $props();
+    const isOpen = $state(false);
+    const toggle = () => {
+        modalStore.toggleModal();
+    };
 </script>
 
 <div class="hero-container">
-	<div class="hero-content wrapper">
-		<img
-			class="badge-logo"
-			style="position: absolute;"
-			loading="eager"
-			src={hero.slide.logo}
-			alt={hero.slide.heading}
-		/>
-		<div class="hero-text">
-			<h1 class="hero-heading text-black">
-				<div style="gap: .8rem;" class="flex align-center">
-					We <span style="width: 100%;" class="text-blue">
-						<TextAnimate
-							texts={hero.animation_words?.split(',') || ['Undo Scams', 'reports', 'help you']}
-						/>
-					</span>
-				</div>
-				to get your money back
-			</h1>
-			<p class="hero-subheading">{hero.sub_heading}</p>
-			<button
-				onclick={toggle}
-				style="letter-spacing: 1px;"
-				class="btn btn-arrow btn-secondary btn-lg font-500">Report My Scam for Free</button
-			>
+    <div class="hero-content wrapper">
+        <img
+            class="badge-logo"
+            style="position: absolute;"
+            loading="eager"
+            src={hero.slide.logo}
+            alt={hero.slide.heading}
+        />
 
-			<div class="trust-indicators">
-				{#each hero.ratings as rating}
-					{#if rating.platform === 'Google'}
-						<!-- <div class="trust-badge google">
-<div class="badge-icon">
-<img src="/images/Google.png" alt="Google" />
-</div>
-<div class="badge-content">
-<div class="badge-title">{rating.reviews_count} reviews</div>
-<div class="badge-rating">
-{rating.rating_count}
-<div class="stars">
-{#each Array(5) as _, i}
-<Star
-id={i}
-fill={rating.rating_count > i
-? 1
-: rating.rating_count === i + 0.5
-? 0.5
-: 0}
-filledColor="#f1a10c"
-emptyColor="#ddd"
-size="1.2em"
-/>
-{/each}
-</div>
-</div>
-</div>
-</div> -->
-						<img
-							class="badge-logo-1"
-							style="cursor: pointer;"
-							role="button"
-							tabindex="-1"
-							onclick={() => window.open(rating.link, '_blank')}
-							src={hero.slide.logo}
-							alt={hero.slide.heading}
-						/>
-					{:else}
-						<div class="trust-badge trustpilot">
-							<div class="badge-icon">
-								<img src="/images/Star.png" alt="Google" />
-							</div>
-							<div class="badge-content">
-								<div class="badge-title">
-									{rating.reviews_count ? `${rating.reviews_count} reviews` : rating.platform}
-								</div>
-								<div class="badge-rating">
-									{rating.rating_count}
-									<div class="stars">
-										{#each Array(5) as _, i}
-											<Star
-												fill={Math.max(0, Math.min(1, +rating.rating_count - i)).toFixed(1)}
-												filledColor="#00b67a"
-												emptyColor="#ddd"
-												size="1.2em"
-											></Star>
-										{/each}
-									</div>
-								</div>
-							</div>
-						</div>
-					{/if}
-				{/each}
-			</div>
-			<div>
-				<img class="badge-logo-1-1" src={hero.slide.logo} alt={hero.slide.heading} />
-			</div>
-		</div>
-		{#if hero.banner_labels?.length}
-			<div class="hero-image-container">
-				<img src="/images/hero.png" alt="Person using phone" class="hero-image" />
-				<div class="message-bubble ai">
-					<img src={hero.banner_labels[0].icon} alt="Federal agency" />
-					<div class="bubble-text">
-						{hero.banner_labels[0].top_label}
-						<br />
-						{hero.banner_labels[0].bottom_label}
-					</div>
-				</div>
+        <div class="hero-text">
+            <h1 class="hero-heading text-black">
+                <div style="gap: .8rem;" class="flex align-center">
+                    We <span class="text-blue">
+                        <TextAnimate texts={hero.animation_words?.split(',') || ['Undo Scams', 'reports', 'help you']} />
+                    </span>
+                </div>
+                to get your money back
+            </h1>
+            <p class="hero-subheading">{hero.sub_heading}</p>
+            <button onclick={toggle} style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500">
+                Report My Scam for Free
+            </button>
 
-				<div class="message-bubble powered">
-					<img src={hero.banner_labels[1].icon} alt="Federal agency" />
-					<div class="bubble-text">
-						{hero.banner_labels[1].top_label} <br />
-						{hero.banner_labels[1].bottom_label}
-					</div>
-				</div>
+            <!-- Ratings: show on all viewports -->
+            <div class="trust-indicators" aria-label="Ratings and reviews">
+                {#each hero.ratings as rating}
+                    {#if rating.platform === 'Google' || rating.platform === 'BBB'}
+                        <!-- Compact badge using site logo as in existing code -->
+                        <img
+                            class="badge-logo-1"
+                            style="cursor: pointer;"
+                            role="img"
+                            tabindex="0"
+                            alt={rating.platform}
+                            onclick={() => window.open(rating.link, '_blank')}
+                            src={hero.slide.logo}
+                        />
+                    {:else}
+                        <!-- Trustpilot-style badge -->
+                        <div class="trust-badge trustpilot">
+                            <div class="badge-icon">
+                                <img src="/images/Star.png" alt="" />
+                            </div>
+                            <div class="badge-content">
+                                <div class="badge-title">
+                                    {rating.reviews_count ? `${rating.reviews_count} reviews` : rating.platform}
+                                </div>
+                                <div class="badge-rating">
+                                    {rating.rating_count}
+                                    <div class="stars" aria-hidden="true">
+                                        {#each Array(5) as _, i}
+                                            <Star
+                                                fill={Math.max(0, Math.min(1, +rating.rating_count - i))}
+                                                filledColor="#00b67a"
+                                                emptyColor="#ddd"
+                                                size="1.2em"
+                                            />
+                                        {/each}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {/if}
+                {/each}
+            </div>
 
-				<div class="message-bubble federal">
-					<div class="bubble-icon">
-						<img src={hero.banner_labels[2].icon} alt="Federal agency" />
-					</div>
-					<div class="bubble-text">
-						{hero.banner_labels[2].top_label} <br />
-						{hero.banner_labels[2].bottom_label}
-					</div>
-				</div>
+            
+        </div>
 
-				<div class="message-bubble police">
-					<div class="bubble-icon">
-						<img src={hero.banner_labels[3].icon} alt="Federal agency" />
-					</div>
-					<div class="bubble-text">
-						{hero.banner_labels[3].top_label}
-						<br />
-						{hero.banner_labels[3].bottom_label}
-					</div>
-				</div>
-			</div>
-		{/if}
-	</div>
+        {#if hero.banner_labels?.length}
+            <div class="hero-image-container">
+                <img src="/images/hero.png" alt="Person using phone" class="hero-image" />
+
+                <div class="message-bubble ai">
+                    <img src={hero.banner_labels[0].icon} alt="Federal agency" />
+                    <div class="bubble-text">
+                        {hero.banner_labels[0].top_label}<br />{hero.banner_labels[0].bottom_label}
+                    </div>
+                </div>
+
+                <div class="message-bubble powered">
+                    <img src={hero.banner_labels[1].icon} alt="Federal agency" />
+                    <div class="bubble-text">
+                        {hero.banner_labels[1].top_label} <br />{hero.banner_labels[1].bottom_label}
+                    </div>
+                </div>
+
+                <div class="message-bubble federal">
+                    <div class="bubble-icon">
+                        <img src={hero.banner_labels[2].icon} alt="Federal agency" />
+                    </div>
+                    <div class="bubble-text">
+                        {hero.banner_labels[2].top_label} <br />{hero.banner_labels[2].bottom_label}
+                    </div>
+                </div>
+
+                <div class="message-bubble police">
+                    <div class="bubble-icon">
+                        <img src={hero.banner_labels[3].icon} alt="Federal agency" />
+                    </div>
+                    <div class="bubble-text">
+                        {hero.banner_labels[3].top_label}<br />{hero.banner_labels[3].bottom_label}
+                    </div>
+                </div>
+            </div>
+        {/if}
+    </div>
 </div>
 
 <style>
@@ -161,6 +126,9 @@ size="1.2em"
 		height: 24px;
 		margin-right: 0.5rem;
 		/* border: 1px solid black; */
+	}
+	.text-blue{
+		width:100%
 	}
 
 	/* Hero container */
@@ -193,6 +161,14 @@ size="1.2em"
 		font-weight: 500;
 		line-height: 1.1;
 		margin-bottom: 1rem;
+	}
+
+	.hero-tagline {
+		font-size: 3.63rem;
+		font-weight: 500;
+		line-height: 1.1;
+		margin-bottom: 1rem;
+		color: var(--dark-color);
 	}
 
 	.hero-subheading {
@@ -299,7 +275,7 @@ color: #f1a10c;
 		display: flex;
 		justify-content: center;
 		min-height: 500px;
-		margin-bottom: -2rem;
+		margin-bottom: 2rem;
 	}
 
 	.hero-image-container::after {
@@ -317,8 +293,8 @@ color: #f1a10c;
 
 	.hero-image {
 		/* max-height: 65vh; */
-		max-height: 520px;
-		min-height: 450px;
+		max-height: 400px;
+		min-height: 350px;
 		object-fit: contain;
 		position: relative;
 		z-index: 1;
@@ -369,7 +345,7 @@ color: #f1a10c;
 	}
 
 	.federal {
-		top: 63%;
+		top: 70%;
 		left: -5%;
 		.bubble-icon {
 			background-color: #e96f71;
@@ -393,7 +369,7 @@ height: auto;
 	}
 
 	.police {
-		bottom: 20%;
+		bottom: 10%;
 		right: 0%;
 		gap: 0.69rem;
 		.bubble-icon {
@@ -405,13 +381,11 @@ height: auto;
 		margin-top: 1rem;
 		background-color: var(--primary-color);
 		border-radius: 0.9rem;
-		width: 35%;
+		width: 50%;
 		/* height: 50px; */
 	}
 
-	.badge-logo-1-1 {
-		display: none;
-	}
+
 
 	/* count container */
 	/*
@@ -459,14 +433,24 @@ font-weight: 600;
 
 		.trust-indicators {
 			justify-content: center;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.38rem;
 		}
 	}
 
 	@media (max-width: 768px) {
 		.hero-heading {
-			font-size: 2.5rem;
-			font-weight: 500;
-		}
+        font-size: 1.5rem !important;
+        font-weight: 500 !important;
+        line-height: 0.5 !important;
+    }
+	.text-blue{
+		width: 88% !important;
+        font-size: 1.5rem !important;
+        line-height: 4.25rem !important;
+	}
+
 		.badge-icon {
 			margin-right: 0;
 		}
@@ -521,7 +505,7 @@ width: fit-content;
 			width: 60% !important;
 		}
 		.federal {
-			top: 40% !important;
+			top: 60% !important;
 			left: -35% !important;
 			/* width: 100% !important; */
 			.bubble-text {
@@ -608,16 +592,20 @@ min-width: 100%;
 } */
 	}
 
-	/* @media (max-width: 991px) { */
-	@media (max-width: 1024px) {
-		.badge-logo-1-1 {
-			background-color: var(--primary-color);
-			border-radius: 0.5rem;
-			height: 2.5rem;
-			display: block;
-			margin-top: 1rem;
+	@media (min-width: 769px) and (max-width: 1024px) {
+		.text-blue {
+			width: 60% !important;
+			line-height: 1.25 !important;
 		}
-		.badge-logo {
+		/* Keep badge compact to avoid pushing layout */
+		.badge-logo-1 {
+			width: 32%;
+		}
+	}
+
+    /* @media (max-width: 991px) { */
+    @media (max-width: 1024px) {
+        .badge-logo {
 			display: none;
 		}
 		.hero-container {
@@ -641,13 +629,13 @@ min-width: 100%;
 			text-align: start;
 		}
 		.hero-heading {
-			font-size: 1.56rem;
-			line-height: 0;
+			font-size: 2.56rem;
+			line-height: 1.25;
 			font-weight: 500;
-			width: fit-content;
+			width: 67%;
 		}
 		.hero-heading span {
-			font-size: 1.65rem;
+			font-size: 2.56rem;
 			font-weight: 500;
 			line-height: 2.5;
 			/* width: 56% !important; */
@@ -658,7 +646,8 @@ min-width: 100%;
 		.trust-indicators {
 			margin-top: 0.56rem;
 			gap: 0.38rem;
-			display: none;
+			display: flex;
+			flex-wrap: wrap;
 		}
 		.btn-lg {
 			height: fit-content;
@@ -689,7 +678,7 @@ min-width: 100%;
 			display: flex;
 			justify-content: center;
 			min-height: fit-content;
-			margin-bottom: -2rem;
+			margin-bottom: 1rem;
 		}
 		.message-bubble {
 			border-radius: 0.5rem;
@@ -711,7 +700,7 @@ width: 76%;
 			gap: 0.69rem;
 		}
 		.ai {
-			top: 28% !important;
+			top: 15% !important;
 			right: -31%;
 		}
 		/* .count-card span {
@@ -741,25 +730,30 @@ min-width: 136px;
 	@media only screen and (max-width: 1024px) {
 		.ai {
 			top: 17%;
-			left: -65%;
+			left: -90%;
 			right: auto;
 		}
 		.powered {
-			right: -60%;
+			right: -70%;
+			top:25%;
 		}
 		.federal {
-			top: 62.5%;
-			left: -51%;
+			top: 50%;
+			left: -60%;
 			text-align: left;
 		}
 		.police {
-			bottom: 21%;
-			right: -50%;
+			bottom: 28%;
+			right: -60%;
 		}
 	}
 
 	@media only screen and (min-width: 1025px) and (max-width: 1300px) {
 		.hero-heading {
+			font-size: 2.63rem;
+			margin-bottom: 1rem;
+		}
+		.hero-tagline {
 			font-size: 2.63rem;
 			margin-bottom: 1rem;
 		}

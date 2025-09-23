@@ -62,7 +62,7 @@ main {
 	}
 }
 
-.scam-btn{
+.scam-btn {
 	.btn {
 		border: none;
 		background-color: var(--primary-color);
@@ -188,7 +188,7 @@ main {
 	}
 
 	.plans {
-		padding: var(--padding-20) var(--padding-20) 0 var(--padding-20);
+		/*padding: var(--padding-20) var(--padding-20) 0 var(--padding-20); */
 		h3 {
 			font-size: clamp(1.5rem, 5vw, 30px);
 			font-weight: 500;
@@ -230,7 +230,6 @@ main {
 	}
 }
 @media only screen and (min-width: 991px) and (max-width: 1300px) {
-
 	.carousel {
 		min-height: 50px !important;
 	}

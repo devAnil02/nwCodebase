@@ -13,7 +13,7 @@
 		amount_lost: '',
 		wallet_address: '',
 		details: '',
-		evidence: null,
+		evidence: null
 	};
 
 	let errors = {};
@@ -59,8 +59,6 @@
 			errors.details = 'Details are required';
 			isValid = false;
 		}
-
-		
 
 		return isValid;
 	};
@@ -281,8 +279,6 @@
 						</div>
 					{/if}
 				</div>
-
-				
 
 				{#if errors.submit}
 					<div class="error-message submit-error">{errors.submit}</div>

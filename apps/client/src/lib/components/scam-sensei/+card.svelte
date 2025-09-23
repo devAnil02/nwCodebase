@@ -8,10 +8,10 @@
 </section>
 
 <style>
-    :root {
-	--PrimaryAlphaPRA30: rgba(39, 102, 220, 0.3);
-	--PrimaryAlphaPRA05: rgba(39, 102, 220, 0.05);
-  }
+	:root {
+		--PrimaryAlphaPRA30: rgba(39, 102, 220, 0.3);
+		--PrimaryAlphaPRA05: rgba(39, 102, 220, 0.05);
+	}
 	.card-section {
 		padding: 20px;
 		border: 1px solid #d8ebfe;
@@ -31,7 +31,7 @@
 		transition: transform 0.3s ease-in-out;
 		border: 1px solid var(--blue-color);
 		box-shadow:
-        0px 2px 6px 0px rgba(56, 127, 245, 0.3),
+			0px 2px 6px 0px rgba(56, 127, 245, 0.3),
 			0px 13px 12px 0px var(--PrimaryAlphaPRA05),
 			0px 24px 15px 0px var(--PrimaryAlphaPRA05),
 			0px 40px 16px 0px var(--PrimaryAlphaPRA05),

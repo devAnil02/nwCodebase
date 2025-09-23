@@ -25,7 +25,6 @@
 	});
 
 	let { logo, menus, phone_no, scam_types, currency_types } = $props();
-	console.log(menus, 'menus');
 	function toggleMenu() {
 		isOpen = !isOpen;
 		openDropdownId = null; // Close any open dropdowns when menu toggles
@@ -107,7 +106,8 @@
 <header class:scrolled>
 	<div class="flex justify-between align-center wrapper">
 		<a href="/" onclick={scrollToTop}>
-			<img src={logo} alt="Unscammed" class="logo" />
+			<!-- <img src={logo} alt="Unscammed" class="logo" /> -->
+			<img src="/logo2.png" alt="Unscammed" class="logo" />
 		</a>
 
 		<!-- Toggle button - now fully accessible -->
@@ -142,7 +142,8 @@
 		<nav id="mobile-navigation" class="sidebar {isOpen ? 'open' : ''}">
 			<div class="header">
 				<a href="/">
-					<img src={logo} alt="Unscammed" class="logo" />
+					<!-- <img src={logo} alt="Unscammed" class="logo" /> -->
+					<img src="/logo2.png" alt="Unscammed" class="logo" />
 				</a>
 				<button class="close-btn" onclick={toggleMenu}><span aria-hidden="true">X</span></button>
 			</div>
@@ -220,7 +221,7 @@
 		</button> -->
 		<!-- Contact + Button -->
 		<div class="flex align-center contact-container">
-			<a href="tel:+18008672269" class="flex align-center font-500 font-lg contact-link">
+			<a href="tel:+18668672269" class="flex align-center font-500 font-lg contact-link">
 				<Phone size="20" />
 				<span>{phone_no}</span>
 			</a>
@@ -560,18 +561,33 @@
 		}
 	}
 
-	/* Mobile logo sizing */
-	@media (max-width: 768px) {
+	/* Tablet logo sizing aligned with footer */
+	@media only screen and (min-width: 769px) and (max-width: 1025px) {
 		.logo {
-			height: 1.76rem;
-			max-width: 132px;
+			max-width: 215px;
+			height: auto;
+			width: auto;
+			object-fit: contain;
 		}
 	}
 
-	@media (max-width: 480px) {
+	/* Desktop logo target size */
+	@media only screen and (min-width: 1026px) {
 		.logo {
-			height: 1.54rem;
-			max-width: 110px;
+			width: 250px;
+			height: 45px;
+			max-width: 250px;
+			object-fit: contain;
+		}
+	}
+
+	/* Mobile logo sizing */
+	@media (max-width: 768px) {
+		.logo {
+			max-width: 215px;
+			height: auto;
+			width: auto;
+			object-fit: contain;
 		}
 	}
 
