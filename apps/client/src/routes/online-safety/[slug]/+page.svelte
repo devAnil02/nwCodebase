@@ -332,6 +332,12 @@
 		padding-inline: 0.03rem;
 	}
 
+	.share a img {
+		width: 21px;
+		height: 20px;
+		object-fit: contain;
+	}
+
 	.article-img {
 		margin-block: 1rem;
 		border-radius: 1rem;
