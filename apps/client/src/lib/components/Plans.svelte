@@ -20,31 +20,17 @@
 	}
 
 	// Calculate premium pricing - moved to $derived section below
-	
-	// Debug feature counts
-	$effect(() => {
-		if (data?.cards?.[0]?.features) {
-			console.log('Premium features count:', data.cards[0].features.length);
-		}
-		if (data?.cards?.[1]?.features) {
-			console.log('Free features count:', data.cards[1].features.length);
-		}
-	});
 
 	// state for View more.../less in premium and free cards
 	let showMorePremium = $state(false);
 	let showMoreFree = $state(false);
 
 	function togglePremium() {
-		console.log('togglePremium called, current state:', showMorePremium);
 		showMorePremium = !showMorePremium;
-		console.log('togglePremium new state:', showMorePremium);
 	}
 
 	function toggleFree() {
-		console.log('toggleFree called, current state:', showMoreFree);
 		showMoreFree = !showMoreFree;
-		console.log('toggleFree new state:', showMoreFree);
 	}
 
 	// Enhanced touch handler for mobile swipe
@@ -134,9 +120,7 @@
 
 					<!-- Premium Plan Card -->
 					<div class="premium-container">
-						{#if data.cards[0].best_plan}
-							<div class="recommended-badge"><span>Recommended</span></div>
-						{/if}
+						<div class="recommended-badge"><span>{data.cards?.[0]?.best_plan ? 'Recommended' : ''}</span></div>
 						<div class="premium-plan-card">
 							<div class="premium-price">
 								<h3 class="premium-header center">{data?.cards?.[0]?.heading}</h3>
@@ -171,7 +155,11 @@
 								{/if}
 							</div>
 
-							<button onclick={modalStore.toggleModal} class="select-button premium-select-button" style="margin-top: 2.5rem; margin-bottom: 0.5rem;">
+							<button
+								onclick={modalStore.toggleModal}
+								class="select-button premium-select-button"
+								style="margin-top: 2.5rem; margin-bottom: 0.5rem;"
+							>
 								{data.cards[0].cta}
 								<svg
 									width="24"
@@ -192,8 +180,6 @@
 							</button>
 							<!-- ----------------- CHANGES END ----------------- -->
 						</div>
-
-
 					</div>
 
 					<!-- Free Plan Card -->
@@ -213,7 +199,9 @@
 												: '/cross.svg'}
 										alt="tick"
 									/>
-									<span class="feature-text" class:strikethrough={!feature.included}>{feature.label}</span>
+									<span class="feature-text" class:strikethrough={!feature.included}
+										>{feature.label}</span
+									>
 								</div>
 							{/each}
 
@@ -224,7 +212,11 @@
 							{/if}
 						</div>
 
-						<button onclick={modalStore.toggleModal} class="select-button free-select-button" style="margin-top: 2.5rem; margin-bottom: 0.5rem;">
+						<button
+							onclick={modalStore.toggleModal}
+							class="select-button free-select-button"
+							style="margin-top: 2.5rem; margin-bottom: 0.5rem;"
+						>
 							{data.cards[1].cta}
 							<svg
 								width="24"
@@ -271,12 +263,10 @@
 								</div>
 							{:else if slide.type === 'premium'}
 								<div class="premium-container" class:visible={currentIndex === 1}>
-									{#if slide.content.best_plan}
-										<div class="recommended-badge"><span>Recommended</span></div>
-									{/if}
+										<div class="recommended-badge"><span>{slide.content.best_plan ? 'Recommended' : ''}</span></div>
 									<div class="premium-plan-card">
 										<div class="premium-price">
-											<h3 class="premium-header center">Elite</h3>
+											<h3 class="premium-header center">{data?.cards?.[0]?.heading || ''}</h3>
 											<p class="premium-desc center">{data?.cards?.[0]?.description || ''}</p>
 											{#if premiumDiscount > 0}
 												<div class="discount-pill center">${premiumDiscount} Off</div>
@@ -300,11 +290,7 @@
 											{/each}
 
 											{#if slide.content.features.length > 7}
-												<button
-													class="show-more-btn"
-													style="color: white;"
-													onclick={togglePremium}
-												>
+												<button class="show-more-btn" style="color: white;" onclick={togglePremium}>
 													{showMorePremium ? 'View Less' : 'View More...'}
 												</button>
 											{/if}
@@ -346,7 +332,9 @@
 													src={feature.icon || feature.included ? '/bluetick.svg' : '/cross.svg'}
 													alt="tick"
 												/>
-												<span class="feature-text" class:strikethrough={!feature.included}>{feature.label}</span>
+												<span class="feature-text" class:strikethrough={!feature.included}
+													>{feature.label}</span
+												>
 											</div>
 										{/each}
 

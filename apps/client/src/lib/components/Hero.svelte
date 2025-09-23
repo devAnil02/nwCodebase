@@ -3,12 +3,12 @@
 	import LandingTwo from './LandingTwo.svelte';
 	import { onMount } from 'svelte';
 
-	export let hero; 
+	export let hero;
 
 	let currentIndex = 0;
 	let interval;
 	const slides = [LandingOne, LandingTwo];
-	
+
 	// Touch handlers for mobile swipe
 	let startX = 0;
 	let startY = 0;
@@ -29,13 +29,13 @@
 			currentIndex = (currentIndex + 1) % slides.length;
 		}, 20000);
 	}
-	
+
 	// Touch handlers for mobile swipe
 	function handleTouchStart(e) {
 		startX = e.touches[0].clientX;
 		startY = e.touches[0].clientY;
 	}
-	
+
 	function handleTouchEnd(e) {
 		const endX = e.changedTouches[0].clientX;
 		const endY = e.changedTouches[0].clientY;
@@ -55,8 +55,8 @@
 
 <!-- Slider container -->
 <div class="slider-container">
-	<div 
-		class="slider-track" 
+	<div
+		class="slider-track"
 		style="transform: translateX({-currentIndex * 100}vw);"
 		ontouchstart={handleTouchStart}
 		ontouchend={handleTouchEnd}
@@ -72,13 +72,12 @@
 	<!-- Dot indicators -->
 	<div class="dots-container">
 		{#each slides as _, index}
-			<button 
-				class="dot {currentIndex === index ? 'active' : ''}" 
+			<button
+				class="dot {currentIndex === index ? 'active' : ''}"
 				onclick={() => goToSlide(index)}
 				aria-label={`Go to slide ${index + 1}`}
 			>
 			</button>
-
 		{/each}
 	</div>
 </div>
@@ -164,7 +163,7 @@
 			min-height: 500px;
 			max-height: 70vh;
 		}
-		.bar-banner  p{
+		.bar-banner p {
 			font-size: var(--font-size-14) !important;
 		}
 		.dots-container {

@@ -13,7 +13,6 @@
 	export let monthlyAmount;
 
 	function goToSubscription() {
-		console.log('button clicked', uuid);
 		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
 	}
 </script>
@@ -94,7 +93,6 @@
 		width: 110%;
 		height: 2px;
 		background: red; /* line color */
-	
 	}
 
 	.month span {
@@ -112,7 +110,7 @@
 
 	h4 {
 		color: #0a2e55;
-		
+
 		font-weight: 700;
 		margin-bottom: 10px;
 		font-size: 26px;
@@ -125,7 +123,6 @@
 		border-radius: 999px; /* optional: rounded corners */
 		margin-top: 40px;
 		padding: 6px;
-		
 	}
 	.main-btn {
 		font-weight: 700;
@@ -196,7 +193,6 @@
 			0px 40px 16px 0px var(--PrimaryAlphaPRA05),
 			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
 	} */
-
 
 	@media (max-width: 600px) {
 		.card-section {

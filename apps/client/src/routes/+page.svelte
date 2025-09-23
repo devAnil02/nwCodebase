@@ -12,14 +12,14 @@
 	import TrustOwnCustomer from '$lib/components/TrustOwnCustomer.svelte';
 	import Counter from '$lib/components/Counter.svelte';
 	import Timeline from '$lib/components/Timeline.svelte';
-	import Main from '$lib/components/scam-sensei/+Main.svelte'
+	import Main from '$lib/components/scam-sensei/+Main.svelte';
 	import TestimonialSlider from '$lib/components/TestimonialSlider.svelte';
 
 	export let data;
-	const { home, scam_types,phone_no } = data;
+	const { home, scam_types, phone_no } = data;
 </script>
 
-<!-- Hero --> 
+<!-- Hero -->
 <Hero hero={home?.hero} />
 <!-- <TestimonialSlider data={home.testimonial} /> -->
 <!-- counter -->
@@ -27,18 +27,18 @@
 <!-- Timeline -->
 <Timeline data={home.timeline} />
 <!-- Introduction -->
-<Introduction data={{...home.introduction,phone_no}} />
+<Introduction data={{ ...home.introduction, phone_no }} />
 <!-- Plans -->
 <Plans data={home.plans} />
 <!-- don't worry -->
-<DontWorry  data={{home:home.plans.contact_form,scamTypes:scam_types}} />
+<DontWorry data={{ home: home.plans.contact_form, scamTypes: scam_types }} />
 <!-- growing threat -->
 <GrowingThreat data={home.growth} />
 <!-- Free Services -->
-<FreeServices  scamTypes={scam_types} />
+<FreeServices scamTypes={scam_types} />
 
 <!-- Scam Types -->
-<ScamTypes  data={home.service_offer} />
+<ScamTypes data={home.service_offer} />
 
 <!-- Trust Own Customers -->
 <TrustOwnCustomer data={home.testimonial} />
@@ -47,6 +47,3 @@
 <Faq serverData={home.faq} serverFaqs={home.faq.faqs} />
 <!-- Articles -->
 <Articles data={home.articles} />
-
-
-

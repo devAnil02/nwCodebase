@@ -88,14 +88,13 @@
 		}
 	}
 
-	@media only screen and (max-width:1025px){
+	@media only screen and (max-width: 1025px) {
 		.carousel {
-		width: 100%;
-	}
-		.text{
-		text-wrap: nowrap;
-		width: 100%;
-
+			width: 100%;
+		}
+		.text {
+			text-wrap: nowrap;
+			width: 100%;
 		}
 	}
 </style>

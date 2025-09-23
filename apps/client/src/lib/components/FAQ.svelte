@@ -7,7 +7,7 @@
 			}
 			const result = await response.json();
 			const faqData = result.data.faq;
-			
+
 			// Initialize faqs with first item open by default
 			const faqs = faqData?.faqs?.map((faq, index) => ({
 				...faq,
@@ -34,11 +34,11 @@
 	import { slide } from 'svelte/transition';
 	import Wrapper from './Wrapper.svelte';
 	import { modalStore } from '../../stores/storeModal';
-	import '$lib/styles/home.css'
-	
+	import '$lib/styles/home.css';
+
 	// Data from server
 	const { serverData, serverFaqs } = $props();
-	
+
 	// Client-side state
 	let faqs = $state(serverFaqs);
 	let modalState;
@@ -55,9 +55,8 @@
 </script>
 
 {#if serverData}
-
-<section id="faqs" class="faq-container">
-	<Wrapper>
+	<section id="faqs" class="faq-container">
+		<Wrapper>
 			<section class=" top">
 				<h1 class="faq-header">{serverData.heading}</h1>
 				<p class="faq-subheader">{serverData.sub_heading}</p>
@@ -89,88 +88,87 @@
 			</section>
 		</Wrapper>
 	</section>
-	{/if}
+{/if}
 
 <style>
 	.btn {
 		margin-top: 2rem;
 	}
 	.faq-container {
-	.btn {
-		border: none;
-		background-color: var(--primary-color);
-		color: var(--white-color);
-		position: relative;
-		overflow: hidden;
-		transition: all 0.3s ease;
-	}
-
-	.btn:hover {
-		padding-right: 3rem;
-	}
-
-	.btn::after {
-		content: '→';
-		font-weight: bold;
-		position: absolute;
-		right: 1rem;
-		opacity: 0;
-		transform: translateX(-10px);
-		transition: all 0.3s ease;
-	}
-
-	.btn:hover::after {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-.faq-container {
-	padding: 2rem 0;
-	
-
-	.faq-header {
-		font-size: clamp(28px, 3.5vw, 36px);
-		font-weight: 400;
-		color: var(--blue-color);
-	}
-
-	.faq-subheader {
-		font-size: clamp(1rem, 3.5vw, 18px);
-		line-height: 1.5;
-		color: var(--dark-gray);
-		margin: 0 0 clamp(var(--padding-10), 3.5vw, var(--padding-20)) 0;
-	}
-
-	.btn {
-		background-color: var(--blue-color) !important;
-	}
-
-	.faq-item {
-		border-bottom: 1px solid var(--border-color);
-
-		&:last-of-type {
-			border-bottom: none;
-		}
-		.faq-question {
-			font-family: inherit;
-			font-size: clamp(1.1rem, 5vw, var(--font-size-20));
-			padding: var(--padding-15) 0;
-			background: none;
+		.btn {
 			border: none;
-			cursor: pointer;
-			width: 100%;
-			text-align: left;
+			background-color: var(--primary-color);
+			color: var(--white-color);
+			position: relative;
+			overflow: hidden;
+			transition: all 0.3s ease;
 		}
-		.faq-answer {
-			color: var(--dark-gray);
-			padding-bottom: var(--padding-15);
-			display: block;
-			font-size: clamp(0.875rem, 2.2vw, 1rem);
-			line-height: 1.6;
+
+		.btn:hover {
+			padding-right: 3rem;
+		}
+
+		.btn::after {
+			content: '→';
+			font-weight: bold;
+			position: absolute;
+			right: 1rem;
+			opacity: 0;
+			transform: translateX(-10px);
+			transition: all 0.3s ease;
+		}
+
+		.btn:hover::after {
+			opacity: 1;
+			transform: translateX(0);
 		}
 	}
-}
+
+	.faq-container {
+		padding: 2rem 0;
+
+		.faq-header {
+			font-size: clamp(28px, 3.5vw, 36px);
+			font-weight: 400;
+			color: var(--blue-color);
+		}
+
+		.faq-subheader {
+			font-size: clamp(1rem, 3.5vw, 18px);
+			line-height: 1.5;
+			color: var(--dark-gray);
+			margin: 0 0 clamp(var(--padding-10), 3.5vw, var(--padding-20)) 0;
+		}
+
+		.btn {
+			background-color: var(--blue-color) !important;
+		}
+
+		.faq-item {
+			border-bottom: 1px solid var(--border-color);
+
+			&:last-of-type {
+				border-bottom: none;
+			}
+			.faq-question {
+				font-family: inherit;
+				font-size: clamp(1.1rem, 5vw, var(--font-size-20));
+				padding: var(--padding-15) 0;
+				background: none;
+				border: none;
+				cursor: pointer;
+				width: 100%;
+				text-align: left;
+			}
+			.faq-answer {
+				color: var(--dark-gray);
+				padding-bottom: var(--padding-15);
+				display: block;
+				font-size: clamp(0.875rem, 2.2vw, 1rem);
+				line-height: 1.6;
+			}
+		}
+	}
 
 	@media only screen and (min-width: 1200px) {
 		.faq-subheader {

@@ -25,7 +25,6 @@
 	});
 
 	let { logo, menus, phone_no, scam_types, currency_types } = $props();
-	console.log(menus, 'menus');
 	function toggleMenu() {
 		isOpen = !isOpen;
 		openDropdownId = null; // Close any open dropdowns when menu toggles
@@ -222,7 +221,7 @@
 		</button> -->
 		<!-- Contact + Button -->
 		<div class="flex align-center contact-container">
-			<a href="tel:+18008672269" class="flex align-center font-500 font-lg contact-link">
+			<a href="tel:+18668672269" class="flex align-center font-500 font-lg contact-link">
 				<Phone size="20" />
 				<span>{phone_no}</span>
 			</a>
@@ -568,6 +567,16 @@
 			max-width: 215px;
 			height: auto;
 			width: auto;
+			object-fit: contain;
+		}
+	}
+
+	/* Desktop logo target size */
+	@media only screen and (min-width: 1026px) {
+		.logo {
+			width: 250px;
+			height: 45px;
+			max-width: 250px;
 			object-fit: contain;
 		}
 	}

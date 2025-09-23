@@ -355,7 +355,7 @@ padding: 0.94rem 1.13rem !important;
 			:global(.indicators) {
 				pointer-events: none;
 				:global(svg) {
-				pointer-events: none;
+					pointer-events: none;
 
 					width: 15px !important;
 					height: 15px !important;

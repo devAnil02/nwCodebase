@@ -31,12 +31,12 @@
 				}))
 			};
 			chevronBtn = document.querySelector('.chevron');
-            if (chevronBtn) {
-                chevronBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                });
-            }
+			if (chevronBtn) {
+				chevronBtn.addEventListener('click', (e) => {
+					e.preventDefault();
+					e.stopPropagation();
+				});
+			}
 		} catch (err) {
 			error = err;
 			console.error('Failed to fetch data:', err);
@@ -151,16 +151,15 @@
 			align-items: stretch;
 		}
 
-		:global(.svelte-select){
-			:global(.indicators){
+		:global(.svelte-select) {
+			:global(.indicators) {
 				pointer-events: none;
 
-				:global(svg){
-				pointer-events: none;
+				:global(svg) {
+					pointer-events: none;
 
-					color:var(--light-gray) !important;
+					color: var(--light-gray) !important;
 				}
-
 			}
 		}
 	}
@@ -184,7 +183,6 @@
 		.features {
 			margin-top: 0.6rem;
 			text-align: left;
-			justify-content: start !important;
 			gap: 0.25rem;
 			.service_point {
 				font-size: 12px;
