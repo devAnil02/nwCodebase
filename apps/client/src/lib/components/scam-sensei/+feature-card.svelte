@@ -132,6 +132,11 @@
 		</li>
 	
 	</ul>
+	<svg class="feature-card-svg" width="25" height="102" viewBox="0 0 25 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M1.70058 0.999511L9.1355 9.17792L1.70058 16.6128L8.02026 22.9325L1.70058 29.2522L8.02026 35.5719L1.70058 41.8916L8.02026 48.2112L1.70058 54.5309L8.02026 60.8506L1.70058 67.1703L8.02026 73.49L1.70058 79.8097L8.02026 86.1293" stroke="#2766DC" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M16.5705 15.8701L24.0054 24.0485L16.5705 31.4834L22.8901 37.8031L16.5705 44.1228L22.8901 50.4425L16.5705 56.7622L22.8901 63.0819L16.5704 69.4015L22.8901 75.7212L16.5704 82.0409L22.8901 88.3606L16.5704 94.6803L22.8901 101" stroke="#2766DC" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+		</svg>
+		
 </section>
 
 <style>
@@ -139,27 +144,28 @@
 		--PrimaryAlphaPRA30: rgba(39, 102, 220, 0.3);
 		--PrimaryAlphaPRA05: rgba(39, 102, 220, 0.05);
 	}
-	.card-section {
-		display: flex;
+	.card-section {	
+		display: flex;	
 		flex-direction: column;
+		position: relative;
 
 		background-color: #ffffff;
-		padding: 2rem 30px;
+		padding: 2rem 20px;
 		/* margin-top: 20px; */
 		width: 100%;
 		border-bottom: 4px solid rgba(104, 225, 253, 1);
-		position: relative;
-		min-height: 380px;
+		
+		min-height: 350px;
 	}
 	h4 {
-		font-size: 20px;
+		font-size: 24px;
 		font-weight: 700;
 		margin-bottom: 20px;
 		color: #0a2e55;
 	}
 	p {
-		font-size: 14px;
-		font-weight: 500;
+			font-size: 15px;
+			font-weight: 500;
 		color: #0a2e55;
 	}
 	ul {
@@ -194,4 +200,9 @@
 			width: 96%;
 		}
 	}
-</style>
+	.feature-card-svg {
+		position: absolute;
+		top: 10%;
+		right: 10%;
+	}
+	</style>

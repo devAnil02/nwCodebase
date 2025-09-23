@@ -6,9 +6,9 @@ export default defineConfig({
 	plugins: [sveltekit()],
 	server: {
 		port: parseInt(process.env.VITE_PORT || '3000'),
-		allowedHosts: ['.ngrok-free.app'] // allows any ngrok subdomain
+		allowedHosts: ['.ngrok-free.dev', 'https://cephalic-transaudient-maryann.ngrok-free.dev '] // allows any ngrok subdomain
 	},
 	preview: {
-		allowedHosts: ['staging.unscammed.com','https://c536915392b6.ngrok-free.app', "unscammed.com", "www.unscammed.com"]
+		allowedHosts: ['staging.unscammed.com',' https://cephalic-transaudient-maryann.ngrok-free.dev', "unscammed.com", "www.unscammed.com"]
 	}
 });

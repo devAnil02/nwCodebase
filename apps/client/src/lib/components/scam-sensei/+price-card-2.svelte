@@ -128,7 +128,7 @@
 
 		-webkit-backdrop-filter: blur(10px); /* for Safari */
 		border-radius: 999px; /* optional: rounded corners */
-		margin-top: 40px;
+		margin-top: 10px;
 		padding: 6px;
 		
 	}
@@ -176,33 +176,21 @@
 	.ribbon {
 		position: absolute;
 		top: 0;
-		right: 0;
-		height: 42px;
-		padding: 0 24px 0 36px; /* more left padding so text clears the cut */
+		left: 50%;
+		transform: translateX(-50%);
+		height: 32px;
+		padding: 0 24px;
+		background: linear-gradient(90deg, #096AF2 0%, #00ADD5 100%);
 
-		background: linear-gradient(135deg, #ff4757 0%, #ff3838 50%, #e74c3c 100%);
 		color: #fff;
-		font-weight: 800;
+		font-weight: 700;
 		font-size: 14px;
-		line-height: 42px;
-		text-transform: uppercase;
-		letter-spacing: 1px;
-		box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
-
-		/* inward cut shape */
-		clip-path: polygon(
-			0 0,
-			calc(100% - 0px) 0,
-			100% 0,
-			100% 100%,
-			calc(100% - 0px) 100%,
-			0 100%,
-			18px 50% /* inward notch pointing inside */
-		);
-
-		border-radius: 0 20px 0 0; /* keep rounded right corner */
-		transform: translateY(-2px);
-		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+		line-height: 32px;
+		text-transform: uppercase;	
+		letter-spacing: 0.5px;
+		border-radius: 0 0 16px 16px;
+		box-shadow: 0 2px 8px rgba(39, 102, 220, 0.3);
+		z-index: 10;
 	}
 	.p-member {
 		display: inline-block; /* shrink to fit content */

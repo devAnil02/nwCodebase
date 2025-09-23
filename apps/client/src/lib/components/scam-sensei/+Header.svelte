@@ -73,11 +73,18 @@
 			<img src="/scam-sensei/h-card-4.svg" alt="" class="h-card-4">
 
 		</div>
+		<div class="mob-img">
+			<img src="/images/laptop-gp.png" alt="">
+		</div>
 	</div>
 
 </section>
 
 <style>
+		@import url('https://fonts.cdnfonts.com/css/satoshi');
+	section {
+		font-family: 'Satoshi', sans-serif !important;
+	}
 	.header {
 		background-image: url('/scam-sensei/header-bg.svg');
 		height: 100%;
@@ -315,6 +322,9 @@
 		height: 80px;
 	}
 
+	.mob-img{
+		display: none;
+	}
 
 	@media (max-width: 1500px) {
 		/* .header-content {
@@ -433,6 +443,20 @@
 		.header-laptop {
 			width: 100%;
 		}
+		.header-image{
+			display: none;
+		}
+		.mob-img{
+			display: block !important;
+			width: 100%;
+			height: 100%;
+		}
+		.mob-img img{
+			width: 100%;
+			height: 100%;
+		}
+	
+
 	}
 	@media (max-width: 600px) {
 		.stats-container {
