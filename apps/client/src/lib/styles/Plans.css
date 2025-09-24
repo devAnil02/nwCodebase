@@ -488,7 +488,7 @@
 	}
 
 	.pricing-slider .image_slide.visible {
-		transform: scale(1);
+		transform: scale(1.25);
 	}
 
 	.pricing-slider .image_slide .men {
