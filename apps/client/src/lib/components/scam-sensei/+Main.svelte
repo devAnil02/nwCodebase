@@ -2144,6 +2144,13 @@ border-color: #406587; */
 	}
 
 	@media (max-width: 475px) {
+		.glass-card{
+			padding: 20px 10px !important;
+		}
+		.glass-card h1{
+			font-size: 70px !important;
+		}
+		
 		.accordion-section .container {
 			padding: 0rem 1rem 2rem 1rem !important;
 		}
@@ -2590,6 +2597,13 @@ border-color: #406587; */
 
 	/* Responsive behavior */
 	@media (max-width: 1024px) {
+		.p-bottom-3-left{
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		
+		}
 		.steps-container {
 			justify-content: center;
 			gap: 10px;

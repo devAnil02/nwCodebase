@@ -517,6 +517,9 @@
 		.stat-item {
 			gap: 6px;
 		}
+		.main-btn{
+			font-size: 13px !important;
+		}
 	}
 
 	@media (max-width: 375px) {
@@ -564,7 +567,7 @@
     /* Add these to make it fit the button tightly */
     padding: 8px; /* Small padding to create border effect */
     width: fit-content; /* Make it only as wide as the button */
-    margin: 36px 0 20px 0; /* Move margin from button to container */
+  
 }
 
 </style>
