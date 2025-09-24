@@ -288,7 +288,7 @@
 			width:40%;
 		} */
 		.introduction {
-			padding: 2rem 1rem;
+			padding: 1rem 1rem;
 		}
 
 		.mobile-girl {
@@ -300,11 +300,11 @@
 			left: 5%;
 		}
 		.elephantimg {
-			margin-left: -14%;
+			margin-left: -3%;
 			width: 45%;
 		}
 		.w-100 {
-			width: 135%;
+			width: 115%;
 			max-width: 240px;
 		}
 		.left {
