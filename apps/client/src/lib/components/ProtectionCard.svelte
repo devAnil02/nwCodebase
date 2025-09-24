@@ -115,9 +115,10 @@
 		color: #1E1D27;
 		margin-bottom: 16px;
 		line-height: 1.4;
-		align-items: flex-start;
+		align-items: center;
 		text-align: left;
 		justify-content: flex-start;
+		
 	}
 
 	.benefit-item::before {

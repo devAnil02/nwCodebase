@@ -15,9 +15,9 @@
 		<p>
 			Simple daily training that builds real-world protection for seniors and teens
 		</p>
-		<div>
+		<div class="p-button">
 			<button class="main-btn btn-lg btn-secondary btn ">
-				<span class="button-text">PROTECT MY FAMILY NOW - GET STARTED</span>
+				<span class="button-text">Protect My Family Now - Get Started</span>
 				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<g clip-path="url(#clip0_5190_13745)">
 					<path d="M16.172 11L10.808 5.63598L12.222 4.22198L20 12L12.222 19.778L10.808 18.364L16.172 13H4V11H16.172Z" fill="white"/>
@@ -147,27 +147,25 @@
 	
 		letter-spacing: 0%;
 	}
-
 	.main-btn {
-		width: fit-content;
-		margin: 36px 0 20px 0;
-		padding: 10px 20px;
-
-		font-weight: 700;
-		font-style: Bold;
-		font-size: 18px;
-
-		line-height: 100%;
-		letter-spacing: 0%;
-		
-		/* Add flexbox and overflow for arrow animation */
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		overflow: hidden;
-		position: relative;
-		transition: all 0.3s ease;
-	}
+    /* Remove margin from button since container handles it now */
+    margin: 0;
+    /* Keep all other styles the same */
+    width: fit-content;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+}
 	
 	.button-text {
 		transition: transform 0.3s ease;
@@ -553,5 +551,20 @@
 	p {
 		width: 80%;
 	}
+	.p-button {
+    display: inline-flex; /* Change from flex to inline-flex */
+    align-items: center;
+    justify-content: center;
+    background: rgba(195, 209, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    box-shadow: 0px 30px 60px 0px rgba(59, 130, 246, 0.25);
+    
+    /* Add these to make it fit the button tightly */
+    padding: 8px; /* Small padding to create border effect */
+    width: fit-content; /* Make it only as wide as the button */
+    margin: 36px 0 20px 0; /* Move margin from button to container */
+}
 
 </style>
