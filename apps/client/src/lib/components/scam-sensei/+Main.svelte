@@ -12,8 +12,7 @@
 	import { getPlans } from './subsciptionAPIs';
 	import { getCountryFromIP } from './ipService.js';
 
-	 // Track which accordion is currently open (-1 means none)
-	 let openIndex = 0;
+	let openIndex = 0; // Changed from 0 to -1 so no accordion is open by default
 
 function toggleAccordion(i) {
   openIndex = openIndex === i ? -1 : i; // toggle open/close
@@ -94,20 +93,20 @@ function toggleAccordion(i) {
 	export let data;
 	const { testimonials } = data;
 
-	const triggerFunction = () => {
-		document.querySelectorAll('.accordion-header').forEach((header) => {
-			header.addEventListener('click', () => {
-				const item = header.parentElement;
-				const openItem = document.querySelector('.accordion-item.open');
+	// const triggerFunction = () => {
+	// 	document.querySelectorAll('.accordion-header').forEach((header) => {
+	// 		header.addEventListener('click', () => {
+	// 			const item = header.parentElement;
+	// 			const openItem = document.querySelector('.accordion-item.open');
 
-				if (openItem && openItem !== item) {
-					openItem.classList.remove('open');
-				}
+	// 			if (openItem && openItem !== item) {
+	// 				openItem.classList.remove('open');
+	// 			}
 
-				item.classList.toggle('open');
-			});
-		});
-	};
+	// 			item.classList.toggle('open');
+	// 		});
+	// 	});
+	// };
 
 	onMount(() => {
 		const cleanup = initTimelineSteps();
@@ -302,7 +301,7 @@ function toggleAccordion(i) {
 	<div class="main-content container">
 		<div class="main-top">
 			<div class="top-left">
-				<button id="p-btn" class="btn">The Problem</button>
+				<button class="p-btn btn">The Problem</button>
 				<h2 class="main-title">It Happens Every 6 Minutes in America <img src="/scam-sensei/america.svg" alt=""></h2>
 				<h4 class="main-sub">
 					Another family loses their savings to a scam they never saw coming.
@@ -344,14 +343,15 @@ function toggleAccordion(i) {
 <section class="protection-section">
 	<div class="container">
 		<div class="protection-top">
-			<button id="p-btn" class="btn"> Advance Protection</button>
-			<h2>The Simple Solutionn That Actually Works</h2>
+			<button class="p-btn btn"> Advance Protection</button>
+			<h2>The Simple Solution That Actually Works</h2>
 			<h4>Think of it like a fire drill for scams.</h4>
 			<p>Instead of just talking about danger, we practice escaping it</p>
 		</div>
 		<div class="protection-content">
 			<div class="protection-left">
-				<img class="" src="/images/hero-img-2.png" alt="hero-2" />
+				<img class="hero-img-2" src="/images/hero-img-2.png" alt="hero-2" />
+				<!-- <img src="/scam-sensei/green-shadow.svg" alt="green-shadow" class="green-shadow"> -->
 			</div>
 			<div class="protection-right">
 				<div class="solution-body">
@@ -408,7 +408,7 @@ function toggleAccordion(i) {
 		<div class=" ">
 			<div class="protection-content-1">
 				<div class=" 	">
-					<button id="p-btn" class="btn">Family Guard</button>
+					<button class="p-btn btn">Family Guard</button>
 					<h2>How Scam Sensei Trains and Protects</h2>
 				</div>
 				<div class="p-button">
@@ -471,7 +471,7 @@ function toggleAccordion(i) {
 		<div class="p-3-bottom">
 			<div class="p-bottom-3-left">
 				<div class="p-button">
-					<button id="p-btn" class="btn">Data Removal</button>
+					<button class="p-btn btn">Data Removal</button>
 				</div>
 				<h2>Your Data Stays Private - Guaranteed</h2>
 				<p class="">
@@ -795,7 +795,7 @@ function toggleAccordion(i) {
 					scam insurance, and real-time support.
 				</p>
 				<div class="p-button">
-					<button id="p-btn" class="btn">Start your free trial today <img src="/scam-sensei/right-arrow-1.svg" alt="right-arrow" /></button>
+					<button class="p-btn btn">Start your free trial today <img src="/scam-sensei/right-arrow-1.svg" alt="right-arrow" /></button>
 				</div>
 			
 			</div>
@@ -855,7 +855,7 @@ function toggleAccordion(i) {
 <section class="scam-cover">
 	<div class="container cover-content">
 		<div class="cover-left protection-right">
-			<button id="p-btn" class="btn"> Scam Scenarios We Cover</button>
+			<button class="p-btn btn"> Scam Scenarios We Cover</button>
 			<h2>Train Against the Scams That Actually Happen</h2>
 			<p>
 				Practice with real-world scam scenarios like fake calls, phishing texts, and deepfake
@@ -1150,7 +1150,7 @@ function toggleAccordion(i) {
 <section class="feedback-section">
 	<div class="feedback-content container">
 		<div class="feedback-top">
-			<button id="p-btn" class="btn"> Testimonials</button>
+			<button class="p-btn btn"> Testimonials</button>
 			<h2>Trust Own Customers</h2>
 			<p>
 				Discover what our clients have to say about their experiences with us. Their honest feedback
@@ -1255,7 +1255,7 @@ function toggleAccordion(i) {
 	<div class="container a-section">
 		<div class="a-left">
 			<div class="a-top">
-				<button style="margin-bottom: 1rem; text-align: center;" id="p-btn" class="btn">Answers Made Easy</button>
+				<button style="margin-bottom: 1rem; text-align: center;" class="p-btn btn">Answers Made Easy</button>
 				<h1>Questions? We've Got Answers</h1>
 			</div>
 			<p class="a-para">
@@ -1280,93 +1280,51 @@ function toggleAccordion(i) {
 		</div>
 		<div class="b-left">
 			<div class="accordion">
-				<div class="accordion-item open">
-					<div class="accordion-header">
+				<div class="accordion-item" class:open={openIndex === 0}>
+					<div class="accordion-header" onclick={() => toggleAccordion(0)} role="button" tabindex="0">
 						Will this confuse my elderly parent who isn't good with technology?
-						<span class="arrow"
-							><img
-								width="24"
-								height="24"
-								src="/scam-sensei/minus.svg"
-								alt="expand-arrow--v2"
-							/></span
-						>
+						<span class="arrow">
+							<img width="24" height="24" src={openIndex === 0 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
+						</span>
 					</div>
 					<div class="accordion-content">
-						Not at all! Training comes through regular text messages and emails - no apps to
-						download or passwords to remember. Everything is clearly marked as "SCAM SENSEI
-						TRAINING."
+						Not at all! Training comes through regular text messages and emails - no apps to download or passwords to remember. Everything is clearly marked as "SCAM SENSEI TRAINING."
 					</div>
 				</div>
-
-				<div class="accordion-item" {openIndex} {toggleAccordion}>
-					<div
-						class="accordion-header"
-						onclick={() => {
-							toggleAccordion(1);
-						}}
-						
-						
-						role="button"
-						tabindex="0"
-						onkeydown={(e) => null}
-					>
+			
+				<div class="accordion-item" class:open={openIndex === 1}>
+					<div class="accordion-header" onclick={() => toggleAccordion(1)} role="button" tabindex="1">
 						What if someone thinks a training scenario is real?
-						<span class="arrow"
-							><img
-								width="24"
-								height="24"
-								src={openIndex === 1 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"}
-								alt="expand-arrow--v2"
-							/></span
-						>
+						<span class="arrow">
+							<img width="24" height="24" src={openIndex === 1 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
+						</span>
 					</div>
 					<div class="accordion-content">
-						If someone falls for a training scenario thinking its real they will simply receive a
-						notification and tips for future prevention. Plus, our 24/7 toll free live companion is
-						always available to help if anyone gets confused.
+						If someone falls for a training scenario thinking its real they will simply receive a notification and tips for future prevention. Plus, our 24/7 toll free live companion is always available to help if anyone gets confused.
 					</div>
 				</div>
-
-				<div class="accordion-item" {openIndex} {toggleAccordion}>
-					<div {openIndex} {toggleAccordion}  class="accordion-header" onclick={() => {
-						triggerFunction();
-						toggleAccordion(2);
-					}}>
+			
+				<div class="accordion-item" class:open={openIndex === 2}>
+					<div class="accordion-header" onclick={() => toggleAccordion(2)} role="button" tabindex="2">
 						How quickly will we see results?
-						<span class="arrow"
-							><img	
-								width="24"
-								height="24"
-								src={openIndex === 2 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"}
-								alt="expand-arrow--v2"
-							/></span
-						>
+						<span class="arrow">
+							<img width="24" height="24" src={openIndex === 2 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
+						</span>
 					</div>
 					<div class="accordion-content">
-						Most families notice improved awareness within the first week. Real confidence builds
-						over 30 days of consistent practice.he 1500s.
+						Most families notice improved awareness within the first week. Real confidence builds over 30 days of consistent practice.
 					</div>
 				</div>
-
-				<div class="accordion-item" {openIndex} {toggleAccordion}>
-						<div class="accordion-header" onclick={() => {
-						triggerFunction();
-						toggleAccordion(3);
-					}}>
+			
+				<div class="accordion-item" class:open={openIndex === 3}>
+					<div class="accordion-header" onclick={() => toggleAccordion(3)} role="button" tabindex="3">
 						Is this really necessary for teenagers?
-						<span class="arrow"
-							><img
-								width="24"
-								height="24"
-								src={openIndex === 3 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"}
-								alt="expand-arrow--v2"
-							/></span
-						>
+						<span class="arrow">
+							<img width="24" height="24" src={openIndex === 3 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
+						</span>
 					</div>
 					<div class="accordion-content">
-						Absolutely. Teen scam losses increased 200% in 2024, especially around fake investments
-						and social media schemes. We make the training engaging, not preachy.
+						Absolutely. Teen scam losses increased 200% in 2024, especially around fake investments and social media schemes. We make the training engaging, not preachy.
 					</div>
 				</div>
 			</div>
@@ -1386,7 +1344,7 @@ function toggleAccordion(i) {
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
-		padding: 8rem 0; /* adds horizontal spacing */
+		padding: 2rem 0; /* adds horizontal spacing */
 		width: 100%; /* full width up to max */
 	}
 
@@ -1400,12 +1358,15 @@ function toggleAccordion(i) {
 	button {
 		width: fit-content;
 	}
-	#p-btn {
+	.p-btn {
 		background-color: rgba(255, 255, 255, 1);
 		border: 1px solid rgba(39, 102, 220, 0.2);
 		color: var(--blue-color);
 		font-weight: 500;
 		font-size: 18px;
+		box-shadow: 0px 10px 18px 0px rgba(58, 76, 146, 0.1) !important;
+		box-shadow: 0px 2px 6px 0px rgba(44, 58, 114, 0.05) !important;
+		box-shadow: 0px 0px 1px 0px rgba(44, 58, 114, 0.05) !important;
 	}
 
 .card-p{
@@ -1481,7 +1442,13 @@ function toggleAccordion(i) {
 		gap: 4rem;
 	}
 	.protection-left {
+		position: relative;
+
 	}
+	.hero-img-2{
+		z-index: 100 !important;
+	}
+
 	.protection-right {
 		display: flex;
 		flex-direction: column;
@@ -1534,6 +1501,7 @@ function toggleAccordion(i) {
 		background-position: center;
 		height: 100%;
 		width: 100%;
+		margin-top: -10px;
 		text-align: center;
 		/* justify-content: center;
 		display: flex;
@@ -1553,7 +1521,7 @@ function toggleAccordion(i) {
 	
 		font-weight: 500;
 		font-size: 16px;
-		text-transform: uppercase;
+		
 	}
 	.step-p-1 {
 		
@@ -1575,7 +1543,7 @@ function toggleAccordion(i) {
 	}
 
 	.subscription-section {
-		padding-bottom: 100px;
+		padding-bottom: 20px;
 	}
 	.sub-top {
 		display: flex;
@@ -1678,7 +1646,7 @@ function toggleAccordion(i) {
 
 	.feedback-cards {
 		display: grid;
-		margin-top: 70px;
+		margin-top: 20px;
 		grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
 		align-items: center;
 		row-gap: 12px;
@@ -1688,7 +1656,7 @@ function toggleAccordion(i) {
 		display: flex;
 		justify-content: center;
 		gap: 22px;
-		margin-top: 40px;
+		margin-top: 20px;
 		pointer-events: none;
 	}
 	.arrows img {
@@ -1816,7 +1784,7 @@ function toggleAccordion(i) {
 		background: linear-gradient(to right, #1da1f2, #0d8ddf); /* active */
 	}
 	.alert-section .container {
-		padding: 0rem 2rem 4rem 2rem;
+		padding: 0rem 2rem 4rem 0rem;
 	}
 	.alert-section {
 		background-image: url('/scam-sensei/alert-bg.svg');
@@ -1929,13 +1897,17 @@ border-color: #406587; */
 	}
 	.protection-top h4,
 	.p-bottom-3-left h4 {
+	
 		font-size: 18px;
 		font-weight: 700;
 		color: #2766dc;
 		margin: 1rem 0;
 		text-transform: uppercase;
 	}
-	.protection-top p {
+	.protection-top h4{
+		text-align: center;
+	}
+	.protection-top p ,.p-bottom-3-left p ,.cover-left p , .feedback-top p{
 		font-size: 16px;
 		font-weight: 500;
 		color: #6b7782;
@@ -1968,9 +1940,17 @@ border-color: #406587; */
 	.a-left {
 		width: 35% !important;
 	}
+	.green-shadow{
+		position: absolute;
+		bottom: -5%;
+		left: 0;
+		right: 0;
+
+		
+	}
 	@media (max-width: 1200px) {
 		.scam-cover .container {
-			padding: 0 2rem 4rem 2rem;
+			padding: 1rem 2rem 4rem 2rem;
 		}
 		.container {
 			padding: 4rem 2rem; /* Adjusted padding for smaller screens */
@@ -1987,7 +1967,9 @@ border-color: #406587; */
 			display: flex;
 			align-items: center;
 			justify-content: center;
+			position: relative !important;
 		}
+	
 		.protection-left img {
 			width: 100%;
 		}
@@ -2077,7 +2059,7 @@ border-color: #406587; */
 			justify-content: center;
 		}
 		.container {
-			padding: 3rem 2rem;
+			padding: 2rem 2rem;
 		}
 		.main-top {
 			display: flex;
@@ -2095,11 +2077,22 @@ border-color: #406587; */
 			width: 100%;
 			height: 100%;
 			position: relative;
-			overflow: hidden;
+			
 
 			display: flex;
 			align-items: center;
 			justify-content: center;
+		}
+		.glass-card{
+			width: 70%;
+		}
+		.circle-1{
+			top:2%;
+			right: 8%;
+		}
+		.circle-2{
+			bottom:-9%;
+			left: 8%;
 		}
 
 		/* .protection-content {
@@ -2152,6 +2145,13 @@ border-color: #406587; */
 	}
 
 	@media (max-width: 475px) {
+		.glass-card{
+			padding: 20px 10px !important;
+		}
+		.glass-card h1{
+			font-size: 70px !important;
+		}
+		
 		.accordion-section .container {
 			padding: 0rem 1rem 2rem 1rem !important;
 		}
@@ -2231,6 +2231,15 @@ border-color: #406587; */
 		.p-b-3-card svg {
 			width: 100px !important;
 			height: 100px !important;
+		}
+		.glass-card{
+			width: 100%;
+		}
+		.circle-1{
+			display: none;
+		}
+		.circle-2{
+			display: none;
 		}
 	}
 
@@ -2347,6 +2356,15 @@ border-color: #406587; */
 			width: 50%;
 			height: auto;
 			left: -1%;
+		}
+		.glass-card{
+			width: 100%;
+		}
+		.circle-1{
+			display: none;
+		}
+		.circle-2{
+			display: none;
 		}
 	}
 
@@ -2563,9 +2581,9 @@ border-color: #406587; */
 		}
 	} */
 
-	/* .protection-section-2 .container{
-		padding: 2rem 2rem 0rem 2rem;
-	} */
+	.protection-section-2 .container{
+		/* padding: 2rem 2rem 1rem 2rem; */
+	}
 
 	/* Animate takeover */
 	.step:not(.hidden) .step-number {
@@ -2580,6 +2598,13 @@ border-color: #406587; */
 
 	/* Responsive behavior */
 	@media (max-width: 1024px) {
+		.p-bottom-3-left{
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		
+		}
 		.steps-container {
 			justify-content: center;
 			gap: 10px;
@@ -2667,7 +2692,7 @@ border-color: #406587; */
 			background-repeat: no-repeat;
 
 			margin-top: 0;
-			/* padding: 100px 70px 60px 100px; */
+			padding: 10px 20px 30px 20px;
 		}
 		.p-3-bottom {
 			display: flex;
@@ -2731,7 +2756,7 @@ border-color: #406587; */
 		.protection-content {
 			display: flex;
 			flex-direction: column;
-			gap: 6rem;
+			gap: 1rem;
 		}
 		.price-card {
 			padding: 0 2rem;
@@ -2862,24 +2887,52 @@ border-color: #406587; */
 		align-items: center;
 		font-size: 18px;
 		color: #1e1d27;
+			transition: all 0.3s ease;
 	}
 
 	.accordion-content {
 		padding: 0 16px 16px 16px;
-		font-size: 14px;
+		font-size: 16px;
 		color: #6b7782;
 		display: none;
 		transition: all 0.3s ease;
 		font-weight: 500;
+		transform: translateY(-10px);
 	}
 
 	.accordion-item.open .accordion-content {
 		display: block;
+		transform: translateY(0);
+		animation: slideDown 0.4s ease;
 	}
 	.accordion-item.open {
 		background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
 	
 	}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+		max-height: 0;
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+		max-height: 200px;
+	}
+}
+
+.accordion-item.open {
+	background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
+	transition: all 0.3s ease;
+}
+
+.arrow {
+	transition: transform 0.3s ease;
+}
+
+
 
 	.arrow {
 		transition: transform 0.3s ease;
@@ -3029,7 +3082,7 @@ border-color: #406587; */
 		.protection-content {
 			display: flex;
 			flex-direction: column;
-			gap: 10rem;
+			gap: 8rem;
 		}
 		.unscam {
 			width: 85%;
@@ -3271,11 +3324,28 @@ border-color: #406587; */
 			width: 30px;
 			height: 6px;
 		}
+		.glass-card{
+			width: 100% !important;
+		}
+		.circle-1{
+			display: none !important;
+		}
+		.circle-2{
+			display: none !important;
+		}
+		.protection-left {
+			margin-top: 0px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative !important;
+		}
 	}
 	.alert-images {
 		display: flex;
 		gap: 2rem; /* space between left & right */
 		align-items: stretch; /* match heights if possible */
+		object-fit: contain;
 	}
 
 	.big-left {
@@ -3293,6 +3363,7 @@ border-color: #406587; */
 	.right-stack img {
 		width: 100%;
 		height: 100%;
+		object-fit: contain;
 	}
 
 	/* 📱 Responsive for small screens */
@@ -3319,7 +3390,7 @@ border-color: #406587; */
   -webkit-backdrop-filter: blur(10px); /* for Safari */
   border-radius: 999px; /* optional: rounded corners */
 
-  padding: 6px;
+  /* padding: 6px; */
   width: fit-content;
   
 }

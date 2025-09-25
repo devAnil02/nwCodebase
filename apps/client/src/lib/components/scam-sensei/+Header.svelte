@@ -15,9 +15,9 @@
 		<p>
 			Simple daily training that builds real-world protection for seniors and teens
 		</p>
-		<div>
+		<div class="p-button">
 			<button class="main-btn btn-lg btn-secondary btn ">
-				<span class="button-text">PROTECT MY FAMILY NOW - GET STARTED</span>
+				<span class="button-text">Protect My Family Now - Get Started</span>
 				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<g clip-path="url(#clip0_5190_13745)">
 					<path d="M16.172 11L10.808 5.63598L12.222 4.22198L20 12L12.222 19.778L10.808 18.364L16.172 13H4V11H16.172Z" fill="white"/>
@@ -112,7 +112,7 @@
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
-		padding: 8rem 0; /* adds horizontal spacing */
+		padding: 4rem 0; /* adds horizontal spacing */
 		width: 100%; /* full width up to max */
 	}
 	.header h1 {
@@ -147,27 +147,25 @@
 	
 		letter-spacing: 0%;
 	}
-
 	.main-btn {
-		width: fit-content;
-		margin: 36px 0 20px 0;
-		padding: 10px 20px;
-
-		font-weight: 700;
-		font-style: Bold;
-		font-size: 18px;
-
-		line-height: 100%;
-		letter-spacing: 0%;
-		
-		/* Add flexbox and overflow for arrow animation */
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		overflow: hidden;
-		position: relative;
-		transition: all 0.3s ease;
-	}
+    /* Remove margin from button since container handles it now */
+    margin: 0;
+    /* Keep all other styles the same */
+    width: fit-content;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+}
 	
 	.button-text {
 		transition: transform 0.3s ease;
@@ -450,6 +448,7 @@
 			display: block !important;
 			width: 100%;
 			height: 100%;
+			margin-top: -100px;
 		}
 		.mob-img img{
 			width: 100%;
@@ -496,16 +495,17 @@
 			margin-bottom: 20px;
 		}
 		h1 {
-			font-size: 34px !important;
+			font-size: 30px !important;
+			line-height: 35px !important;
 		}
 		/* .header-image {
 			display: block;
 		} */
 	}
 	@media (max-width: 475px) {
-		/* .header-content {
+		.header-content {
 			padding: 30px 20px 50px 20px;
-		} */
+		}
 		.stats-container {
 			gap: 10px;
 		}
@@ -519,19 +519,22 @@
 		.stat-item {
 			gap: 6px;
 		}
+		.main-btn{
+			font-size: 13px !important;
+		}
 	}
 
 	@media (max-width: 375px) {
-		/* .header-content {
-			padding: 10px 20px 20px 20px;
-		} */
+		.header-content {
+			padding: 40px 20px 20px 20px;
+		}
 		.header h1 {
 			font-size: 25px;
 			line-height: 25px;
 		}
 		
 		p {
-			font-size: 12px;
+			font-size: 13px;
 			line-height: 12px;
 		}
 		button {
@@ -553,5 +556,20 @@
 	p {
 		width: 80%;
 	}
+	.p-button {
+    display: inline-flex; /* Change from flex to inline-flex */
+    align-items: center;
+    justify-content: center;
+    background: rgba(195, 209, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    box-shadow: 0px 30px 60px 0px rgba(59, 130, 246, 0.25);
+    
+    /* Add these to make it fit the button tightly */
+    padding: 8px; /* Small padding to create border effect */
+    width: fit-content; /* Make it only as wide as the button */
+  
+}
 
 </style>
