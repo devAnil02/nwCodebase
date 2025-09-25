@@ -344,7 +344,7 @@ function toggleAccordion(i) {
 	<div class="container">
 		<div class="protection-top">
 			<button class="p-btn btn"> Advance Protection</button>
-			<h2>The Simple Solutionn That Actually Works</h2>
+			<h2>The Simple Solution That Actually Works</h2>
 			<h4>Think of it like a fire drill for scams.</h4>
 			<p>Instead of just talking about danger, we practice escaping it</p>
 		</div>
@@ -1293,7 +1293,7 @@ function toggleAccordion(i) {
 				</div>
 			
 				<div class="accordion-item" class:open={openIndex === 1}>
-					<div class="accordion-header" onclick={() => toggleAccordion(1)} role="button" tabindex="0">
+					<div class="accordion-header" onclick={() => toggleAccordion(1)} role="button" tabindex="1">
 						What if someone thinks a training scenario is real?
 						<span class="arrow">
 							<img width="24" height="24" src={openIndex === 1 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
@@ -1305,7 +1305,7 @@ function toggleAccordion(i) {
 				</div>
 			
 				<div class="accordion-item" class:open={openIndex === 2}>
-					<div class="accordion-header" onclick={() => toggleAccordion(2)} role="button" tabindex="0">
+					<div class="accordion-header" onclick={() => toggleAccordion(2)} role="button" tabindex="2">
 						How quickly will we see results?
 						<span class="arrow">
 							<img width="24" height="24" src={openIndex === 2 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
@@ -1317,7 +1317,7 @@ function toggleAccordion(i) {
 				</div>
 			
 				<div class="accordion-item" class:open={openIndex === 3}>
-					<div class="accordion-header" onclick={() => toggleAccordion(3)} role="button" tabindex="0">
+					<div class="accordion-header" onclick={() => toggleAccordion(3)} role="button" tabindex="3">
 						Is this really necessary for teenagers?
 						<span class="arrow">
 							<img width="24" height="24" src={openIndex === 3 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
@@ -1344,7 +1344,7 @@ function toggleAccordion(i) {
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
-		padding: 8rem 0; /* adds horizontal spacing */
+		padding: 2rem 0; /* adds horizontal spacing */
 		width: 100%; /* full width up to max */
 	}
 
@@ -1501,6 +1501,7 @@ function toggleAccordion(i) {
 		background-position: center;
 		height: 100%;
 		width: 100%;
+		margin-top: -10px;
 		text-align: center;
 		/* justify-content: center;
 		display: flex;
@@ -1542,7 +1543,7 @@ function toggleAccordion(i) {
 	}
 
 	.subscription-section {
-		padding-bottom: 100px;
+		padding-bottom: 20px;
 	}
 	.sub-top {
 		display: flex;
@@ -1645,7 +1646,7 @@ function toggleAccordion(i) {
 
 	.feedback-cards {
 		display: grid;
-		margin-top: 70px;
+		margin-top: 20px;
 		grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
 		align-items: center;
 		row-gap: 12px;
@@ -1655,7 +1656,7 @@ function toggleAccordion(i) {
 		display: flex;
 		justify-content: center;
 		gap: 22px;
-		margin-top: 40px;
+		margin-top: 20px;
 		pointer-events: none;
 	}
 	.arrows img {
@@ -1783,7 +1784,7 @@ function toggleAccordion(i) {
 		background: linear-gradient(to right, #1da1f2, #0d8ddf); /* active */
 	}
 	.alert-section .container {
-		padding: 0rem 2rem 4rem 2rem;
+		padding: 0rem 2rem 4rem 0rem;
 	}
 	.alert-section {
 		background-image: url('/scam-sensei/alert-bg.svg');
@@ -1949,7 +1950,7 @@ border-color: #406587; */
 	}
 	@media (max-width: 1200px) {
 		.scam-cover .container {
-			padding: 0 2rem 4rem 2rem;
+			padding: 1rem 2rem 4rem 2rem;
 		}
 		.container {
 			padding: 4rem 2rem; /* Adjusted padding for smaller screens */
@@ -2058,7 +2059,7 @@ border-color: #406587; */
 			justify-content: center;
 		}
 		.container {
-			padding: 3rem 2rem;
+			padding: 2rem 2rem;
 		}
 		.main-top {
 			display: flex;
@@ -2580,9 +2581,9 @@ border-color: #406587; */
 		}
 	} */
 
-	/* .protection-section-2 .container{
-		padding: 2rem 2rem 0rem 2rem;
-	} */
+	.protection-section-2 .container{
+		/* padding: 2rem 2rem 1rem 2rem; */
+	}
 
 	/* Animate takeover */
 	.step:not(.hidden) .step-number {
@@ -2691,7 +2692,7 @@ border-color: #406587; */
 			background-repeat: no-repeat;
 
 			margin-top: 0;
-			/* padding: 100px 70px 60px 100px; */
+			padding: 10px 20px 30px 20px;
 		}
 		.p-3-bottom {
 			display: flex;
@@ -2755,7 +2756,7 @@ border-color: #406587; */
 		.protection-content {
 			display: flex;
 			flex-direction: column;
-			gap: 6rem;
+			gap: 1rem;
 		}
 		.price-card {
 			padding: 0 2rem;
@@ -2891,7 +2892,7 @@ border-color: #406587; */
 
 	.accordion-content {
 		padding: 0 16px 16px 16px;
-		font-size: 14px;
+		font-size: 16px;
 		color: #6b7782;
 		display: none;
 		transition: all 0.3s ease;
@@ -3081,7 +3082,7 @@ border-color: #406587; */
 		.protection-content {
 			display: flex;
 			flex-direction: column;
-			gap: 10rem;
+			gap: 8rem;
 		}
 		.unscam {
 			width: 85%;
@@ -3332,11 +3333,19 @@ border-color: #406587; */
 		.circle-2{
 			display: none !important;
 		}
+		.protection-left {
+			margin-top: 0px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative !important;
+		}
 	}
 	.alert-images {
 		display: flex;
 		gap: 2rem; /* space between left & right */
 		align-items: stretch; /* match heights if possible */
+		object-fit: contain;
 	}
 
 	.big-left {
@@ -3354,6 +3363,7 @@ border-color: #406587; */
 	.right-stack img {
 		width: 100%;
 		height: 100%;
+		object-fit: contain;
 	}
 
 	/* 📱 Responsive for small screens */
@@ -3380,7 +3390,7 @@ border-color: #406587; */
   -webkit-backdrop-filter: blur(10px); /* for Safari */
   border-radius: 999px; /* optional: rounded corners */
 
-  padding: 6px;
+  /* padding: 6px; */
   width: fit-content;
   
 }

@@ -112,7 +112,7 @@
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
-		padding: 8rem 0; /* adds horizontal spacing */
+		padding: 4rem 0; /* adds horizontal spacing */
 		width: 100%; /* full width up to max */
 	}
 	.header h1 {
@@ -448,6 +448,7 @@
 			display: block !important;
 			width: 100%;
 			height: 100%;
+			margin-top: -100px;
 		}
 		.mob-img img{
 			width: 100%;
@@ -494,16 +495,17 @@
 			margin-bottom: 20px;
 		}
 		h1 {
-			font-size: 34px !important;
+			font-size: 30px !important;
+			line-height: 35px !important;
 		}
 		/* .header-image {
 			display: block;
 		} */
 	}
 	@media (max-width: 475px) {
-		/* .header-content {
+		.header-content {
 			padding: 30px 20px 50px 20px;
-		} */
+		}
 		.stats-container {
 			gap: 10px;
 		}
@@ -523,16 +525,16 @@
 	}
 
 	@media (max-width: 375px) {
-		/* .header-content {
-			padding: 10px 20px 20px 20px;
-		} */
+		.header-content {
+			padding: 40px 20px 20px 20px;
+		}
 		.header h1 {
 			font-size: 25px;
 			line-height: 25px;
 		}
 		
 		p {
-			font-size: 12px;
+			font-size: 13px;
 			line-height: 12px;
 		}
 		button {
