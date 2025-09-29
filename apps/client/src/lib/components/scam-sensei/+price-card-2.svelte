@@ -197,6 +197,11 @@
 		border-radius: 999px; /* full pill */
 	}
 
+	@media (max-width: 1024px) {
+		h4{
+			font-size: 22px;
+		}
+	}
 	.members {
 		border-radius: 999px;
 		background: #ffffff; /* inner background */

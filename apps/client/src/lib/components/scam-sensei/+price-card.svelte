@@ -194,6 +194,12 @@
 			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
 	} */
 
+	@media (max-width: 1024px) {
+		h4{
+			font-size: 22px;
+		}
+	}
+
 	@media (max-width: 600px) {
 		.card-section {
 			border-radius: 20px 20px 20px 20px;

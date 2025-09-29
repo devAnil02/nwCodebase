@@ -1,4 +1,6 @@
 <script>
+	import PriceCard from "./+price-card.svelte";
+	import PriceCard2 from "./+price-card-2.svelte";
 </script>
 
 <section class="card-section">
@@ -205,4 +207,5 @@
 		top: 10%;
 		right: 10%;
 	}
+	
 	</style>
