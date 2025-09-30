@@ -23,5 +23,9 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "dependencies": {
+    "svelte-swiper": "^1.0.1",
+    "swiper": "^12.0.2"
   }
 }
