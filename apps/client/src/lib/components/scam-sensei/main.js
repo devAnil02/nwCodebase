@@ -34,12 +34,16 @@ export function initTimelineSteps() {
 	}
 
 	let animationStarted = false;
+	let animationCompleted = false; // Add this flag
 
 	function animateSteps() {
 		if (animationStarted) return;
 		animationStarted = true;
 
 		const showNextStep = () => {
+			// Stop if animation is already completed
+			if (animationCompleted) return;
+
 			const visibleSteps = Array.from(steps).filter(
 				(step) => !step.classList.contains('hidden')
 			).length;
@@ -70,12 +74,25 @@ export function initTimelineSteps() {
 
 				//  Convert distance to scale ratio
 				const progressRatio = Math.min(Math.max(pixelDistance / totalLineWidth, 0), 1);
+				if (progressRatio === 1) {
+					animationCompleted = true;
+				}
 
 				//  Apply transform
 				timelineLine.style.transform = `scaleX(${progressRatio})`;
 
 				// Continue animating next step
 				setTimeout(showNextStep, 800);
+			} else {
+				// All steps have been shown - mark timeline as completed
+				animationCompleted = true; // Set the flag to stop further animations
+				console.log('animationCompleted', animationCompleted);
+
+				timelineLine.classList.add('completed');
+				// Remove the inline style to let CSS take over
+				timelineLine.style.transform = '';
+				// Disable transition for completed state
+				timelineLine.style.transition = 'none';
 			}
 		};
 

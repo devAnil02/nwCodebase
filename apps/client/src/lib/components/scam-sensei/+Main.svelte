@@ -323,7 +323,7 @@ function toggleAccordion(i) {
 				<div class="Prob-p">
 					<p>
 						Right now, a grandmother is handing over bail money to a scammer pretending to be her
-						grandchild. A father is downloading “security software” that’s quietly emptying his bank
+						grandchild. A father is downloading "security software" that's quietly emptying his bank
 						account.
 					</p>
 
@@ -737,7 +737,7 @@ function toggleAccordion(i) {
 <section class="alert-section">
 	<div class="container alert-content">
 		<div class="step-header">
-			<h2>We’ve Sent You Practical Scam Trainings</h2>
+			<h2>We've Sent You Practical Scam Trainings</h2>
 			<p class="step-p">
 				Stay ahead of scammers with training messages delivered straight to your email and messenger
 				— teaching you how to spot and stop real threats in seconds.
@@ -1856,6 +1856,19 @@ border-color: #406587; */
 	.carousel-section{
 		display: none;
 	}
+
+	.timeline-line {
+		position: absolute;
+		top: -20%;
+		left: 11%;
+		width: 77.5%; /* fixed size to match gray line */
+		transform: scaleX(0); /* start collapsed */
+		transform-origin: left;
+		height: 4px;
+		background-color: #085edb !important; /* Add !important here too */
+		z-index: 2; /* Increase z-index */
+		transition: transform 0.8s ease-in-out;
+	}
 	@media (max-width: 1200px) {
 		.steps-wrapper{
 			display: none;
@@ -2384,17 +2397,13 @@ border-color: #406587; */
 		font-weight: 500;
 		line-height: 22px;
 	}
-	.timeline-line {
-		position: absolute;
-		top: -20%;
-		left: 11%;
-		width: 77.5%; /* fixed size to match gray line */
-		transform: scaleX(0); /* start collapsed */
-		transform-origin: left;
-		height: 4px;
-		background-color: #085edb;
-		z-index: 1;
-		transition: transform 0.8s ease-in-out;
+
+	/* Completed state - no transition to prevent conflicts */
+	.timeline-line.completed {
+		transform: scaleX(1) !important;
+		background-color: #085edb !important;
+		transition: none !important;
+		z-index: 2 !important; /* Ensure it stays on top */
 	}
 
 	.timeline-line-2 {
@@ -2405,7 +2414,7 @@ border-color: #406587; */
 		height: 4px;
 		background-color: #b9bfc7 !important;
 		border-radius: 2px;
-		z-index: 0;
+		z-index: 1; /* Lower z-index than blue line */
 	}
 
 	.step {
@@ -3425,5 +3434,12 @@ border-color: #406587; */
 
 	.mobile-subscription{
 		display: none;
+	}
+
+	.steps-container .timeline-line.completed {
+		transform: scaleX(1) !important;
+		background-color: #085edb !important;
+		transition: none !important;
+		z-index: 2 !important;
 	}
 </style>
