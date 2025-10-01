@@ -13,7 +13,7 @@
 	export let monthlyAmount;
 
 	function goToSubscription() {
-		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}`;
+		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}&origin=sensei`;
 	}
 </script>
 
