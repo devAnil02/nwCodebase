@@ -641,9 +641,7 @@ function toggleAccordion(i) {
 					Get complete protection with AI training, deepfake call defense, personal data cleanup,
 					scam insurance, and real-time support.
 				</p>
-				<div class="p-button">
-					<button class="p-btn btn">Start your free trial today <img src="/scam-sensei/right-arrow-1.svg" alt="right-arrow" /></button>
-				</div>
+				
 			
 			</div>
 		</div>
@@ -1246,7 +1244,7 @@ function toggleAccordion(i) {
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
-		padding: 2rem 0; /* adds horizontal spacing */
+		padding: 4rem 0; /* adds horizontal spacing */
 		width: 100%; /* full width up to max */
 	}
 
@@ -1684,9 +1682,9 @@ function toggleAccordion(i) {
 	}
 	.nav-buttons button.selected {
 		background: linear-gradient(to right, #1da1f2, #0d8ddf); /* active */
-	}
+	}	
 	.alert-section .container {
-		padding: 0rem 2rem 4rem 0rem;
+		padding: 2rem 2rem 4rem 2rem;
 	}
 	.alert-section {
 		background-image: url('/scam-sensei/alert-bg.svg');
@@ -1877,7 +1875,7 @@ border-color: #406587; */
 			display: block;
 		}
 		.scam-cover .container {
-			padding: 1rem 2rem 2rem 2rem;
+			padding: 4rem 2rem 4rem 2rem;
 		}
 		.container {
 			padding: 4rem 2rem; /* Adjusted padding for smaller screens */
@@ -3093,7 +3091,7 @@ border-color: #406587; */
 		color: #ffffff;
 	}
 	.accordion-section .container {
-		padding: 0 2rem 8rem 2rem;
+		padding: 1rem 2rem 8rem 2rem;
 	}
 
 	/* frustrating truth */
