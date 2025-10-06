@@ -1874,6 +1874,7 @@ border-color: #406587; */
 		.carousel-section{
 			display: block;
 		}
+		
 		.scam-cover .container {
 			padding: 4rem 2rem 4rem 2rem;
 		}
@@ -2066,11 +2067,19 @@ border-color: #406587; */
 			margin-right: auto;
 		}
 		.cover-right img {
-			width: 160%;
+			width: 160% !important;
 		}
 	}
 
+	
+
 	@media (max-width: 475px) {
+		.cover-right{
+			width: 100%;
+		}
+		.cover-right img {
+			width: 100% !important;
+		}
 		.glass-card{
 			padding: 20px 10px !important;
 		}
