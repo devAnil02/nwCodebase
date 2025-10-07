@@ -16,7 +16,9 @@
 			Simple daily training that builds real-world protection for seniors and teens
 		</p>
 		<div class="p-button">
-			<button class="main-btn btn-lg btn-secondary btn ">
+			<button onclick={() => {
+				window.location.href = '#subscription';
+			}} class="main-btn btn-lg btn-secondary btn ">
 				<span class="button-text">Protect My Family Now - Get Started</span>
 				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<g clip-path="url(#clip0_5190_13745)">
@@ -66,7 +68,7 @@
 		
 		</div>
 		<div class="header-image">	
-			<img src="/images/header-laptop.png" alt="" class="header-laptop" />
+			<img src="/images/header-laptop-2.png" alt="" class="header-laptop" />
 			<img src="/scam-sensei/h-card-1.svg" alt="" class="h-card-1">
 			<img src="/scam-sensei/h-card-2.svg" alt="" class="h-card-2">
 			<img src="/scam-sensei/h-card-3.svg" alt="" class="h-card-3">
@@ -74,7 +76,7 @@
 
 		</div>
 		<div class="mob-img">
-			<img src="/images/laptop-gp.png" alt="">
+			<img src="/images/laptop-bg-2.png" alt="">
 		</div>
 	</div>
 
@@ -84,7 +86,8 @@
 		@import url('https://fonts.cdnfonts.com/css/satoshi');
 	section {
 		font-family: 'Satoshi', sans-serif !important;
-	}
+		scroll-behavior: smooth;
+	}	
 	.header {
 		background-image: url('/scam-sensei/header-bg.svg');
 		height: 100%;
@@ -564,7 +567,7 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 999px;
-    box-shadow: 0px 30px 60px 0px rgba(59, 130, 246, 0.25);
+    box-shadow: 0px 30px 60px 0px rgba(59, 130, 246, 0.15);
     
     /* Add these to make it fit the button tightly */
     padding: 8px; /* Small padding to create border effect */
