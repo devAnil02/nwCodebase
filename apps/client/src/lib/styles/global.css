@@ -18,6 +18,7 @@ body {
 	font-weight: 300;
 
 	font-family: var(--font-name);
+	scroll-behavior: smooth;
 }
 * {
 	box-sizing: border-box;

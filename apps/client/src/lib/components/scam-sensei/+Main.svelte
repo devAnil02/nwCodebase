@@ -426,7 +426,9 @@ function toggleAccordion(i) {
 					<h2>How Scam Sensei Trains and Protects</h2>
 				</div>
 				<div class="p-button">
-					<button class="btn btn-lg btn-secondary main-btn">
+					<button onclick={() => {
+						window.location.href = '#subscription';
+					}}  class="btn btn-lg btn-secondary main-btn">
 						<span> Get started</span><svg
 							width="24"
 							height="24"
@@ -630,7 +632,7 @@ function toggleAccordion(i) {
 	</div>
 </section>
 
-<section class="subscription-section">
+<section id="subscription" class="subscription-section">
 	<div class="sub-container container">
 		<div class="sub-top">
 			<div class="sub-top-left">
@@ -1162,7 +1164,9 @@ function toggleAccordion(i) {
 				safe.
 			</p>
 			<div style="width: 100%;" class="p-button">
-				<button class="btn btn-lg btn-secondary main-btn">Get Started <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<button onclick={() => {
+					window.location.href = '#subscription';
+				}} class="btn btn-lg btn-secondary main-btn">Get Started <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<g clip-path="url(#clip0_5221_9539)">
 					<path d="M16.172 10.9997L10.808 5.63568L12.222 4.22168L20 11.9997L12.222 19.7777L10.808 18.3637L16.172 12.9997H4V10.9997H16.172Z" fill="white"/>
 					</g>
@@ -1234,6 +1238,9 @@ function toggleAccordion(i) {
 	
 <style>
 	@import url('https://fonts.cdnfonts.com/css/satoshi');
+	:root{
+		scroll-behavior: smooth;
+	}
 	section {
 		font-family: 'Satoshi', sans-serif !important;
 	}
@@ -1244,8 +1251,11 @@ function toggleAccordion(i) {
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
-		padding: 4rem 0; /* adds horizontal spacing */
+		padding: 5rem 0; /* adds horizontal spacing */
 		width: 100%; /* full width up to max */
+	}
+	.scam-cover .container {
+		padding: 3rem 0 !important;
 	}
 
 	.main-section {
@@ -1985,7 +1995,7 @@ border-color: #406587; */
 			justify-content: center;
 		}
 		.container {
-			padding: 2rem 2rem 1rem 2rem;
+			padding: 3rem 2rem;
 		}
 		.main-top {
 			display: flex;
@@ -2088,7 +2098,7 @@ border-color: #406587; */
 		}
 		
 		.accordion-section .container {
-			padding: 0rem 1rem 2rem 1rem !important;
+			padding: 3rem 1rem !important;
 		}
 
 		.protection-left img {
@@ -2180,7 +2190,7 @@ border-color: #406587; */
 
 	@media (max-width: 375px) {
 		.accordion-section .container {
-			padding: 1rem 2rem !important;
+			padding: 3rem 2rem !important;
 		}
 		h2 {
 			text-align: center;
@@ -2645,7 +2655,7 @@ border-color: #406587; */
 			background-repeat: no-repeat;
 
 			margin-top: 0;
-			padding: 10px 20px 30px 20px;
+			
 		}
 		.p-3-bottom {
 			display: flex;
@@ -3100,7 +3110,7 @@ border-color: #406587; */
 		color: #ffffff;
 	}
 	.accordion-section .container {
-		padding: 1rem 2rem 8rem 2rem;
+		padding: 3rem 2rem 6rem 2rem;
 	}
 
 	/* frustrating truth */
@@ -3263,9 +3273,6 @@ border-color: #406587; */
 			height: auto;
 		}
 
-		.alert-section .container {
-			padding: 0rem 1rem 3rem 1rem;
-		}
 
 		.nav-buttons {
 			gap: 10px;
@@ -3288,9 +3295,7 @@ border-color: #406587; */
 			max-height: 250px;
 		}
 
-		.alert-section .container {
-			padding: 0rem 0.5rem 2rem 0.5rem;
-		}
+		
 	}
 
 	@media (max-width: 480px) {
