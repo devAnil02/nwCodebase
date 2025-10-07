@@ -221,7 +221,7 @@
 		}
 	}
 
-	@media (max-width: 475px) {
+	@media (max-width: 600px) {
         .card-header-title{
             display: flex;
             flex-direction: column;
@@ -250,7 +250,7 @@
         font-size: 12px;
     }
 	}
-    @media (max-width: 375px) {
+    @media (max-width: 450px) {
         .card-body , .card-header{
             flex-direction: column;
         }
