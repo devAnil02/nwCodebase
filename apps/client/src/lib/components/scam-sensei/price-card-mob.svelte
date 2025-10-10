@@ -3,7 +3,7 @@
 	import CardSkelton from './CardSkelton.svelte';
 	export let title;
 	export let price;
-	export let originalPrice = null; // null if no discount
+	export let originalPrice = null; 
 	export let hasDiscount = true;
 	export let currency_symbol = '$';
 	export let uuid;
@@ -81,7 +81,7 @@
 		flex-direction: column;
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
 		border-radius: 20px 20px 0px 20px;
-		/* TL   TR   BR   BL */
+	
 
 		border-right: 4px solid rgba(104, 225, 253, 1);
 	}
@@ -108,7 +108,7 @@
 		top: 50%;
 		width: 110%;
 		height: 2px;
-		background: red; /* line color */
+		background: red; 
 	}
 
 	.month span {
@@ -132,11 +132,11 @@
 		font-size: 26px;
 	}
 	.p-button {
-		background: rgba(255, 255, 255, 0.2); /* white with some transparency */
+		background: rgba(255, 255, 255, 0.2);
 		backdrop-filter: blur(12px);
 
-		-webkit-backdrop-filter: blur(10px); /* for Safari */
-		border-radius: 999px; /* optional: rounded corners */
+		-webkit-backdrop-filter: blur(10px);
+		border-radius: 999px; 
 		margin-top: 10px;
 		padding: 6px;
 	}
@@ -156,20 +156,6 @@
 	.month {
 		margin: 10px 0;
 	}
-
-	.border {
-		border: 1.2px dashed rgba(255, 255, 255, 1);
-
-		width: 70%;
-		margin: 24px auto;
-	}
-	.p-member {
-		display: inline-block; /* shrink to fit content */
-		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
-		padding: 2px; /* thickness of the border */
-		border-radius: 999px; /* full pill */
-	}
-
 	.members {
 
 		font-weight: 500;
@@ -203,17 +189,7 @@
     
        
     }
-	/* .card-section:hover {
-		transform: scale(1.03);
-		transition: transform 0.3s ease-in-out;
-		border: 1px solid var(--blue-color);
-		box-shadow:
-			0px 2px 6px 0px rgba(56, 127, 245, 0.3),
-			0px 13px 12px 0px var(--PrimaryAlphaPRA05),
-			0px 24px 15px 0px var(--PrimaryAlphaPRA05),
-			0px 40px 16px 0px var(--PrimaryAlphaPRA05),
-			0px 62px 17px 0px var(--PrimaryAlphaPRA05);
-	} */
+	
 
 	@media (max-width: 1024px) {
 		h4{

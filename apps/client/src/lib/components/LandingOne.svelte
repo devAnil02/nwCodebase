@@ -275,7 +275,7 @@ color: #f1a10c;
 		display: flex;
 		justify-content: center;
 		min-height: 500px;
-		margin-bottom: 2rem;
+		margin-bottom: -2rem;
 	}
 
 	.hero-image-container::after {
@@ -293,8 +293,8 @@ color: #f1a10c;
 
 	.hero-image {
 		/* max-height: 65vh; */
-		max-height: 400px;
-		min-height: 350px;
+		max-height: 520px;
+		min-height: 450px;
 		object-fit: contain;
 		position: relative;
 		z-index: 1;
@@ -345,7 +345,7 @@ color: #f1a10c;
 	}
 
 	.federal {
-		top: 70%;
+		top: 63%;
 		left: -5%;
 		.bubble-icon {
 			background-color: #e96f71;
@@ -369,7 +369,7 @@ height: auto;
 	}
 
 	.police {
-		bottom: 10%;
+		bottom: 20%;
 		right: 0%;
 		gap: 0.69rem;
 		.bubble-icon {
@@ -381,7 +381,7 @@ height: auto;
 		margin-top: 1rem;
 		background-color: var(--primary-color);
 		border-radius: 0.9rem;
-		width: 50%;
+			width: 35%;
 		/* height: 50px; */
 	}
 
@@ -475,122 +475,7 @@ width: fit-content;
 }
 } */
 	}
-	@media (max-width: 568px) {
-		.ai {
-			left: 83% !important;
-			width: 70%;
-		}
-		.badge-logo-1 {
-			height: 4rem !important;
-			margin-top: 1.25rem !important;
-			height: 3rem !important;
-			border-radius: 0.65rem !important;
-		}
-		.hero-container {
-			padding: 0;
-			height: fit-content;
-		}
-		.hero-text {
-			width: 100%;
-			margin-bottom: 0rem;
-		}
-		.wrapper {
-			gap: 1rem;
-		}
-		.message-bubble img {
-			width: 19px;
-		}
-		.message-bubble.federal {
-			/* right: auto !important; */
-			width: 60% !important;
-		}
-		.federal {
-			top: 60% !important;
-			left: -35% !important;
-			/* width: 100% !important; */
-			.bubble-text {
-				width: 70%;
-			}
-			.bubble-text {
-				font-size: 10px;
-				font-weight: 600;
-			}
-			/* width: fit-content; */
-		}
-		.btn-lg {
-			font-size: 0.9rem !important;
-			padding: 0.8rem 1.7rem !important;
-		}
-		.badge-title,
-		.badge-rating {
-			font-size: 8px !important;
-			font-weight: 500;
-			letter-spacing: 0.51px;
-		}
-		.badge-content {
-			gap: 1px;
-		}
-		.badge-rating {
-			gap: 0;
-		}
 
-		/* .bubble-text {
-font-size: 2px;
-} */
-		.bubble-text {
-			font-size: 10px !important;
-			letter-spacing: -0.25px;
-		}
-		.badge-icon {
-			width: 16px !important;
-			height: 16px !important;
-		}
-		.stars {
-			gap: 0;
-		}
-		.badge-icon {
-			margin-right: 0;
-			margin-bottom: 0.25rem;
-		}
-		.powered {
-			top: 70%;
-			/* right: 0%; */
-			left: -35%;
-			padding-inline: 1.5rem;
-			width: fit-content;
-		}
-		.police {
-			bottom: 21%;
-			right: -40% !important;
-			gap: 0.69rem;
-		}
-		.hero-image-container {
-			margin-bottom: 0rem !important;
-		}
-
-		/* .count-container {
-padding: 0.5rem 0;
-div {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 0.5rem;
-h3 {
-font-size: 1.5rem;
-}
-span {
-font-size: 0.9rem !important;
-}
-.count-card {
-display: flex;
-flex-direction: column;
-align-items: start;
-width: 100%;
-max-width: 100%;
-min-width: 100%;
-}
-}
-} */
-	}
 
 	@media (min-width: 769px) and (max-width: 1024px) {
 		.text-blue {
@@ -598,9 +483,7 @@ min-width: 100%;
 			line-height: 1.25 !important;
 		}
 		/* Keep badge compact to avoid pushing layout */
-		.badge-logo-1 {
-			width: 32%;
-		}
+		
 	}
 
     /* @media (max-width: 991px) { */
@@ -613,6 +496,9 @@ min-width: 100%;
 		}
 		.bubble-text {
 			font-size: 0.89rem;
+		}
+		.badge-logo-1 {
+			width: 28%;
 		}
 		.bubble-icon {
 			width: 21px;
@@ -777,4 +663,124 @@ min-width: 136px;
 			font-size: var(--font-size-14);
 		}
 	}
+
+	@media (max-width: 568px) {
+		.ai {
+			left: 83% !important;
+			width: 70%;
+		}
+		.badge-logo-1 {
+		
+			margin-top: 1.25rem !important;
+			height: 2.5rem !important;
+			border-radius: 0.65rem !important;
+			width: 50%;
+		}
+		.hero-container {
+			padding: 0;
+			height: fit-content;
+		}
+		.hero-text {
+			width: 100%;
+			margin-bottom: 0rem;
+		}
+		.wrapper {
+			gap: 1rem;
+		}
+		.message-bubble img {
+			width: 19px;
+		}
+		.message-bubble.federal {
+			/* right: auto !important; */
+			width: 60% !important;
+		}
+		.federal {
+			top: 60% !important;
+			left: -35% !important;
+			/* width: 100% !important; */
+			.bubble-text {
+				width: 70%;
+			}
+			.bubble-text {
+				font-size: 10px;
+				font-weight: 600;
+			}
+			/* width: fit-content; */
+		}
+		.btn-lg {
+			font-size: 0.9rem !important;
+			padding: 0.8rem 1.7rem !important;
+		}
+		.badge-title,
+		.badge-rating {
+			font-size: 8px !important;
+			font-weight: 500;
+			letter-spacing: 0.51px;
+		}
+		.badge-content {
+			gap: 1px;
+		}
+		.badge-rating {
+			gap: 0;
+		}
+
+		/* .bubble-text {
+font-size: 2px;
+} */
+		.bubble-text {
+			font-size: 10px !important;
+			letter-spacing: -0.25px;
+		}
+		.badge-icon {
+			width: 16px !important;
+			height: 16px !important;
+		}
+		.stars {
+			gap: 0;
+		}
+		.badge-icon {
+			margin-right: 0;
+			margin-bottom: 0.25rem;
+		}
+		.powered {
+			top: 70%;
+			/* right: 0%; */
+			left: -35%;
+			padding-inline: 1.5rem;
+			width: fit-content;
+		}
+		.police {
+			bottom: 21%;
+			right: -40% !important;
+			gap: 0.69rem;
+		}
+		.hero-image-container {
+			margin-bottom: 0rem !important;
+		}
+
+		/* .count-container {
+padding: 0.5rem 0;
+div {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 0.5rem;
+h3 {
+font-size: 1.5rem;
+}
+span {
+font-size: 0.9rem !important;
+}
+.count-card {
+display: flex;
+flex-direction: column;
+align-items: start;
+width: 100%;
+max-width: 100%;
+min-width: 100%;
+}
+}
+} */
+	}
+
+
 </style>

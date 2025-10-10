@@ -476,7 +476,7 @@
 			top: 0;
 			right: 0;
 			width: 100%;
-			max-width: 250px;
+			max-width: 220px;
 			height: 350px;
 			background: white;
 			color: black;
@@ -574,9 +574,9 @@
 	/* Desktop logo target size */
 	@media only screen and (min-width: 1026px) {
 		.logo {
-			width: 250px;
+			width: 220px;
 			height: 45px;
-			max-width: 250px;
+			max-width: 220px;
 			object-fit: contain;
 		}
 	}
