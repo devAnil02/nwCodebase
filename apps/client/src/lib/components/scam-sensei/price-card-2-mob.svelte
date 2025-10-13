@@ -81,7 +81,7 @@
 		flex-direction: column;
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
 		border-radius: 20px 20px 0px 20px;
-		/* TL   TR   BR   BL */
+	
 		position: relative;
 		border-right: 4px solid rgba(104, 225, 253, 1);
 	}
@@ -129,10 +129,10 @@
 		font-size: 26px;
 	}
 	.p-button {
-		background: rgba(255, 255, 255, 0.2); /* white with some transparency */
+		background: rgba(255, 255, 255, 0.2); 
 		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(10px); /* for Safari */
-		border-radius: 999px; /* optional: rounded corners */
+		-webkit-backdrop-filter: blur(10px); 
+		border-radius: 999px; 
 		margin-top: 10px;
 		padding: 6px;
 	}
@@ -151,17 +151,7 @@
 		margin: 10px 0;
 	}
 
-	.border {
-		border: 1.2px dashed rgba(255, 255, 255, 1);
-		width: 70%;
-		margin: 24px auto;
-	}
-	.p-member {
-		display: inline-block; /* shrink to fit content */
-		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
-		padding: 2px; /* thickness of the border */
-		border-radius: 999px; /* full pill */
-	}
+
 
     .members {
 

@@ -233,6 +233,7 @@ max-height: 75vh; */
 				display: -webkit-box;
 				line-clamp: 2;
 				-webkit-line-clamp: 2;
+				text-transform: capitalize ;
 
 				-webkit-box-orient: vertical;
 				padding: 0.2rem 0.6rem;
