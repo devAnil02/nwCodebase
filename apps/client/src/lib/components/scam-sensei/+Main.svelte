@@ -744,7 +744,7 @@ function toggleAccordion(i) {
 			</p>
 		</div>
 		<div class="alert-images">
-			<img src="/images/alert-1.png" alt="alert-1" class="big-left" />
+			<img src="/scam-sensei/alert-1.svg" alt="alert-1" class="big-left" />
 			<div class="right-stack">
 				<img src="/images/alert-2.png" alt="alert-2" />
 				<img src="/images/alert-3.png" alt="alert-3" />
