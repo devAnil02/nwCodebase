@@ -60,7 +60,7 @@
 				</div>
 			</div>
 			<div class="divider"></div>
-			<div class="bbb-container">
+			<div type="button"  onclick={() => window.open("https://www.bbb.org/us/ca/dublin/profile/cyber-security/unscammed-ai-1116-971596", '_blank')} class="bbb-container">
 				<img src="/scam-sensei/bbb.svg" alt="bbb" class="bbb-img">
 				<span>BBB Accredited</span>
 			</div>
@@ -70,9 +70,9 @@
 		<div class="header-image">	
 			<img src="/images/header-laptop-2.png" alt="" class="header-laptop" />
 			<img src="/scam-sensei/h-card-1.svg" alt="" class="h-card-1">
-			<img src="/scam-sensei/h-card-2.svg" alt="" class="h-card-2">
-			<img src="/scam-sensei/h-card-3.svg" alt="" class="h-card-3">
-			<img src="/scam-sensei/h-card-4.svg" alt="" class="h-card-4">
+			<img src="/scam-sensei/h-card-2.svg" alt="" class="h-card-3">
+			<img src="/scam-sensei/h-card-3.svg" alt="" class="h-card-4">
+			<img src="/scam-sensei/h-card-4.svg" alt="" class="h-card-2">
 
 		</div>
 		<div class="mob-img">
@@ -282,6 +282,7 @@
 		color: #1E1D27;
 		line-height: 100%;
 		letter-spacing: 0%;
+		cursor: pointer;
 		
 	}
 	.bbb-img {
@@ -309,14 +310,14 @@
 	.h-card-3{
 		position: absolute;
 		bottom: 27%;
-		left: -4%;
+		left: -9%;
 	
 		width: 230px;
 		height: 80px;
 	}
 	.h-card-4{
 		position: absolute;
-		bottom: 6%;
+		bottom: 3%;
 		right: 3%;
 	
 		width: 230px;
@@ -454,8 +455,9 @@
 			margin-top: -100px;
 		}
 		.mob-img img{
-			width: 100%;
+			width: 120%;
 			height: 100%;
+			margin-left: -10%;
 		}
 	
 
