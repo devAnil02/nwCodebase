@@ -2,6 +2,7 @@
 	import { modalStore } from '../../stores/storeModal';
 	import { fetchData } from '../../utils/fetch';
 	import { onDestroy } from 'svelte';
+	import { page } from '$app/stores';
 
 	// Subscribe to the store
 	let modalState;
@@ -96,11 +97,25 @@
 		modalStore.updateFormData(field, e.target.checked);
 	};
 
+	// Check if current URL contains '/scam-sensei'
+	let isScamSenseiPage = $derived($page.url.pathname.includes('/scam-sensei'));
+
+	// Handle button click based on current page
+	const handleButtonClick = () => {
+		if (isScamSenseiPage) {
+			window.location.href = '#subscription';
+		} else {
+			modalStore.toggleModal();
+		}
+	};
+
 	// Don't forget to unsubscribe when component is destroyed
 	onDestroy(unsubscribe);
 </script>
 
-<button on:click={() => modalStore.toggleModal()} class="report-btn"> Report a Scam Now </button>
+<button on:click={handleButtonClick} class="report-btn"> 
+	{isScamSenseiPage ? 'Protect My Family' : 'Report a Scam Now'} 
+</button>
 
 <!-- Modal Overlay -->
 {#if modalState.showModal}
