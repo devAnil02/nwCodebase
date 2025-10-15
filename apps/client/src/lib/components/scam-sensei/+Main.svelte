@@ -304,11 +304,13 @@
 	};
 
 	let features = [
-		'Scam Sensei Training',
-		'Personal Data Removal',
-		'Unscammy Live Companion',
-		'Latest Scam Trends & Safety Tips',
-		'Free Scam Reporting & Recovery Agent'
+		'Multi-Channel Scam Simulations (Email, SMS & Phone Calls)',
+		'Real-life Training Scenarios (Powered by Generative AI)',
+		'Teaches Habitual Scam Identification (Learn to spot red flags)',
+		'Scam Progress Dashboard (with monthly reports)',
+		'Automatically scrub your exposed private data (Every 90 days)',
+		'Unscammy Live Scam Companion (with Listen Mode)',
+		'Latest Scam Trends & Safety Tips'
 	];
 
 	// ✅ PriceCard carousel logic
@@ -403,8 +405,10 @@
 		dataRemovalCurrentIndex = Math.max(0, Math.min(index, groups.length - 1));
 
 		if (window.innerWidth <= 475 && track) {
-			// Each slide is 200px high, so move by 200px * index
-			track.style.transform = `translateX(-${dataRemovalCurrentIndex * 660}px)`;
+			// Calculate slide width based on the carousel container width
+			const carouselWidth = dataRemovalCarousel.offsetWidth;
+			const slideWidth = carouselWidth; // Each slide takes full width of carousel container
+			track.style.transform = `translateX(-${dataRemovalCurrentIndex * slideWidth}px)`;
 		}
 	}
 
@@ -463,17 +467,17 @@
 
 		dataRemovalTrack.addEventListener('touchstart', (e) => {
 			if (window.innerWidth > 475) return; // disable carousel on desktop
-			startYDataRemoval = e.touches[0].clientY;
+			startYDataRemoval = e.touches[0].clientX; // Changed to clientX for horizontal
 			isDraggingDataRemoval = true;
 		});
 
 		dataRemovalTrack.addEventListener('touchend', (e) => {
 			if (!isDraggingDataRemoval) return;
-			const endY = e.changedTouches[0].clientY;
-			const deltaY = startYDataRemoval - endY;
+			const endX = e.changedTouches[0].clientX; // Changed to clientX for horizontal
+			const deltaX = startYDataRemoval - endX; // Changed to deltaX for horizontal
 
-			if (Math.abs(deltaY) > 40) {
-				if (deltaY > 0) goToDataRemovalSlide(dataRemovalCurrentIndex + 1);
+			if (Math.abs(deltaX) > 40) {
+				if (deltaX > 0) goToDataRemovalSlide(dataRemovalCurrentIndex + 1);
 				else goToDataRemovalSlide(dataRemovalCurrentIndex - 1);
 			}
 
@@ -2330,7 +2334,7 @@
 
 		.p-b-3-card p {
 			text-align: left;
-			font-size: 16px;
+			font-size: 15px;
 		}
 
 		.glass-card {
@@ -2442,7 +2446,7 @@
 
 		.p-b-3-card p {
 			text-align: left;
-			font-size: 16px;
+			font-size: 15px;
 		}
 
 		.glass-card {
@@ -2753,6 +2757,44 @@
 			justify-content: center;
 		}
 	}
+	@media (max-width: 900px) {
+		.desktop-subscription {
+			display: none;
+		}
+		.mobile-subscription {
+			background-color: #ffffff;
+			padding: 1rem 20px;
+			border-radius: 16px;
+			display: flex !important;
+			flex-direction: column !important;
+
+			gap: 2rem !important;
+
+			margin: 2rem auto !important;
+		}
+		h4 {
+			font-size: 20px;
+			font-weight: 700;
+			margin-bottom: 20px;
+			color: #0a2e55;
+		}
+		.mobile-subscription span {
+			font-size: 15px;
+			font-weight: 500;
+			color: #0a2e55;
+		}
+		ul {
+			display: flex;
+			flex-direction: column;
+			gap: 15px;
+		}
+		li {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+	
+	}
 
 	@media (max-width: 768px) {
 		.protection-content {
@@ -2790,7 +2832,7 @@
 
 		.p-b-3-card p {
 			text-align: left;
-			font-size: 16px;
+			font-size: 15px;
 		}
 	}
 	@media (max-width: 600px) {
@@ -3157,9 +3199,7 @@
 			align-items: center;
 			gap: 10px;
 		}
-		.desktop-subscription {
-			display: none;
-		}
+		
 	}
 
 	@media (max-width: 768px) {

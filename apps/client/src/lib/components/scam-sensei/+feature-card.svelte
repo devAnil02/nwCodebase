@@ -29,8 +29,7 @@
 					stroke-linejoin="round"
 				/>
 			</svg>
-
-			<p>Scam Sensei Training</p>
+			<p>Multi-Channel Scam Simulations (Email, SMS & Phone Calls)</p>
 		</li>
 		<li>
 			<svg
@@ -55,7 +54,7 @@
 					stroke-linejoin="round"
 				/>
 			</svg>
-			<p>Personal Data Removal</p>
+			<p>Real-life Training Scenarios (Powered by Generative AI)</p>
 		</li>
 		<li>
 			<svg
@@ -80,7 +79,82 @@
 					stroke-linejoin="round"
 				/>
 			</svg>
-			<p>Unscammy Live Companion</p>
+			<p>Teaches Habitual Scam Identification (Learn to spot red flags)</p>
+		</li>
+		<li>
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 19 19"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<path
+					d="M17.99 8.72362V9.5057C17.989 11.3388 17.3958 13.1225 16.2989 14.5907C15.2021 16.059 13.6603 17.1331 11.9036 17.6528C10.1469 18.1726 8.26939 18.1102 6.55103 17.4749C4.83267 16.8396 3.36556 15.6655 2.36851 14.1277C1.37146 12.5898 0.897883 10.7707 1.01841 8.94151C1.13895 7.11234 1.84713 5.37117 3.03734 3.97767C4.22755 2.58417 5.83602 1.613 7.62286 1.20901C9.4097 0.805019 11.2792 0.989851 12.9525 1.73594"
+					stroke="#2766DC"
+					stroke-width="1.77015"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+				<path
+					d="M17.9888 2.70605L9.49381 11.2154L6.94531 8.66514"
+					stroke="#2766DC"
+					stroke-width="1.77015"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+			<p>Scam Progress Dashboard (with monthly reports)</p>
+		</li>
+		<li>
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 19 19"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<path
+					d="M17.99 8.72362V9.5057C17.989 11.3388 17.3958 13.1225 16.2989 14.5907C15.2021 16.059 13.6603 17.1331 11.9036 17.6528C10.1469 18.1726 8.26939 18.1102 6.55103 17.4749C4.83267 16.8396 3.36556 15.6655 2.36851 14.1277C1.37146 12.5898 0.897883 10.7707 1.01841 8.94151C1.13895 7.11234 1.84713 5.37117 3.03734 3.97767C4.22755 2.58417 5.83602 1.613 7.62286 1.20901C9.4097 0.805019 11.2792 0.989851 12.9525 1.73594"
+					stroke="#2766DC"
+					stroke-width="1.77015"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+				<path
+					d="M17.9888 2.70605L9.49381 11.2154L6.94531 8.66514"
+					stroke="#2766DC"
+					stroke-width="1.77015"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+			<p>Automatically scrub your exposed private data (Every 90 days)</p>
+		</li>
+		<li>
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 19 19"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<path
+					d="M17.99 8.72362V9.5057C17.989 11.3388 17.3958 13.1225 16.2989 14.5907C15.2021 16.059 13.6603 17.1331 11.9036 17.6528C10.1469 18.1726 8.26939 18.1102 6.55103 17.4749C4.83267 16.8396 3.36556 15.6655 2.36851 14.1277C1.37146 12.5898 0.897883 10.7707 1.01841 8.94151C1.13895 7.11234 1.84713 5.37117 3.03734 3.97767C4.22755 2.58417 5.83602 1.613 7.62286 1.20901C9.4097 0.805019 11.2792 0.989851 12.9525 1.73594"
+					stroke="#2766DC"
+					stroke-width="1.77015"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+				<path
+					d="M17.9888 2.70605L9.49381 11.2154L6.94531 8.66514"
+					stroke="#2766DC"
+					stroke-width="1.77015"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+			<p>Unscammy Live Scam Companion (with Listen Mode)</p>
 		</li>
 		<li>
 			<svg
@@ -106,31 +180,6 @@
 				/>
 			</svg>
 			<p>Latest Scam Trends & Safety Tips</p>
-		</li>
-		<li>
-			<svg
-				width="18"
-				height="18"
-				viewBox="0 0 19 19"
-				fill="none"
-				xmlns="http://www.w3.org/2000/svg"
-			>
-				<path
-					d="M17.99 8.72362V9.5057C17.989 11.3388 17.3958 13.1225 16.2989 14.5907C15.2021 16.059 13.6603 17.1331 11.9036 17.6528C10.1469 18.1726 8.26939 18.1102 6.55103 17.4749C4.83267 16.8396 3.36556 15.6655 2.36851 14.1277C1.37146 12.5898 0.897883 10.7707 1.01841 8.94151C1.13895 7.11234 1.84713 5.37117 3.03734 3.97767C4.22755 2.58417 5.83602 1.613 7.62286 1.20901C9.4097 0.805019 11.2792 0.989851 12.9525 1.73594"
-					stroke="#2766DC"
-					stroke-width="1.77015"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-				<path
-					d="M17.9888 2.70605L9.49381 11.2154L6.94531 8.66514"
-					stroke="#2766DC"
-					stroke-width="1.77015"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-			</svg>
-			<p> Free Scam Reporting & Recovery Agent</p>
 		</li>
 	
 	</ul>
