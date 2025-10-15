@@ -4,6 +4,7 @@
 	import { tweened } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 	import { onMount } from 'svelte';
+	import { PUBLIC_PRODUCT_URL } from '$env/static/public';
 	export let data;
 
 	const animatedValue = tweened(0, { duration: 1000, easing: cubicOut });
@@ -72,7 +73,7 @@
 					<h3>{data.heading}</h3>
 					<h5>{data.sub_heading}</h5>
 					<div class="scam-btn d-none">
-						<button class="btn" onclick={modalStore.toggleModal}>Get Protected Now</button>
+						<button class="btn" onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}>Get Protected Now</button>
 					</div>
 					<span class="phishing m-none">
 						<h5>{data.cards[0]?.heading}</h5>
@@ -103,7 +104,7 @@
 			/>
 		</div>
 		<div class="scam-btn m-none">
-			<button class="btn" onclick={modalStore.toggleModal}>Get Protected Now</button>
+			<button class="btn" onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}>Get Protected Now</button>
 		</div>
 	</Wrapper>
 </section>

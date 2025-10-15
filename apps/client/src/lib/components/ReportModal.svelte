@@ -3,10 +3,12 @@
 	import { fetchData } from '../../utils/fetch';
 	import { onDestroy } from 'svelte';
 	import { page } from '$app/stores';
+	import { PUBLIC_PRODUCT_URL } from '$env/static/public';
 
 	// Subscribe to the store
 	let modalState;
 	const unsubscribe = modalStore.subscribe((state) => {
+		console.log('ReportModal: Store updated', state);
 		modalState = state;
 	});
 	let modalKey = 0;
@@ -105,15 +107,16 @@
 		if (isScamSenseiPage) {
 			window.location.href = '#subscription';
 		} else {
-			modalStore.toggleModal();
+			window.open(PUBLIC_PRODUCT_URL, '_blank');
 		}
+		// Modal will never open - keeping it closed forever
 	};
 
 	// Don't forget to unsubscribe when component is destroyed
 	onDestroy(unsubscribe);
 </script>
 
-<button on:click={handleButtonClick} class="report-btn"> 
+<button on:click={handleButtonClick } class="report-btn"> 
 	{isScamSenseiPage ? 'Protect My Family' : 'Report a Scam Now'} 
 </button>
 
@@ -348,22 +351,22 @@
 	/* Modal styles */
 	.modal-overlay {
 		position: fixed;
-		width: 100%;
 		top: 0;
-
+		left: 0;
 		right: 0;
 		bottom: 0;
+		width: 100%;
 		background-color: rgba(0, 0, 0, 0.7);
 		display: flex;
 		align-items: center;
 		justify-content: end;
-		z-index: 1000;
+		z-index: 9999;
 		/* padding: 1rem; */
 	}
 
 	.modal-content {
 		background: white;
-		width: 100%;
+		width: 500px;
 		max-width: 500px;
 		max-height: 100vh;
 		height: 100%;
