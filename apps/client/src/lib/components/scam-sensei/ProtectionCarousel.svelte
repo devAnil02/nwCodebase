@@ -17,33 +17,34 @@
         id: 1, 
         image: '/scam-sensei/p-card-1.svg',
         title: 'For Worried Adult Children',
-        quote: 'Finally, I can sleep knowing my parents are prepared, not just warned.',
+        quote: 'Give Your Parents a Shield Against Scammers',
         benefits: [
-          "Morning updates on your parent's progress",
-          'Vigilant and self aware parents',
-          "Family protection dashboard showing everyone's readiness levels"
+          "Build your parents' confidence",
+          'Track progress daily',
+,
+          " Finally, peace of mind"
         ]
       },
       { 
         id: 2, 
         image: '/scam-sensei/p-card-2.svg',
         title: 'For Independent Seniors',
-        quote: 'I feel confident and sharp, not scared and helpless.',
+        quote: 'Stay Independent. Stay in Control',
         benefits: [
-          'Gentle daily practice that builds confidence gradually',
-          'Private learning - no embarrassment or judgment',
-          "Mental exercise that's actually useful for staying safe"
+          'Outsmart modern scammers',
+          'Real-world scam drills',
+          "Private, no-judgment learning"
         ]
       },
       { 
         id: 3, 
         image: '/scam-sensei/p-card-3.svg',
         title: 'For Parents of Teens',
-        quote: 'My teenager now spots fake investment schemes before sharing their bank info.',
+        quote: 'Equip Your Teen for a Dangerous Digital World',
         benefits: [
-          'Age-appropriate scenarios for teen-targeted scams',
-          'Training delivered personalized for channels they actually use',
-          'Builds critical thinking without feeling like a lecture'
+          ' Safer social media & gaming',
+          'Build lasting critical thinking',
+          'Protection without arguments'
         ]
       }
     ];

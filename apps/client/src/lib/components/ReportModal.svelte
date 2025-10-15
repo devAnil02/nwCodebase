@@ -3,6 +3,7 @@
 	import { fetchData } from '../../utils/fetch';
 	import { onDestroy } from 'svelte';
 	import { page } from '$app/stores';
+	import { PUBLIC_PRODUCT_URL } from '$env/static/public';
 
 	// Subscribe to the store
 	let modalState;
@@ -105,20 +106,21 @@
 		if (isScamSenseiPage) {
 			window.location.href = '#subscription';
 		} else {
-			modalStore.toggleModal();
+			window.open(PUBLIC_PRODUCT_URL, '_blank');
 		}
+		// Modal will never open - keeping it closed forever
 	};
 
 	// Don't forget to unsubscribe when component is destroyed
 	onDestroy(unsubscribe);
 </script>
 
-<button on:click={handleButtonClick} class="report-btn"> 
+<button on:click={handleButtonClick } class="report-btn"> 
 	{isScamSenseiPage ? 'Protect My Family' : 'Report a Scam Now'} 
 </button>
 
-<!-- Modal Overlay -->
-{#if modalState.showModal}
+<!-- Modal Overlay - Disabled forever -->
+{#if false}
 	<div
 		class="modal-overlay"
 		role="button"

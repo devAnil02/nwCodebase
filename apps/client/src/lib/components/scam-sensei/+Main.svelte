@@ -363,7 +363,7 @@
 
 	let protectionCarousel;
 	let protectionCurrentIndex = 0;
-	let startYProtection = 0;
+	let startXProtection = 0;
 	let isDraggingProtection = false;
 
 	let dataRemovalCarousel;
@@ -373,7 +373,7 @@
 
 	let scamScenariosCarousel;
 	let scamScenariosCurrentIndex = 0;
-	let startYScamScenarios = 0;
+	let startXScamScenarios = 0;
 	let isDraggingScamScenarios = false;
 
 	let alertCarousel;
@@ -420,8 +420,10 @@
 		scamScenariosCurrentIndex = Math.max(0, Math.min(index, groups.length - 1));
 
 		if (window.innerWidth <= 475 && track) {
-			// Each slide is 200px high, so move by 200px * index
-			track.style.transform = `translateY(-${scamScenariosCurrentIndex * 200}px)`;
+			// Calculate slide width based on the carousel container width
+			const carouselWidth = scamScenariosCarousel.offsetWidth;
+			const slideWidth = carouselWidth; // Each slide takes full width of carousel container
+			track.style.transform = `translateX(-${scamScenariosCurrentIndex * slideWidth}px)`;
 		}
 	}
 
@@ -433,8 +435,10 @@
 		alertCurrentIndex = Math.max(0, Math.min(index, groups.length - 1));
 
 		if (window.innerWidth <= 475 && track) {
-			// Each slide is 450px high, so move by 450px * index
-			track.style.transform = `translateY(-${alertCurrentIndex * 450}px)`;
+			// Calculate slide width based on the carousel container width
+			const carouselWidth = alertCarousel.offsetWidth;
+			const slideWidth = carouselWidth; // Each slide takes full width of carousel container
+			track.style.transform = `translateX(-${alertCurrentIndex * slideWidth}px)`;
 		}
 	}
 
@@ -444,17 +448,17 @@
 
 		track.addEventListener('touchstart', (e) => {
 			if (window.innerWidth > 475) return; // disable carousel on desktop
-			startYProtection = e.touches[0].clientY;
+			startXProtection = e.touches[0].clientX;
 			isDraggingProtection = true;
 		});
 
 		track.addEventListener('touchend', (e) => {
 			if (!isDraggingProtection) return;
-			const endY = e.changedTouches[0].clientY;
-			const deltaY = startYProtection - endY;
+			const endX = e.changedTouches[0].clientX;
+			const deltaX = startXProtection - endX;
 
-			if (Math.abs(deltaY) > 40) {
-				if (deltaY > 0) goToProtectionSlide(protectionCurrentIndex + 1);
+			if (Math.abs(deltaX) > 40) {
+				if (deltaX > 0) goToProtectionSlide(protectionCurrentIndex + 1);
 				else goToProtectionSlide(protectionCurrentIndex - 1);
 			}
 
@@ -490,17 +494,17 @@
 
 		scamScenariosTrack.addEventListener('touchstart', (e) => {
 			if (window.innerWidth > 475) return; // disable carousel on desktop
-			startYScamScenarios = e.touches[0].clientY;
+			startXScamScenarios = e.touches[0].clientX;
 			isDraggingScamScenarios = true;
 		});
 
 		scamScenariosTrack.addEventListener('touchend', (e) => {
 			if (!isDraggingScamScenarios) return;
-			const endY = e.changedTouches[0].clientY;
-			const deltaY = startYScamScenarios - endY;
+			const endX = e.changedTouches[0].clientX;
+			const deltaX = startXScamScenarios - endX;
 
-			if (Math.abs(deltaY) > 40) {
-				if (deltaY > 0) goToScamScenariosSlide(scamScenariosCurrentIndex + 1);
+			if (Math.abs(deltaX) > 40) {
+				if (deltaX > 0) goToScamScenariosSlide(scamScenariosCurrentIndex + 1);
 				else goToScamScenariosSlide(scamScenariosCurrentIndex - 1);
 			}
 
@@ -513,17 +517,17 @@
 
 		alertTrack.addEventListener('touchstart', (e) => {
 			if (window.innerWidth > 475) return; // disable carousel on desktop
-			startYAlert = e.touches[0].clientY;
+			startYAlert = e.touches[0].clientX; // Changed to clientX for horizontal
 			isDraggingAlert = true;
 		});
 
 		alertTrack.addEventListener('touchend', (e) => {
 			if (!isDraggingAlert) return;
-			const endY = e.changedTouches[0].clientY;
-			const deltaY = startYAlert - endY;
+			const endX = e.changedTouches[0].clientX; // Changed to clientX for horizontal
+			const deltaX = startYAlert - endX; // Changed to deltaX for horizontal
 
-			if (Math.abs(deltaY) > 40) {
-				if (deltaY > 0) goToAlertSlide(alertCurrentIndex + 1);
+			if (Math.abs(deltaX) > 40) {
+				if (deltaX > 0) goToAlertSlide(alertCurrentIndex + 1);
 				else goToAlertSlide(alertCurrentIndex - 1);
 			}
 
@@ -538,23 +542,24 @@
 			<div class="top-left">
 				<button class="p-btn btn">The Problem</button>
 				<h2 class="main-title">
-					It Happens Every 6 Minutes in America <img src="/scam-sensei/america.svg" alt="" />
+					Scams Happens Every 6 Minutes in America
+<img src="/scam-sensei/america.svg" alt="" />
 				</h2>
 				<h4 class="main-sub">
-					Another family loses their savings to a scam they never saw coming.
+					Traditional protection only saves you from old threats.
 				</h4>
 				<div class="Prob-p">
-					<p>
-						Right now, a grandmother is handing over bail money to a scammer pretending to be her
-						grandchild. A father is downloading "security software" that's quietly emptying his bank
-						account.
-					</p>
+					<ul>
+						<li class="Prob-li"> Call filters only block known spam numbers, not new scammers using legitimate-looking lines
+						</li>
+					<li class="Prob-li">Site blockers flag threats after thousands are scammed, by the time it's listed, it's too late
+					</li>
+					<li class="Prob-li">Protection tools catch malware, not the psychological tactics that make people hand over money</li>
+					</ul>
 
 					<div class="border-gradient">
 						<p>
-							<span class="frustrating-truth">The frustrating truth:</span> Everyone knows scams exist.
-							But knowing and recognizing in the moment of pressure are completely different skills.
-						</p>
+							<span class="frustrating-truth">What's missing: </span> The ability to recognize a scam in the moment—before clicking, before transferring, before it's too late.
 					</div>
 				</div>
 			</div>
@@ -578,7 +583,7 @@
 <section class="alert-section">
 	<div class="container alert-content">
 		<div class="step-header">
-			<h2>We've Sent You Practical Scam Trainings</h2>
+			<h2>We Send You Practical Scam Trainings</h2>
 			<p class="step-p">
 				Stay ahead of scammers with training messages delivered straight to your email and messenger
 				— teaching you how to spot and stop real threats in seconds.
@@ -635,7 +640,8 @@
 			<div class="protection-content-1">
 				<div class=" 	">
 					<button class="p-btn btn">Family Guard</button>
-					<h2>How Scam Sensei Trains and Protects</h2>
+					<h2>Protection Tailored for Every Family Member
+					</h2>
 				</div>
 				<div class="p-button">
 					<button
@@ -644,18 +650,7 @@
 						}}
 						class="btn btn-lg btn-secondary main-btn"
 					>
-						<span> Get started</span><svg
-							width="24"
-							height="24"
-							viewBox="0 0 24 24"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-						>
-							<path
-								d="M16.172 10.9999L10.808 5.63592L12.222 4.22192L20 11.9999L12.222 19.7779L10.808 18.3639L16.172 12.9999H4V10.9999H16.172Z"
-								fill="white"
-							/>
-						</svg>
+						<span> Protect Your Family</span>
 					</button>
 				</div>
 			</div>
@@ -663,33 +658,34 @@
 			<div class="protection-cards-grid desktop-protection-cards">
 				<ProtectionCard
 					title="For Worried Adult Children"
-					quote="Finally, I can sleep knowing my parents are prepared, not just warned."
+					quote="Give Your Parents a Shield Against Scammers
+"
 					benefits={[
-						"Morning updates on your parent's progress",
-						'Vigilant and self aware parents',
-						"Family protection dashboard showing everyone's readiness levels"
+				    "Build your parents' confidence",
+          'Track progress daily',
+          " Finally, peace of mind"
 					]}
 					image="/scam-sensei/p-card-1.svg"
 				/>
 
 				<ProtectionCard
 					title="For Independent Seniors"
-					quote="I feel confident and sharp, not scared and helpless."
+					quote= 'Stay Independent. Stay in Control',
 					benefits={[
-						'Gentle daily practice that builds confidence gradually',
-						'Private learning - no embarrassment or judgment',
-						"Mental exercise that's actually useful for staying safe"
+					  'Outsmart modern scammers',
+          'Real-world scam drills',
+          "Private, no-judgment learning"
 					]}
 					image="/scam-sensei/p-card-2.svg"
 				/>
 
 				<ProtectionCard
 					title="For Parents of Teens"
-					quote="My teenager now spots fake investment schemes before sharing their bank info."
+					quote= 'Equip Your Teen for a Dangerous Digital World',
 					benefits={[
-						'Age-appropriate scenarios for teen-targeted scams',
-						'Training delivered personalized for channels they actually use',
-						'Builds critical thinking without feeling like a lecture'
+					    ' Safer social media & gaming',
+          'Build lasting critical thinking',
+          'Protection without arguments'
 					]}
 					image="/scam-sensei/p-card-3.svg"
 				/>
@@ -710,7 +706,8 @@
 				<div class="p-button">
 					<button class="p-btn btn">Data Removal</button>
 				</div>
-				<h2>Your Data Stays Private - Guaranteed</h2>
+				<h2>We get your family's data deleted from broker sites
+				</h2>
 				<p class="">
 					Beyond scam training, Scam Sensei actively protects your family's information.
 				</p>
@@ -795,6 +792,14 @@
 
 				
 			</div>
+			<button
+					onclick={() => {
+						window.location.href = '#subscription';
+					}}
+					id="data-removal-btn"
+					class="btn btn-lg btn-secondary main-btn"
+					>Start Data Removal
+				</button>
 			<div class="p-bottom-3-right">
 				<img src="/images/blur-person.png" alt="person" class="blur-person-2" />
 			</div>
@@ -1027,9 +1032,7 @@
 			<div class="protection-right">
 				<div class="solution-body">
 					<p>
-						Scam Sensei sends your family safe, realistic scam simulations through text, email, and
-						phone calls. Just like fire drills prepare you for real emergencies, our training builds
-						automatic recognition that kicks in when it matters most.
+						Scam Sensei sends your family safe, realistic AI scam simulations via text, email, and phone, helping them recognize threats and build the instinct to spot manipulation.
 					</p>
 				</div>
 				<div class="desktop protection-cards-2">
@@ -1861,10 +1864,11 @@
 	.p-b-3-card p {
 		font-size: 18px;
 	}
-	.p-b-3-card:hover {
+	.p-b-3-card {
 		background-color: #ffffff;
 		box-shadow: 0px 4px 4px 0px rgba(35, 40, 105, 0.08);
 		border-radius: 8px;
+		margin-bottom: 10px;
 	}
 	.p-3-bottom {
 		display: flex;
@@ -1953,6 +1957,13 @@
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
+	}
+	.Prob-li{
+		color: #ffffff;
+		font-weight: 500;
+		list-style-type: disc;
+		margin-left: 20px;
+		margin-bottom: 8px;
 	}
 
 	.glass-card {
@@ -2793,6 +2804,13 @@
 			align-items: center;
 			gap: 10px;
 		}
+		
+		/* Ensure bullet points show for Prob-li items */
+		.Prob-li {
+			list-style-type: disc !important;
+			display: list-item !important;
+			margin-left: 20px !important;
+		}
 	
 	}
 
@@ -3200,6 +3218,13 @@
 			gap: 10px;
 		}
 		
+		/* Ensure bullet points show for Prob-li items */
+		.Prob-li {
+			list-style-type: disc !important;
+			display: list-item !important;
+			margin-left: 20px !important;
+		}
+		
 	}
 
 	@media (max-width: 768px) {
@@ -3550,9 +3575,10 @@
 
 		.mobile-scam-scenarios .carousel-track-vertical {
 			display: flex;
-			flex-direction: column;
+			flex-direction: row;
 			transition: transform 0.4s ease-in-out;
 			height: 200px; /* Same as container height */
+			width: 100%;
 		}
 
 		.mobile-scam-scenarios .carousel-group {
@@ -3560,6 +3586,7 @@
 			flex-direction: column;
 			gap: 12px;
 			height: 200px; /* Fixed height for each slide */
+			min-width: 100%;
 			flex-shrink: 0; /* Prevent shrinking */
 			padding: 0 2rem;
 		}
@@ -3624,9 +3651,10 @@
 
 		.mobile-alert-carousel .carousel-track-vertical {
 			display: flex;
-			flex-direction: column;
+			flex-direction: row;
 			transition: transform 0.4s ease-in-out;
 			height: 450px; /* Same as container height */
+			/* width: 100%; */
 		}
 
 		.mobile-alert-carousel .carousel-group {
@@ -3634,6 +3662,7 @@
 			flex-direction: column;
 			gap: 12px;
 			height: 450px; /* Fixed height for each slide */
+			min-width: 100%;
 			flex-shrink: 0; /* Prevent shrinking */
 		}
 
@@ -3646,7 +3675,7 @@
 		}
 
 		.mobile-alert-carousel .alert-image {
-			width: 100%;
+			/* width: 100%; */
 			height: auto;
 			max-height: 420px; /* Increased max height */
 			object-fit: contain;
@@ -3689,5 +3718,277 @@
 			background: #0ea5e9; /* Sky blue color */
 			transform: scale(1.2);
 		}
+
+		/* Training Card Styles */
+		.training-card {
+			background: white;
+			border-radius: 12px;
+			padding: 20px;
+			width: 100%;
+			height: 100%;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+
+		.training-header {
+			background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+			color: white;
+			padding: 20px;
+			border-radius: 8px;
+			margin-bottom: 20px;
+		}
+
+		.training-badge {
+			font-size: 12px;
+			font-weight: 600;
+			letter-spacing: 0.5px;
+			margin-bottom: 8px;
+			opacity: 0.9;
+		}
+
+		.training-title {
+			font-size: 18px;
+			font-weight: 700;
+			margin: 0;
+			line-height: 1.3;
+		}
+
+		.training-desc {
+			font-size: 14px;
+			color: #6b7280;
+			margin: 8px 0 16px 0;
+		}
+
+		/* Email Interface Styles */
+		.email-interface {
+			background: #f8fafc;
+			border: 1px solid #e2e8f0;
+			border-radius: 8px;
+			overflow: hidden;
+		}
+
+		.email-header {
+			background: #e2e8f0;
+			padding: 12px 16px;
+			border-bottom: 1px solid #cbd5e1;
+		}
+
+		.email-subject {
+			font-weight: 600;
+			font-size: 14px;
+			color: #1e293b;
+			margin-bottom: 4px;
+		}
+
+		.email-sender {
+			font-size: 12px;
+			color: #64748b;
+		}
+
+		.email-body {
+			padding: 16px;
+		}
+
+		.email-body p {
+			margin: 0 0 12px 0;
+			font-size: 14px;
+			color: #374151;
+			line-height: 1.5;
+		}
+
+		.action-required {
+			background: #fef3c7;
+			padding: 12px;
+			border-radius: 6px;
+			margin: 16px 0;
+		}
+
+		.action-required h4 {
+			font-size: 14px;
+			font-weight: 600;
+			color: #92400e;
+			margin: 0 0 8px 0;
+		}
+
+		.action-required ul {
+			margin: 0;
+			padding-left: 16px;
+		}
+
+		.action-required li {
+			font-size: 13px;
+			color: #92400e;
+			margin-bottom: 4px;
+		}
+
+		.secure-button {
+			background: #3b82f6;
+			color: white;
+			border: none;
+			padding: 12px 24px;
+			border-radius: 6px;
+			font-weight: 600;
+			font-size: 14px;
+			margin: 16px 0;
+			cursor: pointer;
+		}
+
+		.email-footer {
+			font-size: 12px;
+			color: #6b7280;
+			margin-top: 16px;
+		}
+
+		.email-actions {
+			display: flex;
+			gap: 8px;
+			padding: 12px 16px;
+			background: #f1f5f9;
+			border-top: 1px solid #e2e8f0;
+		}
+
+		.reply-btn, .forward-btn {
+			background: none;
+			border: 1px solid #cbd5e1;
+			padding: 6px 12px;
+			border-radius: 4px;
+			font-size: 12px;
+			color: #64748b;
+			cursor: pointer;
+		}
+
+		/* Training Section Styles */
+		.training-section {
+			margin-bottom: 24px;
+		}
+
+		.training-section:last-child {
+			margin-bottom: 0;
+		}
+
+		.training-section .training-badge {
+			background: #3b82f6;
+			color: white;
+			padding: 6px 12px;
+			border-radius: 4px;
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.5px;
+			display: inline-block;
+			margin-bottom: 8px;
+		}
+
+		/* Phone Mockup Styles */
+		.phone-mockup {
+			background: #1f2937;
+			border-radius: 20px;
+			padding: 8px;
+			width: 200px;
+			margin: 0 auto;
+		}
+
+		.phone-screen {
+			background: white;
+			border-radius: 16px;
+			overflow: hidden;
+			height: 300px;
+		}
+
+		.messages-header {
+			background: #3b82f6;
+			color: white;
+			padding: 12px 16px;
+			font-weight: 600;
+			font-size: 16px;
+		}
+
+		.message-list {
+			padding: 12px;
+			height: calc(100% - 48px);
+			overflow-y: auto;
+		}
+
+		.message {
+			margin-bottom: 12px;
+			padding: 8px 12px;
+			border-radius: 8px;
+			background: #f3f4f6;
+		}
+
+		.scam-message {
+			background: #fef2f2;
+			border-left: 3px solid #ef4444;
+		}
+
+		.sender {
+			font-weight: 600;
+			font-size: 12px;
+			color: #374151;
+			margin-bottom: 4px;
+		}
+
+		.message-text {
+			font-size: 11px;
+			color: #6b7280;
+			line-height: 1.4;
+		}
+
+		/* Call Interface Styles */
+		.call-interface {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			height: 100%;
+			padding: 20px;
+		}
+
+		.caller-info {
+			text-align: center;
+			margin-bottom: 30px;
+		}
+
+		.caller-name {
+			font-size: 18px;
+			font-weight: 600;
+			color: #374151;
+			margin-bottom: 4px;
+		}
+
+		.call-status {
+			font-size: 14px;
+			color: #6b7280;
+		}
+
+		.call-buttons {
+			display: flex;
+			gap: 20px;
+		}
+
+		.decline-btn {
+			background: #ef4444;
+			color: white;
+			border: none;
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			font-size: 12px;
+			font-weight: 600;
+			cursor: pointer;
+		}
+
+		.accept-btn {
+			background: #22c55e;
+			color: white;
+			border: none;
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			font-size: 12px;
+			font-weight: 600;
+			cursor: pointer;
+		}
+	}
+	#data-removal-btn{
+		margin-top: 2rem !important;
 	}
 </style>

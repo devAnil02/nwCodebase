@@ -4,6 +4,7 @@
 	import { modalStore } from '../../stores/storeModal';
 	import '../styles/Plans.css';
 	const { data } = $props();
+	import { PUBLIC_PRODUCT_URL } from '$env/static/public';	
 
 	let modalState;
 	const unsubscribe = modalStore.subscribe((state) => {
@@ -213,8 +214,8 @@
 						</div>
 
 						<button
-							onclick={modalStore.toggleModal}
-							class="select-button free-select-button"
+									onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}
+									class="select-button free-select-button"
 							style="margin-top: 2.5rem; margin-bottom: 0.5rem;"
 						>
 							{data.cards[1].cta}
@@ -346,7 +347,7 @@
 									</div>
 
 									<button
-										onclick={modalStore.toggleModal}
+									onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}
 										class="select-button free-select-button"
 										style="margin-top: 1.5rem; margin-bottom: 0.5rem;"
 									>
