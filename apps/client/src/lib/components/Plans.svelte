@@ -157,7 +157,8 @@
 							</div>
 
 							<button
-								onclick={modalStore.toggleModal}
+							
+									onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}
 								class="select-button premium-select-button"
 								style="margin-top: 2.5rem; margin-bottom: 0.5rem;"
 							>
@@ -297,7 +298,7 @@
 											{/if}
 										</div>
 										<button
-											onclick={modalStore.toggleModal}
+										onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}
 											class="select-button premium-select-button"
 											style="margin-top: 1.5rem; margin-bottom: 0.5rem;"
 										>

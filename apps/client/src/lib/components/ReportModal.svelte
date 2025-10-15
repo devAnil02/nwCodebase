@@ -8,6 +8,7 @@
 	// Subscribe to the store
 	let modalState;
 	const unsubscribe = modalStore.subscribe((state) => {
+		console.log('ReportModal: Store updated', state);
 		modalState = state;
 	});
 	let modalKey = 0;
@@ -119,8 +120,8 @@
 	{isScamSenseiPage ? 'Protect My Family' : 'Report a Scam Now'} 
 </button>
 
-<!-- Modal Overlay - Disabled forever -->
-{#if false}
+<!-- Modal Overlay -->
+{#if modalState.showModal}
 	<div
 		class="modal-overlay"
 		role="button"
@@ -350,22 +351,22 @@
 	/* Modal styles */
 	.modal-overlay {
 		position: fixed;
-		width: 100%;
 		top: 0;
-
+		left: 0;
 		right: 0;
 		bottom: 0;
+		width: 100%;
 		background-color: rgba(0, 0, 0, 0.7);
 		display: flex;
 		align-items: center;
 		justify-content: end;
-		z-index: 1000;
+		z-index: 9999;
 		/* padding: 1rem; */
 	}
 
 	.modal-content {
 		background: white;
-		width: 100%;
+		width: 500px;
 		max-width: 500px;
 		max-height: 100vh;
 		height: 100%;
