@@ -45,7 +45,7 @@
                             role="img"
                             tabindex="0"
                             alt={rating.platform}
-                            onclick={() => window.open(rating.link, '_blank')}
+                            onclick={() => window.open("https://www.bbb.org/us/ca/dublin/profile/cyber-security/unscammed-ai-1116-971596", '_blank')}
                             src={hero.slide.logo}
                         />
                     {:else}
@@ -443,7 +443,7 @@ font-weight: 600;
 		.hero-heading {
         font-size: 1.5rem !important;
         font-weight: 500 !important;
-        line-height: 0.5 !important;
+        line-height: 2rem !important;
     }
 	.text-blue{
 		width: 88% !important;

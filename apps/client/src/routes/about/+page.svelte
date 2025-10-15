@@ -462,7 +462,7 @@
 
 		.our-mission {
 			border-radius: 2rem !important;
-			padding-block: 2rem !important;
+			padding: 2rem 0 0 0 !important;
 			.sections-container {
 				grid-template-columns: 1fr !important;
 

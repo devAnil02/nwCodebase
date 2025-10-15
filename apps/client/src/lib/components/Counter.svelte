@@ -110,7 +110,7 @@
 	.counter-container {
 		position: relative;
 		width: 100%;
-		padding-block: 2rem;
+		padding: 2rem 0 0 0;
 	}
 
 	.slider-wrapper {
