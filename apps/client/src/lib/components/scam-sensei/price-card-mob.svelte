@@ -11,7 +11,7 @@
 	export let loading;
 	export let totalOff;
 	export let monthlyAmount;
-
+	export let description;
 	function goToSubscription() {
 		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}&origin=sensei`;
 	}
@@ -23,12 +23,15 @@
 	<section class="card-section">
 	<div class="card-header">
         <div class="card-header-title">
-            <h4>{title} </h4>
+           <div>
+			<h4>{title} </h4>
+			<p class="p-description">{description}</p>
+		   </div>
             <span class="members">(2 members)</span>
         </div>
 
 		{#if hasDiscount}
-			<div class="discount"><span>{currency_symbol}{totalOff} </span>Off</div>
+			<div class="discount"><span>23% </span>Off</div>
 		{/if}
     </div>
 	<div class="card-body">
@@ -80,10 +83,16 @@
 		justify-content: center;
 		flex-direction: column;
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
-		border-radius: 20px 20px 0px 20px;
+		border-radius: 20px 0px 0px 20px;
 	
 
 		border-right: 4px solid rgba(104, 225, 253, 1);
+	}
+	.p-description {
+		font-size: 14px;
+		font-weight: 500;
+		color: #0a2e55;
+		margin-bottom: 10px;
 	}
 	.month {
 		color: #0a2e55;
@@ -184,7 +193,7 @@
     .card-header-title{
         display:flex;
         flex-direction: row;
-        align-items: center;
+        align-items: start;
         gap: 6px;
     
        
@@ -235,6 +244,7 @@
         }
         h4{
             font-size: 20px;
+			text-align: center;
         }
        
     }

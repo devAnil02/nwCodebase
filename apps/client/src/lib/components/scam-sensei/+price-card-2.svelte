@@ -11,7 +11,7 @@
 	export let loading;
 	export let totalOff;
 	export let monthlyAmount;
-
+	export let description;
 	function goToSubscription() {
 		window.location.href = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${uuid}&country_code=${countryCode}&origin=sensei`;
 	}
@@ -21,14 +21,15 @@
 	<CardSkelton />
 {:else}
 	<section class="card-section">
-		<div class="p-banner"><div class="ribbon">recommended</div></div>
+		<div class="p-banner"><div class="ribbon">best value per person	</div></div>
 		<h4>{title}</h4>
+		<p class="p-description">{description}</p>
 		<div class="p-member">
 			<p class="members">4 members</p>
 		</div>
 		<hr class="border" />
 		{#if hasDiscount}
-			<div class="discount"><span>{currency_symbol}{totalOff} </span>Off</div>
+			<div class="discount"><span>30% </span>Off</div>
 		{/if}
 		<div class="month"><span>{currency_symbol}{monthlyAmount}</span>/month</div>
 		<div class="number">
@@ -64,12 +65,18 @@
 		justify-content: center;
 		flex-direction: column;
 		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
-		border-radius: 20px 20px 20px 0px;
+		border-radius: 0px 20px 20px 0px;
 		position: relative;
 
 		/* TL   TR   BR   BL */
 
 		border-right: 4px solid rgba(104, 225, 253, 1);
+	}
+	.p-description {
+		font-size: 14px;
+		font-weight: 500;
+		color: #0a2e55;
+		margin-bottom: 10px;
 	}
 	.original-price {
 		position: relative;
@@ -177,18 +184,21 @@
 		left: 50%;
 		transform: translateX(-50%);
 		height: 32px;
-		padding: 0 24px;
+		padding: 0 16px;
 		background: linear-gradient(90deg, #096AF2 0%, #00ADD5 100%);
-
 		color: #fff;
 		font-weight: 700;
-		font-size: 14px;
+		font-size: 12px;
 		line-height: 32px;
 		text-transform: uppercase;	
-		letter-spacing: 0.5px;
+		letter-spacing: 0.3px;
 		border-radius: 0 0 16px 16px;
 		box-shadow: 0 2px 8px rgba(39, 102, 220, 0.3);
 		z-index: 10;
+		white-space: nowrap;
+		max-width: 90%;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.p-member {
 		display: inline-block; /* shrink to fit content */

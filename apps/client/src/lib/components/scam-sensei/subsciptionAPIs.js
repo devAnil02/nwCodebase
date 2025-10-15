@@ -47,7 +47,7 @@ export async function getPlans({ data }) {
 
 			const hasDiscount = originalNum > amountNum;
 			const monthlyAmount = amountNum / 12;
-			const totalOff = hasDiscount ? originalNum - amountNum : 0;
+			const totalOff = hasDiscount ? ((originalNum - amountNum) / originalNum) * 100 : 0;
 
 			const transformed = {
 				...plan,
