@@ -78,11 +78,12 @@
     // Set slide widths based on container width
     if (carousel && carousel.parentElement) {
       const containerWidth = carousel.parentElement.offsetWidth;
-      const gap = 20;
+      const gap = width <= 375 ? 10 : 20; // Smaller gap for very small screens
       const slideWidth = (containerWidth - (currentVisibleSlides - 1) * gap) / currentVisibleSlides;
       
       slides.forEach((slide) => {
         slide.style.width = `${slideWidth}px`;
+        slide.style.minWidth = '0'; // Prevent flex issues
       });
 
       moveCarousel();
@@ -93,10 +94,16 @@
     if (!carousel || !carousel.parentElement) return;
     
     const containerWidth = carousel.parentElement.offsetWidth;
-    const gap = 20;
+    const width = window.innerWidth;
+    const gap = width <= 375 ? 10 : 20; // Smaller gap for very small screens
     const slideWidth = (containerWidth - (currentVisibleSlides - 1) * gap) / currentVisibleSlides;
     const translateX = (slideWidth + gap) * currentIndex;
+    
+    carousel.style.transition = 'transform 0.5s ease-in-out';
     carousel.style.transform = `translateX(-${translateX}px)`;
+    
+    // Force reflow to ensure smooth animation
+    carousel.offsetHeight;
   }
 
   function nextSlide() {
@@ -149,72 +156,75 @@
   onMount(() => {
     if (!browser) return;
     
-    carousel = document.getElementById('protection-cards-carousel');
-    slides = document.querySelectorAll('.protection-card-slide');
+    // Initialize carousel with a slight delay to ensure DOM is ready
+    setTimeout(() => {
+      carousel = document.getElementById('protection-cards-carousel');
+      slides = document.querySelectorAll('.protection-card-slide');
 
-    if (!carousel) {
-      console.error('Protection cards carousel element not found');
-      return;
-    }
-
-    // Enhanced touch support
-    let startX = 0;
-    let startY = 0;
-    let isDragging = false;
-
-    carousel.addEventListener("touchstart", (e) => {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      isDragging = true;
-    });
-
-    carousel.addEventListener("touchmove", (e) => {
-      if (!isDragging) return;
-      
-      const currentX = e.touches[0].clientX;
-      const currentY = e.touches[0].clientY;
-      const diffX = Math.abs(currentX - startX);
-      const diffY = Math.abs(currentY - startY);
-      
-      // Prevent scrolling if horizontal swipe is detected
-      if (diffX > diffY) {
-        e.preventDefault();
+      if (!carousel) {
+        console.error('Protection cards carousel element not found');
+        return;
       }
-    });
 
-    carousel.addEventListener("touchend", (e) => {
-      if (!isDragging) return;
-      
-      const endX = e.changedTouches[0].clientX;
-      const diffX = startX - endX;
-      
-      if (Math.abs(diffX) > 50) {
-        if (diffX > 0) {
-          nextSlide();
-        } else {
-          prevSlide();
+      // Initialize the carousel
+      updateVisibleSlides();
+
+      // Enhanced touch support
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+
+      carousel.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isDragging = true;
+      });
+
+      carousel.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        
+        const currentX = e.touches[0].clientX;
+        const currentY = e.touches[0].clientY;
+        const diffX = Math.abs(currentX - startX);
+        const diffY = Math.abs(currentY - startY);
+        
+        // Prevent scrolling if horizontal swipe is detected
+        if (diffX > diffY) {
+          e.preventDefault();
         }
-      }
+      });
+
+      carousel.addEventListener("touchend", (e) => {
+        if (!isDragging) return;
+        
+        const endX = e.changedTouches[0].clientX;
+        const diffX = startX - endX;
+        
+        if (Math.abs(diffX) > 50) {
+          if (diffX > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+        
+        isDragging = false;
+      });
+
+      // Handle window resize with debouncing
+      let resizeTimeout;
+      const handleResize = () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(updateVisibleSlides, 100);
+      };
       
-      isDragging = false;
-    });
+      window.addEventListener("resize", handleResize);
 
-    // Handle window resize with debouncing
-    let resizeTimeout;
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(updateVisibleSlides, 100);
-    };
-    
-    window.addEventListener("resize", handleResize);
-
-    // Initialize on load
-    updateVisibleSlides();
-
-    // Cleanup function
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+      // Cleanup function
+      return () => {
+        window.removeEventListener("resize", handleResize);
+      };
+    }, 100);
   });
 </script>
 
@@ -375,6 +385,48 @@
     
     .card-content p {
       font-size: 18px;
+    }
+  }
+
+  /* Specific optimizations for 375px screens */
+  @media (max-width: 375px) {
+    .protection-cards-carousel-container {
+      margin: 0.5rem 0 0 0;
+    }
+
+    .protection-cards-carousel {
+      gap: 10px; /* Smaller gap for very small screens */
+    }
+
+    .cover-card {
+      height: 160px;
+      padding: 16px;
+      max-width: 95%; /* Slightly more width usage */
+    }
+
+    .card-content h4 {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    
+    .card-content p {
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .cover-card img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .dots {
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
     }
   }
 

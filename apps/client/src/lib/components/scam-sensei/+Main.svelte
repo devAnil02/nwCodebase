@@ -18,13 +18,12 @@
 	import ProtectionCardsCarousel from './ProtectionCardsCarousel.svelte';
 	import AlertCarousel from './AlertCarousel.svelte';
 	import DataRemovelCarousel from './DataRemovelCarousel.svelte';
-	
 
 	let openIndex = 0; // Changed from 0 to -1 so no accordion is open by default
 
-function toggleAccordion(i) {
-  openIndex = openIndex === i ? -1 : i; // toggle open/close
-}
+	function toggleAccordion(i) {
+		openIndex = openIndex === i ? -1 : i; // toggle open/close
+	}
 	// Timer variables
 	let timeLeft = 360; // 6 minutes in seconds
 	let timerDisplay = '06:00';
@@ -309,10 +308,224 @@ function toggleAccordion(i) {
 		'Personal Data Removal',
 		'Unscammy Live Companion',
 		'Latest Scam Trends & Safety Tips',
-		'Free Scam Reporting & Recovery Agent',
-	
-		
-	]	
+		'Free Scam Reporting & Recovery Agent'
+	];
+
+	// ✅ PriceCard carousel logic
+	let priceCarousel;
+	let priceCurrentIndex = 1; // Start with second card (PriceCard_2_mob)
+	let isDraggingPrice = false;
+	let startXPrice = 0;
+
+	function goToPriceSlide(index) {
+		if (!priceCarousel) return;
+		const slides = priceCarousel.querySelectorAll('.carousel-slide');
+		const total = slides.length;
+		priceCurrentIndex = Math.max(0, Math.min(index, total - 1));
+		priceCarousel.querySelector('.carousel-track').style.transform =
+			`translateX(-${priceCurrentIndex * 100}%)`;
+	}
+
+	// Swipe support
+	onMount(() => {
+		if (!priceCarousel) return;
+
+		const track = priceCarousel.querySelector('.carousel-track');
+
+		// Initialize carousel position to show second card first
+		setTimeout(() => {
+			goToPriceSlide(1);
+		}, 100);
+
+		track.addEventListener('touchstart', (e) => {
+			startXPrice = e.touches[0].clientX;
+			isDraggingPrice = true;
+		});
+
+		track.addEventListener('touchend', (e) => {
+			if (!isDraggingPrice) return;
+			const endX = e.changedTouches[0].clientX;
+			const deltaX = startXPrice - endX;
+
+			if (Math.abs(deltaX) > 50) {
+				if (deltaX > 0 && priceCurrentIndex < 1) {
+					goToPriceSlide(priceCurrentIndex + 1);
+				} else if (deltaX < 0 && priceCurrentIndex > 0) {
+					goToPriceSlide(priceCurrentIndex - 1);
+				}
+			}
+
+			isDraggingPrice = false;
+		});
+	});
+
+	let protectionCarousel;
+	let protectionCurrentIndex = 0;
+	let startYProtection = 0;
+	let isDraggingProtection = false;
+
+	let dataRemovalCarousel;
+	let dataRemovalCurrentIndex = 0;
+	let startYDataRemoval = 0;
+	let isDraggingDataRemoval = false;
+
+	let scamScenariosCarousel;
+	let scamScenariosCurrentIndex = 0;
+	let startYScamScenarios = 0;
+	let isDraggingScamScenarios = false;
+
+	let alertCarousel;
+	let alertCurrentIndex = 0;
+	let startYAlert = 0;
+	let isDraggingAlert = false;
+
+	function goToProtectionSlide(index) {
+		if (!protectionCarousel) return;
+		const track = protectionCarousel.querySelector('.carousel-track-vertical');
+		const groups = protectionCarousel.querySelectorAll('.carousel-group');
+
+		protectionCurrentIndex = Math.max(0, Math.min(index, groups.length - 1));
+
+		if (window.innerWidth <= 475 && track) {
+			// Calculate slide width based on the carousel container width
+			const carouselWidth = protectionCarousel.offsetWidth;
+			const slideWidth = carouselWidth; // Each slide takes full width of carousel container
+			console.log('Carousel width:', carouselWidth, 'Index:', protectionCurrentIndex);
+			track.style.transform = `translateX(-${protectionCurrentIndex * slideWidth}px)`;
+		}
+	}
+
+	function goToDataRemovalSlide(index) {
+		if (!dataRemovalCarousel) return;
+		const track = dataRemovalCarousel.querySelector('.carousel-track-vertical');
+		const groups = dataRemovalCarousel.querySelectorAll('.carousel-group');
+
+		dataRemovalCurrentIndex = Math.max(0, Math.min(index, groups.length - 1));
+
+		if (window.innerWidth <= 475 && track) {
+			// Each slide is 200px high, so move by 200px * index
+			track.style.transform = `translateX(-${dataRemovalCurrentIndex * 660}px)`;
+		}
+	}
+
+	function goToScamScenariosSlide(index) {
+		if (!scamScenariosCarousel) return;
+		const track = scamScenariosCarousel.querySelector('.carousel-track-vertical');
+		const groups = scamScenariosCarousel.querySelectorAll('.carousel-group');
+
+		scamScenariosCurrentIndex = Math.max(0, Math.min(index, groups.length - 1));
+
+		if (window.innerWidth <= 475 && track) {
+			// Each slide is 200px high, so move by 200px * index
+			track.style.transform = `translateY(-${scamScenariosCurrentIndex * 200}px)`;
+		}
+	}
+
+	function goToAlertSlide(index) {
+		if (!alertCarousel) return;
+		const track = alertCarousel.querySelector('.carousel-track-vertical');
+		const groups = alertCarousel.querySelectorAll('.carousel-group');
+
+		alertCurrentIndex = Math.max(0, Math.min(index, groups.length - 1));
+
+		if (window.innerWidth <= 475 && track) {
+			// Each slide is 450px high, so move by 450px * index
+			track.style.transform = `translateY(-${alertCurrentIndex * 450}px)`;
+		}
+	}
+
+	onMount(() => {
+		if (!protectionCarousel) return;
+		const track = protectionCarousel.querySelector('.carousel-track-vertical');
+
+		track.addEventListener('touchstart', (e) => {
+			if (window.innerWidth > 475) return; // disable carousel on desktop
+			startYProtection = e.touches[0].clientY;
+			isDraggingProtection = true;
+		});
+
+		track.addEventListener('touchend', (e) => {
+			if (!isDraggingProtection) return;
+			const endY = e.changedTouches[0].clientY;
+			const deltaY = startYProtection - endY;
+
+			if (Math.abs(deltaY) > 40) {
+				if (deltaY > 0) goToProtectionSlide(protectionCurrentIndex + 1);
+				else goToProtectionSlide(protectionCurrentIndex - 1);
+			}
+
+			isDraggingProtection = false;
+		});
+
+		// Data removal carousel touch events
+		if (!dataRemovalCarousel) return;
+		const dataRemovalTrack = dataRemovalCarousel.querySelector('.carousel-track-vertical');
+
+		dataRemovalTrack.addEventListener('touchstart', (e) => {
+			if (window.innerWidth > 475) return; // disable carousel on desktop
+			startYDataRemoval = e.touches[0].clientY;
+			isDraggingDataRemoval = true;
+		});
+
+		dataRemovalTrack.addEventListener('touchend', (e) => {
+			if (!isDraggingDataRemoval) return;
+			const endY = e.changedTouches[0].clientY;
+			const deltaY = startYDataRemoval - endY;
+
+			if (Math.abs(deltaY) > 40) {
+				if (deltaY > 0) goToDataRemovalSlide(dataRemovalCurrentIndex + 1);
+				else goToDataRemovalSlide(dataRemovalCurrentIndex - 1);
+			}
+
+			isDraggingDataRemoval = false;
+		});
+
+		// Scam scenarios carousel touch events
+		if (!scamScenariosCarousel) return;
+		const scamScenariosTrack = scamScenariosCarousel.querySelector('.carousel-track-vertical');
+
+		scamScenariosTrack.addEventListener('touchstart', (e) => {
+			if (window.innerWidth > 475) return; // disable carousel on desktop
+			startYScamScenarios = e.touches[0].clientY;
+			isDraggingScamScenarios = true;
+		});
+
+		scamScenariosTrack.addEventListener('touchend', (e) => {
+			if (!isDraggingScamScenarios) return;
+			const endY = e.changedTouches[0].clientY;
+			const deltaY = startYScamScenarios - endY;
+
+			if (Math.abs(deltaY) > 40) {
+				if (deltaY > 0) goToScamScenariosSlide(scamScenariosCurrentIndex + 1);
+				else goToScamScenariosSlide(scamScenariosCurrentIndex - 1);
+			}
+
+			isDraggingScamScenarios = false;
+		});
+
+		// Alert carousel touch events
+		if (!alertCarousel) return;
+		const alertTrack = alertCarousel.querySelector('.carousel-track-vertical');
+
+		alertTrack.addEventListener('touchstart', (e) => {
+			if (window.innerWidth > 475) return; // disable carousel on desktop
+			startYAlert = e.touches[0].clientY;
+			isDraggingAlert = true;
+		});
+
+		alertTrack.addEventListener('touchend', (e) => {
+			if (!isDraggingAlert) return;
+			const endY = e.changedTouches[0].clientY;
+			const deltaY = startYAlert - endY;
+
+			if (Math.abs(deltaY) > 40) {
+				if (deltaY > 0) goToAlertSlide(alertCurrentIndex + 1);
+				else goToAlertSlide(alertCurrentIndex - 1);
+			}
+
+			isDraggingAlert = false;
+		});
+	});
 </script>
 
 <section class="main-section">
@@ -320,7 +533,9 @@ function toggleAccordion(i) {
 		<div class="main-top">
 			<div class="top-left">
 				<button class="p-btn btn">The Problem</button>
-				<h2 class="main-title">It Happens Every 6 Minutes in America <img src="/scam-sensei/america.svg" alt=""></h2>
+				<h2 class="main-title">
+					It Happens Every 6 Minutes in America <img src="/scam-sensei/america.svg" alt="" />
+				</h2>
 				<h4 class="main-sub">
 					Another family loses their savings to a scam they never saw coming.
 				</h4>
@@ -331,13 +546,12 @@ function toggleAccordion(i) {
 						account.
 					</p>
 
-				<div class="border-gradient">
-					<p>
-						<span class="frustrating-truth">The frustrating truth:</span> Everyone knows scams exist.
-						But knowing and recognizing in the moment of pressure are completely different skills.
-					</p>
-				</div>
-		
+					<div class="border-gradient">
+						<p>
+							<span class="frustrating-truth">The frustrating truth:</span> Everyone knows scams exist.
+							But knowing and recognizing in the moment of pressure are completely different skills.
+						</p>
+					</div>
 				</div>
 			</div>
 
@@ -367,7 +581,7 @@ function toggleAccordion(i) {
 			</p>
 		</div>
 		<!-- Desktop Alert Images -->
-		<div class="alert-images desktop-alert-images">
+		<div class="desktop-alert-images alert-images">
 			<img src="/scam-sensei/alert-1.svg" alt="alert-1" class="big-left" />
 			<div class="right-stack">
 				<img src="/images/alert-2.png" alt="alert-2" />
@@ -375,14 +589,41 @@ function toggleAccordion(i) {
 			</div>
 		</div>
 
-		<!-- Mobile Alert Images Carousel -->
+		<!-- Mobile Alert Carousel -->
 		<div class="mobile-alert-carousel">
-			<AlertCarousel />
+			<div class="alert-carousel" bind:this={alertCarousel}>
+				<div class="carousel-track-vertical">
+					<!-- Slide 1: Alert-1 -->
+					<div class="carousel-group">
+						<div class="alert-slide">
+							<img src="/scam-sensei/alert-1.svg" alt="alert-1" class="alert-image" />
+						</div>
+					</div>
+
+					<!-- Slide 2: Right Stack (Alert-2 and Alert-3) -->
+					<div class="carousel-group">
+						<div class="alert-slide">
+							<div class="right-stack-mobile">
+								<img src="/images/alert-2.png" alt="alert-2" class="alert-image" />
+								<img src="/images/alert-3.png" alt="alert-3" class="alert-image" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Dots for mobile -->
+			<div class="carousel-dots-vertical">
+				{#each [0, 1] as index}
+					<button
+						class="dot {alertCurrentIndex === index ? 'active' : ''}"
+						onclick={() => goToAlertSlide(index)}
+					></button>
+				{/each}
+			</div>
 		</div>
 	</div>
 </section>
-
-
 
 <section class="protection-section-2">
 	<div class="container">
@@ -393,9 +634,12 @@ function toggleAccordion(i) {
 					<h2>How Scam Sensei Trains and Protects</h2>
 				</div>
 				<div class="p-button">
-					<button onclick={() => {
-						window.location.href = '#subscription';
-					}}  class="btn btn-lg btn-secondary main-btn">
+					<button
+						onclick={() => {
+							window.location.href = '#subscription';
+						}}
+						class="btn btn-lg btn-secondary main-btn"
+					>
 						<span> Get started</span><svg
 							width="24"
 							height="24"
@@ -467,38 +711,85 @@ function toggleAccordion(i) {
 					Beyond scam training, Scam Sensei actively protects your family's information.
 				</p>
 				<h4>We automatically</h4>
-<div >
 
-	<div class="p-b-3-card">
-		<img src="/scam-sensei/blur-icon-1.svg" alt="blur-icon-1" />
+				<!-- Desktop version -->
+				<div class="desktop-data-removal">
+					<div class="p-b-3-card">
+						<img src="/scam-sensei/blur-icon-1.svg" alt="blur-icon-1" />
+						<div class="p-3-content">
+							<p>Scan data broker sites every 90 days</p>
+						</div>
+					</div>
+					<div class="p-b-3-card">
+						<img src="/scam-sensei/blur-icon-2.svg" alt="blur-icon-3" />
+						<div class="p-3-content">
+							<p>Submit removal requests for your entire family</p>
+						</div>
+					</div>
+					<div class="p-b-3-card">
+						<img src="/scam-sensei/blur-icon-3.svg" alt="blur-icon-2" />
+						<div class="p-3-content">
+							<p>Monitor for new data leaks and respond immediately</p>
+						</div>
+					</div>
+					<div class="p-b-3-card">
+						<img src="/scam-sensei/blur-icon-4.svg" alt="blur-icon-3" />
+						<div class="p-3-content">
+							<p>Send you confirmation when your data is successfully removed</p>
+						</div>
+					</div>
+				</div>
 
-		<div class="p-3-content">
-			<p>Scan data broker sites every 90 days</p>
-		</div>
-	</div>
-	<div class="p-b-3-card">
-		<img src="/scam-sensei/blur-icon-2.svg" alt="blur-icon-3" />
+				<!-- Mobile carousel version -->
+				<div class="mobile-data-removal">
+					<div class="data-removal-carousel" bind:this={dataRemovalCarousel}>
+						<div class="carousel-track-vertical">
+							<!-- Slide 1: cards 1-2 -->
+							<div class="carousel-group">
+								<div class="p-b-3-card">
+									<img src="/scam-sensei/blur-icon-1.svg" alt="blur-icon-1" />
+									<div class="p-3-content">
+										<p>Scan data broker sites every 90 days</p>
+									</div>
+								</div>
+								<div class="p-b-3-card">
+									<img src="/scam-sensei/blur-icon-2.svg" alt="blur-icon-3" />
+									<div class="p-3-content">
+										<p>Submit removal requests for your entire family</p>
+									</div>
+								</div>
+							</div>
 
-		<div class="p-3-content">
-			<p>Submit removal requests for your entire family</p>
-		</div>
-	</div>
-	<div class="p-b-3-card">
-		<img src="/scam-sensei/blur-icon-3.svg" alt="blur-icon-2" />
+							<!-- Slide 2: cards 3-4 -->
+							<div class="carousel-group">
+								<div class="p-b-3-card">
+									<img src="/scam-sensei/blur-icon-3.svg" alt="blur-icon-2" />
+									<div class="p-3-content">
+										<p>Monitor for new data leaks and respond immediately</p>
+									</div>
+								</div>
+								<div class="p-b-3-card">
+									<img src="/scam-sensei/blur-icon-4.svg" alt="blur-icon-3" />
+									<div class="p-3-content">
+										<p>Send you confirmation when your data is successfully removed</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 
-		<div class="p-3-content">
-			<p>Monitor for new data leaks and respond immediately</p>
-		</div>
-	</div>
-	<div class="p-b-3-card">
-		<img src="/scam-sensei/blur-icon-4.svg" alt="blur-icon-3" />
+					<!-- Dots for mobile -->
+					<div class="carousel-dots-vertical">
+						{#each [0, 1] as index}
+							<button
+								class="dot {dataRemovalCurrentIndex === index ? 'active' : ''}"
+								onclick={() => goToDataRemovalSlide(index)}
+							></button>
+						{/each}
+					</div>
+	 
 
-		<div class="p-3-content">
-			<p>Send you confirmation when your data is successfully removed</p>
-		</div>
-	</div>
-</div>
-
+				
 			</div>
 			<div class="p-bottom-3-right">
 				<img src="/images/blur-person.png" alt="person" class="blur-person-2" />
@@ -524,7 +815,7 @@ function toggleAccordion(i) {
 					<div class="step-number">1</div>
 
 					<div class="step-icon">
-						<img src="/scam-sensei/step-1.svg" alt="step-1" />	
+						<img src="/scam-sensei/step-1.svg" alt="step-1" />
 					</div>
 					<div class="step-title">Choose Your Protection Focus</div>
 					<div class="step-desc">
@@ -541,7 +832,7 @@ function toggleAccordion(i) {
 					<div class="step hidden">
 						<div class="step-number">2</div>
 						<div class="step-icon">
-							<img src="/scam-sensei/step-2.svg" alt="step-1" />	
+							<img src="/scam-sensei/step-2.svg" alt="step-1" />
 						</div>
 						<div class="step-title">Pick Your Training Channels</div>
 						<div class="step-desc">
@@ -556,7 +847,7 @@ function toggleAccordion(i) {
 					<div class="step hidden">
 						<div class="step-number">3</div>
 						<div class="step-icon">
-							<img src="/scam-sensei/step-3.svg" alt="step-1" />	
+							<img src="/scam-sensei/step-3.svg" alt="step-1" />
 						</div>
 						<div class="step-title">Scam Drills Go Live</div>
 						<div class="step-desc">
@@ -573,7 +864,7 @@ function toggleAccordion(i) {
 					<div class="step hidden">
 						<div class="step-number">4</div>
 						<div class="step-icon">
-							<img src="/scam-sensei/step-4.svg" alt="step-1" />	
+							<img src="/scam-sensei/step-4.svg" alt="step-1" />
 						</div>
 						<div class="step-title">Watch Progress Build</div>
 						<div class="step-desc">
@@ -589,7 +880,7 @@ function toggleAccordion(i) {
 					<div class="step hidden">
 						<div class="step-number">5</div>
 						<div class="step-icon">
-							<img src="/scam-sensei/step-5.svg" alt="step-1" />	
+							<img src="/scam-sensei/step-5.svg" alt="step-1" />
 						</div>
 						<div class="step-title">24/7 Instant Support</div>
 						<div class="step-desc">
@@ -603,7 +894,7 @@ function toggleAccordion(i) {
 			</div>
 		</div>
 		<div class="carousel-section">
-			<CaraouselSection />	
+			<CaraouselSection />
 		</div>
 	</div>
 </section>
@@ -619,8 +910,6 @@ function toggleAccordion(i) {
 					Get complete protection with AI training, deepfake call defense, personal data cleanup,
 					scam insurance, and real-time support.
 				</p>
-				
-			
 			</div>
 		</div>
 		<!-- desktop -->
@@ -656,57 +945,66 @@ function toggleAccordion(i) {
 		</div>
 
 		<!-- mobile -->
-		 <div class="mobile-subscription">
+		<div class="mobile-subscription">
 			<div class="features-section">
 				<h4>Features you get</h4>
 				<ul>
 					{#each features as feature}
-					<li><img src="/scam-sensei/list-icon.svg" alt="">
-					<span>{feature}</span></li>
+						<li>
+							<img src="/scam-sensei/list-icon.svg" alt="" />
+							<span>{feature}</span>
+						</li>
 					{/each}
 				</ul>
-
-			
-
-
-
-
 			</div>
-			<PriceCard_mob
-			title={plans?.planA?.features?.name || 'Basic Plan'}
-			description={plans?.planA?.features?.description || '-----'}
-			price={plans?.planA?.price}
-			originalPrice={plans?.planA?.originalPrice}
-			hasDiscount={plans?.planA?.hasDiscount}
-			currency_symbol={plans?.currency_symbol}
-			uuid={plans?.planA?.plan_uuid}
-			countryCode={plans?.countryCode}
-			totalOff={plans?.planA?.totalOff.toFixed(2)}
-			monthlyAmount={plans?.planA?.monthlyAmount.toFixed(2)}
-			{loading}
-		/>
-	
 
-		<PriceCard_2_mob
-			title={plans?.planB?.features?.name || '------'}
-			description={plans?.planB?.features?.description || 'Premium Plan'}
-			price={plans?.planB?.price}
-			originalPrice={plans?.planB?.originalPrice}
-			hasDiscount={plans?.planB?.hasDiscount}
-			currency_symbol={plans?.currency_symbol}
-			uuid={plans?.planB?.plan_uuid}
-			countryCode={plans?.countryCode}
-			{loading}
-			totalOff={plans?.planB?.totalOff.toFixed(2)}
-			monthlyAmount={plans?.planB?.monthlyAmount.toFixed(2)}
-		/>
+			<!-- ✅ Price Cards Carousel -->
+			<div class="pricecards-carousel" bind:this={priceCarousel}>
+				<div class="carousel-track">
+					<div class="carousel-slide">
+						<PriceCard_mob
+							title={plans?.planA?.features?.name || 'Basic Plan'}
+							description={plans?.planA?.features?.description || '-----'}
+							price={plans?.planA?.price}
+							originalPrice={plans?.planA?.originalPrice}
+							hasDiscount={plans?.planA?.hasDiscount}
+							currency_symbol={plans?.currency_symbol}
+							uuid={plans?.planA?.plan_uuid}
+							countryCode={plans?.countryCode}
+							totalOff={plans?.planA?.totalOff.toFixed(2)}
+							monthlyAmount={plans?.planA?.monthlyAmount.toFixed(2)}
+							{loading}
+						/>
+					</div>
 
-			
-		
+					<div class="carousel-slide">
+						<PriceCard_2_mob
+							title={plans?.planB?.features?.name || '------'}
+							description={plans?.planB?.features?.description || 'Premium Plan'}
+							price={plans?.planB?.price}
+							originalPrice={plans?.planB?.originalPrice}
+							hasDiscount={plans?.planB?.hasDiscount}
+							currency_symbol={plans?.currency_symbol}
+							uuid={plans?.planB?.plan_uuid}
+							countryCode={plans?.countryCode}
+							totalOff={plans?.planB?.totalOff.toFixed(2)}
+							monthlyAmount={plans?.planB?.monthlyAmount.toFixed(2)}
+							{loading}
+						/>
+					</div>
+				</div>
+			</div>
 
-		 </div>
-	
-		
+			<!-- Optional navigation dots -->
+			<div class="carousel-dots">
+				{#each [0, 1] as index}
+					<button
+						class="dot {priceCurrentIndex === index ? 'active' : ''}"
+						onclick={() => goToPriceSlide(index)}
+					></button>
+				{/each}
+			</div>
+		</div>
 	</div>
 </section>
 <section class="protection-section">
@@ -730,7 +1028,7 @@ function toggleAccordion(i) {
 						automatic recognition that kicks in when it matters most.
 					</p>
 				</div>
-				<div class="des-drill protection-cards-2">
+				<div class="desktop protection-cards-2">
 					<div class="protection-card">
 						<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
 						<div class="card-content">
@@ -759,24 +1057,65 @@ function toggleAccordion(i) {
 						</div>
 					</div>
 				</div>
-				<div class="mob-drill">
-					<DataRemovelCarousel />
-				</div>
-			
-				
-					<div class="protection-bottom">
-						<p>
-							It's as simple as getting a text message - but instead of falling for a scam, you're
-							learning to spot one.
-						</p>
+
+				<div class="mobile">
+					<div class="des-drill protection-cards-2" bind:this={protectionCarousel}>
+						<div class="carousel-track-vertical">
+							<!-- Slide 1: cards 1-2 -->
+							<div class="carousel-group">
+								<div class="protection-card">
+									<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
+									<div class="card-content">
+										<p class="card-p">No complicated software to learn</p>
+									</div>
+								</div>
+								<div class="protection-card">
+									<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
+									<div class="card-content">
+										<p class="card-p">No tech skills required</p>
+									</div>
+								</div>
+							</div>
+
+							<!-- Slide 2: cards 3-4 -->
+							<div class="carousel-group">
+								<div class="protection-card">
+									<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
+									<div class="card-content">
+										<p class="card-p">Works on any phone or email</p>
+									</div>
+								</div>
+								<div class="protection-card">
+									<img src="/scam-sensei/green-icon.svg" alt="green-icon" />
+									<div class="card-content">
+										<p class="card-p">Fits right into your daily routine</p>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
-				
+
+					<!-- Dots for mobile -->
+					<div class="carousel-dots-vertical">
+						{#each [0, 1] as index}
+							<button
+								class="dot {protectionCurrentIndex === index ? 'active' : ''}"
+								onclick={() => goToProtectionSlide(index)}
+							></button>
+						{/each}
+					</div>
+				</div>
+
+				<div class="protection-bottom">
+					<p>
+						It's as simple as getting a text message - but instead of falling for a scam, you're
+						learning to spot one.
+					</p>
+				</div>
 			</div>
 		</div>
 	</div>
 </section>
-
-
 
 <section class="scam-cover">
 	<div class="container cover-content">
@@ -787,49 +1126,45 @@ function toggleAccordion(i) {
 				Practice with real-world scam scenarios like fake calls, phishing texts, and deepfake
 				voices—so you're prepared when it counts.
 			</p>
-			<div class=" des-deepfake protection-cards ">
+			<!-- Desktop version -->
+			<div class="desktop-scam-scenarios des-deepfake protection-cards">
 				<div class="cover-card protection-card">
-				<img src="/scam-sensei/deepfake.svg" alt="deepfake">
-
+					<img src="/scam-sensei/deepfake.svg" alt="deepfake" />
 					<div class="card-content">
 						<h4>Deepfake child voice scam</h4>
 						<p>Fake voices, emotional</p>
 					</div>
 				</div>
 				<div class="cover-card protection-card">
-					<img src="/scam-sensei/fbi.svg" alt="irs-fbi">
-
+					<img src="/scam-sensei/fbi.svg" alt="irs-fbi" />
 					<div class="card-content">
 						<h4>IRS/FBI calls</h4>
 						<p>Threats from fake authorities</p>
 					</div>
 				</div>
 				<div class="cover-card protection-card">
-				<img src="/scam-sensei/paypal.svg" alt="">
-
+					<img src="/scam-sensei/paypal.svg" alt="" />
 					<div class="card-content">
 						<h4>PayPal/phishing links</h4>
 						<p>Click traps steal data</p>
 					</div>
 				</div>
 				<div class="cover-card protection-card">
-					<img src="/scam-sensei/chrity.svg" alt="charity">
+					<img src="/scam-sensei/chrity.svg" alt="charity" />
 					<div class="card-content">
 						<h4>Charity scams</h4>
 						<p>Fake causes, real theft</p>
 					</div>
 				</div>
 				<div class="cover-card protection-card">
-					<img src="/scam-sensei/job.svg" alt="job">
-
+					<img src="/scam-sensei/job.svg" alt="job" />
 					<div class="card-content">
 						<h4>Job offers</h4>
 						<p>Scam jobs steal info</p>
 					</div>
 				</div>
 				<div class="cover-card protection-card">
-					<img src="/scam-sensei/fraud.svg" alt="investment">
-
+					<img src="/scam-sensei/fraud.svg" alt="investment" />
 					<div class="card-content">
 						<h4>Investment fraud</h4>
 						<p>Promises hide financial traps</p>
@@ -837,12 +1172,88 @@ function toggleAccordion(i) {
 				</div>
 			</div>
 
+			<!-- Mobile carousel version -->
+			<div class="mobile-scam-scenarios">
+				<div class="scam-scenarios-carousel" bind:this={scamScenariosCarousel}>
+					<div class="carousel-track-vertical">
+						<!-- Slide 1: Deepfake -->
+						<div class="carousel-group">
+							<div class="cover-card protection-card">
+								<img src="/scam-sensei/deepfake.svg" alt="deepfake" />
+								<div class="card-content">
+									<h4>Deepfake child voice scam</h4>
+									<p>Fake voices, emotional</p>
+								</div>
+							</div>
+						</div>
 
-		<div class="mob-deepfake">
-			<ProtectionCardsCarousel />
-		</div>
-	
-			
+						<!-- Slide 2: IRS/FBI -->
+						<div class="carousel-group">
+							<div class="cover-card protection-card">
+								<img src="/scam-sensei/fbi.svg" alt="irs-fbi" />
+								<div class="card-content">
+									<h4>IRS/FBI calls</h4>
+									<p>Threats from fake authorities</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Slide 3: PayPal -->
+						<div class="carousel-group">
+							<div class="cover-card protection-card">
+								<img src="/scam-sensei/paypal.svg" alt="" />
+								<div class="card-content">
+									<h4>PayPal/phishing links</h4>
+									<p>Click traps steal data</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Slide 4: Charity -->
+						<div class="carousel-group">
+							<div class="cover-card protection-card">
+								<img src="/scam-sensei/chrity.svg" alt="charity" />
+								<div class="card-content">
+									<h4>Charity scams</h4>
+									<p>Fake causes, real theft</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Slide 5: Job offers -->
+						<div class="carousel-group">
+							<div class="cover-card protection-card">
+								<img src="/scam-sensei/job.svg" alt="job" />
+								<div class="card-content">
+									<h4>Job offers</h4>
+									<p>Scam jobs steal info</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Slide 6: Investment fraud -->
+						<div class="carousel-group">
+							<div class="cover-card protection-card">
+								<img src="/scam-sensei/fraud.svg" alt="investment" />
+								<div class="card-content">
+									<h4>Investment fraud</h4>
+									<p>Promises hide financial traps</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Dots for mobile -->
+				<div class="carousel-dots-vertical">
+					{#each [0, 1, 2, 3, 4, 5] as index}
+						<button
+							class="dot {scamScenariosCurrentIndex === index ? 'active' : ''}"
+							onclick={() => goToScamScenariosSlide(index)}
+						></button>
+					{/each}
+				</div>
+			</div>
 		</div>
 		<div class="cover-right">
 			<img src="/scam-sensei/scamSvg.svg" alt="" />
@@ -889,7 +1300,12 @@ function toggleAccordion(i) {
 															alt="star--v1"
 														/>
 													{:else if star === 'half'}
-													<img width="24" height="24" src="https://img.icons8.com/fluency/48/star-half-empty.png" alt="star-half-empty"/>
+														<img
+															width="24"
+															height="24"
+															src="https://img.icons8.com/fluency/48/star-half-empty.png"
+															alt="star-half-empty"
+														/>
 													{:else}
 														{''}
 													{/if}
@@ -958,7 +1374,9 @@ function toggleAccordion(i) {
 	<div class="container a-section">
 		<div class="a-left">
 			<div class="a-top">
-				<button style="margin-bottom: 1rem; text-align: center;" class="p-btn btn">Answers Made Easy</button>
+				<button style="margin-bottom: 1rem; text-align: center;" class="p-btn btn"
+					>Answers Made Easy</button
+				>
 				<h1>Questions? We've Got Answers</h1>
 			</div>
 			<p class="a-para">
@@ -966,69 +1384,125 @@ function toggleAccordion(i) {
 				safe.
 			</p>
 			<div style="width: 100%;" class="p-button">
-				<button onclick={() => {
-					window.location.href = '#subscription';
-				}} class="btn btn-lg btn-secondary main-btn">Get Started <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<g clip-path="url(#clip0_5221_9539)">
-					<path d="M16.172 10.9997L10.808 5.63568L12.222 4.22168L20 11.9997L12.222 19.7777L10.808 18.3637L16.172 12.9997H4V10.9997H16.172Z" fill="white"/>
-					</g>
-					<defs>
-					<clipPath id="clip0_5221_9539">
-					<rect width="24" height="24" fill="white"/>
-					</clipPath>
-					</defs>
+				<button
+					onclick={() => {
+						window.location.href = '#subscription';
+					}}
+					class="btn btn-lg btn-secondary main-btn"
+					>Get Started <svg
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<g clip-path="url(#clip0_5221_9539)">
+							<path
+								d="M16.172 10.9997L10.808 5.63568L12.222 4.22168L20 11.9997L12.222 19.7777L10.808 18.3637L16.172 12.9997H4V10.9997H16.172Z"
+								fill="white"
+							/>
+						</g>
+						<defs>
+							<clipPath id="clip0_5221_9539">
+								<rect width="24" height="24" fill="white" />
+							</clipPath>
+						</defs>
 					</svg>
-					</button>
-
+				</button>
 			</div>
-			
 		</div>
 		<div class="b-left">
 			<div class="accordion">
 				<div class="accordion-item" class:open={openIndex === 0}>
-					<div class="accordion-header" onclick={() => toggleAccordion(0)} role="button" tabindex="0">
+					<div
+						class="accordion-header"
+						onclick={() => toggleAccordion(0)}
+						role="button"
+						tabindex="0"
+					>
 						Will this confuse my elderly parent who isn't good with technology?
 						<span class="arrow">
-							<img width="24" height="24" src={openIndex === 0 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
+							<img
+								width="24"
+								height="24"
+								src={openIndex === 0 ? '/scam-sensei/minus.svg' : '/scam-sensei/plus.svg'}
+								alt="expand-arrow--v2"
+							/>
 						</span>
 					</div>
 					<div class="accordion-content">
-						Not at all! Training comes through regular text messages and emails - no apps to download or passwords to remember. Everything is clearly marked as "SCAM SENSEI TRAINING."
+						Not at all! Training comes through regular text messages and emails - no apps to
+						download or passwords to remember. Everything is clearly marked as "SCAM SENSEI
+						TRAINING."
 					</div>
 				</div>
-			
+
 				<div class="accordion-item" class:open={openIndex === 1}>
-					<div class="accordion-header" onclick={() => toggleAccordion(1)} role="button" tabindex="1">
+					<div
+						class="accordion-header"
+						onclick={() => toggleAccordion(1)}
+						role="button"
+						tabindex="1"
+					>
 						What if someone thinks a training scenario is real?
 						<span class="arrow">
-							<img width="24" height="24" src={openIndex === 1 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
+							<img
+								width="24"
+								height="24"
+								src={openIndex === 1 ? '/scam-sensei/minus.svg' : '/scam-sensei/plus.svg'}
+								alt="expand-arrow--v2"
+							/>
 						</span>
 					</div>
 					<div class="accordion-content">
-						If someone falls for a training scenario thinking its real they will simply receive a notification and tips for future prevention. Plus, our 24/7 toll free live companion is always available to help if anyone gets confused.
+						If someone falls for a training scenario thinking its real they will simply receive a
+						notification and tips for future prevention. Plus, our 24/7 toll free live companion is
+						always available to help if anyone gets confused.
 					</div>
 				</div>
-			
+
 				<div class="accordion-item" class:open={openIndex === 2}>
-					<div class="accordion-header" onclick={() => toggleAccordion(2)} role="button" tabindex="2">
+					<div
+						class="accordion-header"
+						onclick={() => toggleAccordion(2)}
+						role="button"
+						tabindex="2"
+					>
 						How quickly will we see results?
 						<span class="arrow">
-							<img width="24" height="24" src={openIndex === 2 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
-						</span>
-					</div>
-					<div class="accordion-content">mob-drillhe first week. Real confidence builds over 30 days of consistent practice.
-					</div>
-				</div>
-			
-				<div class="accordion-item" class:open={openIndex === 3}>
-					<div class="accordion-header" onclick={() => toggleAccordion(3)} role="button" tabindex="3">
-						Is this really necessary for teenagers?
-						<span class="arrow">
-							<img width="24" height="24" src={openIndex === 3 ? "/scam-sensei/minus.svg" : "/scam-sensei/plus.svg"} alt="expand-arrow--v2" />
+							<img
+								width="24"
+								height="24"
+								src={openIndex === 2 ? '/scam-sensei/minus.svg' : '/scam-sensei/plus.svg'}
+								alt="expand-arrow--v2"
+							/>
 						</span>
 					</div>
 					<div class="accordion-content">
-						Absolutely. Teen scam losses increased 200% in 2024, especially around fake investments and social media schemes. We make the training engaging, not preachy.
+						mob-drillhe first week. Real confidence builds over 30 days of consistent practice.
+					</div>
+				</div>
+
+				<div class="accordion-item" class:open={openIndex === 3}>
+					<div
+						class="accordion-header"
+						onclick={() => toggleAccordion(3)}
+						role="button"
+						tabindex="3"
+					>
+						Is this really necessary for teenagers?
+						<span class="arrow">
+							<img
+								width="24"
+								height="24"
+								src={openIndex === 3 ? '/scam-sensei/minus.svg' : '/scam-sensei/plus.svg'}
+								alt="expand-arrow--v2"
+							/>
+						</span>
+					</div>
+					<div class="accordion-content">
+						Absolutely. Teen scam losses increased 200% in 2024, especially around fake investments
+						and social media schemes. We make the training engaging, not preachy.
 					</div>
 				</div>
 			</div>
@@ -1036,17 +1510,16 @@ function toggleAccordion(i) {
 	</div>
 </section>
 
-	
 <style>
 	@import url('https://fonts.cdnfonts.com/css/satoshi');
-	:root{
+	:root {
 		scroll-behavior: smooth;
 	}
 
 	section {
 		font-family: 'Satoshi', sans-serif !important;
 	}
-	
+
 	.container {
 		max-width: 1200px; /* limits how wide it can stretch */
 		margin: 0 auto; /* centers the container */
@@ -1078,11 +1551,11 @@ function toggleAccordion(i) {
 		box-shadow: 0px 0px 1px 0px rgba(44, 58, 114, 0.05) !important;
 	}
 
-.card-p{
-	color: #1e1d27 !important;
-	font-weight: 500 !important;
-	font-size: 18px !important;
-}
+	.card-p {
+		color: #1e1d27 !important;
+		font-weight: 500 !important;
+		font-size: 18px !important;
+	}
 	.main-btn {
 		font-weight: 700;
 		font-size: 18px;
@@ -1152,9 +1625,8 @@ function toggleAccordion(i) {
 	}
 	.protection-left {
 		position: relative;
-
 	}
-	.hero-img-2{
+	.hero-img-2 {
 		z-index: 100 !important;
 	}
 
@@ -1187,13 +1659,13 @@ function toggleAccordion(i) {
 		page-break-after: avoid;
 		page-break-before: avoid;
 		box-shadow: 0px 4px 4px 0px #23286914;
+		margin-bottom: 1rem;
 	}
 	.protection-card p {
 		font-size: 14px;
 		font-weight: 500;
 		color: var(--light-gray);
 	}
-
 
 	.protection-section-2 {
 		background-image: url('/scam-sensei/protect-bg.svg');
@@ -1212,7 +1684,6 @@ function toggleAccordion(i) {
 		width: 100%;
 		margin-top: -10px;
 		text-align: center;
-	
 	}
 	.step-header {
 		display: flex;
@@ -1224,15 +1695,13 @@ function toggleAccordion(i) {
 	.step-p {
 		width: 70%;
 		text-align: center;
-	
+
 		font-weight: 500;
 		font-size: 16px;
-		
 	}
 	.step-p-1 {
-		
 		text-align: center;
-		color: #2766DC;
+		color: #2766dc;
 		font-weight: 500;
 		font-size: 16px;
 		text-transform: uppercase;
@@ -1384,7 +1853,7 @@ function toggleAccordion(i) {
 		width: 450px;
 		padding: 1rem;
 	}
-	
+
 	.p-b-3-card p {
 		font-size: 18px;
 	}
@@ -1425,8 +1894,6 @@ function toggleAccordion(i) {
 		justify-content: center;
 	}
 
-	
-
 	.carousel-wrapper {
 		overflow: hidden;
 		width: 100%;
@@ -1434,12 +1901,8 @@ function toggleAccordion(i) {
 		border-radius: 8px;
 	}
 
-
-
-
-
 	.alert-section .container {
-		padding: 2rem 2rem 4rem 2rem;
+		padding: 2rem;
 	}
 	.alert-section {
 		background-image: url('/scam-sensei/alert-bg.svg');
@@ -1454,9 +1917,6 @@ function toggleAccordion(i) {
 
 	/* frustrating truth */
 	.Prob-p p:last-child {
-
-		
-		
 		border-radius: 10px;
 		padding: 18px 22px;
 		/* margin: 20px 0; */
@@ -1468,17 +1928,14 @@ function toggleAccordion(i) {
 			0 0 10px rgba(74, 158, 255, 0.25),
 			inset 0 0 6px rgba(255, 255, 255, 0.05);
 		position: relative;
-		backdrop-filter: blur(372.789px); 
+		backdrop-filter: blur(372.789px);
 	}
 
 	.Prob-p p:last-child::before {
-		
 		content: '';
 		position: absolute;
-	
-		
+
 		pointer-events: none;
-	
 	}
 
 	.Prob-p p:last-child .frustrating-truth {
@@ -1496,9 +1953,9 @@ function toggleAccordion(i) {
 
 	.glass-card {
 		position: relative;
-		background: rgba(255, 255, 255, 0.05); 
+		background: rgba(255, 255, 255, 0.05);
 		border: 0.93px solid rgba(255, 255, 255, 0.3);
-		backdrop-filter: blur(20px); 
+		backdrop-filter: blur(20px);
 		-webkit-backdrop-filter: blur(20px);
 		border-radius: 15px;
 		padding: 40px 60px;
@@ -1549,17 +2006,19 @@ function toggleAccordion(i) {
 	}
 	.protection-top h4,
 	.p-bottom-3-left h4 {
-	
 		font-size: 18px;
 		font-weight: 700;
 		color: #2766dc;
 		margin: 1rem 0;
 		text-transform: uppercase;
 	}
-	.protection-top h4{
+	.protection-top h4 {
 		text-align: center;
 	}
-	.protection-top p ,.p-bottom-3-left p ,.cover-left p , .feedback-top p{
+	.protection-top p,
+	.p-bottom-3-left p,
+	.cover-left p,
+	.feedback-top p {
 		font-size: 16px;
 		font-weight: 500;
 		color: #6b7782;
@@ -1592,11 +2051,11 @@ function toggleAccordion(i) {
 	.a-left {
 		width: 35% !important;
 	}
-	
-	.mobile-subscription{
+
+	.mobile-subscription {
 		display: none;
 	}
-	.carousel-section{
+	.carousel-section {
 		display: none;
 	}
 
@@ -1604,31 +2063,32 @@ function toggleAccordion(i) {
 		position: absolute;
 		top: -20%;
 		left: 11%;
-		width: 77.5%; 
-		transform: scaleX(0); 
+		width: 77.5%;
+		transform: scaleX(0);
 		transform-origin: left;
 		height: 4px;
-		background-color: #085edb !important; 
-		z-index: 2; 
+		background-color: #085edb !important;
+		z-index: 2;
 		transition: transform 0.8s ease-in-out;
 	}
-	.mob-deepfake , .mob-drill {
+	.mob-deepfake,
+	.mob-drill {
 		display: none !important;
 	}
-	
+
 	@media (max-width: 1200px) {
-		.steps-wrapper{
+		.steps-wrapper {
 			display: none;
 		}
-		.carousel-section{
+		.carousel-section {
 			display: block;
 		}
-		
+
 		.scam-cover .container {
 			padding: 4rem 2rem 4rem 2rem;
 		}
 		.container {
-			padding: 4rem 2rem; 
+			padding: 4rem 2rem;
 		}
 		.step-p {
 			width: 60%;
@@ -1645,7 +2105,6 @@ function toggleAccordion(i) {
 			position: relative !important;
 		}
 
-	
 		.protection-left img {
 			width: 100%;
 		}
@@ -1656,7 +2115,6 @@ function toggleAccordion(i) {
 		.steps-wrapper {
 			padding: 4rem 2rem;
 		}
-	
 	}
 
 	@media (max-width: 1180px) {
@@ -1685,8 +2143,6 @@ function toggleAccordion(i) {
 		}
 	}
 
-
-
 	@media (max-width: 1100px) {
 		.cover-content {
 			flex-direction: column-reverse;
@@ -1710,7 +2166,6 @@ function toggleAccordion(i) {
 		.protection-left img {
 			height: 50%;
 		}
-	
 	}
 
 	@media (max-width: 820px) {
@@ -1746,19 +2201,18 @@ function toggleAccordion(i) {
 			align-items: center;
 			justify-content: center;
 		}
-		.glass-card{
+		.glass-card {
 			width: 70%;
 		}
-		.circle-1{
-			top:2%;
+		.circle-1 {
+			top: 2%;
 			right: 8%;
 		}
-		.circle-2{
-			bottom:-9%;
+		.circle-2 {
+			bottom: -9%;
 			left: 8%;
 		}
 
-		
 		.protection-left {
 			width: 100%;
 			margin-top: 40px;
@@ -1790,28 +2244,30 @@ function toggleAccordion(i) {
 		}
 	}
 
-	
-
 	@media (max-width: 475px) {
-		.des-deepfake , .des-drill{
+		.des-deepfake {
 			display: none !important;
 		}
-		.mob-deepfake , .mob-drill {
+		.protection-card {
+			margin-bottom: 1rem;
+		}
+		.mob-deepfake {
 			display: block !important;
 		}
-		.cover-right{
+		.cover-right {
 			width: 100%;
 		}
 		.cover-right img {
 			width: 100% !important;
+			margin-left: -10%;
 		}
-		.glass-card{
+		.glass-card {
 			padding: 20px 10px !important;
 		}
-		.glass-card h1{
+		.glass-card h1 {
 			font-size: 70px !important;
 		}
-		
+
 		.accordion-section .container {
 			padding: 3rem 1rem !important;
 		}
@@ -1826,15 +2282,13 @@ function toggleAccordion(i) {
 			padding: 40px 16px 40px 16px !important;
 		}
 		.card-content p {
-			text-align: left;
+			text-align: center;
 		}
 
-		
 		.cover-left {
 			text-align: left;
 		}
 
-		
 		.price-card {
 			padding: 0;
 		}
@@ -1873,21 +2327,19 @@ function toggleAccordion(i) {
 			width: 330px !important;
 			padding: 1rem !important;
 		}
-	
+
 		.p-b-3-card p {
 			text-align: left;
 			font-size: 16px;
 		}
 
-	
-		
-		.glass-card{
+		.glass-card {
 			width: 100%;
 		}
-		.circle-1{
+		.circle-1 {
 			display: none;
 		}
-		.circle-2{
+		.circle-2 {
 			display: none;
 		}
 	}
@@ -1937,7 +2389,7 @@ function toggleAccordion(i) {
 			align-items: center;
 			justify-content: center;
 		}
-	
+
 		.top-left {
 			width: 100%;
 			display: flex;
@@ -1974,7 +2426,6 @@ function toggleAccordion(i) {
 			display: block;
 		}
 
-	
 		.container {
 			padding: 2rem 1rem 0.5rem 1rem; /* Adjusted padding for smaller screens */
 		}
@@ -1988,20 +2439,19 @@ function toggleAccordion(i) {
 			width: 350px;
 			padding: 1rem;
 		}
-	
+
 		.p-b-3-card p {
 			text-align: left;
 			font-size: 16px;
 		}
 
-	
-		.glass-card{
+		.glass-card {
 			width: 100%;
 		}
-		.circle-1{
+		.circle-1 {
 			display: none;
 		}
-		.circle-2{
+		.circle-2 {
 			display: none;
 		}
 	}
@@ -2018,8 +2468,6 @@ function toggleAccordion(i) {
 		padding: 6rem 2rem 0rem 2rem;
 		width: 100%; /* full width up to max */
 	}
-
-	
 
 	.steps-container {
 		display: flex;
@@ -2082,7 +2530,6 @@ function toggleAccordion(i) {
 		margin-bottom: 15px;
 	}
 
-
 	.step-title {
 		font-weight: bold;
 		font-size: 22px;
@@ -2095,8 +2542,6 @@ function toggleAccordion(i) {
 		font-weight: 500;
 		line-height: 22px;
 	}
-
-	
 
 	.timeline-line-2 {
 		position: absolute;
@@ -2153,11 +2598,7 @@ function toggleAccordion(i) {
 		transition:
 			opacity 0.4s ease,
 			transform 0.4s ease;
-	
 	}
-	
-
-
 
 	.step:not(.hidden) .step-number {
 		opacity: 1;
@@ -2165,33 +2606,32 @@ function toggleAccordion(i) {
 	}
 
 	@media (max-width: 1200px) {
-		
-	.steps-container {
-		display: flex;
-		justify-content: space-between;
-		flex-wrap: nowrap;
-		gap: 10px;
-		position: relative;
-		z-index: 1;
-		row-gap: 30px;
-		overflow-x: scroll;
-		scroll-snap-type: x mandatory;
-		overflow-x: auto;
-		scroll-snap-align: start;
-		scroll-behavior: smooth;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-width: none;
-		-ms-overflow-style: none;
-		scroll-snap-stop: always;
-	}
+		.steps-container {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: nowrap;
+			gap: 10px;
+			position: relative;
+			z-index: 1;
+			row-gap: 30px;
+			overflow-x: scroll;
+			scroll-snap-type: x mandatory;
+			overflow-x: auto;
+			scroll-snap-align: start;
+			scroll-behavior: smooth;
+			-webkit-overflow-scrolling: touch;
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+			scroll-snap-stop: always;
+		}
 	}
 	@media (max-width: 1024px) {
-		.p-bottom-3-left{
+		.p-bottom-3-left {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-		
+			width: 100%;
 		}
 		.steps-container {
 			justify-content: center;
@@ -2206,7 +2646,7 @@ function toggleAccordion(i) {
 		.cover-right img {
 			width: 120%;
 		}
-		
+
 		.main-btn {
 			padding: var(--padding-10) var(--padding-20);
 			font-size: var(--font-size-16);
@@ -2269,7 +2709,6 @@ function toggleAccordion(i) {
 			background-repeat: no-repeat;
 
 			margin-top: 0;
-			
 		}
 		.p-3-bottom {
 			display: flex;
@@ -2280,12 +2719,12 @@ function toggleAccordion(i) {
 		.p-b-3-card {
 			width: 650px;
 		}
-		
+
 		.p-bottom-3-right {
 			display: flex;
 			justify-content: center;
 		}
-	
+
 		.blur-person-2 {
 			display: block;
 			width: 100%;
@@ -2296,26 +2735,23 @@ function toggleAccordion(i) {
 		.p-bottom-3-left h4 {
 			text-align: center;
 		}
-		.a-top{
+		.a-top {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-		
 		}
-		.a-para{
+		.a-para {
 			text-align: center;
 		}
-		.p-button{
+		.p-button {
 			width: 100%;
 			text-align: center;
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-		
 		}
-
 	}
 
 	@media (max-width: 768px) {
@@ -2351,13 +2787,11 @@ function toggleAccordion(i) {
 			width: 590px;
 			padding: 2rem;
 		}
-	
+
 		.p-b-3-card p {
 			text-align: left;
 			font-size: 16px;
 		}
-
-		
 	}
 	@media (max-width: 600px) {
 		.step {
@@ -2409,7 +2843,6 @@ function toggleAccordion(i) {
 		flex-direction: column;
 		gap: 20px;
 	}
-	
 
 	.accordion .accordion-item {
 		border: 1px solid #eaf1fa;
@@ -2435,7 +2868,7 @@ function toggleAccordion(i) {
 		align-items: center;
 		font-size: 18px;
 		color: #1e1d27;
-			transition: all 0.3s ease;
+		transition: all 0.3s ease;
 	}
 
 	.accordion-content {
@@ -2455,37 +2888,33 @@ function toggleAccordion(i) {
 	}
 	.accordion-item.open {
 		background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
-	
 	}
 
-@keyframes slideDown {
-	from {
-		opacity: 0;
-		transform: translateY(-10px);
-		max-height: 0;
+	@keyframes slideDown {
+		from {
+			opacity: 0;
+			transform: translateY(-10px);
+			max-height: 0;
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+			max-height: 200px;
+		}
 	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-		max-height: 200px;
+
+	.accordion-item.open {
+		background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
+		transition: all 0.3s ease;
 	}
-}
-
-.accordion-item.open {
-	background: linear-gradient(180deg, #e2f4fe 0%, rgba(173, 245, 254, 0.56) 100%);
-	transition: all 0.3s ease;
-}
-
-.arrow {
-	transition: transform 0.3s ease;
-}
-
-
 
 	.arrow {
 		transition: transform 0.3s ease;
 	}
 
+	.arrow {
+		transition: transform 0.3s ease;
+	}
 
 	.carousel-wrapper {
 		position: relative;
@@ -2632,13 +3061,7 @@ function toggleAccordion(i) {
 			flex-direction: column;
 			gap: 8rem;
 		}
-	
 	}
-	
-
-
-
-
 
 	.see-less,
 	.see-more {
@@ -2673,22 +3096,16 @@ function toggleAccordion(i) {
 		flex-direction: column;
 		gap: 10px;
 	}
-	.main-sub{
-	text-transform: uppercase;
-	font-size: 14px;
-}
-	
-	
-
-
+	.main-sub {
+		text-transform: uppercase;
+		font-size: 14px;
+	}
 
 	.solution-body p {
 		font-size: 16px;
 		font-weight: 500;
 		color: #6b7782;
 	}
-
-	
 
 	.protection-cards-grid {
 		display: grid;
@@ -2698,57 +3115,51 @@ function toggleAccordion(i) {
 		width: 100%;
 		justify-items: center;
 	}
-	
+
 	.step-span {
-		color: #0029C9;
+		color: #0029c9;
 		font-weight: 700;
 	}
-
-
-
 
 	@media (max-width: 800px) {
-		.main-sub{
+		.main-sub {
 			text-align: center !important;
 		}
-		.mobile-subscription{
-		background-color: #ffffff;
-		padding: 1rem 20px;
-		border-radius: 16px;
-		display: flex !important;
-		flex-direction: column !important;
-		
-		gap: 2rem !important;
+		.mobile-subscription {
+			background-color: #ffffff;
+			padding: 1rem 20px;
+			border-radius: 16px;
+			display: flex !important;
+			flex-direction: column !important;
 
+			gap: 2rem !important;
 
-		margin: 2rem auto !important;
-	}
-	h4 {
-		font-size: 24px;
-		font-weight: 700;
-		margin-bottom: 20px;
-		color: #0a2e55;
-	}
-	.mobile-subscription span {
+			margin: 2rem auto !important;
+		}
+		h4 {
+			font-size: 20px;
+			font-weight: 700;
+			margin-bottom: 20px;
+			color: #0a2e55;
+		}
+		.mobile-subscription span {
 			font-size: 15px;
 			font-weight: 500;
-		color: #0a2e55;
-	}
-	ul {
-		display: flex;
-		flex-direction: column;
-		gap: 15px;
-	}
-	li {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-	}
-		.desktop-subscription{
+			color: #0a2e55;
+		}
+		ul {
+			display: flex;
+			flex-direction: column;
+			gap: 15px;
+		}
+		li {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+		.desktop-subscription {
 			display: none;
 		}
-		
-	
 	}
 
 	@media (max-width: 768px) {
@@ -2757,19 +3168,12 @@ function toggleAccordion(i) {
 			gap: 20px;
 		}
 
-
 		.carousel-wrapper {
 			height: auto;
 		}
-
-
-	
 	}
 
-
 	@media (max-width: 480px) {
-	
-
 		.step-header h2 {
 			font-size: 1.5rem;
 		}
@@ -2778,14 +3182,13 @@ function toggleAccordion(i) {
 			font-size: 0.9rem;
 		}
 
-		
-		.glass-card{
+		.glass-card {
 			width: 100% !important;
 		}
-		.circle-1{
+		.circle-1 {
 			display: none !important;
 		}
-		.circle-2{
+		.circle-2 {
 			display: none !important;
 		}
 		.protection-left {
@@ -2830,41 +3233,421 @@ function toggleAccordion(i) {
 
 		.big-left,
 		.right-stack img {
-			width: 100%; 
+			width: 100%;
 		}
 
 		.right-stack {
-			flex-direction: column; 
+			flex-direction: column;
 			justify-content: center;
 		}
 	}
 	.p-button {
-  background: rgba(255, 255, 255, 0.2); 
-  backdrop-filter: blur(12px);
+		background: rgba(255, 255, 255, 0.2);
+		backdrop-filter: blur(12px);
 
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 999px; 
+		-webkit-backdrop-filter: blur(10px);
+		border-radius: 999px;
 
-  /* padding: 6px; */
-  width: fit-content;
-  
-}
+		/* padding: 6px; */
+		width: fit-content;
+	}
 
-.border-gradient {
-	background: linear-gradient(to bottom right, #406587, rgba(90, 101, 135, 0)); 
- padding: 5px;
-  display: inline-block; 
-  border-radius: 16px; 
-}
+	.border-gradient {
+		background: linear-gradient(to bottom right, #406587, rgba(90, 101, 135, 0));
+		padding: 5px;
+		display: inline-block;
+		border-radius: 16px;
+	}
 
-
-	.mobile-subscription{
+	.mobile-subscription {
 		display: none;
 	}
 	@media (max-width: 475px) {
-		.border-gradient{
+		.border-gradient {
 			display: none !important;
 		}
 	}
+	.pricecards-carousel {
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+		margin-top: 1rem;
+	}
 
+	.carousel-track {
+		display: flex;
+		transition: transform 0.4s ease-in-out;
+		width: 100%;
+	}
+
+	.carousel-slide {
+		min-width: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.carousel-dots {
+		display: flex;
+		justify-content: center;
+		margin-top: 12px;
+		gap: 10px;
+	}
+
+	.carousel-dots .dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		border: none;
+		background-color: #d1d5db;
+		cursor: pointer;
+	}
+
+	.carousel-dots .dot.active {
+		background-color: #3b82f6;
+	}
+
+	@media (max-width: 480px) {
+		.carousel-slide {
+			padding: 0 10px;
+		}
+	}
+
+	/* Default styles - show desktop, hide mobile */
+	.desktop {
+		display: block;
+	}
+
+	.mobile {
+		display: none;
+	}
+
+	.desktop-data-removal {
+		display: block;
+	}
+
+	.mobile-data-removal {
+		display: none;
+	}
+
+
+
+	.mobile-scam-scenarios {
+		display: none;
+	}
+
+	.desktop-alert-images {
+		display: block;
+	}
+
+	.mobile-alert-carousel {
+		display: none;
+	}
+
+	/* Desktop default: 2x2 grid */
+	.desktop .protection-cards-2 {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+
+	.desktop .protection-card {
+		background: #fff;
+		border-radius: 12px;
+		padding: 16px;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		border: 1px solid #e5e7eb;
+		flex: 1 1 calc(50% - 8px);
+	}
+
+	/* Mobile carousel */
+	@media (max-width: 475px) {
+		.desktop {
+			display: none !important;
+		}
+
+		.mobile {
+			display: block !important;
+		}
+
+		.mobile .protection-cards-2 {
+			overflow: hidden;
+			/* height: 200px; Fixed height for carousel */
+			position: relative;
+			width: 100%;
+		}
+
+		.mobile .carousel-track-vertical {
+			display: flex;
+	
+	transition: transform 0.4s ease-in-out;
+	height: 200px; /* Same as container height */
+	width: 100%;
+		}
+
+		.mobile .carousel-group {
+			min-width: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		}
+
+		.mobile .protection-card {
+			background: #fff;
+			border-radius: 12px;
+			padding: 16px;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			border: 1px solid #e5e7eb;
+			flex: 1;
+			width: 100%;
+		}
+
+		.mobile .carousel-dots-vertical {
+			display: flex;
+			justify-content: center;
+			margin-top: 10px;
+			gap: 6px;
+		}
+
+		.mobile .carousel-dots-vertical .dot {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			border: none;
+			background: #d1d5db;
+			cursor: pointer;
+		}
+
+		.mobile .carousel-dots-vertical .dot.active {
+			background: #22c55e;
+			transform: scale(1.2);
+		}
+
+		/* Data removal carousel mobile styles */
+		.desktop-data-removal {
+			display: none !important;
+		}
+
+		.mobile-data-removal {
+			display: block !important;
+		}
+
+		.mobile-data-removal .data-removal-carousel {
+			overflow: hidden;
+			/* height: 200px; Fixed height for carousel */
+			position: relative;
+			width: 100%;
+		}
+
+		.mobile-data-removal .carousel-track-vertical {
+			display: flex;
+	
+			transition: transform 0.4s ease-in-out;
+			height: 200px; /* Same as container height */
+			width: 100%;
+		}
+
+		.mobile-data-removal .carousel-group {
+			min-width: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		}
+
+		.mobile-data-removal .p-b-3-card {
+			background: #fff;
+			border-radius: 12px;
+			padding: 16px;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			border: 1px solid #e5e7eb;
+			flex: 1;
+			margin-bottom: 1rem; /* Remove bottom margin for carousel */
+		}
+
+		.mobile-data-removal .carousel-dots-vertical {
+			display: flex;
+			justify-content: center;
+			margin-top: 10px;
+			gap: 6px;
+		}
+
+		.mobile-data-removal .carousel-dots-vertical .dot {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			border: none;
+			background: #d1d5db;
+			cursor: pointer;
+		}
+
+		.mobile-data-removal .carousel-dots-vertical .dot.active {
+			background: #0ea5e9; /* Sky blue color */
+			transform: scale(1.2);
+		}
+
+		/* Scam scenarios carousel mobile styles */
+		.desktop-scam-scenarios {
+			display: none !important;
+		}
+
+		.mobile-scam-scenarios {
+			display: block !important;
+		}
+
+		.mobile-scam-scenarios .scam-scenarios-carousel {
+			overflow: hidden;
+			height: 200px; /* Fixed height for carousel */
+			position: relative;
+		}
+
+		.mobile-scam-scenarios .carousel-track-vertical {
+			display: flex;
+			flex-direction: column;
+			transition: transform 0.4s ease-in-out;
+			height: 200px; /* Same as container height */
+		}
+
+		.mobile-scam-scenarios .carousel-group {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			height: 200px; /* Fixed height for each slide */
+			flex-shrink: 0; /* Prevent shrinking */
+			padding: 0 2rem;
+		}
+
+		.mobile-scam-scenarios .cover-card {
+			background: #ffffff;
+			border-radius: 16px;
+			padding: 24px;
+			border: 1px solid #e5e7eb;
+			transition: all 0.3s ease;
+			width: 100%;
+
+			height: 180px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+			gap: 16px;
+			flex: 1;
+		}
+
+		.mobile-scam-scenarios .protection-card {
+			background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+			border: 1px solid #e2e8f0;
+		}
+
+		.mobile-scam-scenarios .carousel-dots-vertical {
+			display: flex;
+			justify-content: center;
+			margin-top: 10px;
+			gap: 6px;
+		}
+
+		.mobile-scam-scenarios .carousel-dots-vertical .dot {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			border: none;
+			background: #d1d5db;
+			cursor: pointer;
+		}
+
+		.mobile-scam-scenarios .carousel-dots-vertical .dot.active {
+			background: #0ea5e9; /* Sky blue color */
+			transform: scale(1.2);
+		}
+
+		/* Alert carousel mobile styles */
+		.desktop-alert-images {
+			display: none !important;
+		}
+
+		.mobile-alert-carousel {
+			display: block !important;
+		}
+
+		.mobile-alert-carousel .alert-carousel {
+			overflow: hidden;
+			height: 450px; /* Increased height for carousel */
+			position: relative;
+		}
+
+		.mobile-alert-carousel .carousel-track-vertical {
+			display: flex;
+			flex-direction: column;
+			transition: transform 0.4s ease-in-out;
+			height: 450px; /* Same as container height */
+		}
+
+		.mobile-alert-carousel .carousel-group {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			height: 450px; /* Fixed height for each slide */
+			flex-shrink: 0; /* Prevent shrinking */
+		}
+
+		.mobile-alert-carousel .alert-slide {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100%;
+			width: 100%;
+		}
+
+		.mobile-alert-carousel .alert-image {
+			width: 100%;
+			height: auto;
+			max-height: 420px; /* Increased max height */
+			object-fit: contain;
+		}
+
+		.mobile-alert-carousel .right-stack-mobile {
+			display: flex;
+			flex-direction: column;
+			gap: 30px; /* Increased gap between images */
+			width: 100%;
+			height: 100%;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.mobile-alert-carousel .right-stack-mobile .alert-image {
+			width: 100%;
+			height: auto;
+			max-height: 180px; /* Increased max height for stacked images */
+			object-fit: contain;
+		}
+
+		.mobile-alert-carousel .carousel-dots-vertical {
+			display: flex;
+			justify-content: center;
+			margin-top: 15px;
+			gap: 8px;
+		}
+
+		.mobile-alert-carousel .carousel-dots-vertical .dot {
+			width: 10px;
+			height: 10px;
+			border-radius: 50%;
+			border: none;
+			background: #d1d5db;
+			cursor: pointer;
+		}
+
+		.mobile-alert-carousel .carousel-dots-vertical .dot.active {
+			background: #0ea5e9; /* Sky blue color */
+			transform: scale(1.2);
+		}
+	}
 </style>

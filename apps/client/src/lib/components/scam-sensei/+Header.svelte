@@ -475,10 +475,7 @@
 		
 	}
 	@media (max-width: 900px) {
-		.header {
-			background-image: url('/scam-sensei/header-bg-2.svg');
-			aspect-ratio: inherit;
-		}
+		
 /* 
 		.header-content {
 			padding: 30px 80px 50px 20px;
