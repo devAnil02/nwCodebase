@@ -73,7 +73,9 @@
 					<h3>{data.heading}</h3>
 					<h5>{data.sub_heading}</h5>
 					<div class="scam-btn d-none">
-						<button class="btn" onclick={() => window.location.href = '#plans'}>Get Protected Now</button>
+						<button class="btn" onclick={() => (window.location.href = '#plans')}
+							>Get Protected Now</button
+						>
 					</div>
 					<span class="phishing m-none">
 						<h5>{data.cards[0]?.heading}</h5>
@@ -104,7 +106,9 @@
 			/>
 		</div>
 		<div class="scam-btn m-none">
-			<button class="btn" onclick={() => window.location.href = '#plans'}>Get Protected Now</button>
+			<button class="btn" onclick={() => (window.location.href = '#plans')}
+				>Get Protected Now</button
+			>
 		</div>
 	</Wrapper>
 </section>
@@ -474,7 +478,7 @@
 			position: absolute;
 			text-align: center;
 			bottom: -240px;
-			left:185px;
+			left: 185px;
 			padding: 0.5rem 5%;
 			display: flex !important;
 			align-items: center;
@@ -659,7 +663,5 @@
 	}
 
 	@media only screen and (min-width: 1280px) and (max-width: 1600px) {
-		
 	}
-	
 </style>

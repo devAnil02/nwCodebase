@@ -13,9 +13,9 @@
 	});
 	let modalKey = 0;
 
-	let formData = $derived(modalState?.formData);
-	let isSubmitting = $derived(modalState?.isSubmitting);
-	let submitSuccess = $derived(modalState?.submitSuccess);
+	let formData = $state(modalState?.formData);
+	let isSubmitting = $state(modalState?.isSubmitting);
+	let submitSuccess = $state(modalState?.submitSuccess);
 	const toggleModal = () => {
 		modalStore.toggleModal();
 	};
