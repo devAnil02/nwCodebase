@@ -168,7 +168,7 @@
 			{/if}
 
 			<div class="scam-btn center">
-				<button class="btn" on:click={modalStore.toggleModal}>Get Protected Now</button>
+				<button class="btn" on:click={() => window.location.href = '#plans'}>Get Protected Now</button>
 			</div>
 		{/if}
 	</Wrapper>

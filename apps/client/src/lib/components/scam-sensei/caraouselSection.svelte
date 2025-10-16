@@ -212,24 +212,24 @@
     </div>
 
     <div class="arrows">
-      <div onclick={prevSlide} role="button" tabindex="0">
-        {#key leftClicked}
-          {#if leftClicked}
-            <img src="/scam-sensei/right-arrow.svg" alt="Left arrow" class="left-arrow" />
-          {:else}
+      <div class="arrow-btn" class:clicked={leftClicked} onclick={prevSlide} role="button" tabindex="0" onkeydown={(e) => null}>
+        <!-- {#key leftClicked} -->
+          <!-- {#if leftClicked} -->
+          <img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
+          <!-- {:else}
             <img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
-          {/if}
-        {/key}
+          {/if} -->
+        <!-- {/key} -->
       </div>
 
-      <div onclick={nextSlide} role="button" tabindex="0">
-        {#key rightClicked}
-          {#if rightClicked}
-            <img src="/scam-sensei/right-arrow.svg" alt="right arrow" />
-          {:else}
+      <div class="arrow-btn right-arrow" class:clicked={rightClicked} onclick={nextSlide} role="button" tabindex="0" onkeydown={(e) => null}>
+        <!-- {#key rightClicked} -->
+          <!-- {#if rightClicked} -->
+          <img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
+          <!-- {:else}
             <img src="/scam-sensei/left-arrow.svg" alt="Right arrow" class="right-arrow" />
-          {/if}
-        {/key}
+          {/if} -->
+        <!-- {/key} -->
       </div>
     </div>
   </div>
@@ -338,14 +338,28 @@
     .arrows {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 22px;
       margin-top: 20px;
       pointer-events: none;
+      width: 100%;
+    }
+
+    .arrow-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
     }
 
     .arrows img {
       cursor: pointer;
       pointer-events: auto;
+    }
+
+    .arrow-btn.clicked img {
+      background: linear-gradient(180deg, #E2F4FE 0%, #ADF5FE 100%);
+      border-radius: 50%;
     }
 
     .right-arrow,

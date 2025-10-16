@@ -29,7 +29,9 @@
 					<p class="p-description">{description}</p>
 				</div>
 	
-				<span class="members">(4 members)</span>
+				<div class="p-member">
+					<p class="members">4 members</p>
+				</div>
 			</div>
 			{#if hasDiscount}
 				<div class="discount"><span>30% </span>Off</div>
@@ -163,14 +165,23 @@
 
 
 
-    .members {
 
-font-weight: 500;
-font-size: 20px;
-color: #2766DC ;
-
-}
-
+.p-member {
+		display: inline-block; /* shrink to fit content */
+		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
+		padding: 2px; /* thickness of the border */
+		border-radius: 999px; /* full pill */
+	}		
+	.members {
+		border-radius: 999px;
+		background: #ffffff; /* inner background */
+		padding: 6px 16px; /* balanced padding */
+		font-weight: 700;
+		font-size: 14px;
+		color: #0a2e55;
+		text-align: center;
+		line-height: 1; /* keeps pill compact */
+	}
 	.discount {
 		border-radius: 999px;
 		background: rgba(104, 253, 193, 1);
