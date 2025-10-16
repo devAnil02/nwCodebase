@@ -2,12 +2,13 @@
     import { modalStore } from '../../stores/storeModal';
     import TextAnimate from './ui/TextAnimate.svelte';
     import Star from './icon/Star.svelte';
+	import { PUBLIC_PRODUCT_URL } from '$env/static/public';
 
     const { hero } = $props();
     const isOpen = $state(false);
-    const toggle = () => {
-        modalStore.toggleModal();
-    };
+    // const toggle = () => {
+    //     modalStore.toggleModal();
+    // };
 </script>
 
 <div class="hero-container">
@@ -30,7 +31,7 @@
                 to get your money back
             </h1>
             <p class="hero-subheading">{hero.sub_heading}</p>
-            <button onclick={toggle} style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500">
+            <button 	onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')} style="letter-spacing: 1px;" class="btn btn-arrow btn-secondary btn-lg font-500">
                 Report My Scam for Free
             </button>
 

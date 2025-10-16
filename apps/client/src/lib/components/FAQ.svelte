@@ -64,7 +64,7 @@
 					{serverData.description}
 				</p>
 
-				<button class="btn" onclick={modalStore.toggleModal}>Get Protected Now</button>
+				<button class="btn" onclick={() => window.location.href = '#plans'}>Get Protected Now</button>
 			</section>
 
 			<section class="bottom">

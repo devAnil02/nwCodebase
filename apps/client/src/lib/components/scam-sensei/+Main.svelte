@@ -1272,7 +1272,7 @@
 	<div class="feedback-content container">
 		<div class="feedback-top">
 			<button class="p-btn btn"> Testimonials</button>
-			<h2>Trust Own Customers</h2>
+			<h2>Trusted by Families Like Yours</h2>
 			<p>
 				Discover what our clients have to say about their experiences with us. Their honest feedback
 				drives our commitment to excellence and continuous improvement.
@@ -1354,24 +1354,24 @@
 			</div>
 		</div>
 		<div class="arrows">
-			<div onclick={scrollPrev} role="button" tabindex="0" onkeydown={(e) => null}>
-				{#key leftClicked}
-					{#if leftClicked}
-						<img src="/scam-sensei/right-arrow.svg" alt="Left arrow" class="left-arrow" />
-					{:else}
+			<div class="arrow-btn" class:clicked={leftClicked} onclick={scrollPrev} role="button" tabindex="0" onkeydown={(e) => null}>
+				<!-- {#key leftClicked} -->
+					<!-- {#if leftClicked} -->
+					<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
+					<!-- {:else}
 						<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
-					{/if}
-				{/key}
+					{/if} -->
+				<!-- {/key} -->
 			</div>
 
-			<div onclick={scrollNext} role="button" tabindex="0" onkeydown={(e) => null}>
-				{#key rightClicked}
-					{#if rightClicked}
-						<img src="/scam-sensei/right-arrow.svg" alt="right arrow" />
-					{:else}
+			<div class="arrow-btn right-arrow" class:clicked={rightClicked} onclick={scrollNext} role="button" tabindex="0" onkeydown={(e) => null}>
+				<!-- {#key rightClicked} -->
+					<!-- {#if rightClicked} -->
+					<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
+					<!-- {:else}
 						<img src="/scam-sensei/left-arrow.svg" alt="Right arrow" class="right-arrow" />
-					{/if}
-				{/key}
+					{/if} -->
+				<!-- {/key} -->
 			</div>
 		</div>
 	</div>
@@ -1716,12 +1716,13 @@
 
 	.sub-container {
 		background-image: url('/scam-sensei/subscription-bg.svg');
-		background-size: contain;
+		background-size: cover;
 		background-repeat: no-repeat;
 		background-position: center;
+		border-radius: 30px;
 
 		margin-top: 0;
-		padding: 100px 70px 60px 70px;
+		padding: 70px 70px 60px 70px;
 	}
 
 	.subscription-section {
@@ -1837,9 +1838,11 @@
 	.arrows {
 		display: flex;
 		justify-content: center;
+		align-items: center;
 		gap: 22px;
 		margin-top: 20px;
 		pointer-events: none;
+		width: 100%;
 	}
 	.arrows img {
 		cursor: pointer;
@@ -2092,6 +2095,9 @@
 	}
 
 	@media (max-width: 1200px) {
+		.sub-container {
+			border-radius: 0px;
+		}
 		.steps-wrapper {
 			display: none;
 		}
@@ -3990,5 +3996,17 @@
 	}
 	#data-removal-btn{
 		margin-top: 2rem !important;
+	}
+	.arrow-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+	
+	}
+	.arrow-btn.clicked img{
+		background: linear-gradient(180deg, #E2F4FE 0%, #ADF5FE 100%);
+		border-radius: 50%;
+	
 	}
 </style>

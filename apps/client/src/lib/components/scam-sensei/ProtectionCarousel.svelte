@@ -21,7 +21,6 @@
         benefits: [
           "Build your parents' confidence",
           'Track progress daily',
-,
           " Finally, peace of mind"
         ]
       },

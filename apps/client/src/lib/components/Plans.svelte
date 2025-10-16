@@ -4,7 +4,7 @@
 	import { modalStore } from '../../stores/storeModal';
 	import '../styles/Plans.css';
 	const { data } = $props();
-	import { PUBLIC_PRODUCT_URL } from '$env/static/public';	
+	import { PUBLIC_PRODUCT_URL, PUBLIC_STRIPE_BASE_URL, PUBLIC_CHECKOUT_BASE_URL } from '$env/static/public';	
 
 	let modalState;
 	const unsubscribe = modalStore.subscribe((state) => {
@@ -12,6 +12,8 @@
 	});
 
 	let currentIndex = $state(1);
+	let planBUuid = $state(null);
+	let countryCode = 'US';
 
 	// Pricing helpers (premium card)
 	function parseNumber(value) {
@@ -92,11 +94,69 @@
 	/* ----------------- CHANGES START ----------------- */
 	/* ----------------- CHANGES END ----------------- */
 
+	// Custom API function to fetch plans
+	async function fetchPlansWithCountryCode(countryCode = 'US') {
+		try {
+			console.log('Calling API with country code:', countryCode);
+			
+			const query = `?country_code=${countryCode}`;
+			const response = await fetch(`${PUBLIC_STRIPE_BASE_URL}/stripe/get-plans${query}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+					accept: 'application/json'
+				}
+			});
+
+			if (!response.ok) {
+				const errorData = await response.json().catch(() => ({}));
+				throw new Error(errorData.message || 'Something went wrong');
+			}
+
+			const json = await response.json();
+			console.log('API Response:', json);
+			
+			// Extract plan with type "B"
+			const planB = json.plans.find(plan => plan.plan_type === 'B');
+			if (planB) {
+				planBUuid = planB.plan_uuid;
+				console.log('Plan B UUID:', planBUuid);
+			} else {
+				console.warn('No plan with type "B" found');
+			}
+			
+			return json;
+		} catch (error) {
+			console.error('Error fetching plans:', error);
+			throw error;
+		}
+	}
+
+	// Function to handle premium button click
+	function handlePremiumClick() {
+		if (planBUuid) {
+			const checkoutUrl = `${PUBLIC_CHECKOUT_BASE_URL}/subscription?plan=${planBUuid}&country_code=${countryCode}&origin=home`;
+			console.log('Redirecting to checkout:', checkoutUrl);
+			window.location.href = checkoutUrl;
+		} else {
+			console.error('Plan B UUID not available');
+		}
+	}
+
+	// Call API on mount
+	onMount(async () => {
+		try {
+			await fetchPlansWithCountryCode('US');
+		} catch (error) {
+			console.error('Failed to fetch plans:', error);
+		}
+	});
+
 	const premiumStrike = $derived(parseNumber(data?.cards?.[0]?.strike_price));
 	const premiumAnnual = $derived(parseNumber(data?.cards?.[0]?.price));
 	const premiumDiscount = $derived(Math.max(premiumStrike - premiumAnnual, 0));
 	const premiumMonthly = $derived(premiumAnnual ? premiumAnnual / 12 : 0);
-	const premiumMonthlyDisplay = $derived(premiumMonthly ? `$${premiumMonthly.toFixed(1)}` : '');
+	const premiumMonthlyDisplay = $derived(premiumMonthly ? `$${premiumMonthly.toFixed(2)}` : '');
 </script>
 
 <section id="plans" class="plans-container">
@@ -127,7 +187,7 @@
 								<h3 class="premium-header center">{data?.cards?.[0]?.heading}</h3>
 								<p class="premium-desc center">{data?.cards?.[0]?.description || ''}</p>
 								{#if premiumDiscount > 0}
-									<div class="discount-pill center">${premiumDiscount} Off</div>
+									<div class="discount-pill center">30% Off</div>
 								{/if}
 								<div class="price-display center">
 									<span class="price-just">Just</span>
@@ -157,8 +217,7 @@
 							</div>
 
 							<button
-							
-									onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}
+							onclick={handlePremiumClick}
 								class="select-button premium-select-button"
 								style="margin-top: 2.5rem; margin-bottom: 0.5rem;"
 							>
@@ -298,7 +357,7 @@
 											{/if}
 										</div>
 										<button
-										onclick={() => window.open(PUBLIC_PRODUCT_URL, '_blank')}
+										onclick={handlePremiumClick}
 											class="select-button premium-select-button"
 											style="margin-top: 1.5rem; margin-bottom: 0.5rem;"
 										>

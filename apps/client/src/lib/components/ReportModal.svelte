@@ -6,16 +6,16 @@
 	import { PUBLIC_PRODUCT_URL } from '$env/static/public';
 
 	// Subscribe to the store
-	let modalState;
+	let modalState = $state();
 	const unsubscribe = modalStore.subscribe((state) => {
 		console.log('ReportModal: Store updated', state);
 		modalState = state;
 	});
 	let modalKey = 0;
 
-	let formData = modalState.formData;
-	let isSubmitting = modalState.isSubmitting;
-	let submitSuccess = modalState.submitSuccess;
+	let formData = $derived(modalState?.formData);
+	let isSubmitting = $derived(modalState?.isSubmitting);
+	let submitSuccess = $derived(modalState?.submitSuccess);
 	const toggleModal = () => {
 		modalStore.toggleModal();
 	};
@@ -121,7 +121,7 @@
 </button>
 
 <!-- Modal Overlay -->
-{#if modalState.showModal}
+{#if modalState?.showModal}
 	<div
 		class="modal-overlay"
 		role="button"
