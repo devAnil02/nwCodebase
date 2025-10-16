@@ -543,23 +543,30 @@
 				<button class="p-btn btn">The Problem</button>
 				<h2 class="main-title">
 					Scams Happens Every 6 Minutes in America
-<img src="/scam-sensei/america.svg" alt="" />
+					<img src="/scam-sensei/america.svg" alt="" />
 				</h2>
-				<h4 class="main-sub">
-					Traditional protection only saves you from old threats.
-				</h4>
+				<h4 class="main-sub">Traditional protection only saves you from old threats.</h4>
 				<div class="Prob-p">
 					<ul>
-						<li class="Prob-li"> Call filters only block known spam numbers, not new scammers using legitimate-looking lines
+						<li class="Prob-li">
+							Call filters only block known spam numbers, not new scammers using legitimate-looking
+							lines
 						</li>
-					<li class="Prob-li">Site blockers flag threats after thousands are scammed, by the time it's listed, it's too late
-					</li>
-					<li class="Prob-li">Protection tools catch malware, not the psychological tactics that make people hand over money</li>
+						<li class="Prob-li">
+							Site blockers flag threats after thousands are scammed, by the time it's listed, it's
+							too late
+						</li>
+						<li class="Prob-li">
+							Protection tools catch malware, not the psychological tactics that make people hand
+							over money
+						</li>
 					</ul>
 
 					<div class="border-gradient">
 						<p>
-							<span class="frustrating-truth">What's missing: </span> The ability to recognize a scam in the moment—before clicking, before transferring, before it's too late.
+							<span class="frustrating-truth">What's missing: </span> The ability to recognize a scam
+							in the moment—before clicking, before transferring, before it's too late.
+						</p>
 					</div>
 				</div>
 			</div>
@@ -640,8 +647,7 @@
 			<div class="protection-content-1">
 				<div class=" 	">
 					<button class="p-btn btn">Family Guard</button>
-					<h2>Protection Tailored for Every Family Member
-					</h2>
+					<h2>Protection Tailored for Every Family Member</h2>
 				</div>
 				<div class="p-button">
 					<button
@@ -661,31 +667,33 @@
 					quote="Give Your Parents a Shield Against Scammers
 "
 					benefits={[
-				    "Build your parents' confidence",
-          'Track progress daily',
-          " Finally, peace of mind"
+						"Build your parents' confidence",
+						'Track progress daily',
+						' Finally, peace of mind'
 					]}
 					image="/scam-sensei/p-card-1.svg"
 				/>
 
 				<ProtectionCard
 					title="For Independent Seniors"
-					quote= 'Stay Independent. Stay in Control',
+					quote="Stay Independent. Stay in Control"
+					,
 					benefits={[
-					  'Outsmart modern scammers',
-          'Real-world scam drills',
-          "Private, no-judgment learning"
+						'Outsmart modern scammers',
+						'Real-world scam drills',
+						'Private, no-judgment learning'
 					]}
 					image="/scam-sensei/p-card-2.svg"
 				/>
 
 				<ProtectionCard
 					title="For Parents of Teens"
-					quote= 'Equip Your Teen for a Dangerous Digital World',
+					quote="Equip Your Teen for a Dangerous Digital World"
+					,
 					benefits={[
-					    ' Safer social media & gaming',
-          'Build lasting critical thinking',
-          'Protection without arguments'
+						' Safer social media & gaming',
+						'Build lasting critical thinking',
+						'Protection without arguments'
 					]}
 					image="/scam-sensei/p-card-3.svg"
 				/>
@@ -706,8 +714,7 @@
 				<div class="p-button">
 					<button class="p-btn btn">Data Removal</button>
 				</div>
-				<h2>We get your family's data deleted from broker sites
-				</h2>
+				<h2>We get your family's data deleted from broker sites</h2>
 				<p class="">
 					Beyond scam training, Scam Sensei actively protects your family's information.
 				</p>
@@ -788,11 +795,8 @@
 							></button>
 						{/each}
 					</div>
-	 
-
-				
-			</div>
-			<button
+				</div>
+				<button
 					onclick={() => {
 						window.location.href = '#subscription';
 					}}
@@ -800,10 +804,11 @@
 					class="btn btn-lg btn-secondary main-btn"
 					>Start Data Removal
 				</button>
-			<div class="p-bottom-3-right">
-				<img src="/images/blur-person.png" alt="person" class="blur-person-2" />
+				<div class="p-bottom-3-right">
+					<img src="/images/blur-person.png" alt="person" class="blur-person-2" />
+				</div>
+				<img src="/images/blur-person.png" alt="person" class="blur-person-1" />
 			</div>
-			<img src="/images/blur-person.png" alt="person" class="blur-person-1" />
 		</div>
 	</div>
 </section>
@@ -1032,7 +1037,8 @@
 			<div class="protection-right">
 				<div class="solution-body">
 					<p>
-						Scam Sensei sends your family safe, realistic AI scam simulations via text, email, and phone, helping them recognize threats and build the instinct to spot manipulation.
+						Scam Sensei sends your family safe, realistic AI scam simulations via text, email, and
+						phone, helping them recognize threats and build the instinct to spot manipulation.
 					</p>
 				</div>
 				<div class="desktop protection-cards-2">
@@ -1354,21 +1360,35 @@
 			</div>
 		</div>
 		<div class="arrows">
-			<div class="arrow-btn" class:clicked={leftClicked} onclick={scrollPrev} role="button" tabindex="0" onkeydown={(e) => null}>
+			<div
+				class="arrow-btn"
+				class:clicked={leftClicked}
+				onclick={scrollPrev}
+				role="button"
+				tabindex="0"
+				onkeydown={(e) => null}
+			>
 				<!-- {#key leftClicked} -->
-					<!-- {#if leftClicked} -->
-					<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
-					<!-- {:else}
+				<!-- {#if leftClicked} -->
+				<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
+				<!-- {:else}
 						<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
 					{/if} -->
 				<!-- {/key} -->
 			</div>
 
-			<div class="arrow-btn right-arrow" class:clicked={rightClicked} onclick={scrollNext} role="button" tabindex="0" onkeydown={(e) => null}>
+			<div
+				class="arrow-btn right-arrow"
+				class:clicked={rightClicked}
+				onclick={scrollNext}
+				role="button"
+				tabindex="0"
+				onkeydown={(e) => null}
+			>
 				<!-- {#key rightClicked} -->
-					<!-- {#if rightClicked} -->
-					<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
-					<!-- {:else}
+				<!-- {#if rightClicked} -->
+				<img src="/scam-sensei/left-arrow.svg" alt="Left arrow" />
+				<!-- {:else}
 						<img src="/scam-sensei/left-arrow.svg" alt="Right arrow" class="right-arrow" />
 					{/if} -->
 				<!-- {/key} -->
@@ -1961,7 +1981,7 @@
 		flex-direction: column;
 		gap: 12px;
 	}
-	.Prob-li{
+	.Prob-li {
 		color: #ffffff;
 		font-weight: 500;
 		list-style-type: disc;
@@ -2810,14 +2830,13 @@
 			align-items: center;
 			gap: 10px;
 		}
-		
+
 		/* Ensure bullet points show for Prob-li items */
 		.Prob-li {
 			list-style-type: disc !important;
 			display: list-item !important;
 			margin-left: 20px !important;
 		}
-	
 	}
 
 	@media (max-width: 768px) {
@@ -3223,14 +3242,13 @@
 			align-items: center;
 			gap: 10px;
 		}
-		
+
 		/* Ensure bullet points show for Prob-li items */
 		.Prob-li {
 			list-style-type: disc !important;
 			display: list-item !important;
 			margin-left: 20px !important;
 		}
-		
 	}
 
 	@media (max-width: 768px) {
@@ -3401,8 +3419,6 @@
 		display: none;
 	}
 
-
-
 	.mobile-scam-scenarios {
 		display: none;
 	}
@@ -3452,18 +3468,18 @@
 
 		.mobile .carousel-track-vertical {
 			display: flex;
-	
-	transition: transform 0.4s ease-in-out;
-	height: 200px; /* Same as container height */
-	width: 100%;
+
+			transition: transform 0.4s ease-in-out;
+			height: 200px; /* Same as container height */
+			width: 100%;
 		}
 
 		.mobile .carousel-group {
 			min-width: 100%;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
 		}
 
 		.mobile .protection-card {
@@ -3517,7 +3533,7 @@
 
 		.mobile-data-removal .carousel-track-vertical {
 			display: flex;
-	
+
 			transition: transform 0.4s ease-in-out;
 			height: 200px; /* Same as container height */
 			width: 100%;
@@ -3525,10 +3541,10 @@
 
 		.mobile-data-removal .carousel-group {
 			min-width: 100%;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
 		}
 
 		.mobile-data-removal .p-b-3-card {
@@ -3852,7 +3868,8 @@
 			border-top: 1px solid #e2e8f0;
 		}
 
-		.reply-btn, .forward-btn {
+		.reply-btn,
+		.forward-btn {
 			background: none;
 			border: 1px solid #cbd5e1;
 			padding: 6px 12px;
@@ -3994,7 +4011,7 @@
 			cursor: pointer;
 		}
 	}
-	#data-removal-btn{
+	#data-removal-btn {
 		margin-top: 2rem !important;
 	}
 	.arrow-btn {
@@ -4002,11 +4019,9 @@
 		align-items: center;
 		justify-content: center;
 		border-radius: 999px;
-	
 	}
-	.arrow-btn.clicked img{
-		background: linear-gradient(180deg, #E2F4FE 0%, #ADF5FE 100%);
+	.arrow-btn.clicked img {
+		background: linear-gradient(180deg, #e2f4fe 0%, #adf5fe 100%);
 		border-radius: 50%;
-	
 	}
 </style>
